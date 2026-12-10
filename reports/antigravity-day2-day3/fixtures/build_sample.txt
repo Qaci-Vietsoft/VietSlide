@@ -1,0 +1,16 @@
+slide.new={"title": "Trang 1: Giới thiệu VietSlide", "body": "Ứng dụng trình chiếu tiếng Việt trên nền Rust native."}
+slide.notes={"text": "Ghi chú trang 1: Chào mừng và giới thiệu tổng quan."}
+shape.insert={"preset": "roundRect", "rect": [100, 320, 180, 90], "text": "Khối Morph A"}
+shape.insert={"preset": "ellipse", "rect": [320, 320, 120, 90], "text": "Khối Morph B"}
+section.add={"name": "Phần 1: Tổng quan", "at": 0}
+slide.duplicate
+slide.notes={"text": "Ghi chú trang 2: Chuyển cảnh Morph giữa hai trang."}
+slide.new={"title": "Trang 3: Hình ảnh minh họa", "body": "Kiểm thử chèn ảnh và mô tả đối tượng AI."}
+insert.picture={"path": "D:\\VietSlide\\reports\\antigravity-day2-day3\\fixtures\\sample_chart.png", "x": 120, "y": 240, "w": 240, "h": 150}
+slide.notes={"text": "Ghi chú trang 3: Giải thích biểu đồ minh họa."}
+section.add={"name": "Phần 2: Nội dung chi tiết", "at": 2}
+slide.new={"title": "Trang 4: Bảng số liệu", "body": ""}
+insert.table={"rows": 3, "cols": 3, "x": 100, "y": 160, "w": 500, "h": 200}
+slide.notes={"text": "Ghi chú trang 4: Phân tích bảng số liệu."}
+slide.new={"title": "Trang 5: Kết luận", "body": "Tài liệu ngiên cứu và tổng kết dự án."}
+slide.notes={"text": "Ghi chú trang 5: Cảm ơn và hỏi đáp."}

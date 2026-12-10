@@ -1,0 +1,713 @@
+@id	language.name	Tiếng Việt
+	File	Tệp
+	Home	Trang đầu
+	Insert	Chèn
+	Draw	Vẽ
+	Design	Thiết kế
+	Transitions	Chuyển trang
+	Animations	Hoạt ảnh
+	Slide Show	Trình chiếu
+	Record	Ghi hình
+	Review	Xem lại
+	View	Hiển thị
+	Help	Trợ giúp
+	New	Tạo mới
+	Open	Mở
+	Save	Lưu
+	Save As	Lưu thành
+	Save As…	Lưu thành…
+	Close	Đóng
+	Cancel	Hủy
+	OK	Đồng ý
+	Apply	Áp dụng
+	Apply to All	Áp dụng cho tất cả
+	Reset	Đặt lại
+	Delete	Xóa
+	Remove	Bỏ
+	Rename	Đổi tên
+	Print	In
+	Export	Xuất
+	Info	Thông tin
+	Options	Tùy chọn
+	Preferences	Thiết lập
+	Preferences…	Thiết lập…
+	Interface language	Ngôn ngữ giao diện
+	System language	Tự động (ưu tiên tiếng Việt)
+	Recent	Gần đây
+	Recent Presentations	Bài trình chiếu gần đây
+	Blank Presentation	Bài trình chiếu trống
+	Search	Tìm kiếm
+	Search templates	Tìm mẫu
+	Templates	Mẫu
+	Cut	Cắt
+	Copy	Sao chép
+	Paste	Dán
+	Clipboard	Bảng nhớ tạm
+	Format Painter	Sao chép định dạng
+	Undo	Hoàn tác
+	Redo	Làm lại
+	New Slide	Trang chiếu mới
+	New\nSlide	Trang chiếu\nmới
+	Slides	Trang chiếu
+	Slide	Trang chiếu
+	Layout	Bố cục
+	Section	Phần
+	Add Section	Thêm phần
+	Rename Section	Đổi tên phần
+	Rename Section…	Đổi tên phần…
+	Remove Section	Xóa phần
+	Remove All Sections	Xóa tất cả phần
+	Reuse Slides	Dùng lại trang chiếu
+	Font	Phông chữ
+	Fonts	Phông chữ
+	Font Size	Cỡ chữ
+	Bold	Đậm
+	Italic	Nghiêng
+	Underline	Gạch chân
+	Strikethrough	Gạch ngang
+	Superscript	Chỉ số trên
+	Subscript	Chỉ số dưới
+	Font Color	Màu chữ
+	Text Highlight Color	Màu tô sáng chữ
+	Clear All Formatting	Xóa định dạng
+	Paragraph	Đoạn văn
+	Bullets	Dấu đầu dòng
+	Numbering	Đánh số
+	Align Left	Căn trái
+	Center	Căn giữa
+	Align Right	Căn phải
+	Justify	Căn đều
+	Line Spacing	Giãn dòng
+	Drawing	Vẽ hình
+	Editing	Chỉnh sửa
+	Arrange	Sắp xếp
+	Bring to Front	Đưa lên trên cùng
+	Bring Forward	Đưa lên một lớp
+	Send to Back	Đưa xuống dưới cùng
+	Send Backward	Đưa xuống một lớp
+	Selection Pane	Ngăn chọn
+	Align	Căn chỉnh
+	Group	Nhóm
+	Ungroup	Bỏ nhóm
+	Rotate	Xoay
+	Quick Styles	Kiểu nhanh
+	Shape Fill	Tô hình
+	Shape Outline	Viền hình
+	Shape Effects	Hiệu ứng hình
+	Find	Tìm
+	Replace	Thay thế
+	Select	Chọn
+	Select All	Chọn tất cả
+	Table	Bảng
+	Insert Table	Chèn bảng
+	Number of columns:	Số cột:
+	Number of rows:	Số hàng:
+	Pictures	Hình ảnh
+	Picture	Hình ảnh
+	Shapes	Hình khối
+	Text Box	Hộp văn bản
+	WordArt	Chữ nghệ thuật
+	Header & Footer	Đầu trang và chân trang
+	Slide Number	Số trang chiếu
+	Date & Time	Ngày và giờ
+	Equation	Công thức
+	Symbol	Ký hiệu
+	Symbols	Ký hiệu
+	Chart	Biểu đồ
+	Link	Liên kết
+	Action	Hành động
+	Video	Video
+	Audio	Âm thanh
+	Screen Recording	Ghi màn hình
+	Photo Album	Album ảnh
+	Themes	Chủ đề
+	Variants	Biến thể
+	Colors	Màu sắc
+	Effects	Hiệu ứng
+	Background Styles	Kiểu nền
+	Slide Size	Kích thước trang chiếu
+	Format Background	Định dạng nền
+	Design Ideas	Gợi ý thiết kế
+	Browse for Themes…	Chọn tệp chủ đề…
+	Customize Colors…	Tùy chỉnh màu…
+	Customize Fonts…	Tùy chỉnh phông…
+	Customize	Tùy chỉnh
+	Solid fill	Tô màu đồng nhất
+	Gradient fill	Tô chuyển sắc
+	Picture or texture fill	Tô bằng ảnh hoặc họa tiết
+	Pattern fill	Tô hoa văn
+	Transparency	Độ trong suốt
+	Duration	Thời lượng
+	Sound	Âm thanh
+	On Mouse Click	Khi bấm chuột
+	After	Sau
+	Preview	Xem trước
+	Animation Pane	Ngăn hoạt ảnh
+	Add Animation	Thêm hoạt ảnh
+	Start	Bắt đầu
+	Delay	Độ trễ
+	From Beginning	Từ đầu
+	From Current Slide	Từ trang hiện tại
+	Custom Slide Show	Trình chiếu tùy chỉnh
+	Set Up Slide Show	Thiết lập trình chiếu
+	Hide Slide	Ẩn trang chiếu
+	Rehearse Timings	Tập thời gian
+	Presenter View	Dạng xem diễn giả
+	Normal	Thông thường
+	Outline View	Dàn ý
+	Slide Sorter	Sắp xếp trang chiếu
+	Notes Page	Trang ghi chú
+	Reading View	Dạng xem đọc
+	Slide Master	Trang chiếu cái
+	Handout Master	Bản phân phát cái
+	Notes Master	Trang ghi chú cái
+	Close Master View	Đóng dạng xem bản cái
+	Ruler	Thước
+	Gridlines	Đường lưới
+	Guides	Đường căn
+	Grid Options	Tùy chọn lưới
+	Notes	Ghi chú diễn giả
+	Zoom	Thu phóng
+	Fit to Window	Vừa cửa sổ
+	New Window	Cửa sổ mới
+	Grayscale	Thang xám
+	Dark Mode	Giao diện tối
+	Comments	Bình luận
+	Comment	Bình luận
+	New Comment	Bình luận mới
+	+ New Comment	+ Bình luận mới
+	Post	Đăng
+	Reply	Trả lời
+	Resolve	Đánh dấu đã giải quyết
+	Delete Comment	Xóa bình luận
+	Spelling	Chính tả
+	Language	Ngôn ngữ
+	Translate	Dịch
+	Accessibility	Khả năng tiếp cận
+	Alt Text	Văn bản thay thế
+	Create PDF Document	Tạo tài liệu PDF
+	Create Handouts	Tạo bản phân phát
+	Change File Type	Đổi loại tệp
+	Slides per page:	Số trang chiếu mỗi trang giấy:
+	1 slide per page	1 trang chiếu mỗi trang giấy
+	2 slides per page	2 trang chiếu mỗi trang giấy
+	3 slides per page	3 trang chiếu mỗi trang giấy
+	4 slides per page	4 trang chiếu mỗi trang giấy
+	6 slides per page	6 trang chiếu mỗi trang giấy
+	9 slides per page	9 trang chiếu mỗi trang giấy
+	Save as type:	Loại tệp:
+	Not saved yet	Chưa lưu
+	Print Layout	Bố cục in
+	Full Page Slides	Trang chiếu toàn trang
+	Handouts	Bản phân phát
+	Name	Tên
+	Width	Chiều rộng
+	Height	Chiều cao
+	Background	Nền
+	Footer	Chân trang
+	Header	Đầu trang
+	Show	Hiện
+	Hide	Ẩn
+	None	Không
+	Automatic	Tự động
+	Default	Mặc định
+	Settings	Cài đặt
+	About	Giới thiệu
+	The comment target is no longer available	Đối tượng của bình luận không còn tồn tại
+	Return to the original slide before posting this comment	Hãy quay lại trang chiếu ban đầu trước khi đăng bình luận
+	Click a symbol to insert it at the insertion point.	Chọn ký hiệu để chèn tại con trỏ; nếu chưa chọn văn bản, ứng dụng sẽ tạo hộp chữ mới.
+	OpenDocument Presentation (*.odp) — basic	Bản trình chiếu OpenDocument (*.odp) — cơ bản
+	Editable basic text, shapes and pictures. Advanced content requires PPTX.	Trao đổi chữ, hình cơ bản và ảnh có thể chỉnh sửa; một số định dạng có thể thay đổi. Nội dung nâng cao nên lưu PPTX.
+	  Fixed date (empty = update automatically):	  Ngày cố định (để trống = tự động cập nhật):
+	  Footer text:	  Nội dung chân trang:
+	  Present  	  Trình chiếu  
+	(missing)	(thiếu)
+	(no spelling suggestions)	(không có gợi ý chính tả)
+	+ Add	+ Thêm
+	+ Row	+ Hàng
+	+ Series	+ Chuỗi
+	3-D	3D
+	3-D Format	Định dạng 3D
+	3-D Rotation	Xoay 3D
+	ALL pictures black and white	TẤT CẢ hình ảnh đen trắng
+	Accept All	Chấp nhận tất cả
+	Accessibility Checker	Kiểm tra khả năng tiếp cận
+	Action Button: {kind}	Nút hành động: {kind}
+	Action Settings	Cài đặt hành động
+	Action Settings…	Cài đặt hành động…
+	Action on click	Hành động khi bấm chuột
+	Action on mouse over	Hành động khi di chuột qua
+	Add	Thêm
+	Add Pictures…	Thêm hình ảnh…
+	Add Point	Thêm điểm
+	Add Shape	Thêm hình khối
+	Add a title with a picture or some text to get layout ideas.	Thêm tiêu đề kèm hình ảnh hoặc văn bản để nhận gợi ý bố cục.
+	Add to Dictionary	Thêm vào từ điển
+	Add\nAnimation	Thêm\nhoạt ảnh
+	Address:	Địa chỉ:
+	Adjust	Điều chỉnh
+	After Previous	Sau hiệu ứng trước
+	After:	Sau:
+	Album theme	Chủ đề album
+	Align Text	Căn văn bản
+	All slides	Tất cả trang chiếu
+	Alt text	Văn bản thay thế
+	Alt\nText	Văn bản\nthay thế
+	Angle	Góc
+	Animation	Hoạt ảnh
+	Animation Painter (double-click to keep it on)	Sao chép hoạt ảnh (nháy đúp để giữ bật)
+	Animation\nPainter	Sao chép\nhoạt ảnh
+	Animation\nPane	Ngăn\nhoạt ảnh
+	Appearance	Giao diện
+	Applies to this presentation's theme colours.	Áp dụng cho bảng màu chủ đề của bài trình chiếu này.
+	Apply only to this picture	Chỉ áp dụng cho hình ảnh này
+	Apply to	Áp dụng cho
+	Apply\nTo All	Áp dụng\ncho tất cả
+	Arrows	Mũi tên
+	Artistic Effects	Hiệu ứng nghệ thuật
+	Artistic\nEffects	Hiệu ứng\nnghệ thuật
+	As:	Dưới dạng:
+	AutoCorrect	Tự động sửa lỗi
+	AutoCorrect Options…	Tùy chọn tự động sửa lỗi…
+	AutoCorrect as you type	Tự động sửa khi nhập
+	Available formats:	Định dạng khả dụng:
+	Background\nStyles	Kiểu\nnền
+	Bevel	Vát cạnh
+	Borders	Đường viền
+	Browse	Duyệt
+	Browsed at a kiosk (full screen)	Trình chiếu tại ki-ốt (toàn màn hình)
+	Browsed by an individual (window)	Xem cá nhân (cửa sổ)
+	Bullet	Dấu đầu dòng
+	Bullets and Numbering	Dấu đầu dòng và đánh số
+	Bullets and Numbering…	Dấu đầu dòng và đánh số…
+	Cameo	Khung camera
+	Camera capture is not available yet	Tính năng ghi hình camera hiện chưa khả dụng
+	Canvas	Vùng vẽ
+	Captions under pictures	Chú thích dưới hình ảnh
+	Centimeters	Xentimét
+	Change Case	Đổi kiểu chữ hoa/thường
+	Change Chart Type	Đổi loại biểu đồ
+	Change Colors	Đổi màu sắc
+	Change Picture	Đổi hình ảnh
+	Change Picture…	Đổi hình ảnh…
+	Change Shape	Đổi hình khối
+	Character Spacing	Giãn cách ký tự
+	Chart Data	Dữ liệu biểu đồ
+	Check Accessibility	Kiểm tra khả năng tiếp cận
+	Choosing a presentation to reuse needs the desktop app	Chọn bài trình chiếu để dùng lại cần ứng dụng máy tính
+	Choosing a sound file needs the desktop app	Chọn tệp âm thanh cần ứng dụng máy tính
+	Click a colour in the picture to make it transparent	Bấm vào một màu trong ảnh để chuyển thành trong suốt
+	Color	Màu sắc
+	Columns	Cột
+	Columns…	Cột…
+	Command Palette	Bảng lệnh
+	Compare	So sánh
+	Compare this presentation with a revised copy from Review › Compare.	So sánh bài trình chiếu này với bản chỉnh sửa từ Xem lại › So sánh.
+	Compress	Nén
+	Compress Pictures	Nén hình ảnh
+	Compression options	Tùy chọn nén
+	Convert	Chuyển đổi
+	Convert to Diagram	Chuyển thành sơ đồ
+	Copy path	Sao chép đường dẫn
+	Copy shapes to keep their source formatting.	Sao chép hình khối để giữ định dạng gốc.
+	Copy shapes to paste them as a picture.	Sao chép hình khối để dán dưới dạng hình ảnh.
+	Corrections	Chỉnh sáng/nét
+	Create	Tạo
+	Create New Theme Colors	Tạo bộ màu chủ đề mới
+	Create New Theme Fonts	Tạo bộ phông chủ đề mới
+	Create a PDF Document	Tạo tài liệu PDF
+	Create, edit and present your slides. Open-source acknowledgements are retained below and in the distribution notices.	Tạo, chỉnh sửa và trình chiếu trang chiếu. Thông tin ghi nhận mã nguồn mở được giữ nguyên bên dưới và trong các thông báo phân phối.
+	Crop	Cắt ảnh
+	Crop to Shape	Cắt theo hình khối
+	Custom Show	Trình chiếu tùy chỉnh
+	Custom character	Ký tự tùy chỉnh
+	Custom show	Trình chiếu tùy chỉnh
+	Customize Quick Access Toolbar	Tùy chỉnh thanh truy cập nhanh
+	Dark appearance	Giao diện tối
+	Dash	Nét đứt
+	Dashes	Kiểu nét đứt
+	Date and Time	Ngày và giờ
+	Date and time	Ngày và giờ
+	Decorative Text	Chữ nghệ thuật
+	Decorative Text style {n}	Kiểu chữ nghệ thuật {n}
+	Decrease List Level	Giảm cấp danh sách
+	Delete Point	Xóa điểm
+	Delete Repeated Word	Xóa từ lặp
+	Delete Segment	Xóa đoạn
+	Delete cropped areas of pictures	Xóa vùng ảnh đã cắt
+	Design\nIdeas	Gợi ý\nthiết kế
+	Diagram	Sơ đồ
+	Diagram Styles	Kiểu sơ đồ
+	Diagram items	Mục sơ đồ
+	Diagram text	Văn bản sơ đồ
+	Direction	Hướng
+	Display	Hiển thị
+	Display drawing guides on screen	Hiển thị đường căn trên màn hình
+	Display grid on screen	Hiển thị đường lưới trên màn hình
+	Distribute Columns	Chia đều cột
+	Distribute Rows	Chia đều hàng
+	Do not check spelling or grammar	Không kiểm tra chính tả hoặc ngữ pháp
+	Don't show on title slide	Không hiển thị trên trang tiêu đề
+	Draw Table	Vẽ bảng
+	Duplicate Selected Slides	Nhân bản trang chiếu đã chọn
+	Edit Data	Sửa dữ liệu
+	Edit Photo Album…	Chỉnh sửa album ảnh…
+	Edit Points	Chỉnh sửa điểm
+	Edit Shape	Chỉnh sửa hình khối
+	Edit Text	Chỉnh sửa văn bản
+	Edit the data: first row = series names, first column = categories.	Sửa dữ liệu: hàng đầu = tên chuỗi, cột đầu = danh mục.
+	Effect Options	Tùy chọn hiệu ứng
+	Effect\nOptions	Tùy chọn\nhiệu ứng
+	End Review	Kết thúc xem lại
+	End Show	Kết thúc trình chiếu
+	End of slide show	Hết bài trình chiếu
+	Exit Edit Points	Thoát chỉnh sửa điểm
+	Export the presentation as:	Xuất bài trình chiếu dưới dạng:
+	Fill	Tô nền
+	Fit	Vừa khít
+	Follow Path	Theo đường dẫn
+	Font size	Cỡ chữ
+	Font…	Phông chữ…
+	For rectangles and rounded rectangles	Dành cho hình chữ nhật và hình chữ nhật bo góc
+	Format	Định dạng
+	Format Background…	Định dạng nền…
+	Format Painter (double-click to keep it on)	Sao chép định dạng (nháy đúp để giữ bật)
+	Format Pane	Ngăn định dạng
+	Format Shape…	Định dạng hình khối…
+	Format:	Định dạng:
+	Format\nBackground	Định dạng\nnền
+	Frame Slides	Đóng khung trang chiếu
+	Frame shape	Hình dạng khung
+	From	Từ
+	From slide:	Từ trang:
+	From the top-left corner of the slide	Tính từ góc trên bên trái trang chiếu
+	General	Chung
+	Glow	Phát sáng
+	Gradient…	Tô chuyển sắc…
+	Graphic	Đồ họa
+	Grid	Lưới
+	Grid and Guides	Lưới và đường căn
+	Group Objects	Nhóm đối tượng
+	Header and Footer	Đầu trang và chân trang
+	Heading and body fonts for this presentation.	Phông tiêu đề và nội dung cho bài trình chiếu này.
+	Hide background graphics	Ẩn đồ họa nền
+	Highlight click	Làm nổi bật khi bấm
+	Icons	Biểu tượng
+	Ignore All	Bỏ qua tất cả
+	Images	Hình ảnh
+	Inches	Inch
+	Include hidden slides	Bao gồm trang chiếu ẩn
+	Increase List Level	Tăng cấp danh sách
+	Ink to Shape	Nét vẽ thành hình
+	Ink to Shape: turn drawn lines, rectangles, ovals and triangles into shapes	Nét vẽ thành hình: chuyển nét vẽ tay thành đoạn thẳng, hình chữ nhật, hình bầu dục và tam giác
+	Insert Layout	Chèn bố cục
+	Insert Picture	Chèn hình ảnh
+	Insert Placeholder	Chèn khung giữ chỗ
+	Insert Table…	Chèn bảng…
+	Insert picture from file…	Chèn hình ảnh từ tệp…
+	Insert…	Chèn…
+	Interface size	Kích thước giao diện
+	Keep Source Formatting	Giữ định dạng gốc
+	Keep Text Only	Chỉ giữ văn bản
+	Keep mouse cursor visible	Luôn hiện con trỏ chuột
+	Keep source formatting	Giữ định dạng gốc
+	Keeps the layout, fonts and pictures	Giữ nguyên bố cục, phông chữ và hình ảnh
+	Layouts	Bố cục
+	Learn More	Tìm hiểu thêm
+	Leave the slide background out: only what is on the slide is drawn	Bỏ qua nền trang chiếu: chỉ vẽ nội dung trên trang
+	Light/Dark appearance	Giao diện Sáng/Tối
+	Line	Đường thẳng
+	Line Spacing Options…	Tùy chọn giãn dòng…
+	Links	Liên kết
+	Link…	Liên kết…
+	Lock aspect ratio	Khóa tỉ lệ khung hình
+	Loop continuously until 'Esc'	Lặp liên tục cho đến khi nhấn 'Esc'
+	Loop forever	Lặp vô hạn
+	Margins (pt)	Lề (pt)
+	Mark as decorative	Đánh dấu là trang trí
+	Maximize content (else ensure fit)	Phóng tối đa nội dung (nếu không thì vừa khít)
+	Measurement units	Đơn vị đo
+	Media	Đa phương tiện
+	Merge Shapes	Gộp hình khối
+	Month names and AM/PM are listed for English. Other languages list the numeric date and 24-hour time.	Tên tháng và AM/PM hiển thị theo tiếng Anh. Các ngôn ngữ khác dùng ngày dạng số và giờ 24h.
+	More Columns…	Thêm cột…
+	More presentations	Thêm bài trình chiếu
+	More templates	Thêm mẫu
+	More themes	Thêm chủ đề
+	Mouse Click	Bấm chuột
+	Mouse Over	Di chuột qua
+	Move Section Down	Chuyển phần xuống
+	Move Section Up	Chuyển phần lên
+	Name:	Tên:
+	New Photo Album…	Album ảnh mới…
+	New Text Box	Hộp văn bản mới
+	Next	Tiếp theo
+	No Color	Không màu
+	No Fill	Không tô nền
+	No Glow	Không phát sáng
+	No Outline	Không viền
+	No Soft Edges	Không làm mềm cạnh
+	No accessibility issues found. People with disabilities should not have difficulty reading this document.	Không phát hiện lỗi khả năng tiếp cận. Tài liệu dễ đọc đối với người khuyết tật.
+	No icons match.	Không có biểu tượng phù hợp.
+	No pictures yet	Chưa có hình ảnh nào
+	No presentation is open.	Chưa mở bài trình chiếu nào.
+	No recent presentations match “{query}”.	Không có bài trình chiếu gần đây nào khớp “{query}”.
+	No themes or templates match “{query}”.	Không có chủ đề hoặc mẫu nào khớp “{query}”.
+	Nothing to print: every slide in the range is hidden.	Không có gì để in: tất cả trang chiếu trong phạm vi đều đang ẩn.
+	Number:	Số:
+	On Click	Khi bấm
+	On Click Of	Khi bấm vào
+	On Click of… (none)	Khi bấm vào… (không có)
+	Open another window on this presentation	Mở thêm cửa sổ cho bài trình chiếu này
+	Open file location	Mở vị trí tệp
+	Open from	Mở từ
+	Open source under MIT OR Apache-2.0. Not affiliated with Microsoft.	Mã nguồn mở theo giấy phép MIT OR Apache-2.0. Không liên kết với Microsoft.
+	Opens on any device with a PDF viewer	Mở được trên mọi thiết bị có trình đọc PDF
+	Order Objects	Thứ tự đối tượng
+	Orientation	Hướng trang
+	Orientation:	Hướng trang:
+	Other Sound…	Âm thanh khác…
+	Outline	Đường viền
+	Page Setup…	Thiết lập trang…
+	Paper size	Khổ giấy
+	Paragraph…	Đoạn văn…
+	Paste Special	Dán đặc biệt
+	Paste or type an outline. Unindented lines become slide titles; tab-indented lines become bullets.	Dán hoặc nhập dàn ý. Dòng không thụt lề thành tiêu đề trang; dòng thụt Tab thành gạch đầu dòng.
+	Pattern	Hoa văn
+	Pause	Tạm dừng
+	Pens	Bút vẽ
+	Percent:	Phần trăm:
+	Photo Album options	Tùy chọn album ảnh
+	Pick a design for this slide. Ideas are generated on your device.	Chọn thiết kế cho trang chiếu này. Gợi ý được tạo trực tiếp trên thiết bị của bạn.
+	Pick a graphic; type one item per line.	Chọn mẫu đồ họa; nhập mỗi mục trên một dòng.
+	Picture (PNG)	Hình ảnh (PNG)
+	Picture Border	Viền hình ảnh
+	Picture Styles	Kiểu hình ảnh
+	Picture layout	Bố cục hình ảnh
+	Picture source	Nguồn hình ảnh
+	Pictures in album	Hình ảnh trong album
+	Play	Phát
+	Play Narrations	Phát lời thuyết minh
+	Play from Current Slide	Phát từ trang hiện tại
+	Play from Start	Phát từ đầu
+	Play this slide's animations on the canvas	Phát thử hoạt ảnh của trang chiếu này trên vùng vẽ
+	Play this slide's transition	Phát thử hiệu ứng chuyển trang này
+	Position	Vị trí
+	Position Objects	Vị trí đối tượng
+	Presentations	Bài trình chiếu
+	Presentations you open show up here. Use Open to browse for one.	Các bài trình chiếu bạn mở sẽ hiện ở đây. Dùng Mở để chọn tệp.
+	Presented by a speaker (full screen)	Diễn giả trình chiếu (toàn màn hình)
+	Preset gradients	Chuyển sắc có sẵn
+	Previous	Trước
+	Print Hidden Slides	In cả trang chiếu ẩn
+	Print layout	Bố cục in
+	Print layout:	Bố cục in:
+	Print range	Phạm vi in
+	Print them for your audience	In ra để phát cho khán giả
+	Product Information	Thông tin sản phẩm
+	Program:	Chương trình:
+	Properties	Thuộc tính
+	Put a picture in the selected node's picture placeholder	Chèn ảnh vào khung ảnh của nút đang chọn
+	Quick Access Toolbar	Thanh truy cập nhanh
+	Recolor	Đổi tông màu
+	Recording currently supports rehearsal timings. Audio and camera recording are not available yet.	Ghi hình hiện hỗ trợ tập thời gian. Ghi âm và ghi hình camera chưa khả dụng.
+	Recording narration needs audio capture (coming soon)	Ghi lời thuyết minh cần thu âm (sắp ra mắt)
+	Recover Unsaved Presentations	Khôi phục bài trình chiếu chưa lưu
+	Reflection	Phản chiếu
+	Remove Background	Xóa nền
+	Remove Section & Slides	Xóa phần và các trang chiếu
+	Remove from Quick Access Toolbar	Gỡ khỏi thanh truy cập nhanh
+	Remove the picture style	Xóa kiểu hình ảnh
+	Remove\nBackground	Xóa\nnền
+	Repeat	Lặp lại
+	Replace Font	Thay thế phông chữ
+	Replace Fonts…	Thay thế phông chữ…
+	Replace straight quotes with smart quotes	Đổi dấu ngoặc thẳng thành dấu ngoặc cong
+	Replacements	Thay thế
+	Rescan Installed Fonts	Quét lại phông chữ đã cài
+	Reset 3-D	Đặt lại 3D
+	Reset Background	Đặt lại nền
+	Reset Effects	Đặt lại hiệu ứng
+	Reset Picture	Đặt lại hình ảnh
+	Reset Slide	Đặt lại trang chiếu
+	Reset Slide Background	Đặt lại nền trang chiếu
+	Reset Style	Đặt lại kiểu
+	Reset to Defaults	Khôi phục mặc định
+	Resolution	Độ phân giải
+	Reuse Slides (Keep Source Formatting)…	Dùng lại trang chiếu (giữ định dạng gốc)…
+	Reuse Slides…	Dùng lại trang chiếu…
+	Ribbon	Thanh công cụ
+	Right-click any ribbon button to add it.	Nhấp chuột phải vào nút bất kỳ trên thanh công cụ để thêm.
+	Rotate with shape	Xoay cùng hình khối
+	Rulers	Thước kẻ
+	Sample deck: Northern Lights	Bài mẫu: Cực quang
+	Save as type	Lưu dưới dạng
+	Screenshot	Chụp màn hình
+	Screenshot (not available yet)	Chụp màn hình (chưa khả dụng)
+	Search commands	Tìm lệnh
+	Search for a file	Tìm tệp
+	Search for a word	Tìm từ
+	Search for themes and templates	Tìm chủ đề và mẫu
+	Seconds	Giây
+	Seconds per slide:	Số giây mỗi trang:
+	Select None	Bỏ chọn tất cả
+	Select a Diagram graphic to edit its text.	Chọn một sơ đồ để chỉnh sửa văn bản.
+	Select a chart first.	Hãy chọn một biểu đồ trước.
+	Select a shape to format it.	Chọn một hình khối để định dạng.
+	Select a word on the slide, or type one above.	Chọn một từ trên trang chiếu hoặc nhập ở trên.
+	Select an object on the slide and add an animation from the Animations tab.	Chọn một đối tượng trên trang chiếu và thêm hoạt ảnh từ thẻ Hoạt ảnh.
+	Selection	Vùng chọn
+	Selection Pane…	Ngăn chọn…
+	Set Transparent Color	Đặt màu trong suốt
+	Several slides on each page of a PDF	Nhiều trang chiếu trên mỗi trang PDF
+	Shading	Tô màu ô
+	Shadow	Đổ bóng
+	Shape Styles	Kiểu hình khối
+	Show Comments	Hiện bình luận
+	Show Media Controls	Hiện thanh điều khiển media
+	Show smart guides	Hiện đường căn thông minh
+	Show type	Kiểu trình chiếu
+	Show without animation	Chiếu không có hoạt ảnh
+	Show without narration	Chiếu không có lời thuyết minh
+	Size	Kích thước
+	Size (% of text)	Kích thước (% cỡ chữ)
+	Size and Position	Kích thước và vị trí
+	Size:	Kích thước:
+	Slide {n} of {total}	Trang {n} / {total}
+	Slide number	Số trang chiếu
+	Slide\nSize	Kích thước\ntrang chiếu
+	Slides from Outline…	Tạo trang từ dàn ý…
+	Slides per page	Số trang chiếu mỗi tờ
+	Slides sized for:	Kích thước trang cho:
+	Smooth Corners	Làm mượt góc
+	Snap	Bắt dính
+	Snap objects to grid	Bắt dính đối tượng vào lưới
+	Snap objects to other objects	Bắt dính đối tượng với nhau
+	Soft Edges	Làm mềm cạnh
+	Spacing	Khoảng cách
+	Spacing (in):	Khoảng cách (in):
+	Spacing (pt):	Khoảng cách (pt):
+	Spelling is checked for languages marked (dictionary).	Kiểm tra chính tả áp dụng cho ngôn ngữ có đánh dấu (dictionary).
+	Start at	Bắt đầu từ
+	Style {n}	Kiểu {n}
+	Tables	Bảng
+	Tabs…	Điểm dừng Tab…
+	Text	Văn bản
+	Text Direction	Hướng văn bản
+	Text Effects	Hiệu ứng văn bản
+	Text Fill	Màu chữ
+	Text Outline	Viền chữ
+	Text Pane	Ngăn văn bản
+	Text ruler	Thước văn bản
+	The presentation keeps its own file	Bài trình chiếu giữ tệp riêng của mình
+	Themes (whole presentation)	Chủ đề (toàn bài trình chiếu)
+	There are no unsaved presentations to recover	Không có bài trình chiếu chưa lưu nào để khôi phục
+	Thesaurus	Từ điển đồng nghĩa
+	This presentation has no custom shows.	Bài trình chiếu này chưa có danh sách trình chiếu tùy chỉnh.
+	Three a page leaves lines for notes	3 trang mỗi tờ có dòng kẻ ghi chú
+	Tile picture as texture	Lát ảnh làm họa tiết
+	Timing	Thời gian
+	To slide:	Đến trang:
+	Tools	Công cụ
+	Top Left Corner	Góc trên bên trái
+	Transform	Biến dạng
+	Translation needs a language model (not bundled)	Tính năng dịch cần mô hình ngôn ngữ (chưa đóng gói sẵn)
+	Transparent background	Nền trong suốt
+	Trigger	Kích hoạt
+	Trim	Cắt thời lượng
+	Trim Media	Cắt đoạn media
+	Type	Loại
+	Type an equation in linear form (e.g. a^2+b^2=c^2, x=(-b±√(b^2-4ac))/2a).	Nhập công thức dạng tuyến tính (VD: a^2+b^2=c^2, x=(-b±√(b^2-4ac))/2a).
+	Type and organise the diagram's text	Nhập và sắp xếp nội dung sơ đồ
+	Type your text here	Nhập văn bản tại đây
+	Update	Cập nhật
+	Update automatically	Tự động cập nhật
+	Use Destination Theme	Dùng chủ đề đích
+	Use Timings	Dùng thời gian đã tập
+	Use timings, if present	Dùng thời gian đã tập (nếu có)
+	VietSlide automation requires explicit configuration. Automatic attachment to upstream services is disabled in this build.	Tự động hóa VietSlide yêu cầu cấu hình rõ ràng. Tự động kết nối dịch vụ upstream đã bị tắt trong bản dựng này.
+	VietSlide presentation editor.	Trình soạn thảo và trình chiếu VietSlide.
+	Volume	Âm lượng
+	Warp	Uốn cong
+	Weight	Độ dày
+	Width (pixels):	Chiều rộng (pixel):
+	With	Cùng với
+	With Previous	Cùng lúc với trước
+	Wrap text in shape	Ngắt dòng văn bản trong hình
+	Your changes will be lost if you don't save them.	Các thay đổi của bạn sẽ bị mất nếu không lưu.
+	Your name (comments)	Tên của bạn (bình luận)
+	Zoom to	Thu phóng tới
+	e.g. 1-3, 5	VD: 1-3, 5
+	{name} options	Tùy chọn {name}
+	Advanced Animation	Hoạt ảnh nâng cao
+	Illustrations	Minh họa
+	Edit Master	Sửa bản cái
+	Master Layout	Bố cục bản cái
+	Placeholders	Khung giữ chỗ
+	Page Layout	Bố cục trang
+	Playback	Phát lại
+	Media Options	Tùy chọn media
+	Proofing	Kiểm lỗi
+	Insert Shapes	Chèn hình khối
+	Decorative Text Styles	Kiểu chữ nghệ thuật
+	Set Up	Thiết lập
+	Rehearse	Tập duyệt
+	Show Options	Tùy chọn hiển thị
+	Create Graphic	Tạo đồ họa
+	Table Style Options	Tùy chọn kiểu bảng
+	Table Styles	Kiểu bảng
+	Draw Borders	Vẽ đường viền
+	Rows & Columns	Hàng và cột
+	Merge	Gộp ô
+	Cell Size	Kích thước ô
+	Alignment	Căn chỉnh
+	Transition to This Slide	Chuyển cảnh trang này
+	Apply To All	Áp dụng cho tất cả
+	Presentation Views	Dạng xem trình chiếu
+	Master Views	Dạng xem bản cái
+	Window	Cửa sổ
+	AI Assistant	Trợ lý AI
+	AI Proofreading	Kiểm tra tiếng Việt bằng AI
+	AI Object Description	Gợi ý mô tả bằng AI
+	Phone Control	Điều khiển bằng điện thoại
+	System Dictation	Nhập bằng giọng nói hệ thống
+	Embed Editable Fonts	Nhúng font cho tài liệu chỉnh sửa
+	Font embedding report	Kết quả nhúng font
+	Result	Kết quả
+	Provider	Dịch vụ AI
+	Provider URL	Địa chỉ dịch vụ AI
+	Model	Mô hình
+	API key environment variable	Tên biến môi trường chứa khóa API
+	Target language	Ngôn ngữ đích
+	Task	Tác vụ
+	Outline, report or instructions	Dàn ý, báo cáo hoặc yêu cầu
+	Report file (DOCX, TXT or MD; optional)	Tệp báo cáo (DOCX, TXT hoặc MD; không bắt buộc)
+	Allow sending this text to the configured external API	Cho phép gửi nội dung này đến API ngoài đã chọn
+	Generate draft	Tạo bản nháp
+	Generating AI draft…	Đang tạo bản nháp AI…
+	Review AI draft	Xem và sửa bản nháp AI
+	Draft	Bản nháp
+	AI worker stopped without a result	Tác vụ AI đã dừng mà chưa có kết quả
+	Stop phone control	Dừng điều khiển điện thoại
+	Copy pairing link	Sao chép liên kết kết nối
+	Phone pairing QR code	Mã QR kết nối điện thoại
+	Create slides	Tạo trang chiếu
+	Speaker notes	Ghi chú diễn giả
+	Translate selected text	Dịch văn bản đã chọn
+	Vietnamese proofreading	Kiểm tra chính tả tiếng Việt
+	Suggest layout	Gợi ý bố cục
+	Suggest object description	Gợi ý mô tả đối tượng
+	AI creates a draft for review. Ollama runs locally; external APIs require your permission. For alt text, only metadata and slide text are sent, not image pixels.	AI tạo bản nháp để bạn duyệt. Ollama chạy trên máy; API bên ngoài cần bạn cho phép. Mô tả đối tượng chỉ dựa vào thông tin đối tượng và chữ trên slide, chưa phân tích hình ảnh.
+	Check accuracy before applying. Changes are undoable; translation replaces text and may simplify formatting.	Kiểm tra nội dung trước khi áp dụng. Có thể hoàn tác; bản dịch thay thế văn bản và có thể giản lược định dạng.
+	Use the same trusted Wi-Fi. Scan the QR code. Anyone with this link can control the show and read notes until you stop sharing.	Kết nối cùng mạng Wi-Fi tin cậy và quét mã QR. Người có liên kết này có thể điều khiển trình chiếu và đọc ghi chú đến khi bạn dừng chia sẻ.
+	Package the fonts used by this presentation. Only installed standalone TTF/OTF faces allowing editable or installable embedding are included. Restricted, preview-only and unknown rights are skipped and reported. Save as PPTX or native format afterward.	Nhúng font đang dùng trong bài trình chiếu. Chỉ lấy font TTF/OTF riêng lẻ có quyền nhúng để chỉnh sửa hoặc cài đặt. Font bị hạn chế, chỉ cho xem/in hoặc không rõ quyền sẽ bị bỏ qua và được báo lại. Sau đó lưu dưới dạng PPTX hoặc định dạng gốc.
+	Close this dialog, double-click a text box or click the speaker notes editor, then press Windows + H to use Windows voice typing. Choose Vietnamese in Windows language settings if supported. The operating system manages the microphone and recognition service. On macOS use the configured Dictation shortcut. VietSlide does not record or transcribe audio itself.	Đóng hộp thoại, nhấp đúp hộp chữ hoặc chọn ô ghi chú diễn giả, rồi nhấn Windows + H để nhập bằng giọng nói của Windows. Chọn tiếng Việt trong cài đặt ngôn ngữ Windows nếu được hỗ trợ. Hệ điều hành quản lý micro và nhận dạng. Trên macOS, dùng phím tắt Đọc chính tả đã thiết lập. VietSlide không tự thu âm hay chuyển giọng nói thành chữ.
+	AI creates a draft for review. Ollama runs locally; external APIs require permission. Object descriptions use metadata unless you include a slide image; that needs a vision model.	AI tạo bản nháp để bạn duyệt. Ollama chạy trên máy; API bên ngoài cần bạn cho phép. Mô tả đối tượng dựa vào thông tin đối tượng, trừ khi bạn gửi thêm ảnh slide và dùng mô hình có khả năng nhìn ảnh.
+	Include the entire slide image for object description (vision model required)	Gửi thêm toàn bộ ảnh slide để mô tả đối tượng (cần mô hình nhìn ảnh)
+	Allow sending this content to the configured external API	Cho phép gửi nội dung này đến API bên ngoài đã chọn
+	Gemini AI	AI Gemini
+	Add Fonts…	Thêm phông chữ…
+	Font added	Đã thêm phông chữ
+	Choose local TTF or OTF files	Chọn file TTF hoặc OTF trên máy
+	Only the first 128 font files were processed	Chỉ xử lý 128 file phông chữ đầu tiên
+	Font already available; saved for future sessions	Phông chữ đã có sẵn; đã lưu để dùng lần sau

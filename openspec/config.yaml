@@ -1,0 +1,46 @@
+schema: spec-driven
+
+context: |
+  Language: Vietnamese
+  All artifacts must be written in Vietnamese.
+  Keep OpenSpec structural headings and SHALL/MUST keywords in English.
+
+  Project: VietSlide — Ứng dụng soạn thảo & trình chiếu slide viết bằng Rust (Native Desktop Windows/macOS/Linux + Browser WASM), tối ưu tiếng Việt, mở/lưu .pptx (OOXML) và xuất PDF vector nhất quán với màn hình.
+
+  Core Architecture & References:
+  - Scope & Risk-First Roadmap: docs/SCOPE.md
+  - Technical Architecture & PoC Gates: docs/TECHNICAL.md
+  - Database ERD (10 core tables + post-MVP extensions): docs/DATABASE_ERD.md
+  - Master 10-Module Feature Catalog: docs/ALL_FEATURES_CATALOG.md
+  - Detailed Feature Specs: docs/features/01-slide-layout-theme.md .. 10-ai-in-slides.md
+
+  Non-Negotiable Architectural Rules:
+  - Tech stack: Rust (Cargo Workspace starting lean with 5 crates in Phase 0-1), egui + eframe + wgpu, cosmic-text (TextEditorBridge for Vietnamese IME UniKey/EVKey), shared CPU SlideDisplayList decoupling Screen Render and Vector PDF.
+  - Release labels MVP/Extension/Pro are distinct from implementation milestones Phase 0-6; docs/SCOPE.md owns milestone numbering.
+  - Data model: DECK 1-N SLIDE_MASTER (MVP UI edits 1 primary master), PLACEHOLDER identified by (idx, role), nested groups via ELEMENT.parent_id with relative transforms, Command Bus with 1-step Undo/Redo and Undo-safe AssetStore GC.
+  - Safe persistence: OS/filesystem-aware Atomic Save with failure recovery, revisioned Autosave, PackageRelGraph plus XML patch preservation; GC includes passthrough dependencies and in-flight snapshots. Follow docs/TECHNICAL.md sections 6 and 8.
+  - Codec policy: Explicitly distinguish Rust video candidate (WebM/AV1 requires demux/audio PoC; VP9 decoder unselected) vs optional native-ffmpeg feature flag (MP4 H.264).
+  - Measurable SLOs only (reference: i5/R5, 16GB RAM, 30-50 slides): drag p95 <= 16.7ms, IME latency p95 <= 25ms, Presenter sync <= 33ms Native / <= 100ms WASM. Never claim "0ms" or unconditioned "60fps".
+  - AI features: configurable providers/models, local-only option, explicit cloud consent and budget checks before fallback/repair/caching. Preview plans carry document identity and base revision; apply atomically through Command Bus after revalidation. Cancel preserves current model, revision and dirty state. No unconditional cost/latency/privacy/PPTX guarantees.
+
+rules:
+  proposal:
+    - Nêu rõ phạm vi In-Scope và Out-of-Scope (phân biệt MVP vs sau MVP).
+    - Chỉ rõ các bảng ERD và crate bị tác động.
+  specs:
+    - Viết rõ yêu cầu bằng tiếng Việt dễ hiểu cho kỹ sư CRUD/Backend kèm ví dụ JSON và tình huống biên (Edge Cases).
+    - Dùng tiêu chí nghiệm thu đo được (measurable SLOs), phân biệt hành vi Native vs WASM.
+  design:
+    - Tách rõ phần đã kiểm chứng và phần giả định cần PoC.
+    - Đảm bảo không để PDF phụ thuộc GPU và mọi thao tác sửa dữ liệu đi qua Command Bus (Undoable).
+  tasks:
+    - Chia task nhỏ, độc lập, có bước kiểm thử cụ thể (cargo test / kiểm thử thủ công tiếng Việt / kiểm thử .pptx).
+
+operations:
+  apply:
+    guidance:
+      - Không tự ý bỏ qua các cổng PoC ở Phase 0 (IME tiếng Việt, PPTX round-trip, DisplayList Screen/PDF).
+      - Giữ tóm tắt kết quả test ngắn gọn, rõ ràng.
+  archive:
+    guidance:
+      - Đồng bộ lại docs/DATABASE_ERD.md và docs/ALL_FEATURES_CATALOG.md nếu thay đổi chạm đến schema hoặc danh mục tính năng.

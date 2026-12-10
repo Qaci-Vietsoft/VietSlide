@@ -1,0 +1,4 @@
+edit.select={"ids": [258]}
+shape.move={"dx": 50}
+slide.reset
+slide.inspect

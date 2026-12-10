@@ -1,0 +1,15 @@
+
+running 1 test
+
+thread 'phone::tests::phone_remote_requires_a_token_and_advances_the_running_show' (25008) panicked at crates\ui-egui\src\phone.rs:225:51:
+called `Result::unwrap()` on an `Err` value: "unknown command `slide.add`"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test phone::tests::phone_remote_requires_a_token_and_advances_the_running_show ... FAILED
+
+failures:
+
+failures:
+    phone::tests::phone_remote_requires_a_token_and_advances_the_running_show
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 391 filtered out; finished in 1.40s
+

@@ -1,0 +1,20 @@
+[package]
+name = "render"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[features]
+default = ["layout"]
+layout = []
+screen = ["dep:egui", "dep:wgpu"]
+pdf = ["dep:krilla"]
+
+[dependencies]
+model.workspace = true
+cosmic-text.workspace = true
+thiserror.workspace = true
+
+egui = { workspace = true, optional = true }
+wgpu = { workspace = true, optional = true }
+krilla = { workspace = true, optional = true }

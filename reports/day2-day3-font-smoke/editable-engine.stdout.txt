@@ -1,0 +1,5 @@
+file.new → {"document":1,"slides":1}
+shape.insert → {"id":260}
+format.font → null
+font.embed → {"bytes":864,"embedded":1,"notice":"Only embedding permission flags were checked. Keep any additional font licence obligations. Save as PPTX or the native format; other formats may not retain embedded fonts.","skipped":[{"family":"DeckCraft Legacy","reason":"Requested style is unavailable","style":"Bold"},{"family":"DeckCraft Legacy","reason":"Requested style is unavailable","style":"Italic"},{"family":"DeckCraft Legacy","reason":"Requested style is unavailable","style":"Bold Italic"}]}
+font.embed → {"bytes":864,"embedded":1,"notice":"Only embedding permission flags were checked. Keep any additional font licence obligations. Save as PPTX or the native format; other formats may not retain embedded fonts.","skipped":[{"family":"DeckCraft Legacy","reason":"Requested style is unavailable","style":"Bold"},{"family":"DeckCraft Legacy","reason":"Requested style is unavailable","style":"Italic"},{"family":"DeckCraft Legacy","reason":"Requested style is unavailable","style":"Bold Italic"}]}

@@ -1,0 +1,3 @@
+insert.photoAlbum={"pictures": [{"path": "D:\\VietSlide\\reports\\feature-audit-2026-12-08\\sample-picture.png"}], "layout": "1"}
+file.info
+slide.inspect

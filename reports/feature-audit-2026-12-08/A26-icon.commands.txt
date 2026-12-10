@@ -1,0 +1,2 @@
+insert.icon={"name": "star"}
+slide.inspect

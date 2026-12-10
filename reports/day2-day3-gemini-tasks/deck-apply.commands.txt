@@ -1,0 +1,5 @@
+slide.go={"index": 1}
+edit.select={"ids": [262]}
+ai.apply={"task": "deck", "draft": "# VietSlide: Giải pháp trình chiếu thông minh\n\n* Ứng dụng hỗ trợ thiết kế và soạn thảo bài trình chiếu chuyên nghiệp.\n* Công cụ tối ưu cho việc truyền tải thông tin hiệu quả.\n\n# Tính năng chính\n\n* Hỗ trợ soạn thảo nội dung trình chiếu trực quan.\n* Tích hợp tính năng ghi chú cho diễn giả (speaker notes) giúp quản lý nội dung tốt hơn.\n\n# Kế hoạch triển khai\n\n* Ứng dụng đang trong giai đoạn hoàn thiện.\n* Cần thực hiện kiểm thử kỹ lưỡng trước khi chính thức phát hành ra thị trường.", "shape": 262}
+slide.inspect={}
+file.info={}

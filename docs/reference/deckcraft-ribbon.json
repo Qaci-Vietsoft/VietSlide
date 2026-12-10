@@ -1,0 +1,115 @@
+{
+  "repository": "https://github.com/storytold/deckcraft",
+  "revision": "27dd4570b7e34c4479d46fe5371df72c17aa83a7",
+  "note": "Static source inventory, not a completeness or execution proof; dynamic/shared menu commands need follow-up inspection.",
+  "tabs": {
+    "home": {
+      "source": "crates/ui-egui/src/ribbon/home.rs",
+      "command_ids_found": [
+        "app.find",
+        "app.insertPictureDialog",
+        "app.replace",
+        "edit.copy",
+        "edit.cut",
+        "edit.paste",
+        "format.anchor",
+        "format.case",
+        "format.columns",
+        "format.direction",
+        "format.fontDialog",
+        "format.lineSpacing",
+        "format.paragraphDialog",
+        "format.spacing",
+        "insert.textBox",
+        "section.add",
+        "section.removeAll",
+        "shape.fill",
+        "shape.line",
+        "slide.duplicate",
+        "slide.reset",
+        "view.pane"
+      ]
+    },
+    "insert": {
+      "source": "crates/ui-egui/src/ribbon/insert.rs",
+      "command_ids_found": [
+        "app.dialog",
+        "app.insertAudioDialog",
+        "app.insertPictureDialog",
+        "app.insertVideoDialog",
+        "insert.actionButton",
+        "insert.dateTime",
+        "insert.photoAlbum",
+        "insert.slideNumber",
+        "insert.textBox",
+        "insert.wordArt"
+      ]
+    },
+    "draw": {
+      "source": "crates/ui-egui/src/ribbon/draw.rs",
+      "command_ids_found": []
+    },
+    "design": {
+      "source": "crates/ui-egui/src/ribbon/design.rs",
+      "command_ids_found": [
+        "app.browseThemeDialog",
+        "view.pane"
+      ]
+    },
+    "transitions": {
+      "source": "crates/ui-egui/src/ribbon/transitions.rs",
+      "command_ids_found": [
+        "transition.applyAll"
+      ]
+    },
+    "animations": {
+      "source": "crates/ui-egui/src/ribbon/animations.rs",
+      "command_ids_found": [
+        "animation.preview",
+        "view.pane"
+      ]
+    },
+    "slide_show": {
+      "source": "crates/ui-egui/src/ribbon/slide_show.rs",
+      "command_ids_found": [
+        "app.dialog",
+        "show.fromCurrent",
+        "show.presenter",
+        "show.start",
+        "slide.hide"
+      ]
+    },
+    "record": {
+      "source": "crates/ui-egui/src/ribbon/slide_show.rs",
+      "command_ids_found": [
+        "show.start"
+      ]
+    },
+    "review": {
+      "source": "crates/ui-egui/src/ribbon/review.rs",
+      "command_ids_found": [
+        "app.compareDialog",
+        "app.dialog",
+        "comment.delete",
+        "comment.next",
+        "comment.prev",
+        "review.accept",
+        "review.endCompare",
+        "review.thesaurusPane",
+        "view.pane"
+      ]
+    },
+    "view": {
+      "source": "crates/ui-egui/src/ribbon/view.rs",
+      "command_ids_found": [
+        "view.fit",
+        "view.grayscale",
+        "view.gridOptions",
+        "view.newWindow",
+        "view.notes",
+        "view.reading",
+        "view.zoomDialog"
+      ]
+    }
+  }
+}

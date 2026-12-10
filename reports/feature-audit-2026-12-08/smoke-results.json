@@ -1,0 +1,165 @@
+{
+  "cli": "D:\\VietSlide-reference-deckcraft\\target\\release\\deckcraft-cli.exe",
+  "cli_sha256": "5e087a71c1f88029396387e0194fc139e96f42ce7111df5957595d0b71e10b3b",
+  "desktop_sha256": "73ed8c1835857cf48a847400c61e958e4d85c5f5d09050e8530b0f234f110e55",
+  "scope": "Engine CLI smoke; does not certify GUI, actual IME, audible playback or two-monitor presentation.",
+  "results": [
+    {
+      "id": "A01-new",
+      "status": "PASS",
+      "evidence": "A01-new.log"
+    },
+    {
+      "id": "A02-template",
+      "status": "PASS",
+      "evidence": "A02-template.log"
+    },
+    {
+      "id": "A03-new-slide",
+      "status": "PASS",
+      "evidence": "A03-new-slide.log"
+    },
+    {
+      "id": "A04-layout",
+      "status": "PASS",
+      "evidence": "A04-layout.log"
+    },
+    {
+      "id": "A05-reset",
+      "status": "PASS",
+      "evidence": "A05-reset.log"
+    },
+    {
+      "id": "A06-section",
+      "status": "PASS",
+      "evidence": "A06-section.log"
+    },
+    {
+      "id": "A07-reuse",
+      "status": "PASS",
+      "evidence": "A07-reuse.log"
+    },
+    {
+      "id": "A08-vietnamese-format",
+      "status": "PASS",
+      "evidence": "A08-vietnamese-format.log"
+    },
+    {
+      "id": "A09-picture",
+      "status": "PASS",
+      "evidence": "A09-picture.log"
+    },
+    {
+      "id": "A10-shape-transform",
+      "status": "PASS",
+      "evidence": "A10-shape-transform.log"
+    },
+    {
+      "id": "A11-group",
+      "status": "PASS",
+      "evidence": "A11-group.log"
+    },
+    {
+      "id": "A12-table",
+      "status": "PASS",
+      "evidence": "A12-table.log"
+    },
+    {
+      "id": "A13-chart",
+      "status": "PASS",
+      "evidence": "A13-chart.log"
+    },
+    {
+      "id": "A14-theme",
+      "status": "PASS",
+      "evidence": "A14-theme.log"
+    },
+    {
+      "id": "A15-comments",
+      "status": "PASS",
+      "evidence": "A15-comments.log"
+    },
+    {
+      "id": "A16-transition",
+      "status": "PASS",
+      "evidence": "A16-transition.log"
+    },
+    {
+      "id": "A17-animation",
+      "status": "PASS",
+      "evidence": "A17-animation.log"
+    },
+    {
+      "id": "A18-notes-hide",
+      "status": "PASS",
+      "evidence": "A18-notes-hide.log"
+    },
+    {
+      "id": "A19-pptx-roundtrip",
+      "status": "PASS",
+      "evidence": "A19-pptx-roundtrip.log"
+    },
+    {
+      "id": "A20-pdf-handouts",
+      "status": "PASS",
+      "evidence": "A20-pdf-handouts.log"
+    },
+    {
+      "id": "A21-smartart",
+      "status": "PASS",
+      "evidence": "A21-smartart.log"
+    },
+    {
+      "id": "A22-markdown",
+      "status": "PASS",
+      "evidence": "A22-markdown.log"
+    },
+    {
+      "id": "A23-audio-insert",
+      "status": "PASS",
+      "evidence": "A23-audio-insert.log"
+    },
+    {
+      "id": "A25-photo-album",
+      "status": "PASS",
+      "evidence": "A25-photo-album.log"
+    },
+    {
+      "id": "A26-icon",
+      "status": "PASS",
+      "evidence": "A26-icon.log"
+    },
+    {
+      "id": "A24-vietnamese-dictionary",
+      "status": "FAIL",
+      "error": "Unexpected result",
+      "evidence": "A24-vietnamese-dictionary.log"
+    },
+    {
+      "id": "N01-odp-rejected",
+      "status": "EXPECTED_REJECTION",
+      "evidence": "N01-odp-rejected.log"
+    },
+    {
+      "id": "N02-video-export-rejected",
+      "status": "EXPECTED_REJECTION",
+      "evidence": "N02-video-export-rejected.log"
+    },
+    {
+      "id": "P01-pptx-vietnamese-bold-italic",
+      "status": "PASS"
+    },
+    {
+      "id": "P02-chart-data-20",
+      "status": "PASS"
+    },
+    {
+      "id": "P03-reopen-two-slides",
+      "status": "PASS"
+    },
+    {
+      "id": "P04-saved-theme-Harbor",
+      "status": "PASS"
+    }
+  ]
+}

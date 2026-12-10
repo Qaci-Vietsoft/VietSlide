@@ -1,0 +1,27 @@
+
+running 2 tests
+test tests::interface_text_in_every_shipped_script_has_ink ... FAILED
+test ui_soak_tests::ui_soak_random_input_keeps_the_app_sound ... FAILED
+
+failures:
+
+---- tests::interface_text_in_every_shipped_script_has_ink stdout ----
+
+thread 'tests::interface_text_in_every_shipped_script_has_ink' (3544) panicked at crates\ui-egui\src\tests.rs:1811:13:
+the installed stack lacks Hangul at Body
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- ui_soak_tests::ui_soak_random_input_keeps_the_app_sound stdout ----
+ui soak seed 3: 150 actions, 128 commands, ~1200 frames, mean frame 10.992787ms
+ui soak seed 3: memory 200 -> 309 MiB
+
+thread 'ui_soak_tests::ui_soak_random_input_keeps_the_app_sound' (10140) panicked at C:\Users\Admin\.cargo\git\checkouts\egui-057e9a0485eda407\07c2053\crates\epaint\src\text\fonts.rs:893:9:
+No glyph for "✓" (U+2713) in Proportional. Installed fonts: ["Inter-Regular", "Ubuntu-Light", "egui-icons", "Hack"]. Install a font that has it, add a `FontProvider` or `GlyphRasterizer` that can draw it, or allow tofu with `MissingGlyphPolicy::Tofu`.
+
+
+failures:
+    tests::interface_text_in_every_shipped_script_has_ink
+    ui_soak_tests::ui_soak_random_input_keeps_the_app_sound
+
+test result: FAILED. 0 passed; 2 failed; 0 ignored; 0 measured; 384 filtered out; finished in 16.32s
+

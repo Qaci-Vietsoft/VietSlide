@@ -1,0 +1,87 @@
+{
+  "dirty": false,
+  "fonts": {
+    "major": "Merriweather",
+    "minor": "Open Sans"
+  },
+  "layouts": [
+    {
+      "id": 12,
+      "name": "Title Slide"
+    },
+    {
+      "id": 18,
+      "name": "Title and Content"
+    },
+    {
+      "id": 24,
+      "name": "Section Header"
+    },
+    {
+      "id": 31,
+      "name": "Two Content"
+    },
+    {
+      "id": 40,
+      "name": "Comparison"
+    },
+    {
+      "id": 45,
+      "name": "Title Only"
+    },
+    {
+      "id": 49,
+      "name": "Blank"
+    },
+    {
+      "id": 56,
+      "name": "Content with Caption"
+    },
+    {
+      "id": 63,
+      "name": "Picture with Caption"
+    },
+    {
+      "id": 69,
+      "name": "Title and Vertical Text"
+    },
+    {
+      "id": 75,
+      "name": "Vertical Title and Text"
+    }
+  ],
+  "media": [],
+  "path": "D:\\VietSlide\\reports\\feature-audit-2026-12-08\\theme.deckcraft",
+  "redo": null,
+  "sections": [],
+  "selection": {
+    "cells": null,
+    "shapes": [],
+    "slide": 0,
+    "slides": [],
+    "target": {
+      "kind": "slides"
+    },
+    "text": null
+  },
+  "slideSize": [
+    960.0,
+    540.0
+  ],
+  "slides": [
+    {
+      "animations": 0,
+      "hidden": false,
+      "id": 257,
+      "index": 0,
+      "layout": "Title Slide",
+      "notes": "",
+      "shapes": 2,
+      "title": "",
+      "transition": null
+    }
+  ],
+  "theme": "Harbor",
+  "title": "theme",
+  "undo": null
+}

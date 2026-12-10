@@ -1,0 +1,4 @@
+comment.add={"text": "Cần sửa tiêu đề"}
+comment.reply={"index": 0, "text": "Đã xem"}
+comment.resolve={"index": 0, "resolved": true}
+comment.list

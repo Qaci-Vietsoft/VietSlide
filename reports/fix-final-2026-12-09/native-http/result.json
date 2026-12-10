@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "executable": "D:\\VietSlide\\dist\\VietSlide-Http-Fixed.exe",
+  "sha256": "48ED1918D1508A6B76DBD15CF6F42B60BCE18D5C1CB9B4388B74CCF5BF5B8B9C",
+  "cases": [
+    {
+      "body_bytes": 0,
+      "complete_409": 25,
+      "attempts": 25,
+      "errors": []
+    },
+    {
+      "body_bytes": 1,
+      "complete_409": 25,
+      "attempts": 25,
+      "errors": []
+    },
+    {
+      "body_bytes": 4096,
+      "complete_409": 25,
+      "attempts": 25,
+      "errors": []
+    },
+    {
+      "body_bytes": 65536,
+      "complete_409": 25,
+      "attempts": 25,
+      "errors": []
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+warning: unused workspace dependency `craft-ui`
+  --> Cargo.toml:85:1
+   |
+85 | craft-ui = { git = "https://github.com/storytold/craft-libs", rev = "82ae5969349f2f70175011e01983eea32e4ae905", version = "=0.1.0" }
+   | ^^^^^^^^
+   |
+   = note: `cargo::unused_workspace_dependencies` is set to `warn` by default
+help: consider removing the workspace dependency `craft-ui`
+warning: unused workspace dependency `proptest`
+  --> Cargo.toml:55:1
+   |
+55 | proptest = "1"
+   | ^^^^^^^^
+   |
+help: consider removing the workspace dependency `proptest`
+warning: unused workspace dependency `rayon`
+  --> Cargo.toml:56:1
+   |
+56 | rayon = "1"
+   | ^^^^^
+   |
+help: consider removing the workspace dependency `rayon`
+warning: unused field `rust-version` in `workspace.package`
+  --> Cargo.toml:10:1
+   |
+10 | rust-version = "1.95"
+   | ^^^^^^^^^^^^
+   |
+   = note: `cargo::unused_workspace_package_fields` is set to `warn` by default
+help: consider removing the field `workspace.package.rust-version`
+warning: unused field `repository` in `workspace.package`
+  --> Cargo.toml:11:1
+   |
+11 | repository = "https://github.com/storytold/deckcraft"
+   | ^^^^^^^^^^
+   |
+help: consider removing the field `workspace.package.repository`
+warning: workspace (manifest) generated 5 warnings
+warning: patch `egui_demo_lib v0.37.0 (https://github.com/storytold/egui.git?rev=07c20531f89717e461c0f387dd1f9649553f9321#07c20531)` was not used in the crate graph
+warning: patch `egui_extras v0.37.0 (https://github.com/storytold/egui.git?rev=07c20531f89717e461c0f387dd1f9649553f9321#07c20531)` was not used in the crate graph
+warning: patch `egui_inspection v0.37.0 (https://github.com/storytold/egui.git?rev=07c20531f89717e461c0f387dd1f9649553f9321#07c20531)` was not used in the crate graph
+warning: patch `egui_system_font_provider v0.37.0 (https://github.com/storytold/egui.git?rev=07c20531f89717e461c0f387dd1f9649553f9321#07c20531)` was not used in the crate graph
+help: Check that the patched package version and available features are compatible
+      with the dependency requirements. If the patch has a different version from
+      what is locked in the Cargo.lock file, run `cargo update` to use the new
+      version. This may also occur with an optional dependency that is not enabled.
+   Compiling deckcraft-fonts v0.20.0 (D:\VietSlide\deckcraft-base\crates\fonts)
+warning: deckcraft-fonts@0.20.0: building without craft-fonts: D:\VietSlide\deckcraft-base\../craft-fonts\fonts/manifest.txt: The system cannot find the path specified. (os error 3)
+   Compiling deckcraft-ui-egui v0.20.0 (D:\VietSlide\deckcraft-base\crates\ui-egui)
+   Compiling deckcraft-text v0.20.0 (D:\VietSlide\deckcraft-base\crates\text)
+   Compiling deckcraft-render v0.20.0 (D:\VietSlide\deckcraft-base\crates\render)
+   Compiling deckcraft-pdf v0.20.0 (D:\VietSlide\deckcraft-base\crates\pdf)
+   Compiling deckcraft-engine v0.20.0 (D:\VietSlide\deckcraft-base\crates\engine)
+    Finished `test` profile [optimized] target(s) in 1m 56s
+     Running unittests src\lib.rs (D:/VietSlide/target\debug\build\deckcraft-engine/f9e12139c99bc76b\out\deckcraft_engine-f9e12139c99bc76b.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 686 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (D:/VietSlide/target\debug\build\deckcraft-model/8e277ddfe9fd4784\out\deckcraft_model-8e277ddfe9fd4784.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 109 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (D:/VietSlide/target\debug\build\deckcraft-odp/afd2f75258d2f0ea\out\deckcraft_odp-afd2f75258d2f0ea.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (D:/VietSlide/target\debug\build\deckcraft-pdf/ad759602872abc0f\out\deckcraft_pdf-ad759602872abc0f.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 21 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (D:/VietSlide/target\debug\build\deckcraft-render/ce3f97f153f95ca8\out\deckcraft_render-ce3f97f153f95ca8.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 236 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (D:/VietSlide/target\debug\build\deckcraft-ui-egui/0103c8a0d00da4eb\out\deckcraft_ui_egui-0103c8a0d00da4eb.exe)
+
+running 9 tests
+test i18n::tests::a_string_without_a_translation_stays_english ... ok
+test i18n::tests::a_toolbar_saved_before_labels_recorded_their_origin_keeps_custom_labels ... ok
+test i18n::tests::the_language_setting_is_auto_or_an_offered_code ... ok
+test i18n::tests::embedded_catalogs_parse_cleanly ... ok
+test i18n::tests::vietslide_vietnamese_catalog_is_available_and_keeps_document_text_separate ... ok
+test i18n::tests::app_language_reports_and_changes_the_setting ... ok
+test i18n::tests::a_callers_toolbar_label_stays_literal ... ok
+test i18n::tests::preferences_cancel_restores_the_language ... ok
+test i18n::tests::switching_to_german_translates_the_interface_and_back ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 381 filtered out; finished in 1.54s
+

@@ -1,0 +1,4 @@
+slide.go → {"index":1}
+edit.select → {"selected":[262]}
+text.set → null
+ai.generate → {"context":{"ideas":null,"images":[],"input":"","language":"vi","notice":"Optional image contains the entire slide. Without an image, descriptions use metadata only. Review accuracy before applying.","object":{"description":"","name":"Content Placeholder 2","transform":{"h":343.0,"w":840.0,"x":60.0,"y":144.0}},"slideText":"Chúng tôi đang ngiên cứu ứng dụng trình chiếu.","task":"proofread"},"draft":"Chúng tôi đang nghiên cứu ứng dụng trình chiếu."}

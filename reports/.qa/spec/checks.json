@@ -1,0 +1,20 @@
+{
+  "requirements": 28,
+  "scenarios": 44,
+  "tasks": 35,
+  "pdf_pages": 21,
+  "source_sha256": {
+    "proposal.md": "641bebcfabde0c45c4479f625b94b4247385908ef904906ca5d83de22acbd985",
+    "design.md": "d875a3d0cfff9403291424e6aa756688170260f47dab83651cd96a2d1f7d6317",
+    "specs/vietslide-platform/spec.md": "88a6215f41acef68117cf0d9f0c37ecea2daaee3eba2c4d524f5c577f5108683",
+    "specs/vietslide-workspace/spec.md": "d5d4a9c7fc9f81f7c6f8a3dbea2c3bac40e7b3f309be16f7fa86b6a69f6d905e",
+    "specs/vietslide-slide-design/spec.md": "fb69e5a7cd2d8ab87914b99c7f0015f6f70601784fe82b4e9a67d460ecca18ec",
+    "specs/vietslide-slide-content/spec.md": "af5e1d85ebb520ef58665abd4822cf42814385825791bd751b726d976fb1eebf",
+    "specs/vietslide-presentation/spec.md": "75563f13c25d8c076bdd8b3d44efff11a4d5e13c5da245657e71b28aa0d5ff6e",
+    "specs/vietslide-effects/spec.md": "dcc20da7c1e569e7f70d7a04da861bda6259b43931b19420e6cc406ec361bcd7",
+    "specs/vietslide-media/spec.md": "5516bca731fabf505176a08ccffc68da3858cb3c9cf2551320ffb8e21b54c5b3",
+    "specs/vietslide-file-io/spec.md": "359becce6b2c4629860c048d4b5b78ffec560d66e5e30c54d9649e294a04ad97",
+    "tasks.md": "92c400856a447a031b416901619ed9dd20da99e8a09a7f14378d8621c0ed1062"
+  },
+  "docx_native_render": "not verified: bundled LibreOffice unavailable; companion PDF is independently authored from identical blocks"
+}

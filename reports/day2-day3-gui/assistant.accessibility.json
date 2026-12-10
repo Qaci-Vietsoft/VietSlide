@@ -1,0 +1,4473 @@
+{
+  "focus": 18098666480387241028,
+  "nodes": [
+    {
+      "children": [
+        6976799426181080562
+      ],
+      "id": 8897082390408952834,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        1538095235604263703
+      ],
+      "id": 3818355461694885894,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        12929135976444443905
+      ],
+      "id": 17810939909250755591,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 15738608508629278728,
+      "name": "Tìm",
+      "role": "Button"
+    },
+    {
+      "children": [
+        7794197773316706458
+      ],
+      "id": 4625022833877892105,
+      "name": "Dán",
+      "role": "Button"
+    },
+    {
+      "children": [
+        5923884880022484235,
+        7230141927896823766
+      ],
+      "id": 8882253702040644614,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        4731938822075278252
+      ],
+      "id": 5468791696002075659,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        12443616056889715101
+      ],
+      "id": 7360394708086735884,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 16994743137868820491,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        10344095507320225849
+      ],
+      "id": 13560269273125221390,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        10724863995900599385
+      ],
+      "id": 6112632617743269904,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        14727769716690482784
+      ],
+      "id": 14074613026197698577,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        3525846284908874832
+      ],
+      "id": 16065576011126444050,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        838801936210822481
+      ],
+      "id": 18444773766436673557,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 918901777022108694,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 4025644397841711126,
+      "name": "Chuyển trang",
+      "role": "Tab"
+    },
+    {
+      "children": [],
+      "id": 16685377722585906200,
+      "name": "Slide picture",
+      "role": "Image"
+    },
+    {
+      "children": [],
+      "id": 15394522310047770649,
+      "name": "Fit slide to current window",
+      "role": "Button"
+    },
+    {
+      "children": [
+        6562568971375282215
+      ],
+      "id": 10122554243582410778,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        11421694094120851771
+      ],
+      "id": 13006906622738175003,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        17909853740825305676
+      ],
+      "id": 9504993955751731227,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 11736787109752476705,
+      "name": "Slide 2",
+      "role": "Image"
+    },
+    {
+      "children": [
+        8952126853159139850
+      ],
+      "id": 17785976016298422306,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 6562568971375282215,
+      "name": "Hình ảnh",
+      "role": "Button"
+    },
+    {
+      "children": [
+        14707024792035840875
+      ],
+      "id": 3451654243680988201,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 1361997807080015914,
+      "name": "Phông chữ",
+      "role": "Label",
+      "value": "Phông chữ"
+    },
+    {
+      "children": [
+        8102631543001378212
+      ],
+      "id": 15536562759206415401,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        289351572317627611
+      ],
+      "id": 16334635215930907692,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        17380622236493589103,
+        113135441688796977
+      ],
+      "id": 12107880165170434092,
+      "name": "Cỡ chữ",
+      "role": "SpinButton",
+      "value": ""
+    },
+    {
+      "children": [],
+      "id": 14063081031241315373,
+      "name": "Tùy chọn Viền hình",
+      "role": "Button"
+    },
+    {
+      "children": [],
+      "id": 3384770216727465001,
+      "name": "Gemini",
+      "role": "Label",
+      "value": "Gemini"
+    },
+    {
+      "children": [],
+      "id": 6916388487726511153,
+      "name": "Suggest object description",
+      "role": "Label",
+      "value": "Suggest object description"
+    },
+    {
+      "children": [
+        4807842306703984728
+      ],
+      "id": 6931355417458588722,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        5478269485693743890
+      ],
+      "id": 14894359739986501682,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 11107126562346199092,
+      "name": "Gửi thêm toàn bộ ảnh slide để mô tả đối tượng (cần mô hình nhìn ảnh)",
+      "role": "CheckBox"
+    },
+    {
+      "children": [
+        6828863982701536201,
+        390205602719408723,
+        13475707868412684097
+      ],
+      "id": 15791065042443339829,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        17553494996623640294
+      ],
+      "id": 5636270541467453494,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        3424083970255868797
+      ],
+      "id": 10344095507320225849,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        5077269822440392345
+      ],
+      "id": 1561931848451433529,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        2533177053297781000
+      ],
+      "id": 9230086593611723835,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        4899807014770449777,
+        5917477650066199228,
+        17161887993728678201
+      ],
+      "id": 1033841448992936000,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        12960884840872795524
+      ],
+      "id": 4138945872243355715,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        2119403327611189534
+      ],
+      "id": 18098666480387241028,
+      "name": "Địa chỉ dịch vụ AI",
+      "role": "TextInput",
+      "textSelection": {
+        "anchor": {
+          "character": 0,
+          "node": 2119403327611189534
+        },
+        "focus": {
+          "character": 55,
+          "node": 2119403327611189534
+        }
+      },
+      "value": "https://generativelanguage.googleapis.com/v1beta/openai"
+    },
+    {
+      "children": [
+        14137416091432988557
+      ],
+      "id": 13983466970395195461,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 8577307390314402883,
+      "role": "TextRun",
+      "value": "GEMINI_API_KEY"
+    },
+    {
+      "children": [],
+      "id": 10453719452771489860,
+      "role": "TextRun",
+      "value": ""
+    },
+    {
+      "children": [
+        17810939909250755591
+      ],
+      "id": 15922132864073277515,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 12467722204225529932,
+      "name": "Hiệu ứng hình",
+      "role": "Button"
+    },
+    {
+      "children": [],
+      "id": 2030952284828078158,
+      "role": "TextRun",
+      "value": "83.11%"
+    },
+    {
+      "children": [
+        3387849327634824040
+      ],
+      "id": 11644356767033837647,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        15588758174083942556
+      ],
+      "id": 3525846284908874832,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 3449591322517386320,
+      "name": "Hình khối",
+      "role": "Button"
+    },
+    {
+      "children": [
+        1443232472533161327
+      ],
+      "id": 14508647822989504593,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        11622180184716193577
+      ],
+      "id": 9934778218710318163,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        9934778218710318163
+      ],
+      "id": 15124294904164503636,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 6488552451439752275,
+      "name": "English (United States)",
+      "role": "Link"
+    },
+    {
+      "children": [],
+      "id": 2534027225843453012,
+      "role": "TextRun",
+      "value": "vi"
+    },
+    {
+      "children": [
+        12958990311010817434
+      ],
+      "id": 17927259068482199639,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        16833388218778451210
+      ],
+      "id": 4807842306703984728,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        3037849553457098601
+      ],
+      "id": 10724863995900599385,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        13277879679036493965
+      ],
+      "id": 8404363556731391066,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        9045735360682230571
+      ],
+      "id": 4587704839887843419,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        15201293874751404906
+      ],
+      "id": 14430243938545554524,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        11829502793750067300
+      ],
+      "id": 8106534051531962457,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        3384770216727465001
+      ],
+      "id": 7790866015807339614,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 1010182523433651284,
+      "name": "Tệp báo cáo (DOCX, TXT hoặc MD; không bắt buộc)",
+      "role": "Label",
+      "value": "Tệp báo cáo (DOCX, TXT hoặc MD; không bắt buộc)"
+    },
+    {
+      "children": [
+        11531085386902544044
+      ],
+      "id": 2824961093887742048,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        13873448153582924390
+      ],
+      "id": 1625592692753685601,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        1210393511697168887
+      ],
+      "id": 667466872855154786,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        6219861175443779412
+      ],
+      "id": 3758536156476051555,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        6709411929847684538
+      ],
+      "id": 11829502793750067300,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        16488799912351445975
+      ],
+      "id": 6455171913206993008,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        17412282315147748209
+      ],
+      "id": 16296342498329422964,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 16414596399202857079,
+      "role": "TextRun",
+      "value": "AI tạo bản nháp để bạn duyệt. Ollama chạy trên máy; API bên ngoài cần bạn cho phép. Mô tả đối tượng dựa vào thông tin đối tượng, trừ khi bạn gửi thêm ảnh slide và dùng mô hình có khả năng nhìn ảnh."
+    },
+    {
+      "children": [
+        8150717355947429123,
+        14430243938545554524
+      ],
+      "id": 5166130928232545400,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        4008682974460859691
+      ],
+      "id": 17072450966127574138,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        3708886232755496805
+      ],
+      "id": 1869056701542870140,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        12323643599264565209
+      ],
+      "id": 7115073453700838525,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        11402078583928614482
+      ],
+      "id": 13521699405624760450,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        13521699405624760450
+      ],
+      "id": 9917668907910121608,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 11533903312514919562,
+      "name": "Create slides",
+      "role": "Label",
+      "value": "Create slides"
+    },
+    {
+      "children": [
+        5636270541467453494
+      ],
+      "id": 7445647752505570443,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        13194715933246350908
+      ],
+      "id": 6491752082325462154,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        5824940395267091890
+      ],
+      "id": 13277879679036493965,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        12786149790078097646
+      ],
+      "id": 6934381496610590861,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        13611383281461125918
+      ],
+      "id": 11036192643643251853,
+      "name": "2",
+      "role": "ListItem"
+    },
+    {
+      "children": [
+        4625022833877892105,
+        3617028642028985656
+      ],
+      "id": 15511999332498755734,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        1361997807080015914
+      ],
+      "id": 3627842522579930262,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        15118646480440160200
+      ],
+      "id": 13422648104147489944,
+      "role": "Group"
+    },
+    {
+      "children": [
+        13503057492381151654
+      ],
+      "id": 10132103744663444632,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 7794197773316706458,
+      "name": "Dán options",
+      "role": "Button"
+    },
+    {
+      "children": [
+        9886154702288895634
+      ],
+      "id": 4312389537935658137,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        15132237240965815094
+      ],
+      "id": 15588758174083942556,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        3758771912359225669
+      ],
+      "id": 4080614593953768603,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        1561931848451433529
+      ],
+      "id": 16982903632527571103,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        3818355461694885894
+      ],
+      "id": 7137574433064189088,
+      "role": "Group"
+    },
+    {
+      "children": [
+        3818925046349716721
+      ],
+      "id": 3492731749126181024,
+      "name": "Trang chiếu",
+      "role": "Group"
+    },
+    {
+      "children": [
+        2447699181286889764
+      ],
+      "id": 13903502743499362468,
+      "name": "Trợ lý AI",
+      "role": "Group"
+    },
+    {
+      "children": [],
+      "id": 7902643235308225700,
+      "role": "Label",
+      "value": "AI tạo bản nháp để bạn duyệt. Ollama chạy trên máy; API bên ngoài cần bạn cho phép. Mô tả đối tượng dựa vào thông tin đối tượng, trừ khi bạn gửi thêm ảnh slide và dùng mô hình có khả năng nhìn ảnh."
+    },
+    {
+      "children": [],
+      "id": 3729793177486278825,
+      "name": "Hủy",
+      "role": "Button"
+    },
+    {
+      "children": [
+        7252327301431554404,
+        3118344918207390898,
+        11410026292841863978,
+        12419427582988595012,
+        15861296927748073450,
+        4025644397841711126,
+        18019099550943186118,
+        2167125284583927212,
+        12995987725953774358,
+        15120099093294312678,
+        17638573778483909507
+      ],
+      "id": 14446296272005336239,
+      "name": "Ribbon",
+      "role": "TabList"
+    },
+    {
+      "children": [
+        6744797712379269793
+      ],
+      "id": 3616777372436168879,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 14215448284994038961,
+      "name": "Màu chữ options",
+      "role": "Button"
+    },
+    {
+      "children": [],
+      "id": 3118344918207390898,
+      "name": "Trang đầu",
+      "role": "Tab"
+    },
+    {
+      "children": [
+        14643570924142982116
+      ],
+      "id": 17689342708804817074,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        4584058767135764937
+      ],
+      "id": 6973481597855409332,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 51215137786243253,
+      "name": "Bình luận",
+      "role": "Button"
+    },
+    {
+      "children": [],
+      "id": 6157787443504677045,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        3616777372436168879
+      ],
+      "id": 12028635580782108855,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        16492308368982977134
+      ],
+      "id": 6890480100348008623,
+      "name": "Tệp báo cáo (DOCX, TXT hoặc MD; không bắt buộc)",
+      "role": "TextInput",
+      "value": ""
+    },
+    {
+      "children": [],
+      "id": 9595603309166261433,
+      "name": "Phông chữ…",
+      "role": "Button"
+    },
+    {
+      "children": [],
+      "id": 16389177072146209979,
+      "name": "Cho phép gửi nội dung này đến API bên ngoài đã chọn",
+      "role": "Label",
+      "value": "Cho phép gửi nội dung này đến API bên ngoài đã chọn"
+    },
+    {
+      "children": [
+        2689418486380462456
+      ],
+      "id": 3919904884804807869,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        14663749462759205391,
+        1272783182183099318
+      ],
+      "id": 7895131664977261757,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        14478558808158798140
+      ],
+      "id": 15698401449829118143,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        16581595193151352340
+      ],
+      "id": 14271315808369104064,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        11044172012537828060
+      ],
+      "id": 14616329834212780222,
+      "name": "Trợ lý AI",
+      "role": "Group"
+    },
+    {
+      "children": [
+        1136136254011890551
+      ],
+      "id": 6413733705927992516,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 18019099550943186118,
+      "name": "Hoạt ảnh",
+      "role": "Tab"
+    },
+    {
+      "children": [
+        3627842522579930262
+      ],
+      "id": 1904689696442029255,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        13541660047810242194
+      ],
+      "id": 12374158536056105159,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        18282123966669077333
+      ],
+      "id": 576412973760323786,
+      "name": "Phông chữ",
+      "role": "Group"
+    },
+    {
+      "children": [
+        8096113189713774381
+      ],
+      "id": 16029605164827628746,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        11804517892559935365
+      ],
+      "id": 11594860159346916556,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        13903502743499362468
+      ],
+      "id": 4895749425081170124,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        684534870102249952
+      ],
+      "id": 13806797758143069389,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        1240896830255642265,
+        4699865401904449065
+      ],
+      "id": 5942678429335131339,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        2983714670675470077
+      ],
+      "id": 7956944712372852943,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 13654262315718227153,
+      "name": "Kiểu nhanh",
+      "role": "Button"
+    },
+    {
+      "children": [],
+      "id": 18314674403047289042,
+      "name": "Trang chiếu",
+      "role": "Label",
+      "value": "Trang chiếu"
+    },
+    {
+      "children": [
+        3516776966877716423
+      ],
+      "id": 7340654784272324818,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        14290732588024199058
+      ],
+      "id": 13348812561763390668,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        14550516502873944012
+      ],
+      "id": 5523873962070723795,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        4716123979982871324,
+        6078721451259047814
+      ],
+      "id": 2091202903067009231,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        17341206073095883535
+      ],
+      "id": 7428248282129556689,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        7926422379368931753
+      ],
+      "id": 4962166412390439121,
+      "name": "Mô hình",
+      "role": "TextInput",
+      "value": "gemini-3.1-flash-lite"
+    },
+    {
+      "children": [],
+      "id": 9389060923211273433,
+      "role": "TextRun",
+      "value": ""
+    },
+    {
+      "children": [
+        9230086593611723835
+      ],
+      "id": 289351572317627611,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 6534726483152565468,
+      "role": "TextRun",
+      "value": "Ghi chú gốc trước khi dùng AI."
+    },
+    {
+      "children": [],
+      "id": 7498243485014548701,
+      "name": "Vietnamese proofreading",
+      "role": "Label",
+      "value": "Vietnamese proofreading"
+    },
+    {
+      "children": [],
+      "id": 16520705152292914398,
+      "role": "TextRun",
+      "value": "gemini-3.1-flash-lite"
+    },
+    {
+      "children": [
+        4801405649271297491
+      ],
+      "id": 13141322902606804192,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        14103959669855567238
+      ],
+      "id": 12953789773498523873,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 13475720083599945954,
+      "name": "Ollama",
+      "role": "Label",
+      "value": "Ollama"
+    },
+    {
+      "children": [
+        14605465830023216689,
+        12280042211174111871,
+        18340059567849624280,
+        9278920558474701651,
+        13149435222411924002,
+        17466169090160914341
+      ],
+      "id": 13447261121114880229,
+      "name": "Actions",
+      "role": "Group"
+    },
+    {
+      "children": [],
+      "id": 15120099093294312678,
+      "name": "Xem lại",
+      "role": "Tab"
+    },
+    {
+      "children": [
+        8486053295110398514
+      ],
+      "id": 9124020716538594535,
+      "role": "Pane"
+    },
+    {
+      "children": [
+        3779674879574313536
+      ],
+      "id": 11820544754982310120,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        13102987926919923254
+      ],
+      "id": 13277130873302370540,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        11764820495495583246
+      ],
+      "id": 7138298229712935148,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        11208224923100806782,
+        16822048208130478605,
+        16029605164827628746
+      ],
+      "id": 12786149790078097646,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        1649648907129588215
+      ],
+      "id": 15176628798862171374,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        10317699857835384149,
+        12652070302630175727
+      ],
+      "id": 13403538180851305712,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        7895131664977261757
+      ],
+      "id": 3818925046349716721,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 9731506308796462323,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        7138298229712935148,
+        3080947832187259819,
+        18146230187563811374
+      ],
+      "id": 130978540240088308,
+      "role": "Group"
+    },
+    {
+      "children": [
+        13447261121114880229,
+        5118937705389240241,
+        13555290946436262207
+      ],
+      "id": 3587060310024054007,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        3451654243680988201
+      ],
+      "id": 18394217094706388216,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        8296098815589327277
+      ],
+      "id": 12929135976444443905,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        14446296272005336239,
+        918901777022108694
+      ],
+      "id": 8150717355947429123,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 12240558200687781124,
+      "name": "Suggest object description",
+      "role": "RadioButton"
+    },
+    {
+      "children": [
+        1272393672949793545
+      ],
+      "id": 599669222749324549,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 3716871143119282438,
+      "name": "Màu tô sáng chữ options",
+      "role": "Button"
+    },
+    {
+      "children": [],
+      "id": 8265336151407708424,
+      "name": "Định dạng",
+      "role": "Button"
+    },
+    {
+      "children": [],
+      "id": 2533177053297781000,
+      "name": "Bảng nhớ tạm",
+      "role": "Label",
+      "value": "Bảng nhớ tạm"
+    },
+    {
+      "children": [
+        13819377570700737066
+      ],
+      "id": 16833388218778451210,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 5923884880022484235,
+      "name": "Dịch vụ AI",
+      "role": "Label",
+      "value": "Dịch vụ AI"
+    },
+    {
+      "children": [
+        13237619451904508875
+      ],
+      "id": 6736860501166312719,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        10122554243582410778
+      ],
+      "id": 12454650166805409043,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        10169957701559795029,
+        9165562384315428570,
+        6624737021451394789,
+        13330692851768665478,
+        6943613873148437429,
+        3609847814864736926,
+        16246274458748959538,
+        10193440581965177449
+      ],
+      "id": 13413717025809629461,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        4895749425081170124
+      ],
+      "id": 10660362670972830999,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        6916388487726511153
+      ],
+      "id": 11230837394901124376,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 5391758029072953625,
+      "name": "Sắp xếp",
+      "role": "Button"
+    },
+    {
+      "children": [
+        14616329834212780222
+      ],
+      "id": 5808972824700511515,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        12798572519059393834,
+        2809240904027186106
+      ],
+      "id": 16577747002032879899,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 4008539920267333917,
+      "name": "Giãn dòng",
+      "role": "Button"
+    },
+    {
+      "children": [],
+      "id": 2119403327611189534,
+      "role": "TextRun",
+      "value": "https://generativelanguage.googleapis.com/v1beta/openai"
+    },
+    {
+      "children": [
+        6942878986030967513
+      ],
+      "id": 784504440650639651,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        6279450250844832470
+      ],
+      "id": 2447699181286889764,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        6931355417458588722
+      ],
+      "id": 7202121591098527012,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        18408048683577233122
+      ],
+      "id": 13535126189454050598,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        14508647822989504593
+      ],
+      "id": 9147595057728727334,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 7306760440297031976,
+      "name": "Đậm",
+      "role": "Button"
+    },
+    {
+      "children": [
+        1247260745109258034
+      ],
+      "id": 2339742115799750952,
+      "role": "Pane"
+    },
+    {
+      "children": [],
+      "id": 9678231745087285544,
+      "name": "Create slides",
+      "role": "RadioButton"
+    },
+    {
+      "children": [
+        16061481175663512203
+      ],
+      "id": 4008682974460859691,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        7445647752505570443
+      ],
+      "id": 11597045672798411052,
+      "name": "Trang chiếu",
+      "role": "Group"
+    },
+    {
+      "children": [
+        13616431633362278053
+      ],
+      "id": 14128077816146583846,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        13806797758143069389
+      ],
+      "id": 8730116712499629358,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        7788209552272969403
+      ],
+      "id": 10948899647380312366,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        12374158536056105159
+      ],
+      "id": 7949607081184405808,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        2534027225843453012
+      ],
+      "id": 12798572519059393834,
+      "name": "Ngôn ngữ đích",
+      "role": "TextInput",
+      "value": "vi"
+    },
+    {
+      "children": [
+        2525013288887614993
+      ],
+      "id": 3617028642028985656,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        2047304769262072562
+      ],
+      "id": 17161887993728678201,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        5295778280114925251
+      ],
+      "id": 2960971235564512570,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        10660362670972830999,
+        16296342498329422964,
+        6413733705927992516,
+        18423608010468978385,
+        8385283997871015524,
+        7275676061506122179,
+        7115073453700838525,
+        15698401449829118143,
+        14894359739986501682
+      ],
+      "id": 11421694094120851771,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        14063081031241315373
+      ],
+      "id": 7463934203076737338,
+      "name": "Viền hình",
+      "role": "Button"
+    },
+    {
+      "children": [
+        12002694398284945973
+      ],
+      "id": 14478558808158798140,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        9987748064201125320
+      ],
+      "id": 1198722419309548861,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 13555290946436262207,
+      "name": "Presentation2 — Edited",
+      "role": "Label",
+      "value": "Presentation2 — Edited"
+    },
+    {
+      "children": [
+        13141322902606804192
+      ],
+      "id": 12049436622326878522,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 1849038559875704129,
+      "name": "Increase Font Size",
+      "role": "Button"
+    },
+    {
+      "children": [
+        12707690593538960724
+      ],
+      "id": 3758771912359225669,
+      "role": "TextInput",
+      "value": ""
+    },
+    {
+      "children": [],
+      "id": 14321840826531902792,
+      "name": "Speaker notes",
+      "role": "RadioButton"
+    },
+    {
+      "children": [
+        4122709195255961025
+      ],
+      "id": 11313934653549653326,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        15232720176412341226
+      ],
+      "id": 10505075346267329871,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 838801936210822481,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        1942578730691737220
+      ],
+      "id": 1209747051906307411,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 12707690593538960724,
+      "role": "TextRun",
+      "value": ""
+    },
+    {
+      "children": [],
+      "id": 10169957701559795029,
+      "name": "Căn trái",
+      "role": "Button"
+    },
+    {
+      "children": [
+        6534726483152565468
+      ],
+      "id": 10317699857835384149,
+      "name": "Ghi chú diễn giả",
+      "role": "MultilineTextInput",
+      "textSelection": {
+        "anchor": {
+          "character": 0,
+          "node": 6534726483152565468
+        },
+        "focus": {
+          "character": 0,
+          "node": 6534726483152565468
+        }
+      },
+      "value": "Ghi chú gốc trước khi dùng AI."
+    },
+    {
+      "children": [],
+      "id": 570650290175612247,
+      "name": "Giảm cấp danh sách",
+      "role": "Button"
+    },
+    {
+      "children": [],
+      "id": 8775619550267147611,
+      "name": "Scroll ribbon right",
+      "role": "Button"
+    },
+    {
+      "children": [],
+      "id": 8764164045013657953,
+      "role": "Status"
+    },
+    {
+      "children": [
+        15922132864073277515
+      ],
+      "id": 9218937823678893411,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 7252327301431554404,
+      "name": "Tệp",
+      "role": "Tab"
+    },
+    {
+      "children": [
+        18444773766436673557
+      ],
+      "id": 17369334198688297318,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        6736860501166312719
+      ],
+      "id": 8454174682563286376,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        11820544754982310120,
+        2701853219678657294,
+        3855680951964592898
+      ],
+      "id": 8792243748536637803,
+      "name": "Trợ lý AI",
+      "role": "Dialog"
+    },
+    {
+      "children": [
+        14878290540610251123
+      ],
+      "id": 13325393204537321836,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 8840692323062936942,
+      "name": "Gemini",
+      "role": "RadioButton"
+    },
+    {
+      "children": [
+        10414374559247810231
+      ],
+      "id": 1443232472533161327,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        12210931511140731735
+      ],
+      "id": 4899807014770449777,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 17992015893310018931,
+      "name": "Trang chiếu mới options",
+      "role": "Button"
+    },
+    {
+      "children": [
+        13817944641074405239
+      ],
+      "id": 14878290540610251123,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        15879117526416856656
+      ],
+      "id": 3219575665496309112,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        14496375397642953275
+      ],
+      "id": 2689418486380462456,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        15514036763853568689
+      ],
+      "id": 4850656516089905534,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        10577680999869638621
+      ],
+      "id": 15313514788235445631,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        14074613026197698577
+      ],
+      "id": 12960884840872795524,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        16503497612602095382
+      ],
+      "id": 8023276588086635909,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        9389060923211273433
+      ],
+      "id": 14103959669855567238,
+      "role": "TextInput",
+      "value": ""
+    },
+    {
+      "children": [],
+      "id": 13330692851768665478,
+      "name": "Căn đều",
+      "role": "Button"
+    },
+    {
+      "children": [
+        7157858758339927621
+      ],
+      "id": 5013052714515501447,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        3492731749126181024
+      ],
+      "id": 5861848063732715915,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        17072450966127574138,
+        17369334198688297318,
+        15313514788235445631
+      ],
+      "id": 15626677046557043084,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        8577307390314402883
+      ],
+      "id": 17793096556521894286,
+      "role": "TextInput",
+      "value": "GEMINI_API_KEY"
+    },
+    {
+      "children": [],
+      "id": 4037916211909242255,
+      "name": "Gạch chân",
+      "role": "Button"
+    },
+    {
+      "children": [
+        18204844124149560997
+      ],
+      "id": 4501426232441679248,
+      "role": "TextInput",
+      "textSelection": {
+        "anchor": {
+          "character": 0,
+          "node": 18204844124149560997
+        },
+        "focus": {
+          "character": 55,
+          "node": 18204844124149560997
+        }
+      },
+      "value": "https://generativelanguage.googleapis.com/v1beta/openai"
+    },
+    {
+      "children": [
+        13277130873302370540,
+        12664286133252751268,
+        712029161983902368
+      ],
+      "id": 11771093959342675350,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        6907135662108453632
+      ],
+      "id": 4716193548553404823,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 4685432563424651674,
+      "name": "Tìm lệnh",
+      "role": "Button"
+    },
+    {
+      "children": [],
+      "id": 12958990311010817434,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        1198722419309548861
+      ],
+      "id": 15486676853657815452,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        3716871143119282438
+      ],
+      "id": 17231475533874646429,
+      "name": "Màu tô sáng chữ",
+      "role": "Button"
+    },
+    {
+      "children": [
+        2091202903067009231
+      ],
+      "id": 12443616056889715101,
+      "role": "Pane"
+    },
+    {
+      "children": [],
+      "id": 4537249594774099357,
+      "name": "Đóng",
+      "role": "Button"
+    },
+    {
+      "children": [],
+      "id": 13676699234435741088,
+      "role": "TextRun",
+      "value": ""
+    },
+    {
+      "children": [
+        12766455392148549503
+      ],
+      "id": 6413721419235143072,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        8039796546835004894,
+        6576834031096571820,
+        570650290175612247,
+        6932232390310246846,
+        4008539920267333917,
+        10032277748788140871
+      ],
+      "id": 8102631543001378212,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        5626792823172354653
+      ],
+      "id": 5866286222575327653,
+      "name": "Dàn ý, báo cáo hoặc yêu cầu",
+      "role": "MultilineTextInput",
+      "value": ""
+    },
+    {
+      "children": [
+        9266368099325113278
+      ],
+      "id": 13503057492381151654,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 10869024382866506153,
+      "name": "Sắp xếp trang chiếu",
+      "role": "RadioButton"
+    },
+    {
+      "children": [
+        8454174682563286376
+      ],
+      "id": 10728483829513934250,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        6488552451439752275
+      ],
+      "id": 12356171892343909803,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 2167125284583927212,
+      "name": "Trình chiếu",
+      "role": "Tab"
+    },
+    {
+      "children": [],
+      "id": 8296098815589327277,
+      "name": "Gợi ý thiết kế",
+      "role": "Button"
+    },
+    {
+      "children": [],
+      "id": 5798480321380810158,
+      "name": "Đoạn văn",
+      "role": "Label",
+      "value": "Đoạn văn"
+    },
+    {
+      "children": [],
+      "id": 7926422379368931753,
+      "role": "TextRun",
+      "value": "gemini-3.1-flash-lite"
+    },
+    {
+      "children": [
+        18198599124330948100
+      ],
+      "id": 5824940395267091890,
+      "name": "Ribbon",
+      "role": "Group"
+    },
+    {
+      "children": [
+        13970967382580592503
+      ],
+      "id": 6081602209270198706,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        15408000851330077519
+      ],
+      "id": 8015993960895253940,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        11036192643643251853
+      ],
+      "id": 11681191374298997177,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        17167348903388942116,
+        12953789773498523873,
+        12107880165170434092,
+        4716193548553404823,
+        1849038559875704129,
+        3713248174354111085,
+        2564386935712397016
+      ],
+      "id": 6709411929847684538,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        5564444629934008194,
+        12871263946256861126,
+        163584740640694761
+      ],
+      "id": 11992711400753178043,
+      "role": "Group"
+    },
+    {
+      "children": [],
+      "id": 6932232390310246846,
+      "name": "Tăng cấp danh sách",
+      "role": "Button"
+    },
+    {
+      "children": [
+        13511291397426550324
+      ],
+      "id": 4122709195255961025,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        13006906622738175003
+      ],
+      "id": 16932422529646608834,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        9541820978718624450
+      ],
+      "id": 17997441723349297601,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        7989455214051371472
+      ],
+      "id": 5654748181471658435,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        4585455483253957363
+      ],
+      "id": 7275676061506122179,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        5468791696002075659
+      ],
+      "id": 15536281018232361414,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 16247368488005045702,
+      "name": "Nghiêng",
+      "role": "Button"
+    },
+    {
+      "children": [
+        6787674788813275101
+      ],
+      "id": 4286080508287957446,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        5197050400719779514
+      ],
+      "id": 4584058767135764937,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        15626677046557043084
+      ],
+      "id": 9987748064201125320,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        4390981608885259775
+      ],
+      "id": 3910462832895263177,
+      "name": "Zoom level",
+      "role": "SpinButton",
+      "value": "83.11%"
+    },
+    {
+      "children": [
+        12745647820333950654
+      ],
+      "id": 14021516350904802756,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        17793096556521894286
+      ],
+      "id": 10271474889684019661,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        15833617308875109936
+      ],
+      "id": 2667801812183715278,
+      "name": "Bảng nhớ tạm",
+      "role": "Group"
+    },
+    {
+      "children": [],
+      "id": 11341194943279154638,
+      "name": "Hộp văn bản",
+      "role": "Button"
+    },
+    {
+      "children": [
+        10728483829513934250
+      ],
+      "id": 7989455214051371472,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        4383098861217066903,
+        7463934203076737338,
+        12467722204225529932
+      ],
+      "id": 10437082239773280718,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        13413717025809629461
+      ],
+      "id": 16427085249461978579,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 4189879031203520979,
+      "name": "Dạng xem đọc",
+      "role": "RadioButton"
+    },
+    {
+      "children": [
+        6125533856435257874
+      ],
+      "id": 4801405649271297491,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        4762302140902290137
+      ],
+      "id": 9181028822808540634,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        10174200003304158854
+      ],
+      "id": 8039796546835004894,
+      "name": "Dấu đầu dòng",
+      "role": "Button"
+    },
+    {
+      "children": [
+        4755935582855897658
+      ],
+      "id": 684534870102249952,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 14651877810253264354,
+      "name": "Nhúng font cho tài liệu chỉnh sửa",
+      "role": "Button"
+    },
+    {
+      "children": [
+        1817650293214534329
+      ],
+      "id": 5132476364083688932,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        4693948891198973449
+      ],
+      "id": 2571156223841139175,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 163584740640694761,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        12049436622326878522
+      ],
+      "id": 15539124761800172012,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        4138945872243355715
+      ],
+      "id": 9668748949210465775,
+      "name": "Status",
+      "role": "Group"
+    },
+    {
+      "children": [
+        3477320014197520215
+      ],
+      "id": 2940362205134664175,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        3800831440014552867
+      ],
+      "id": 6976799426181080562,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        6047971915639707290
+      ],
+      "id": 11976340680324511219,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        10437082239773280718
+      ],
+      "id": 1649648907129588215,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 1210393511697168887,
+      "name": "Chỉnh sửa",
+      "role": "Label",
+      "value": "Chỉnh sửa"
+    },
+    {
+      "children": [
+        10486336751405569758
+      ],
+      "id": 11004326819426500092,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 16180164042294344189,
+      "name": "Thay thế",
+      "role": "Button"
+    },
+    {
+      "children": [],
+      "id": 4390981608885259775,
+      "role": "TextRun",
+      "value": "83.11%"
+    },
+    {
+      "children": [
+        14852090786849827347
+      ],
+      "id": 17943883216849569280,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        3344703773578417865,
+        6413721419235143072,
+        6157787443504677045
+      ],
+      "id": 1813148367356754431,
+      "role": "Group"
+    },
+    {
+      "children": [],
+      "id": 6051750111552653827,
+      "name": "Phông chữ",
+      "role": "Button"
+    },
+    {
+      "children": [
+        6112632617743269904
+      ],
+      "id": 18198599124330948100,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 17978833903213781509,
+      "name": "Trình chiếu",
+      "role": "Button"
+    },
+    {
+      "children": [
+        1625592692753685601
+      ],
+      "id": 1618089822150978052,
+      "name": "Ghi chú diễn giả",
+      "role": "Group"
+    },
+    {
+      "children": [],
+      "id": 674742000729666055,
+      "name": "Vietnamese proofreading",
+      "role": "RadioButton"
+    },
+    {
+      "children": [
+        13953809696409039435
+      ],
+      "id": 11258156295829910019,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        15124294904164503636
+      ],
+      "id": 4693948891198973449,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        9731506308796462323,
+        11594860159346916556,
+        8753414816666743473
+      ],
+      "id": 8952126853159139850,
+      "name": "Presentation2 — Edited",
+      "role": "Group"
+    },
+    {
+      "children": [],
+      "id": 17830497017506949640,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 15747490707845134852,
+      "name": "Cho phép gửi nội dung này đến API bên ngoài đã chọn",
+      "role": "CheckBox"
+    },
+    {
+      "children": [
+        2836725029058029331
+      ],
+      "id": 16822048208130478605,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 11764820495495583246,
+      "name": "Địa chỉ dịch vụ AI",
+      "role": "Label",
+      "value": "Địa chỉ dịch vụ AI"
+    },
+    {
+      "children": [
+        8422517586290148062,
+        15562972118560180792,
+        11681191374298997177
+      ],
+      "id": 14663749462759205391,
+      "name": "Trang chiếu",
+      "role": "ListBox"
+    },
+    {
+      "children": [
+        8011725441192575547
+      ],
+      "id": 2525013288887614993,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        13224079018865958564,
+        16180509126334631545,
+        7790866015807339614,
+        8840692323062936942,
+        10505075346267329871,
+        16646777153301139985
+      ],
+      "id": 6125533856435257874,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 14852090786849827347,
+      "role": "Unknown"
+    },
+    {
+      "children": [
+        7685986527130009211
+      ],
+      "id": 16581595193151352340,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 16646777153301139985,
+      "name": "OpenAI-compatible API",
+      "role": "RadioButton"
+    },
+    {
+      "children": [],
+      "id": 14920379837731142166,
+      "name": "Suggest layout",
+      "role": "Label",
+      "value": "Suggest layout"
+    },
+    {
+      "children": [
+        11338653450131427036
+      ],
+      "id": 13785095407198137879,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 7659851455878425119,
+      "name": "Chỉ số trên",
+      "role": "Button"
+    },
+    {
+      "children": [
+        7306760440297031976,
+        16247368488005045702,
+        4037916211909242255,
+        10715566100408937434,
+        7659851455878425119,
+        15232616419181754212,
+        12841891022945497842,
+        7457452088068663094,
+        17231475533874646429,
+        16811166613015125568,
+        9595603309166261433
+      ],
+      "id": 9547077389114748449,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 13149435222411924002,
+      "name": "Làm lại",
+      "role": "Button"
+    },
+    {
+      "children": [],
+      "id": 11403920909918686754,
+      "name": "Cắt",
+      "role": "Button"
+    },
+    {
+      "children": [
+        7949607081184405808
+      ],
+      "id": 8290883746991258148,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        16334635215930907692
+      ],
+      "id": 4056481754025897509,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        8697799116075854742
+      ],
+      "id": 4699865401904449065,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        12230989950333641336,
+        2960971235564512570,
+        7007342670199784107
+      ],
+      "id": 13819377570700737066,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 10625447143832893995,
+      "name": "Zoom In",
+      "role": "Button"
+    },
+    {
+      "children": [],
+      "id": 8467660455674590766,
+      "name": "Giao diện Sáng/Tối",
+      "role": "Button"
+    },
+    {
+      "children": [],
+      "id": 4594904208761864751,
+      "name": "Trợ lý AI",
+      "role": "Button"
+    },
+    {
+      "children": [
+        1629785928241287141
+      ],
+      "id": 15833617308875109936,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 14605465830023216689,
+      "name": "Trang đầu",
+      "role": "Button"
+    },
+    {
+      "children": [
+        10115540110580913080,
+        15875546993439620918
+      ],
+      "id": 8486053295110398514,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        15408163381812280234
+      ],
+      "id": 6638356814294176307,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        15536281018232361414
+      ],
+      "id": 13511291397426550324,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        12572868356439811011
+      ],
+      "id": 12002694398284945973,
+      "name": "Chỉnh sửa",
+      "role": "Group"
+    },
+    {
+      "children": [
+        18412433406400446308
+      ],
+      "id": 13102987926919923254,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 18146230187563811374,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        10823615160233761412
+      ],
+      "id": 15562972118560180792,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        12870778424170333169,
+        17997441723349297601
+      ],
+      "id": 4755935582855897658,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        11403920909918686754,
+        1397723641441449711,
+        8265336151407708424
+      ],
+      "id": 8011725441192575547,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        4902529047667669698
+      ],
+      "id": 14496375397642953275,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        16451338285808642000,
+        10869024382866506153,
+        4189879031203520979
+      ],
+      "id": 12649084008388967996,
+      "name": "Dạng xem trình chiếu",
+      "role": "RadioGroup"
+    },
+    {
+      "children": [],
+      "id": 13194715933246350908,
+      "name": "Mô hình",
+      "role": "Label",
+      "value": "Mô hình"
+    },
+    {
+      "children": [
+        14215448284994038961
+      ],
+      "id": 16811166613015125568,
+      "name": "Màu chữ",
+      "role": "Button"
+    },
+    {
+      "children": [
+        4537249594774099357
+      ],
+      "id": 3779674879574313536,
+      "name": "Trợ lý AI",
+      "role": "Heading"
+    },
+    {
+      "children": [
+        1112252005989748427
+      ],
+      "id": 7157858758339927621,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        6081602209270198706
+      ],
+      "id": 11121785513728485959,
+      "name": "Hình ảnh",
+      "role": "Group"
+    },
+    {
+      "children": [
+        13089368831182552754
+      ],
+      "id": 4931108838093397576,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        2534686780934586031
+      ],
+      "id": 4771314906517928521,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        10317270934016331707
+      ],
+      "id": 8749976728837836360,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        8882253702040644614
+      ],
+      "id": 13953809696409039435,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        12194788147405802254
+      ],
+      "id": 17909853740825305676,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        7137574433064189088
+      ],
+      "id": 15879117526416856656,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        9634675183843539674,
+        12356171892343909803
+      ],
+      "id": 11402078583928614482,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 390205602719408723,
+      "name": "Đặt lại",
+      "role": "Button"
+    },
+    {
+      "children": [
+        6455171913206993008
+      ],
+      "id": 1739306267186427478,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 1873199111748877911,
+      "name": "Ngăn chọn",
+      "role": "Button"
+    },
+    {
+      "children": [
+        17479205284446936706
+      ],
+      "id": 15573423925720356439,
+      "name": "Tên biến môi trường chứa khóa API",
+      "role": "TextInput",
+      "value": "GEMINI_API_KEY"
+    },
+    {
+      "children": [
+        14053654232336119682
+      ],
+      "id": 10683326705837956697,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 12737685413306640988,
+      "name": "Trình chiếu",
+      "role": "Button"
+    },
+    {
+      "children": [],
+      "id": 5626792823172354653,
+      "role": "TextRun",
+      "value": ""
+    },
+    {
+      "children": [
+        11635389765453317041,
+        8290883746991258148
+      ],
+      "id": 14727769716690482784,
+      "name": "Status Bar",
+      "role": "Status"
+    },
+    {
+      "children": [
+        7360394708086735884
+      ],
+      "id": 15678292215541502562,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        11607988135132070675
+      ],
+      "id": 8385283997871015524,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        13403538180851305712
+      ],
+      "id": 13873448153582924390,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 10193440581965177449,
+      "name": "Đoạn văn…",
+      "role": "Button"
+    },
+    {
+      "children": [
+        4850656516089905534
+      ],
+      "id": 11512168183706448489,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 3713248174354111085,
+      "name": "Decrease Font Size",
+      "role": "Button"
+    },
+    {
+      "children": [],
+      "id": 16492308368982977134,
+      "role": "TextRun",
+      "value": ""
+    },
+    {
+      "children": [],
+      "id": 17380622236493589103,
+      "role": "TextRun",
+      "value": ""
+    },
+    {
+      "children": [
+        4501426232441679248
+      ],
+      "id": 3371276036589070960,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        18098666480387241028,
+        3371276036589070960
+      ],
+      "id": 11636647498017761906,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        14532220475324889027
+      ],
+      "id": 12230989950333641336,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 16180509126334631545,
+      "name": "Ollama",
+      "role": "RadioButton"
+    },
+    {
+      "children": [
+        9181028822808540634
+      ],
+      "id": 7685986527130009211,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        2571156223841139175
+      ],
+      "id": 11208224923100806782,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 12280042211174111871,
+      "name": "Lưu",
+      "role": "Button"
+    },
+    {
+      "children": [
+        9147595057728727334
+      ],
+      "id": 2814576965807560321,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 17479205284446936706,
+      "role": "TextRun",
+      "value": "GEMINI_API_KEY"
+    },
+    {
+      "children": [
+        5132476364083688932
+      ],
+      "id": 12268137681203960451,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 12768607923909957252,
+      "name": "AI Gemini",
+      "role": "Button"
+    },
+    {
+      "children": [
+        5942678429335131339
+      ],
+      "id": 1942578730691737220,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 10174200003304158854,
+      "name": "Dấu đầu dòng options",
+      "role": "Button"
+    },
+    {
+      "children": [
+        10948899647380312366
+      ],
+      "id": 10823615160233761412,
+      "name": "1",
+      "role": "ListItem"
+    },
+    {
+      "children": [
+        115966979439846106
+      ],
+      "id": 7146712100337155719,
+      "role": "TextInput",
+      "value": "vi"
+    },
+    {
+      "children": [
+        15504308256347898526
+      ],
+      "id": 16061481175663512203,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        5866286222575327653,
+        3746846236073467781
+      ],
+      "id": 12581792925041008272,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 3790322885385688721,
+      "name": "Vẽ hình",
+      "role": "Label",
+      "value": "Vẽ hình"
+    },
+    {
+      "children": [
+        4286080508287957446
+      ],
+      "id": 9886154702288895634,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        18333593478458524612
+      ],
+      "id": 13541660047810242194,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        11512168183706448489
+      ],
+      "id": 3178829872165237396,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 11051064990590357142,
+      "name": "Translate selected text",
+      "role": "RadioButton"
+    },
+    {
+      "children": [
+        9668748949210465775
+      ],
+      "id": 2373179675639484056,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        12926792366637584171
+      ],
+      "id": 1240896830255642265,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        3790322885385688721
+      ],
+      "id": 5077269822440392345,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        11644356767033837647
+      ],
+      "id": 6047971915639707290,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 3609847814864736926,
+      "name": "Căn văn bản",
+      "role": "Button"
+    },
+    {
+      "children": [
+        9502042444335949524,
+        1873199111748877911
+      ],
+      "id": 15504308256347898526,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        16982903632527571103
+      ],
+      "id": 712029161983902368,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 6744797712379269793,
+      "name": "Hình ảnh",
+      "role": "Label",
+      "value": "Hình ảnh"
+    },
+    {
+      "children": [],
+      "id": 13172312261544337058,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        13475720083599945954
+      ],
+      "id": 13224079018865958564,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 13616431633362278053,
+      "name": "Speaker notes",
+      "role": "Label",
+      "value": "Speaker notes"
+    },
+    {
+      "children": [
+        4312389537935658137
+      ],
+      "id": 16432530097559039654,
+      "name": "Vẽ hình",
+      "role": "Group"
+    },
+    {
+      "children": [],
+      "id": 18204844124149560997,
+      "role": "TextRun",
+      "value": "https://generativelanguage.googleapis.com/v1beta/openai"
+    },
+    {
+      "children": [
+        13209646117549670235
+      ],
+      "id": 15432168309331659433,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        13560269273125221390
+      ],
+      "id": 7007342670199784107,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 11531085386902544044,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        16414596399202857079
+      ],
+      "id": 2534686780934586031,
+      "role": "MultilineTextInput",
+      "value": "AI tạo bản nháp để bạn duyệt. Ollama chạy trên máy; API bên ngoài cần bạn cho phép. Mô tả đối tượng dựa vào thông tin đối tượng, trừ khi bạn gửi thêm ảnh slide và dùng mô hình có khả năng nhìn ảnh."
+    },
+    {
+      "children": [
+        5013052714515501447
+      ],
+      "id": 9030340673140885168,
+      "name": "Actions",
+      "role": "Group"
+    },
+    {
+      "children": [
+        8467660455674590766,
+        51215137786243253,
+        12737685413306640988,
+        4685432563424651674
+      ],
+      "id": 8753414816666743473,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        5798480321380810158
+      ],
+      "id": 13089368831182552754,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        17689342708804817074
+      ],
+      "id": 15514036763853568689,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        11771093959342675350
+      ],
+      "id": 9931435273143311028,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        13172312261544337058
+      ],
+      "id": 3133157587220328118,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 10414374559247810231,
+      "name": "Gợi ý thiết kế",
+      "role": "Label",
+      "value": "Gợi ý thiết kế"
+    },
+    {
+      "children": [
+        18314674403047289042
+      ],
+      "id": 1817650293214534329,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        15486676853657815452
+      ],
+      "id": 5197050400719779514,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 7788209552272969403,
+      "name": "Slide 1",
+      "role": "Image"
+    },
+    {
+      "children": [
+        11004326819426500092
+      ],
+      "id": 5917477650066199228,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 12745647820333950654,
+      "role": "Unknown"
+    },
+    {
+      "children": [
+        14920379837731142166
+      ],
+      "id": 6072857919917049535,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        15791065042443339829
+      ],
+      "id": 9541820978718624450,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        5245671566492621593
+      ],
+      "id": 5295778280114925251,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        10683326705837956697
+      ],
+      "id": 8397230974119779010,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        1209747051906307411
+      ],
+      "id": 4902529047667669698,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        16389177072146209979
+      ],
+      "id": 10048315473292010180,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        12816299339655796626
+      ],
+      "id": 3344703773578417865,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        532286850866988,
+        3729793177486278825
+      ],
+      "id": 1112252005989748427,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        17387860119237275569
+      ],
+      "id": 16882557756165086928,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        13681742204716695473
+      ],
+      "id": 18423608010468978385,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        7428248282129556689
+      ],
+      "id": 17938644304916988624,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        5523873962070723795
+      ],
+      "id": 9502042444335949524,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        3758536156476051555
+      ],
+      "id": 6279450250844832470,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 18340059567849624280,
+      "name": "Xuất",
+      "role": "Button"
+    },
+    {
+      "children": [
+        13422648104147489944,
+        8775619550267147611
+      ],
+      "id": 4762302140902290137,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        4594904208761864751,
+        12768607923909957252,
+        1452970627449728795,
+        14651877810253264354
+      ],
+      "id": 6942878986030967513,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 2564386935712397016,
+      "name": "Xóa định dạng",
+      "role": "Button"
+    },
+    {
+      "children": [
+        17785976016298422306
+      ],
+      "id": 11338653450131427036,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 9165562384315428570,
+      "name": "Căn giữa",
+      "role": "Button"
+    },
+    {
+      "children": [],
+      "id": 10486336751405569758,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 9634675183843539674,
+      "name": "Slide 2 of 2",
+      "role": "Label",
+      "value": "Slide 2 of 2"
+    },
+    {
+      "children": [],
+      "id": 8422517586290148062,
+      "name": "+ New Slide",
+      "role": "ListItem"
+    },
+    {
+      "children": [
+        9261970913995771683
+      ],
+      "id": 11044172012537828060,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        5654748181471658435
+      ],
+      "id": 18408048683577233122,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 115966979439846106,
+      "role": "TextRun",
+      "value": "vi"
+    },
+    {
+      "children": [],
+      "id": 6624737021451394789,
+      "name": "Căn phải",
+      "role": "Button"
+    },
+    {
+      "children": [
+        11313934653549653326
+      ],
+      "id": 17553494996623640294,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 1397723641441449711,
+      "name": "Sao chép",
+      "role": "Button"
+    },
+    {
+      "children": [],
+      "id": 17437608967093027569,
+      "name": "Ngôn ngữ đích",
+      "role": "Label",
+      "value": "Ngôn ngữ đích"
+    },
+    {
+      "children": [],
+      "id": 12841891022945497842,
+      "name": "Giãn cách ký tự",
+      "role": "Button"
+    },
+    {
+      "children": [
+        11121785513728485959
+      ],
+      "id": 4585455483253957363,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        12028635580782108855
+      ],
+      "id": 2047304769262072562,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        17927259068482199639
+      ],
+      "id": 4177475296996102899,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        13325393204537321836
+      ],
+      "id": 6306422606960526066,
+      "name": "Tác vụ",
+      "role": "RadioGroup"
+    },
+    {
+      "children": [
+        8792243748536637803
+      ],
+      "id": 7393088546718252791,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        9931435273143311028
+      ],
+      "id": 2983714670675470077,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        16577747002032879899
+      ],
+      "id": 5671960973150212862,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        13731725608997088191
+      ],
+      "id": 6907135662108453632,
+      "role": "TextInput",
+      "value": ""
+    },
+    {
+      "children": [
+        9030340673140885168
+      ],
+      "id": 3855680951964592898,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        12581792925041008272
+      ],
+      "id": 1272393672949793545,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 12194788147405802254,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        3022279578114331615
+      ],
+      "id": 2701853219678657294,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        16913158926707559365,
+        9678231745087285544,
+        14128077816146583846,
+        14321840826531902792,
+        13983466970395195461,
+        11051064990590357142,
+        12059259607678740392,
+        674742000729666055,
+        6072857919917049535,
+        16491832662763849500,
+        11230837394901124376,
+        12240558200687781124
+      ],
+      "id": 17341206073095883535,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        3714950401663844285
+      ],
+      "id": 5478269485693743890,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        35198930886858564
+      ],
+      "id": 2836725029058029331,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        152333078441157478
+      ],
+      "id": 11607988135132070675,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 12995987725953774358,
+      "name": "Ghi hình",
+      "role": "Tab"
+    },
+    {
+      "children": [
+        15191686338080831364,
+        8404363556731391066,
+        2373179675639484056,
+        534679183342890888
+      ],
+      "id": 1538095235604263703,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        9218937823678893411,
+        4177475296996102899,
+        2814576965807560321
+      ],
+      "id": 16503497612602095382,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 5245671566492621593,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        881216536663490349
+      ],
+      "id": 2679820848670974744,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 1452970627449728795,
+      "name": "Nhập bằng giọng nói hệ thống",
+      "role": "Button"
+    },
+    {
+      "children": [
+        16882557756165086928
+      ],
+      "id": 4716123979982871324,
+      "name": "Editor",
+      "role": "Group"
+    },
+    {
+      "children": [],
+      "id": 17776494662692261659,
+      "name": "Slide pasteboard",
+      "role": "Group"
+    },
+    {
+      "children": [
+        11736787109752476705
+      ],
+      "id": 13611383281461125918,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        667466872855154786
+      ],
+      "id": 5573649642302385951,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 8755865208268406560,
+      "name": "Tùy chọn Tô hình",
+      "role": "Button"
+    },
+    {
+      "children": [],
+      "id": 16491832662763849500,
+      "name": "Suggest layout",
+      "role": "RadioButton"
+    },
+    {
+      "children": [
+        9547077389114748449
+      ],
+      "id": 3800831440014552867,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        13676699234435741088,
+        6051750111552653827
+      ],
+      "id": 17167348903388942116,
+      "name": "Phông chữ",
+      "role": "ComboBox",
+      "value": ""
+    },
+    {
+      "children": [
+        8838349725580442547,
+        8897082390408952834
+      ],
+      "id": 18021057559487605541,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        4245005789889127414,
+        11976340680324511219,
+        8920549248753796010,
+        130978540240088308,
+        3985992520871889859,
+        1813148367356754431,
+        9790581156559510310,
+        15703008559680756612,
+        11992711400753178043,
+        2679820848670974744,
+        11107126562346199092,
+        10048315473292010180,
+        15747490707845134852
+      ],
+      "id": 9261970913995771683,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        8798088013379868516,
+        5671960973150212862,
+        16994743137868820491
+      ],
+      "id": 9790581156559510310,
+      "role": "Group"
+    },
+    {
+      "children": [
+        18021057559487605541
+      ],
+      "id": 11622180184716193577,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 11410026292841863978,
+      "name": "Chèn",
+      "role": "Tab"
+    },
+    {
+      "children": [
+        465737179822129974
+      ],
+      "id": 9045735360682230571,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        15536562759206415401
+      ],
+      "id": 12926792366637584171,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        1904689696442029255
+      ],
+      "id": 8096113189713774381,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 881216536663490349,
+      "name": "Gửi thêm toàn bộ ảnh slide để mô tả đối tượng (cần mô hình nhìn ảnh)",
+      "role": "Label",
+      "value": "Gửi thêm toàn bộ ảnh slide để mô tả đối tượng (cần mô hình nhìn ảnh)"
+    },
+    {
+      "children": [],
+      "id": 532286850866988,
+      "name": "Tạo bản nháp",
+      "role": "Button"
+    },
+    {
+      "children": [
+        16065576011126444050
+      ],
+      "id": 4509058042935368497,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 113135441688796977,
+      "name": "Presets",
+      "role": "Button"
+    },
+    {
+      "children": [],
+      "id": 16246274458748959538,
+      "name": "Chuyển thành sơ đồ",
+      "role": "Button"
+    },
+    {
+      "children": [
+        1618089822150978052
+      ],
+      "id": 1247260745109258034,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        7020380960672071571
+      ],
+      "id": 13128866074456980277,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        1869056701542870140
+      ],
+      "id": 15132237240965815094,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        15511999332498755734
+      ],
+      "id": 465737179822129974,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 7457452088068663094,
+      "name": "Đổi kiểu chữ hoa/thường",
+      "role": "Button"
+    },
+    {
+      "children": [],
+      "id": 15875546993439620918,
+      "role": "Unknown"
+    },
+    {
+      "children": [
+        6973481597855409332
+      ],
+      "id": 16196477820335895359,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 13475707868412684097,
+      "name": "Phần",
+      "role": "Button"
+    },
+    {
+      "children": [],
+      "id": 12419427582988595012,
+      "name": "Vẽ",
+      "role": "Tab"
+    },
+    {
+      "children": [],
+      "id": 35198930886858564,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 10032277748788140871,
+      "name": "Cột",
+      "role": "Button"
+    },
+    {
+      "children": [
+        5861848063732715915
+      ],
+      "id": 16970150955054866247,
+      "role": "Pane"
+    },
+    {
+      "children": [
+        4931108838093397576
+      ],
+      "id": 15408000851330077519,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 9278920558474701651,
+      "name": "Hoàn tác",
+      "role": "Button"
+    },
+    {
+      "children": [
+        7202121591098527012
+      ],
+      "id": 6219861175443779412,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        8397230974119779010
+      ],
+      "id": 18282123966669077333,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        12454650166805409043
+      ],
+      "id": 12210931511140731735,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        16520705152292914398
+      ],
+      "id": 3477320014197520215,
+      "role": "TextInput",
+      "value": "gemini-3.1-flash-lite"
+    },
+    {
+      "children": [
+        17776494662692261659,
+        16685377722585906200,
+        924507137145854943
+      ],
+      "id": 13209646117549670235,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 8343332932874379105,
+      "name": "Zoom Out",
+      "role": "Button"
+    },
+    {
+      "children": [],
+      "id": 15232616419181754212,
+      "name": "Chỉ số dưới",
+      "role": "Button"
+    },
+    {
+      "children": [
+        4587704839887843419,
+        5568549755256045551,
+        4056481754025897509
+      ],
+      "id": 3708886232755496805,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        13535126189454050598
+      ],
+      "id": 152333078441157478,
+      "name": "Đoạn văn",
+      "role": "Group"
+    },
+    {
+      "children": [
+        15507541387258100630
+      ],
+      "id": 18412433406400446308,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        11466367208992197577,
+        6306422606960526066
+      ],
+      "id": 3387849327634824040,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        5166130928232545400
+      ],
+      "id": 3037849553457098601,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        14271315808369104064
+      ],
+      "id": 15201293874751404906,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        6934381496610590861
+      ],
+      "id": 14707024792035840875,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        7956944712372852943
+      ],
+      "id": 5972001769033135978,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        17437608967093027569
+      ],
+      "id": 8798088013379868516,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        2667801812183715278
+      ],
+      "id": 17412282315147748209,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        10132103744663444632
+      ],
+      "id": 5404491629687974773,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        11597045672798411052
+      ],
+      "id": 1136136254011890551,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        5404491629687974773
+      ],
+      "id": 13970967382580592503,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        17938644304916988624
+      ],
+      "id": 13817944641074405239,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        3919904884804807869,
+        8862254323358165937,
+        8015993960895253940
+      ],
+      "id": 12495641547825508220,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        1083412905048963025
+      ],
+      "id": 3424083970255868797,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        15573423925720356439,
+        10271474889684019661
+      ],
+      "id": 12766455392148549503,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        10453719452771489860
+      ],
+      "id": 11314205034730083200,
+      "role": "MultilineTextInput",
+      "value": ""
+    },
+    {
+      "children": [
+        18394217094706388216
+      ],
+      "id": 14053654232336119682,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 17638573778483909507,
+      "name": "Hiển thị",
+      "role": "Tab"
+    },
+    {
+      "children": [
+        4327260929337418739
+      ],
+      "id": 15191686338080831364,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        3587060310024054007
+      ],
+      "id": 11804517892559935365,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 6078721451259047814,
+      "role": "Unknown"
+    },
+    {
+      "children": [
+        599669222749324549
+      ],
+      "id": 15703008559680756612,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        15678292215541502562
+      ],
+      "id": 534679183342890888,
+      "name": "Document",
+      "role": "Group"
+    },
+    {
+      "children": [
+        11314205034730083200
+      ],
+      "id": 3746846236073467781,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        1010182523433651284
+      ],
+      "id": 5564444629934008194,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 14137416091432988557,
+      "name": "Translate selected text",
+      "role": "Label",
+      "value": "Translate selected text"
+    },
+    {
+      "children": [],
+      "id": 14290732588024199058,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        2030952284828078158
+      ],
+      "id": 7020380960672071571,
+      "role": "TextInput",
+      "value": "83.11%"
+    },
+    {
+      "children": [],
+      "id": 12816299339655796626,
+      "name": "Tên biến môi trường chứa khóa API",
+      "role": "Label",
+      "value": "Tên biến môi trường chứa khóa API"
+    },
+    {
+      "children": [
+        16427085249461978579
+      ],
+      "id": 8697799116075854742,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        3449591322517386320,
+        11341194943279154638,
+        5391758029072953625,
+        13654262315718227153,
+        15176628798862171374
+      ],
+      "id": 15507541387258100630,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        8755865208268406560
+      ],
+      "id": 4383098861217066903,
+      "name": "Tô hình",
+      "role": "Button"
+    },
+    {
+      "children": [
+        3178829872165237396
+      ],
+      "id": 16139744028932594583,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 15297086417216311196,
+      "name": "Thu phóng",
+      "role": "Slider",
+      "value": "83.11%"
+    },
+    {
+      "children": [
+        15432168309331659433
+      ],
+      "id": 17018024767210553248,
+      "name": "Slide canvas",
+      "role": "Canvas"
+    },
+    {
+      "children": [
+        436179450280568813
+      ],
+      "id": 18356943641707106210,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        13348812561763390668
+      ],
+      "id": 12664286133252751268,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 17466169090160914341,
+      "name": "Start from Beginning",
+      "role": "Button"
+    },
+    {
+      "children": [
+        12268137681203960451
+      ],
+      "id": 14371801925303237541,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        7498243485014548701
+      ],
+      "id": 12059259607678740392,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        2339742115799750952,
+        17018024767210553248
+      ],
+      "id": 15408163381812280234,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        11258156295829910019
+      ],
+      "id": 8920549248753796010,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        8730116712499629358,
+        9504993955751731227,
+        14371801925303237541
+      ],
+      "id": 4731938822075278252,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        4005170228603554732
+      ],
+      "id": 6576834031096571820,
+      "name": "Đánh số",
+      "role": "Button"
+    },
+    {
+      "children": [],
+      "id": 4005170228603554732,
+      "name": "Đánh số options",
+      "role": "Button"
+    },
+    {
+      "children": [
+        11636647498017761906
+      ],
+      "id": 3080947832187259819,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 5118937705389240241,
+      "name": "Tùy chỉnh thanh truy cập nhanh",
+      "role": "Button"
+    },
+    {
+      "children": [
+        576412973760323786
+      ],
+      "id": 13681742204716695473,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        8106534051531962457
+      ],
+      "id": 8838349725580442547,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        2824961093887742048
+      ],
+      "id": 8862254323358165937,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 6943613873148437429,
+      "name": "Hướng văn bản",
+      "role": "Button"
+    },
+    {
+      "children": [
+        9917668907910121608
+      ],
+      "id": 11635389765453317041,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        16970150955054866247,
+        9124020716538594535
+      ],
+      "id": 17387860119237275569,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 1272783182183099318,
+      "role": "Unknown"
+    },
+    {
+      "children": [
+        6638356814294176307
+      ],
+      "id": 10115540110580913080,
+      "name": "Ghi chú diễn giả",
+      "role": "Group"
+    },
+    {
+      "children": [
+        15539124761800172012
+      ],
+      "id": 9111650348151648183,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 13266507482050084795,
+      "name": "Thay thế phông chữ…",
+      "role": "Button"
+    },
+    {
+      "children": [
+        4962166412390439121,
+        2940362205134664175
+      ],
+      "id": 10317270934016331707,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        16139744028932594583
+      ],
+      "id": 3714950401663844285,
+      "name": "Gợi ý thiết kế",
+      "role": "Group"
+    },
+    {
+      "children": [
+        7340654784272324818
+      ],
+      "id": 9266368099325113278,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 13731725608997088191,
+      "role": "TextRun",
+      "value": ""
+    },
+    {
+      "children": [
+        7146712100337155719
+      ],
+      "id": 2809240904027186106,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        784504440650639651
+      ],
+      "id": 14532220475324889027,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        16196477820335895359
+      ],
+      "id": 12572868356439811011,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        5687014216758995958,
+        13939883251912517623,
+        12649084008388967996,
+        17978833903213781509,
+        8343332932874379105,
+        15297086417216311196,
+        10625447143832893995,
+        3910462832895263177,
+        13128866074456980277,
+        15394522310047770649
+      ],
+      "id": 18333593478458524612,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        11533903312514919562
+      ],
+      "id": 16913158926707559365,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        1033841448992936000
+      ],
+      "id": 3516776966877716423,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        16932422529646608834
+      ],
+      "id": 15118646480440160200,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 6828863982701536201,
+      "name": "Bố cục",
+      "role": "Button"
+    },
+    {
+      "children": [],
+      "id": 11466367208992197577,
+      "name": "Tác vụ",
+      "role": "Label",
+      "value": "Tác vụ"
+    },
+    {
+      "children": [
+        12495641547825508220
+      ],
+      "id": 13237619451904508875,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        15738608508629278728,
+        16180164042294344189,
+        13266507482050084795
+      ],
+      "id": 14550516502873944012,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        6491752082325462154,
+        8749976728837836360,
+        17830497017506949640
+      ],
+      "id": 3985992520871889859,
+      "role": "Group"
+    },
+    {
+      "children": [
+        8099298369993907139
+      ],
+      "id": 12871263946256861126,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        6890480100348008623,
+        4080614593953768603
+      ],
+      "id": 8099298369993907139,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 16451338285808642000,
+      "name": "Thông thường",
+      "role": "RadioButton"
+    },
+    {
+      "children": [],
+      "id": 1083412905048963025,
+      "name": "Trợ lý AI",
+      "role": "Label",
+      "value": "Trợ lý AI"
+    },
+    {
+      "children": [
+        9111650348151648183
+      ],
+      "id": 7230141927896823766,
+      "name": "Dịch vụ AI",
+      "role": "RadioGroup"
+    },
+    {
+      "children": [
+        7902643235308225700,
+        4771314906517928521
+      ],
+      "id": 16488799912351445975,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        16432530097559039654
+      ],
+      "id": 12323643599264565209,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 10715566100408937434,
+      "name": "Gạch ngang",
+      "role": "Button"
+    },
+    {
+      "children": [
+        5972001769033135978
+      ],
+      "id": 6787674788813275101,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        5573649642302385951
+      ],
+      "id": 10577680999869638621,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 924507137145854943,
+      "name": "Canvas scroll bars",
+      "role": "Group"
+    },
+    {
+      "children": [
+        7393088546718252791
+      ],
+      "id": 16897005879193470944,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        5808972824700511515
+      ],
+      "id": 3022279578114331615,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        18356943641707106210,
+        17943883216849569280,
+        14021516350904802756,
+        16897005879193470944,
+        8764164045013657953
+      ],
+      "id": 13826925289788388,
+      "role": "Window"
+    },
+    {
+      "children": [
+        4509058042935368497
+      ],
+      "id": 1629785928241287141,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        8023276588086635909
+      ],
+      "id": 14643570924142982116,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 15861296927748073450,
+      "name": "Thiết kế",
+      "role": "Tab"
+    },
+    {
+      "children": [],
+      "id": 15232720176412341226,
+      "name": "OpenAI-compatible API",
+      "role": "Label",
+      "value": "OpenAI-compatible API"
+    },
+    {
+      "children": [
+        3219575665496309112
+      ],
+      "id": 436179450280568813,
+      "name": "Cửa sổ",
+      "role": "Group"
+    },
+    {
+      "children": [
+        3133157587220328118
+      ],
+      "id": 5568549755256045551,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 12652070302630175727,
+      "role": "Unknown"
+    },
+    {
+      "children": [
+        17992015893310018931
+      ],
+      "id": 12870778424170333169,
+      "name": "Trang chiếu mới",
+      "role": "Button"
+    },
+    {
+      "children": [
+        13785095407198137879
+      ],
+      "id": 4327260929337418739,
+      "role": "Group"
+    },
+    {
+      "children": [],
+      "id": 5687014216758995958,
+      "name": "Ghi chú diễn giả",
+      "role": "Button"
+    },
+    {
+      "children": [],
+      "id": 13939883251912517623,
+      "name": "Bình luận",
+      "role": "Button"
+    },
+    {
+      "children": [
+        1739306267186427478
+      ],
+      "id": 4245005789889127414,
+      "role": "GenericContainer"
+    }
+  ],
+  "root": 13826925289788388
+}

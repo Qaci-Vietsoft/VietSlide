@@ -1,0 +1,19 @@
+ M ATTRIBUTION.md
+ M apps/deckcraft/build.rs
+ M apps/deckcraft/src/app_dirs.rs
+ M apps/deckcraft/src/build_channel.rs
+ M apps/deckcraft/src/main.rs
+ M apps/deckcraft/src/platform_dir.rs
+ M apps/deckcraft/src/profile_root.rs
+ M crates/ui-egui/src/backstage/files.rs
+ M crates/ui-egui/src/backstage/info.rs
+ M crates/ui-egui/src/dialogs/about.rs
+ M crates/ui-egui/src/dialogs/updates_ui.rs
+ M crates/ui-egui/src/flavor.rs
+ M crates/ui-egui/src/os_window.rs
+ M crates/ui-egui/src/ribbon/title_bar.rs
+?? VIETSLIDE_FORK.md
+?? assets/app-icon/vietslide-128.png
+?? assets/app-icon/vietslide-256.png
+?? assets/app-icon/vietslide-mark.svg
+?? assets/app-icon/vietslide.ico

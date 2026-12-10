@@ -1,0 +1,427 @@
+warning: unused workspace dependency `craft-ui`
+  --> Cargo.toml:83:1
+   |
+83 | craft-ui = { git = "https://github.com/storytold/craft-libs", rev = "82ae5969349f2f70175011e01983eea32e4ae905", version = "=0.1.0" }
+   | ^^^^^^^^
+   |
+   = note: `cargo::unused_workspace_dependencies` is set to `warn` by default
+help: consider removing the workspace dependency `craft-ui`
+warning: unused workspace dependency `proptest`
+  --> Cargo.toml:53:1
+   |
+53 | proptest = "1"
+   | ^^^^^^^^
+   |
+help: consider removing the workspace dependency `proptest`
+warning: unused workspace dependency `rayon`
+  --> Cargo.toml:54:1
+   |
+54 | rayon = "1"
+   | ^^^^^
+   |
+help: consider removing the workspace dependency `rayon`
+warning: unused field `rust-version` in `workspace.package`
+  --> Cargo.toml:10:1
+   |
+10 | rust-version = "1.95"
+   | ^^^^^^^^^^^^
+   |
+   = note: `cargo::unused_workspace_package_fields` is set to `warn` by default
+help: consider removing the field `workspace.package.rust-version`
+warning: unused field `repository` in `workspace.package`
+  --> Cargo.toml:11:1
+   |
+11 | repository = "https://github.com/storytold/deckcraft"
+   | ^^^^^^^^^^
+   |
+help: consider removing the field `workspace.package.repository`
+warning: workspace (manifest) generated 5 warnings
+warning: patch `egui_demo_lib v0.37.0 (https://github.com/storytold/egui.git?rev=07c20531f89717e461c0f387dd1f9649553f9321#07c20531)` was not used in the crate graph
+warning: patch `egui_extras v0.37.0 (https://github.com/storytold/egui.git?rev=07c20531f89717e461c0f387dd1f9649553f9321#07c20531)` was not used in the crate graph
+warning: patch `egui_inspection v0.37.0 (https://github.com/storytold/egui.git?rev=07c20531f89717e461c0f387dd1f9649553f9321#07c20531)` was not used in the crate graph
+warning: patch `egui_system_font_provider v0.37.0 (https://github.com/storytold/egui.git?rev=07c20531f89717e461c0f387dd1f9649553f9321#07c20531)` was not used in the crate graph
+help: Check that the patched package version and available features are compatible
+      with the dependency requirements. If the patch has a different version from
+      what is locked in the Cargo.lock file, run `cargo update` to use the new
+      version. This may also occur with an optional dependency that is not enabled.
+    Checking cfg-if v1.0.5
+    Checking log v0.4.34
+    Checking windows-link v0.2.1
+    Checking simd-adler32 v0.3.10
+    Checking adler2 v2.0.1
+    Checking either v1.19.0
+    Checking serde_core v1.0.229
+    Checking memchr v2.8.3
+    Checking bitflags v2.13.2
+    Checking num-traits v0.2.19
+    Checking bytemuck v1.25.2
+    Checking thiserror v2.0.21
+    Checking crc32fast v1.5.2
+    Checking scopeguard v1.2.0
+    Checking foldhash v0.2.0
+    Checking zerofrom v0.1.8
+    Checking miniz_oxide v0.9.1
+    Checking stable_deref_trait v1.2.1
+    Checking once_cell v1.21.4
+    Checking fdeflate v0.3.7
+    Checking writeable v0.6.4
+    Checking miniz_oxide v0.8.9
+    Checking itoa v1.0.18
+    Checking hashbrown v0.17.1
+    Checking yoke v0.8.3
+    Checking font-types v0.12.6
+    Checking crossbeam-utils v0.8.23
+    Checking cobs v0.3.0
+    Checking windows-sys v0.61.2
+    Checking libm v0.2.16
+    Checking windows-result v0.4.1
+    Checking windows-strings v0.5.1
+    Checking zerocopy v0.8.61
+    Checking flate2 v1.1.10
+    Checking read-fonts v0.41.0
+    Checking chrono v0.4.45
+    Checking zmij v1.0.23
+    Checking unicode-segmentation v1.13.3
+    Checking linebender_resource_handle v0.1.1
+    Checking crossbeam-epoch v0.9.21
+    Checking equivalent v1.0.2
+    Checking euclid v0.22.14
+    Checking indexmap v2.14.2
+    Checking quick-xml v0.41.0
+    Checking crossbeam-deque v0.8.8
+    Checking png v0.18.1
+    Checking color v0.3.3
+    Checking rayon-core v1.13.0
+    Checking guillotiere v0.7.0
+    Checking unicode-bidi v0.3.18
+    Checking core_maths v0.1.1
+    Checking fearless_simd v0.4.1
+    Checking rayon v1.12.0
+    Checking unicode-properties v0.1.4
+    Checking crossbeam-channel v0.5.17
+    Checking emath v0.37.0 (https://github.com/storytold/egui.git?rev=07c20531f89717e461c0f387dd1f9649553f9321#07c20531)
+    Checking lock_api v0.4.14
+    Checking thread_local v1.1.10
+    Checking utf8_iter v1.0.4
+    Checking winnow v1.0.4
+    Checking unicode-general-category v1.1.0
+    Checking calendrical_calculations v0.2.4
+    Checking epaint_default_fonts v0.37.0 (https://github.com/storytold/egui.git?rev=07c20531f89717e461c0f387dd1f9649553f9321#07c20531)
+    Checking ecolor v0.37.0 (https://github.com/storytold/egui.git?rev=07c20531f89717e461c0f387dd1f9649553f9321#07c20531)
+    Checking serde v1.0.229
+    Checking litemap v0.8.3
+    Checking serde_json v1.0.154
+    Checking ordered-channel v1.2.0
+    Checking toml_datetime v1.1.3+spec-1.1.0
+    Checking serde_spanned v1.1.3
+    Checking windows-registry v0.6.1
+    Checking self_cell v1.3.0
+    Checking uuid v1.27.0
+    Checking nohash-hasher v0.2.0
+    Checking arrayvec v0.7.8
+    Checking smallvec v1.16.2
+    Checking zerovec v0.11.8
+    Checking postcard v1.1.3
+    Checking craft-xml v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+    Checking polycool v0.4.0
+    Checking parking_lot_core v0.9.12
+    Checking fixed_decimal v0.7.3
+    Checking toml_parser v1.1.7+spec-1.1.0
+    Checking kurbo v0.13.1
+    Checking parking_lot v0.12.5
+    Checking profiling v1.0.18
+    Checking accesskit v0.25.1
+    Checking windows-core v0.62.2
+    Checking icu_properties_data v2.3.0
+    Checking icu_locale_fallback_data v2.3.0
+    Checking icu_normalizer_data v2.3.0
+    Checking itertools v0.15.0
+    Checking weezl v0.1.12
+    Checking zune-core v0.5.3
+    Checking quick-error v2.0.1
+    Checking write16 v1.0.0
+    Checking utf16_iter v1.0.5
+    Checking byteorder-lite v0.1.0
+    Checking color_quant v1.1.0
+    Checking toml v1.1.8+spec-1.1.0
+    Checking zune-jpeg v0.5.15
+    Checking float-cmp v0.9.0
+    Checking tinystr v0.8.4
+    Checking zerotrie v0.2.5
+    Checking potential_utf v0.1.6
+    Checking icu_pattern v0.5.0
+    Checking icu_collections v2.3.0
+    Checking icu_locale_core v2.3.0
+    Checking image-webp v0.2.4
+    Checking gif v0.14.2
+    Checking windows-threading v0.2.1
+    Checking sys-locale v0.3.2
+    Checking peniko v0.6.1
+    Checking zeroize v1.9.1
+    Checking windows-future v0.3.2
+    Checking strict-num v0.1.1
+    Checking windows-collections v0.3.2
+    Checking windows-numerics v0.3.1
+    Checking web-time v1.1.0
+    Checking fax v0.2.7
+    Checking option-ext v0.2.0
+    Checking pxfm v0.1.30
+    Checking arrayref v0.3.9
+    Checking craft-atomic v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+    Checking tiny-skia-path v0.12.0
+    Checking siphasher v1.0.4
+    Checking rustc-hash v2.1.3
+    Checking windows v0.62.2
+    Checking craft-tracked v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+    Checking toml_writer v1.2.0+spec-1.1.0
+    Checking svgtypes v0.16.2
+    Checking icu_provider v2.3.1
+    Checking craft-theme v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+    Checking read-fonts v0.43.3
+    Checking toml_edit v0.25.15+spec-1.1.0
+    Checking ahash v0.8.12
+    Checking vello_common v0.2.0
+    Checking half v2.7.1
+    Checking read-fonts v0.44.0
+    Checking icu_calendar v2.3.0
+    Checking icu_locale_fallback v2.3.0
+    Checking icu_properties v2.3.0
+    Checking icu_normalizer v2.3.0
+    Checking icu_decimal v2.3.0
+    Checking icu_plurals v2.3.0
+    Checking icu_provider_adapters v2.3.0
+    Checking icu_provider_blob v2.3.0
+    Checking tiff v0.11.3
+    Checking roxmltree v0.21.2
+    Checking simplecss v0.2.2
+    Checking icu_time v2.3.0
+    Checking widestring v1.2.1
+    Checking icu_collator v2.3.1
+    Checking imagesize v0.15.0
+    Checking craft-codepage v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+    Checking moxcms v0.8.1
+    Checking parlance v0.1.1
+    Checking icu_datetime v2.3.0
+    Checking memmap2 v0.9.11
+    Checking pico-args v0.5.0
+    Checking data-url v0.3.2
+    Checking tiny-skia v0.12.0
+    Checking linesweeper v0.5.0
+    Checking vectorcraft-geom v0.18.0 (https://github.com/storytold/vectorcraft.git?rev=6b3a6b8788ebcb420d69449199cbdf323888d27e#6b3a6b87)
+    Checking usvg v0.48.1
+    Checking craft-docpath v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+    Checking rgb v0.8.53
+    Checking winsafe v0.0.29
+    Checking dirs-sys v0.5.0
+    Checking dirs v7.0.0
+   Compiling craft-ui-contract v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+    Checking font-types v0.11.3
+    Checking vectorcraft-pathops v0.18.0 (https://github.com/storytold/vectorcraft.git?rev=6b3a6b8788ebcb420d69449199cbdf323888d27e#6b3a6b87)
+    Checking raw-window-handle v0.6.2
+    Checking resvg v0.48.1
+    Checking bitflags v1.3.2
+    Checking read-fonts v0.39.2
+    Checking typeid v1.0.3
+    Checking inventory v0.3.25
+    Checking subtle v2.6.1
+    Checking craft-fonts-build v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+    Checking scoped-tls v1.0.1
+    Checking ttf-parser v0.25.1
+    Checking unicode-ccc v0.4.0
+    Checking typenum v1.20.1
+    Checking craft-svg v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+    Checking skrifa v0.44.0
+    Checking harfrust v0.12.0
+    Checking craft-i18n v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+    Checking image v0.25.10
+    Checking unicode-bidi-mirroring v0.4.0
+    Checking ryu v1.0.23
+    Checking unicode-script v0.5.8
+    Checking pdf-writer v0.15.0
+    Checking generic-array v0.14.7
+    Checking rustybuzz v0.20.1
+    Checking base64 v0.22.1
+    Checking glifo v0.3.0
+    Checking xmp-writer v0.3.3
+    Checking imagesize v0.14.0
+    Checking vello_cpu v0.2.0
+    Checking bumpalo v3.20.3
+    Checking simdutf8 v0.1.5
+    Checking core_detect v1.0.0
+    Checking crypto-common v0.1.7
+    Checking block-buffer v0.10.4
+    Checking encoding_rs v0.8.42
+    Checking lazy_static v1.5.1
+    Checking windows_x86_64_msvc v0.52.6
+    Checking digest v0.10.7
+    Checking craft-drawingml v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+    Checking symphonia-core v0.5.5
+    Checking windows-targets v0.52.6
+    Checking getrandom v0.4.3
+    Checking windows-sys v0.59.0
+    Checking rustls-pki-types v1.15.1
+    Checking getrandom v0.2.17
+    Checking untrusted v0.9.0
+    Checking epaint v0.37.0 (https://github.com/storytold/egui.git?rev=07c20531f89717e461c0f387dd1f9649553f9321#07c20531)
+    Checking typed-path v0.13.0
+    Checking ring v0.17.14
+    Checking cpufeatures v0.2.17
+    Checking base64 v0.23.1
+    Checking base64ct v1.8.3
+    Checking bytes v1.12.1
+    Checking pem-rfc7468 v0.7.0
+    Checking symphonia-metadata v0.5.5
+    Checking zip v9.1.0
+    Checking const-oid v0.9.6
+    Checking httparse v1.10.1
+    Checking der v0.7.10
+    Checking skrifa v0.47.0
+    Checking http v1.5.0
+    Checking harfrust v0.13.3
+    Checking egui v0.37.0 (https://github.com/storytold/egui.git?rev=07c20531f89717e461c0f387dd1f9649553f9321#07c20531)
+    Checking rustls-webpki v0.103.16
+    Checking sha2 v0.10.9
+    Checking rustls v0.23.46
+    Checking aho-corasick v1.1.5
+    Checking regex-syntax v0.8.12
+    Checking spki v0.7.3
+    Checking ureq-proto v0.6.5
+    Checking io-lifetimes v2.0.4
+    Checking io-lifetimes v3.0.1
+    Checking webpki-roots v1.0.12
+    Checking percent-encoding v2.3.2
+    Checking utf8-zero v0.8.1
+    Checking alloc-no-stdlib v3.0.0
+    Checking pkcs8 v0.10.2
+    Checking brotli-decompressor v6.4.1
+    Checking getrandom v0.3.4
+    Checking md-5 v0.10.6
+    Checking filetime v0.2.29
+    Checking maybe-owned v0.3.4
+    Checking ambient-authority v0.0.2
+    Checking unicode-linebreak v0.1.5
+    Checking signature v2.2.0
+    Checking regex-automata v0.4.19
+    Checking hypher v0.1.8
+    Checking ipnet v2.12.3
+    Checking ed25519 v2.2.3
+    Checking tar v0.4.46
+   Compiling craft-font-manager v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+    Checking craft-cms v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+    Checking write-fonts v0.48.1
+    Checking skrifa v0.42.1
+    Checking io-extras v0.19.0
+    Checking winx v0.36.4
+    Checking fs-set-times v0.20.3
+    Checking wuff v0.2.10
+    Checking curve25519-dalek v4.1.3
+    Checking cap-primitives v4.0.3
+    Checking craft-control-protocol v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+    Checking symphonia-utils-xiph v0.5.5
+    Checking craft-ai-agents v0.1.0 (https://github.com/storytold/craft-ai-integrations?rev=d94a3593adcff504eaaad9e5aee4c84fd2f07a72#d94a3593)
+    Checking craft-flags v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+    Checking craft-font-os-windows v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+    Checking deckcraft-geom v0.20.0 (D:\VietSlide\deckcraft-base\crates\geom)
+    Checking deckcraft-color v0.20.0 (D:\VietSlide\deckcraft-base\crates\color)
+    Checking ruzstd v0.9.1
+    Checking fastrand v2.5.0
+    Checking ed25519-dalek v2.2.0
+    Checking regex v1.13.2
+    Checking deckcraft-model v0.20.0 (D:\VietSlide\deckcraft-base\crates\model)
+    Checking tempfile v3.27.0
+    Checking rustls-platform-verifier v0.7.1
+    Checking winreg v0.55.0
+    Checking hmac v0.12.1
+    Checking ureq v3.5.0
+    Checking png v0.17.16
+    Checking verifysign v1.0.1
+    Checking craft-time v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+    Checking semver v1.0.28
+    Checking dunce v1.0.5
+    Checking craft-zip v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+    Checking craft-web-host v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+   Compiling deckcraft-fonts v0.20.0 (D:\VietSlide\deckcraft-base\crates\fonts)
+    Checking craft-media v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+warning: deckcraft-fonts@0.20.0: building without craft-fonts: D:\VietSlide\deckcraft-base\../craft-fonts\fonts/manifest.txt: The system cannot find the path specified. (os error 3)
+    Checking extended v0.1.0
+    Checking symphonia-format-ogg v0.5.5
+    Checking symphonia-format-riff v0.5.5
+    Checking craft-host v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+    Checking craft-quit v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+    Checking craft-cloud-ui v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+    Checking symphonia-format-isomp4 v0.5.5
+    Checking craft-opc v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+    Checking symphonia-format-mkv v0.5.5
+    Checking symphonia-codec-vorbis v0.5.5
+    Checking symphonia-bundle-flac v0.5.5
+    Checking symphonia-format-caf v0.5.5
+    Checking craft-keymap v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+    Checking craft-settings v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+    Checking symphonia-bundle-mp3 v0.5.5
+    Checking craft-metafile v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+    Checking symphonia-codec-adpcm v0.5.5
+    Checking symphonia-codec-alac v0.5.5
+    Checking symphonia-codec-aac v0.5.5
+    Checking symphonia-codec-pcm v0.5.5
+    Checking i_float v5.0.0
+    Checking craft-pptx v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+    Checking craft-deckcraft-format v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+    Checking i_shape v5.0.0
+    Checking craft-rtf v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+    Checking symphonia v0.5.5
+    Checking i_tree v0.20.0
+    Checking i_key_sort v0.12.0
+    Checking craft-cfb v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+   Compiling deckcraft-ui-egui v0.20.0 (D:\VietSlide\deckcraft-base\crates\ui-egui)
+    Checking craft-mime v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+    Checking i_overlay v9.1.0
+    Checking craft-video v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+    Checking craft-audio v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+    Checking craft-win32 v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+    Checking craft-behavior v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+    Checking subsetter v0.2.6
+    Checking deckcraft-anim v0.20.0 (D:\VietSlide\deckcraft-base\crates\anim)
+    Checking deckcraft-pptx v0.20.0 (D:\VietSlide\deckcraft-base\crates\pptx)
+    Checking deckcraft-ppt v0.20.0 (D:\VietSlide\deckcraft-base\crates\ppt)
+    Checking deckcraft-format v0.20.0 (D:\VietSlide\deckcraft-base\crates\format)
+    Checking krilla v0.8.2 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+    Checking fontique v0.11.1
+    Checking xcap v0.9.8
+    Checking craft-platform v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+    Checking craft-font-catalog v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+    Checking craft-pdf v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+    Checking craft-font-store v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+    Checking craft-control v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+    Checking craft-window v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+    Checking deckcraft-media v0.20.0 (D:\VietSlide\deckcraft-base\crates\media)
+    Checking craft-ui-widgets v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+    Checking craft-ui-panels v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+    Checking craft-ui-canvas v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+    Checking craft-ui-shell v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+    Checking craft-ui-patterns v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+    Checking craft-ui v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+    Checking craft-text v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+    Checking craft-color-ui v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+    Checking craft-update v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+    Checking craft-table v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+    Checking craft-automation v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+    Checking craft-timeline v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+    Checking craft-menu v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+    Checking craft-pages v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+    Checking craft-draw v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+    Checking craft-review v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+    Checking craft v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+    Checking deckcraft-text v0.20.0 (D:\VietSlide\deckcraft-base\crates\text)
+    Checking deckcraft-render v0.20.0 (D:\VietSlide\deckcraft-base\crates\render)
+    Checking deckcraft-pdf v0.20.0 (D:\VietSlide\deckcraft-base\crates\pdf)
+    Checking deckcraft-engine v0.20.0 (D:\VietSlide\deckcraft-base\crates\engine)
+warning: use of deprecated associated function `egui::Id::new`: Use `Id::unique` (for a globally unique id) or `IdSalt::new` (for a locally unique salt) instead
+   --> crates\ui-egui\src\sorter.rs:339:33
+    |
+339 |             let key = egui::Id::new(("notes-master-preview", uid));
+    |                                 ^^^
+    |
+    = note: `#[warn(deprecated)]` on by default
+
+warning: `deckcraft-ui-egui` (lib) generated 1 warning
+    Finished `dev` profile [optimized] target(s) in 1m 42s

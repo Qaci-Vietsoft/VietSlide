@@ -1,0 +1,6 @@
+insert.table → {"id":260}
+text.set → null
+table.insertRowBelow → 1
+slide.inspect → {"animations":[],"background":"#FFFFFF","comments":0,"hidden":false,"id":257,"index":0,"layout":"Title Slide","notes":"","notesBody":{"body":{"anchor":null,"anchorCtr":null,"autofit":null,"colSpacing":null,"columns":null,"compatLnSpc":null,"horzOverflow":null,"insetB":null,"insetL":null,"insetR":null,"insetT":null,"rot":null,"rtlCol":null,"spaceFirstLast":null,"upright":null,"vert":null,"vertOverflow":null,"warp":null,"wrap":null},"paragraphs":[]},"shapes":[{"box":[120.0,88.0,720.0,188.0],"fill":"none","id":258,"kind":"placeholder","name":"Title 1","placeholder":"ctrTitle","preset":"rect","rotation":0.0},{"box":[120.0,284.0,720.0,130.0],"fill":"none","id":259,"kind":"placeholder","name":"Subtitle 2","placeholder":"subTitle","preset":"rect","rotation":0.0},{"box":[96.0,230.0,768.0,120.0],"fill":"none","id":260,"kind":"table","name":"Table 3","rotation":0.0,"table":{"cells":[["Ô tiếng Việt",""],["",""],["",""]],"cols":2,"rows":3,"style":"medium2-accent1"}}],"title":"","transition":null}
+
+STDERR

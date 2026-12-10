@@ -1,0 +1,5 @@
+insert.chart → {"id":260}
+chart.data → 1
+slide.inspect → {"animations":[],"background":"#FFFFFF","comments":0,"hidden":false,"id":257,"index":0,"layout":"Title Slide","notes":"","notesBody":{"body":{"anchor":null,"anchorCtr":null,"autofit":null,"colSpacing":null,"columns":null,"compatLnSpc":null,"horzOverflow":null,"insetB":null,"insetL":null,"insetR":null,"insetT":null,"rot":null,"rtlCol":null,"spaceFirstLast":null,"upright":null,"vert":null,"vertOverflow":null,"warp":null,"wrap":null},"paragraphs":[]},"shapes":[{"box":[120.0,88.0,720.0,188.0],"fill":"none","id":258,"kind":"placeholder","name":"Title 1","placeholder":"ctrTitle","preset":"rect","rotation":0.0},{"box":[120.0,284.0,720.0,130.0],"fill":"none","id":259,"kind":"placeholder","name":"Subtitle 2","placeholder":"subTitle","preset":"rect","rotation":0.0},{"box":[144.0,81.0,672.0,378.0],"chart":{"categories":["Q1"],"series":[{"name":"A","values":[20.0]}],"title":"Chart Title","type":"Clustered Column"},"fill":"none","id":260,"kind":"chart","name":"Chart 3","rotation":0.0}],"title":"","transition":null}
+
+STDERR

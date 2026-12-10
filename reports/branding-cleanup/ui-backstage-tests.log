@@ -1,0 +1,419 @@
+warning: unused workspace dependency `craft-ui`
+  --> Cargo.toml:83:1
+   |
+83 | craft-ui = { git = "https://github.com/storytold/craft-libs", rev = "82ae5969349f2f70175011e01983eea32e4ae905", version = "=0.1.0" }
+   | ^^^^^^^^
+   |
+   = note: `cargo::unused_workspace_dependencies` is set to `warn` by default
+help: consider removing the workspace dependency `craft-ui`
+warning: unused workspace dependency `proptest`
+  --> Cargo.toml:53:1
+   |
+53 | proptest = "1"
+   | ^^^^^^^^
+   |
+help: consider removing the workspace dependency `proptest`
+warning: unused workspace dependency `rayon`
+  --> Cargo.toml:54:1
+   |
+54 | rayon = "1"
+   | ^^^^^
+   |
+help: consider removing the workspace dependency `rayon`
+warning: unused field `rust-version` in `workspace.package`
+  --> Cargo.toml:10:1
+   |
+10 | rust-version = "1.95"
+   | ^^^^^^^^^^^^
+   |
+   = note: `cargo::unused_workspace_package_fields` is set to `warn` by default
+help: consider removing the field `workspace.package.rust-version`
+warning: unused field `repository` in `workspace.package`
+  --> Cargo.toml:11:1
+   |
+11 | repository = "https://github.com/storytold/deckcraft"
+   | ^^^^^^^^^^
+   |
+help: consider removing the field `workspace.package.repository`
+warning: workspace (manifest) generated 5 warnings
+warning: patch `egui_demo_lib v0.37.0 (https://github.com/storytold/egui.git?rev=07c20531f89717e461c0f387dd1f9649553f9321#07c20531)` was not used in the crate graph
+warning: patch `egui_extras v0.37.0 (https://github.com/storytold/egui.git?rev=07c20531f89717e461c0f387dd1f9649553f9321#07c20531)` was not used in the crate graph
+warning: patch `egui_inspection v0.37.0 (https://github.com/storytold/egui.git?rev=07c20531f89717e461c0f387dd1f9649553f9321#07c20531)` was not used in the crate graph
+warning: patch `egui_system_font_provider v0.37.0 (https://github.com/storytold/egui.git?rev=07c20531f89717e461c0f387dd1f9649553f9321#07c20531)` was not used in the crate graph
+help: Check that the patched package version and available features are compatible
+      with the dependency requirements. If the patch has a different version from
+      what is locked in the Cargo.lock file, run `cargo update` to use the new
+      version. This may also occur with an optional dependency that is not enabled.
+ Downloading crates ...
+  Downloaded colored v2.2.0
+  Downloaded dify v0.8.0
+  Downloaded getopts v0.2.24
+  Downloaded kittest v0.5.0
+  Downloaded open v5.4.4
+   Compiling serde_core v1.0.229
+   Compiling log v0.4.34
+   Compiling either v1.19.0
+   Compiling scopeguard v1.2.0
+   Compiling once_cell v1.21.4
+   Compiling num-traits v0.2.19
+   Compiling hashbrown v0.17.1
+   Compiling version_check v0.9.5
+   Compiling windows-sys v0.61.2
+   Compiling bytemuck v1.25.2
+   Compiling parking_lot_core v0.9.12
+   Compiling epaint_default_fonts v0.37.0 (https://github.com/storytold/egui.git?rev=07c20531f89717e461c0f387dd1f9649553f9321#07c20531)
+   Compiling profiling v1.0.18
+   Compiling unicode-properties v0.1.4
+   Compiling windows v0.62.2
+   Compiling self_cell v1.3.0
+   Compiling nohash-hasher v0.2.0
+   Compiling raw-window-handle v0.6.2
+   Compiling craft-i18n v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+   Compiling lock_api v0.4.14
+   Compiling sys-locale v0.3.2
+   Compiling writeable v0.6.4
+   Compiling rayon v1.12.0
+   Compiling itertools v0.15.0
+   Compiling zeroize v1.9.1
+   Compiling option-ext v0.2.0
+   Compiling craft-atomic v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+   Compiling toml_writer v1.2.0+spec-1.1.0
+   Compiling crc32fast v1.5.2
+   Compiling simd-adler32 v0.3.10
+   Compiling ahash v0.8.12
+   Compiling font-types v0.12.6
+   Compiling color v0.3.3
+   Compiling emath v0.37.0 (https://github.com/storytold/egui.git?rev=07c20531f89717e461c0f387dd1f9649553f9321#07c20531)
+   Compiling xcap v0.9.8
+   Compiling indexmap v2.14.2
+   Compiling miniz_oxide v0.9.1
+   Compiling simplecss v0.2.2
+   Compiling roxmltree v0.21.2
+   Compiling read-fonts v0.41.0
+   Compiling read-fonts v0.44.0
+   Compiling read-fonts v0.43.3
+   Compiling ecolor v0.37.0 (https://github.com/storytold/egui.git?rev=07c20531f89717e461c0f387dd1f9649553f9321#07c20531)
+   Compiling pico-args v0.5.0
+   Compiling widestring v1.2.1
+   Compiling data-url v0.3.2
+   Compiling imagesize v0.15.0
+   Compiling euclid v0.22.14
+   Compiling chrono v0.4.45
+   Compiling half v2.7.1
+   Compiling moxcms v0.8.1
+   Compiling guillotiere v0.7.0
+   Compiling tiff v0.11.3
+   Compiling float-cmp v0.9.0
+   Compiling flate2 v1.1.10
+   Compiling strict-num v0.1.1
+   Compiling tiny-skia-path v0.12.0
+   Compiling rgb v0.8.53
+   Compiling winsafe v0.0.29
+   Compiling typeid v1.0.3
+   Compiling craft-fonts-build v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+   Compiling font-types v0.11.3
+   Compiling read-fonts v0.39.2
+   Compiling scoped-tls v1.0.1
+   Compiling subtle v2.6.1
+   Compiling inventory v0.3.25
+   Compiling generic-array v0.14.7
+   Compiling ttf-parser v0.25.1
+   Compiling toml_datetime v1.1.3+spec-1.1.0
+   Compiling toml_edit v0.25.15+spec-1.1.0
+   Compiling serde v1.0.229
+   Compiling litemap v0.8.3
+   Compiling arrayvec v0.7.8
+   Compiling smallvec v1.16.2
+   Compiling polycool v0.4.0
+   Compiling zerovec v0.11.8
+   Compiling kurbo v0.13.1
+   Compiling postcard v1.1.3
+   Compiling tinystr v0.8.4
+   Compiling zerotrie v0.2.5
+   Compiling icu_locale_core v2.3.0
+   Compiling parking_lot v0.12.5
+   Compiling peniko v0.6.1
+   Compiling vello_common v0.2.0
+   Compiling icu_provider v2.3.1
+   Compiling serde_json v1.0.154
+   Compiling potential_utf v0.1.6
+   Compiling craft-xml v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+   Compiling serde_spanned v1.1.3
+   Compiling icu_collections v2.3.0
+   Compiling fixed_decimal v0.7.3
+   Compiling icu_calendar v2.3.0
+   Compiling icu_decimal v2.3.0
+   Compiling icu_time v2.3.0
+   Compiling icu_plurals v2.3.0
+   Compiling icu_properties v2.3.0
+   Compiling icu_normalizer v2.3.0
+   Compiling toml v1.1.8+spec-1.1.0
+   Compiling icu_locale_fallback v2.3.0
+   Compiling icu_pattern v0.5.0
+   Compiling icu_provider_adapters v2.3.0
+   Compiling icu_datetime v2.3.0
+   Compiling icu_collator v2.3.1
+   Compiling image v0.25.10
+   Compiling icu_provider_blob v2.3.0
+   Compiling proc-macro-crate v3.5.0
+   Compiling dirs-sys v0.5.0
+   Compiling dirs v7.0.0
+   Compiling svgtypes v0.16.2
+   Compiling craft-ui-macros v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+   Compiling usvg v0.48.1
+   Compiling linesweeper v0.5.0
+   Compiling vectorcraft-geom v0.18.0 (https://github.com/storytold/vectorcraft.git?rev=6b3a6b8788ebcb420d69449199cbdf323888d27e#6b3a6b87)
+   Compiling tiny-skia v0.12.0
+   Compiling craft-docpath v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+   Compiling vectorcraft-pathops v0.18.0 (https://github.com/storytold/vectorcraft.git?rev=6b3a6b8788ebcb420d69449199cbdf323888d27e#6b3a6b87)
+   Compiling skrifa v0.44.0
+   Compiling harfrust v0.12.0
+   Compiling harfrust v0.13.3
+   Compiling skrifa v0.47.0
+   Compiling glifo v0.3.0
+   Compiling vello_cpu v0.2.0
+   Compiling epaint v0.37.0 (https://github.com/storytold/egui.git?rev=07c20531f89717e461c0f387dd1f9649553f9321#07c20531)
+   Compiling craft-win32 v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+   Compiling craft-ui-contract v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+   Compiling egui v0.37.0 (https://github.com/storytold/egui.git?rev=07c20531f89717e461c0f387dd1f9649553f9321#07c20531)
+   Compiling resvg v0.48.1
+   Compiling craft-svg v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+   Compiling write-fonts v0.48.1
+   Compiling craft-host v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+   Compiling craft-settings v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+   Compiling craft-quit v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+   Compiling skrifa v0.42.1
+   Compiling cfg_aliases v0.2.2
+   Compiling typenum v1.20.1
+   Compiling rustybuzz v0.20.1
+   Compiling subsetter v0.2.6
+   Compiling krilla v0.8.2 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+   Compiling encoding_rs v0.8.42
+   Compiling block-buffer v0.10.4
+   Compiling crypto-common v0.1.7
+   Compiling digest v0.10.7
+   Compiling craft-cloud-ui v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+   Compiling craft-pdf v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+   Compiling shlex v2.0.1
+   Compiling find-msvc-tools v0.1.14
+   Compiling cc v1.6.0
+   Compiling symphonia-core v0.5.5
+   Compiling windows-sys v0.59.0
+   Compiling craft-drawingml v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+   Compiling rustls-pki-types v1.15.1
+   Compiling getrandom v0.2.17
+   Compiling untrusted v0.9.0
+   Compiling zip v9.1.0
+   Compiling base64 v0.23.1
+   Compiling rustls v0.23.46
+   Compiling bytes v1.12.1
+   Compiling khronos_api v3.1.0
+   Compiling httparse v1.10.1
+   Compiling cpufeatures v0.2.17
+   Compiling base64ct v1.8.3
+   Compiling pem-rfc7468 v0.7.0
+   Compiling symphonia-metadata v0.5.5
+   Compiling io-lifetimes v3.0.1
+   Compiling io-lifetimes v2.0.4
+   Compiling unicode-width v0.2.2
+   Compiling semver v1.0.28
+   Compiling const-oid v0.9.6
+   Compiling static_assertions v1.1.0
+   Compiling der v0.7.10
+   Compiling rustc_version v0.4.1
+   Compiling sha2 v0.10.9
+   Compiling http v1.5.0
+   Compiling aho-corasick v1.1.5
+   Compiling getrandom v0.3.4
+   Compiling xml-rs v0.8.29
+   Compiling regex-syntax v0.8.12
+   Compiling rustc-hash v1.1.0
+   Compiling io-extras v0.19.0
+   Compiling naga-types v30.0.1
+   Compiling regex-automata v0.4.19
+   Compiling gl_generator v0.14.0
+   Compiling ureq-proto v0.6.5
+   Compiling spki v0.7.3
+   Compiling curve25519-dalek v4.1.3
+   Compiling webpki-roots v1.0.12
+   Compiling naga v30.0.1
+   Compiling libloading v0.8.9
+   Compiling cap-primitives v4.0.3
+   Compiling bit-vec v0.9.1
+   Compiling percent-encoding v2.3.2
+   Compiling libc v0.2.190
+   Compiling ash v0.38.0+1.3.281
+   Compiling utf8-zero v0.8.1
+   Compiling bit-set v0.10.0
+   Compiling fs-set-times v0.20.3
+   Compiling pkcs8 v0.10.2
+   Compiling deckcraft-color v0.20.0 (D:\VietSlide\deckcraft-base\crates\color)
+   Compiling deckcraft-geom v0.20.0 (D:\VietSlide\deckcraft-base\crates\geom)
+   Compiling codespan-reporting v0.13.1
+   Compiling winx v0.36.4
+   Compiling md-5 v0.10.6
+   Compiling curve25519-dalek-derive v0.1.1
+   Compiling brotli-decompressor v6.4.1
+   Compiling filetime v0.2.29
+   Compiling spirv v0.4.0+sdk-1.4.341.0
+   Compiling ambient-authority v0.0.2
+   Compiling signature v2.2.0
+   Compiling ipnet v2.12.3
+   Compiling khronos-egl v6.0.0
+   Compiling fastrand v2.5.0
+   Compiling allocator-api2 v0.2.21
+   Compiling maybe-owned v0.3.4
+   Compiling glutin_wgl_sys v0.6.1
+   Compiling hashbrown v0.16.1
+   Compiling tempfile v3.27.0
+   Compiling wuff v0.2.10
+   Compiling ring v0.17.14
+   Compiling regex v1.13.2
+   Compiling ed25519 v2.2.3
+   Compiling tar v0.4.46
+   Compiling craft-cms v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+   Compiling fontique v0.11.1
+   Compiling craft-font-catalog v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+   Compiling rustls-webpki v0.103.16
+   Compiling deckcraft-model v0.20.0 (D:\VietSlide\deckcraft-base\crates\model)
+   Compiling craft-theme v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+   Compiling craft-keymap v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+   Compiling craft-platform v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+   Compiling craft-control-protocol v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+   Compiling craft-behavior v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+   Compiling rustls-platform-verifier v0.7.1
+   Compiling ureq v3.5.0
+   Compiling wgpu-types v30.0.1
+   Compiling symphonia-utils-xiph v0.5.5
+   Compiling wgpu-hal v30.0.1
+   Compiling craft-flags v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+   Compiling craft-ai-agents v0.1.0 (https://github.com/storytold/craft-ai-integrations?rev=d94a3593adcff504eaaad9e5aee4c84fd2f07a72#d94a3593)
+   Compiling craft-window v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+   Compiling craft-font-os-windows v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+   Compiling craft-font-manager v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+   Compiling presser v0.3.1
+   Compiling ruzstd v0.9.1
+   Compiling craft-font-store v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+   Compiling gpu-allocator v0.28.0
+   Compiling craft-control v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+   Compiling wgpu-naga-bridge v30.0.1
+   Compiling ed25519-dalek v2.2.0
+   Compiling winreg v0.55.0
+   Compiling hmac v0.12.1
+   Compiling winit v0.30.13 (https://github.com/storytold/winit.git?rev=0dfcec0eb62fda5904137a63a6dd0c3d83295f45#0dfcec0e)
+   Compiling verifysign v1.0.1
+   Compiling craft-time v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+   Compiling png v0.17.16
+   Compiling windows-sys v0.52.0
+   Compiling ordered-float v5.5.0
+   Compiling glow v0.17.0
+   Compiling pin-project-lite v0.2.17
+   Compiling renderdoc-sys v1.1.0
+   Compiling dunce v1.0.5
+   Compiling tracing-core v0.1.36
+   Compiling range-alloc v0.1.5
+   Compiling tracing v0.1.44
+   Compiling craft-zip v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+   Compiling wgpu-core v30.0.1
+   Compiling accesskit_consumer v0.39.1
+   Compiling cursor-icon v1.2.0
+   Compiling smol_str v0.2.2
+   Compiling craft-web-host v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+   Compiling dpi v0.1.2
+   Compiling litrs v1.0.0
+   Compiling document-features v0.2.12
+   Compiling deckcraft-fonts v0.20.0 (D:\VietSlide\deckcraft-base\crates\fonts)
+warning: deckcraft-fonts@0.20.0: building without craft-fonts: D:\VietSlide\deckcraft-base\../craft-fonts\fonts/manifest.txt: The system cannot find the path specified. (os error 3)
+   Compiling wgpu v30.0.1
+   Compiling accesskit_windows v0.35.1
+   Compiling anyhow v1.0.104
+   Compiling accesskit_winit v0.34.1
+   Compiling symphonia-format-riff v0.5.5
+   Compiling craft-opc v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+   Compiling symphonia-format-ogg v0.5.5
+   Compiling symphonia-format-mkv v0.5.5
+   Compiling symphonia-codec-vorbis v0.5.5
+   Compiling symphonia-bundle-flac v0.5.5
+   Compiling symphonia-format-isomp4 v0.5.5
+   Compiling deckcraft-anim v0.20.0 (D:\VietSlide\deckcraft-base\crates\anim)
+   Compiling symphonia-bundle-mp3 v0.5.5
+   Compiling symphonia-format-caf v0.5.5
+   Compiling symphonia-codec-adpcm v0.5.5
+   Compiling symphonia-codec-alac v0.5.5
+   Compiling symphonia-codec-aac v0.5.5
+   Compiling symphonia-codec-pcm v0.5.5
+   Compiling craft-metafile v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+   Compiling wgpu-core-deps-windows-linux-android v30.0.1
+   Compiling type-map v0.5.1
+   Compiling memchr v2.8.3
+   Compiling symphonia v0.5.5
+   Compiling craft-pptx v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+   Compiling egui-winit v0.37.0 (https://github.com/storytold/egui.git?rev=07c20531f89717e461c0f387dd1f9649553f9321#07c20531)
+   Compiling craft-video v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+   Compiling craft-deckcraft-format v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+   Compiling getopts v0.2.24
+   Compiling colored v2.2.0
+   Compiling craft-rtf v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+   Compiling pollster v1.0.1
+   Compiling deckcraft-pptx v0.20.0 (D:\VietSlide\deckcraft-base\crates\pptx)
+   Compiling deckcraft-format v0.20.0 (D:\VietSlide\deckcraft-base\crates\format)
+   Compiling deckcraft-ui-egui v0.20.0 (D:\VietSlide\deckcraft-base\crates\ui-egui)
+   Compiling dify v0.8.0
+   Compiling kittest v0.5.0
+   Compiling deckcraft-ppt v0.20.0 (D:\VietSlide\deckcraft-base\crates\ppt)
+   Compiling craft-mime v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+   Compiling open v5.4.4
+   Compiling memory-stats v1.2.0
+   Compiling egui-wgpu v0.37.0 (https://github.com/storytold/egui.git?rev=07c20531f89717e461c0f387dd1f9649553f9321#07c20531)
+   Compiling eframe v0.37.0 (https://github.com/storytold/egui.git?rev=07c20531f89717e461c0f387dd1f9649553f9321#07c20531)
+   Compiling deckcraft-media v0.20.0 (D:\VietSlide\deckcraft-base\crates\media)
+   Compiling egui_kittest v0.37.0 (https://github.com/storytold/egui.git?rev=07c20531f89717e461c0f387dd1f9649553f9321#07c20531)
+   Compiling craft-ui-widgets v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+   Compiling craft-ui-panels v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+   Compiling craft-ui-patterns v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+   Compiling craft-ui-canvas v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+   Compiling craft-ui-shell v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+   Compiling craft-ui v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+   Compiling craft-text v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+   Compiling craft-color-ui v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+   Compiling craft-table v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+   Compiling craft-timeline v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+   Compiling craft-update v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+   Compiling craft-menu v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+   Compiling craft-pages v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+   Compiling craft-draw v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+   Compiling craft-automation v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+   Compiling craft-review v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+   Compiling craft v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+   Compiling deckcraft-text v0.20.0 (D:\VietSlide\deckcraft-base\crates\text)
+   Compiling deckcraft-render v0.20.0 (D:\VietSlide\deckcraft-base\crates\render)
+   Compiling deckcraft-pdf v0.20.0 (D:\VietSlide\deckcraft-base\crates\pdf)
+   Compiling deckcraft-engine v0.20.0 (D:\VietSlide\deckcraft-base\crates\engine)
+    Finished `test` profile [optimized] target(s) in 34m 21s
+     Running unittests src\lib.rs (D:/VietSlide/target\debug\build\deckcraft-ui-egui/a3153d1645631967\out\deckcraft_ui_egui-a3153d1645631967.exe)
+
+running 21 tests
+test backstage::tests::print_slides_follow_the_settings ... ok
+test backstage::tests::save_of_an_opened_pptm_asks_for_a_new_file_and_leaves_it_alone ... ok
+test backstage::tests::start_screen_ignores_text_paste_and_ime_while_file_keys_navigate ... ok
+test backstage::tests::a_file_that_cant_be_opened_says_why ... ok
+test backstage::tests::the_start_screen_is_file_home ... ok
+test backstage::tests::save_as_to_an_unwritable_extension_is_refused ... ok
+test backstage::tests::the_home_pages_headings_have_no_fold ... ok
+test backstage::tests::info_shows_and_edits_the_properties ... ok
+test backstage::tests::the_new_pages_templates_have_no_fold ... ok
+test backstage::tests::a_recent_row_removes_its_file_through_the_command ... ok
+test backstage::tests::info_keeps_a_property_draft_when_another_field_is_clicked ... ok
+test backstage::tests::start_screen_ignores_document_shortcuts ... ok
+test backstage::tests::info_saves_a_property_draft_when_save_is_clicked ... ok
+test backstage::tests::open_lists_recent_files_and_opens_one ... ok
+test backstage::tests::every_page_renders ... ok
+test backstage::tests::close_closes_and_asks_about_unsaved_changes ... ok
+test backstage::tests::save_as_and_export_run_the_file_commands ... ok
+test backstage::tests::print_previews_pages_and_prints_a_pdf ... ok
+test backstage::tests::change_file_type_exports_all_slides_as_pictures ... ok
+test backstage::tests::host_close_prompt_keeps_the_presentation_when_the_save_fails ... ok
+test backstage::tests::host_save_as_under_the_same_name_returns_to_the_slide ... ok
+
+test result: ok. 21 passed; 0 failed; 0 ignored; 0 measured; 365 filtered out; finished in 4.09s
+

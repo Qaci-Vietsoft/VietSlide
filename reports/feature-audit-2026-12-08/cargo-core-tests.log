@@ -1,0 +1,1212 @@
+warning: unused workspace dependency `craft-ui`
+  --> Cargo.toml:83:1
+   |
+83 | craft-ui = { git = "https://github.com/storytold/craft-libs", rev = "82ae5969349f2f70175011e01983eea32e4ae905", version = "=0.1.0" }
+   | ^^^^^^^^
+   |
+   = note: `cargo::unused_workspace_dependencies` is set to `warn` by default
+help: consider removing the workspace dependency `craft-ui`
+warning: unused workspace dependency `proptest`
+  --> Cargo.toml:53:1
+   |
+53 | proptest = "1"
+   | ^^^^^^^^
+   |
+help: consider removing the workspace dependency `proptest`
+warning: unused workspace dependency `rayon`
+  --> Cargo.toml:54:1
+   |
+54 | rayon = "1"
+   | ^^^^^
+   |
+help: consider removing the workspace dependency `rayon`
+warning: unused field `rust-version` in `workspace.package`
+  --> Cargo.toml:10:1
+   |
+10 | rust-version = "1.95"
+   | ^^^^^^^^^^^^
+   |
+   = note: `cargo::unused_workspace_package_fields` is set to `warn` by default
+help: consider removing the field `workspace.package.rust-version`
+warning: unused field `repository` in `workspace.package`
+  --> Cargo.toml:11:1
+   |
+11 | repository = "https://github.com/storytold/deckcraft"
+   | ^^^^^^^^^^
+   |
+help: consider removing the field `workspace.package.repository`
+warning: workspace (manifest) generated 5 warnings
+warning: patch `egui_demo_lib v0.37.0 (https://github.com/storytold/egui.git?rev=07c20531f89717e461c0f387dd1f9649553f9321#07c20531)` was not used in the crate graph
+warning: patch `egui_extras v0.37.0 (https://github.com/storytold/egui.git?rev=07c20531f89717e461c0f387dd1f9649553f9321#07c20531)` was not used in the crate graph
+warning: patch `egui_inspection v0.37.0 (https://github.com/storytold/egui.git?rev=07c20531f89717e461c0f387dd1f9649553f9321#07c20531)` was not used in the crate graph
+warning: patch `egui_system_font_provider v0.37.0 (https://github.com/storytold/egui.git?rev=07c20531f89717e461c0f387dd1f9649553f9321#07c20531)` was not used in the crate graph
+help: Check that the patched package version and available features are compatible
+      with the dependency requirements. If the patch has a different version from
+      what is locked in the Cargo.lock file, run `cargo update` to use the new
+      version. This may also occur with an optional dependency that is not enabled.
+ Downloading crates ...
+  Downloaded memory-stats v1.2.0
+  Downloaded hayro-ccitt v0.4.0
+  Downloaded zip v3.0.0
+  Downloaded zopfli v0.8.3
+  Downloaded hayro-jbig2 v0.3.1
+  Downloaded hayro-jpeg2000 v0.3.5
+  Downloaded hayro-syntax v0.7.2
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.26
+   Compiling serde_core v1.0.229
+   Compiling serde v1.0.229
+   Compiling thiserror v2.0.21
+   Compiling log v0.4.34
+   Compiling arrayvec v0.7.8
+   Compiling cfg-if v1.0.5
+   Compiling windows-link v0.2.1
+   Compiling autocfg v1.5.1
+   Compiling either v1.19.0
+   Compiling simd-adler32 v0.3.10
+   Compiling memchr v2.8.3
+   Compiling stable_deref_trait v1.2.1
+   Compiling adler2 v2.0.1
+   Compiling equivalent v1.0.2
+   Compiling crc32fast v1.5.2
+   Compiling rustversion v1.0.23
+   Compiling foldhash v0.2.0
+   Compiling bitflags v2.13.2
+   Compiling zlib-rs v0.6.8
+   Compiling libm v0.2.16
+   Compiling scopeguard v1.2.0
+   Compiling multiversion_no_op v1.0.0
+   Compiling polycool v0.4.0
+   Compiling writeable v0.6.4
+   Compiling miniz_oxide v0.9.1
+   Compiling hashbrown v0.17.1
+   Compiling itoa v1.0.18
+   Compiling simdutf8 v0.1.5
+   Compiling core_detect v1.0.0
+   Compiling zmij v1.0.23
+   Compiling serde_json v1.0.154
+   Compiling quick-xml v0.41.0
+   Compiling windows-result v0.4.1
+   Compiling windows-strings v0.5.1
+   Compiling alloc-no-stdlib v3.0.0
+   Compiling lazy_static v1.5.1
+   Compiling bitflags v1.3.2
+   Compiling miniz_oxide v0.8.9
+   Compiling alloc-stdlib v0.3.0
+   Compiling crossbeam-utils v0.8.23
+   Compiling once_cell v1.21.4
+   Compiling indexmap v2.14.2
+   Compiling unicode-segmentation v1.13.3
+   Compiling brotli-decompressor v6.4.1
+   Compiling icu_locale_fallback_data v2.3.0
+   Compiling crossbeam-epoch v0.9.21
+   Compiling fdeflate v0.3.7
+   Compiling crossbeam-deque v0.8.8
+   Compiling winnow v1.0.4
+   Compiling icu_normalizer_data v2.3.0
+   Compiling num-traits v0.2.19
+   Compiling icu_properties_data v2.3.0
+   Compiling syn v3.0.6
+   Compiling syn v2.0.119
+   Compiling utf8_iter v1.0.4
+   Compiling core_maths v0.1.1
+   Compiling rayon-core v1.13.0
+   Compiling brotli v9.1.3
+   Compiling linebender_resource_handle v0.1.1
+   Compiling unicode-bidi v0.3.18
+   Compiling toml_datetime v1.1.3+spec-1.1.0
+   Compiling toml_parser v1.1.7+spec-1.1.0
+   Compiling windows-registry v0.6.1
+   Compiling quick-error v2.0.1
+   Compiling chrono v0.4.45
+   Compiling weezl v0.1.12
+   Compiling zune-core v0.5.3
+   Compiling encoding_rs v0.8.42
+   Compiling toml_edit v0.25.15+spec-1.1.0
+   Compiling write16 v1.0.0
+   Compiling zerocopy v0.8.61
+   Compiling utf16_iter v1.0.5
+   Compiling zune-jpeg v0.5.15
+   Compiling windows-threading v0.2.1
+   Compiling sys-locale v0.3.2
+   Compiling litemap v0.8.3
+   Compiling flate2 v1.1.10
+   Compiling proc-macro-crate v3.5.0
+   Compiling serde_spanned v1.1.3
+   Compiling png v0.18.1
+   Compiling unicode-bidi-mirroring v0.4.0
+   Compiling synstructure v0.14.0
+   Compiling color_quant v1.1.0
+   Compiling getrandom v0.4.3
+   Compiling byteorder-lite v0.1.0
+   Compiling gif v0.14.2
+   Compiling image-webp v0.2.4
+   Compiling toml v1.1.8+spec-1.1.0
+   Compiling rayon v1.12.0
+   Compiling web-time v1.1.0
+   Compiling craft-tracked v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+   Compiling emath v0.37.0 (https://github.com/storytold/egui.git?rev=07c20531f89717e461c0f387dd1f9649553f9321#07c20531)
+   Compiling unicode-general-category v1.1.0
+   Compiling ecolor v0.37.0 (https://github.com/storytold/egui.git?rev=07c20531f89717e461c0f387dd1f9649553f9321#07c20531)
+   Compiling windows-sys v0.61.2
+   Compiling parlance v0.1.1
+   Compiling fax v0.2.7
+   Compiling pxfm v0.1.30
+   Compiling memmap2 v0.9.11
+   Compiling uuid v1.27.0
+   Compiling typed-path v0.13.0
+   Compiling accesskit v0.25.1
+   Compiling euclid v0.22.14
+   Compiling zip v9.1.0
+   Compiling unicode-linebreak v0.1.5
+   Compiling hypher v0.1.8
+   Compiling bumpalo v3.20.3
+   Compiling guillotiere v0.7.0
+   Compiling fearless_simd v0.4.1
+   Compiling deckcraft-fonts v0.20.0 (D:\VietSlide\deckcraft-base\crates\fonts)
+   Compiling rustc-hash v2.1.3
+   Compiling crossbeam-channel v0.5.17
+   Compiling moxcms v0.8.1
+warning: deckcraft-fonts@0.20.0: building without craft-fonts: D:\VietSlide\deckcraft-base\../craft-fonts\fonts/manifest.txt: The system cannot find the path specified. (os error 3)
+   Compiling ttf-parser v0.25.1
+   Compiling arrayref v0.3.9
+   Compiling unicode-script v0.5.8
+   Compiling unicode-ccc v0.4.0
+   Compiling ryu v1.0.23
+   Compiling unicode-properties v0.1.4
+   Compiling strict-num v0.1.1
+   Compiling pdf-writer v0.15.0
+   Compiling ordered-channel v1.2.0
+   Compiling float-cmp v0.9.0
+   Compiling thread_local v1.1.10
+   Compiling siphasher v1.0.4
+   Compiling xmp-writer v0.3.3
+   Compiling extended v0.1.0
+   Compiling base64 v0.22.1
+   Compiling craft-codepage v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+   Compiling imagesize v0.14.0
+   Compiling windows_x86_64_msvc v0.52.6
+   Compiling craft-rtf v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+   Compiling i_float v5.0.0
+   Compiling zopfli v0.8.3
+   Compiling craft-i18n v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+   Compiling epaint_default_fonts v0.37.0 (https://github.com/storytold/egui.git?rev=07c20531f89717e461c0f387dd1f9649553f9321#07c20531)
+   Compiling i_shape v5.0.0
+   Compiling craft-cfb v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+   Compiling i_tree v0.20.0
+   Compiling i_key_sort v0.12.0
+   Compiling zip v3.0.0
+   Compiling i_overlay v9.1.0
+   Compiling windows-targets v0.52.6
+   Compiling craft-mime v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+   Compiling windows-sys v0.52.0
+   Compiling memory-stats v1.2.0
+   Compiling serde_derive v1.0.229
+   Compiling thiserror-impl v2.0.21
+   Compiling bytemuck_derive v1.12.1
+   Compiling zerofrom-derive v0.1.8
+   Compiling yoke-derive v0.8.4
+   Compiling displaydoc v0.2.7
+   Compiling zerovec-derive v0.11.6
+   Compiling windows-interface v0.59.3
+   Compiling windows-implement v0.60.2
+   Compiling zerocopy-derive v0.8.61
+   Compiling craft-ui-macros v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+   Compiling calendrical_calculations v0.2.4
+   Compiling bytemuck v1.25.2
+   Compiling cobs v0.3.0
+   Compiling symphonia-core v0.5.5
+   Compiling font-types v0.12.6
+   Compiling read-fonts v0.41.0
+   Compiling symphonia-metadata v0.5.5
+   Compiling symphonia-utils-xiph v0.5.5
+   Compiling read-fonts v0.43.3
+   Compiling read-fonts v0.44.0
+   Compiling font-types v0.11.3
+   Compiling zerofrom v0.1.8
+   Compiling read-fonts v0.39.2
+   Compiling yoke v0.8.3
+   Compiling color v0.3.3
+   Compiling craft-zip v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+   Compiling tiny-skia-path v0.12.0
+   Compiling craft-media v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+   Compiling windows-core v0.62.2
+   Compiling symphonia-codec-vorbis v0.5.5
+   Compiling windows-future v0.3.2
+   Compiling windows-numerics v0.3.1
+   Compiling windows-collections v0.3.2
+   Compiling symphonia-bundle-flac v0.5.5
+   Compiling symphonia-format-isomp4 v0.5.5
+   Compiling windows v0.62.2
+   Compiling symphonia-format-mkv v0.5.5
+   Compiling symphonia-format-ogg v0.5.5
+   Compiling smallvec v1.16.2
+   Compiling kurbo v0.13.1
+   Compiling zerovec v0.11.8
+   Compiling postcard v1.1.3
+   Compiling craft-xml v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+   Compiling tinystr v0.8.4
+   Compiling icu_locale_core v2.3.0
+   Compiling zerotrie v0.2.5
+   Compiling potential_utf v0.1.6
+   Compiling craft-drawingml v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+   Compiling fixed_decimal v0.7.3
+   Compiling icu_provider v2.3.1
+   Compiling icu_calendar v2.3.0
+   Compiling icu_collections v2.3.0
+   Compiling icu_decimal v2.3.0
+   Compiling icu_locale_fallback v2.3.0
+   Compiling icu_time v2.3.0
+   Compiling icu_plurals v2.3.0
+   Compiling icu_pattern v0.5.0
+   Compiling icu_datetime v2.3.0
+   Compiling icu_provider_adapters v2.3.0
+   Compiling icu_properties v2.3.0
+   Compiling icu_normalizer v2.3.0
+   Compiling icu_provider_blob v2.3.0
+   Compiling fontique v0.11.1
+   Compiling peniko v0.6.1
+   Compiling craft-text v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+   Compiling craft-host v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+   Compiling skrifa v0.47.0
+   Compiling harfrust v0.13.3
+   Compiling skrifa v0.42.1
+   Compiling half v2.7.1
+   Compiling tiff v0.11.3
+   Compiling deckcraft-color v0.20.0 (D:\VietSlide\deckcraft-base\crates\color)
+   Compiling deckcraft-geom v0.20.0 (D:\VietSlide\deckcraft-base\crates\geom)
+   Compiling craft-font-catalog v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+   Compiling deckcraft-model v0.20.0 (D:\VietSlide\deckcraft-base\crates\model)
+   Compiling image v0.25.10
+   Compiling write-fonts v0.48.1
+   Compiling vello_common v0.2.0
+   Compiling skrifa v0.44.0
+   Compiling rustybuzz v0.20.1
+   Compiling craft-theme v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+   Compiling craft-keymap v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+   Compiling craft-behavior v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+   Compiling craft v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+   Compiling subsetter v0.2.6
+   Compiling glifo v0.3.0
+   Compiling vello_cpu v0.2.0
+   Compiling krilla v0.8.2 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+   Compiling deckcraft-text v0.20.0 (D:\VietSlide\deckcraft-base\crates\text)
+   Compiling deckcraft-anim v0.20.0 (D:\VietSlide\deckcraft-base\crates\anim)
+   Compiling craft-metafile v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+   Compiling symphonia-format-riff v0.5.5
+   Compiling symphonia-format-caf v0.5.5
+   Compiling symphonia-bundle-mp3 v0.5.5
+   Compiling symphonia-codec-alac v0.5.5
+   Compiling symphonia-codec-aac v0.5.5
+   Compiling symphonia-codec-pcm v0.5.5
+   Compiling symphonia-codec-adpcm v0.5.5
+   Compiling symphonia v0.5.5
+   Compiling deckcraft-render v0.20.0 (D:\VietSlide\deckcraft-base\crates\render)
+   Compiling craft-pdf v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+   Compiling craft-opc v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+   Compiling craft-deckcraft-format v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+   Compiling craft-audio v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+   Compiling craft-video v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+   Compiling craft-pptx v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+   Compiling deckcraft-pdf v0.20.0 (D:\VietSlide\deckcraft-base\crates\pdf)
+   Compiling deckcraft-format v0.20.0 (D:\VietSlide\deckcraft-base\crates\format)
+   Compiling deckcraft-ppt v0.20.0 (D:\VietSlide\deckcraft-base\crates\ppt)
+   Compiling deckcraft-pptx v0.20.0 (D:\VietSlide\deckcraft-base\crates\pptx)
+   Compiling hayro-syntax v0.7.2
+   Compiling deckcraft-media v0.20.0 (D:\VietSlide\deckcraft-base\crates\media)
+   Compiling deckcraft-engine v0.20.0 (D:\VietSlide\deckcraft-base\crates\engine)
+    Finished `test` profile [optimized] target(s) in 6m 54s
+     Running unittests src\lib.rs (D:/VietSlide/target\debug\build\deckcraft-anim/371b8effb554541b\out\deckcraft_anim-371b8effb554541b.exe)
+
+running 115 tests
+test mesh::tests::degenerate_quads_do_not_blow_up ... ok
+test mesh::tests::rect_is_two_triangles ... ok
+test tests::a_geometry_match_does_not_leave_the_candidate_for_another_shape ... ok
+test tests::after_hide_on_next_click ... ok
+test tests::a_wheel_step_from_a_hidden_slide_counts_its_first_visible_neighbour ... ok
+test tests::a_moved_group_on_a_duplicated_slide_still_pairs ... ok
+test tests::a_looping_show_plays_the_first_slide_again ... ok
+test tests::auto_first_step ... ok
+test tests::by_paragraph_groups_sub_bullets_with_their_parent ... ok
+test path::preset_path_tests::every_extra_motion_path_preset_starts_at_its_shape_and_moves ... ok
+test tests::a_slide_entered_going_forward_again_plays_its_animations_again ... ok
+test tests::color_emphasis_tints ... ok
+test tests::compose_and_sanitize ... ok
+test tests::custom_show_resolves_duplicate_ids_to_the_first_slide ... ok
+test tests::default_state_is_identity ... ok
+test tests::delays_shift_start ... ok
+test mesh::tests::trapezoid_is_subdivided_projectively ... ok
+test tests::after_previous_chains ... ok
+test tests::custom_path_offsets_in_points ... ok
+test tests::desaturate_grays_the_text_of_a_placeholder_or_a_shape_with_text ... ok
+test tests::easing_endpoints ... ok
+test tests::emphasis_returns_or_persists ... ok
+test tests::empty_slide ... ok
+test tests::entrance_then_exit ... ok
+test tests::fade_and_push_shapes ... ok
+test tests::fly_starts_off_slide ... ok
+test tests::forced_name_cross_fades_changed_content ... ok
+test tests::hidden_after_exit ... ok
+test tests::hidden_before_entrance ... ok
+test tests::locate_play_all_clock ... ok
+test tests::hostile_times_and_durations ... ok
+test tests::media_in_the_click_sequence_cues_and_does_not_hold_the_click ... ok
+test tests::morph_crop_moves_the_image_linearly ... ok
+test tests::morph_xfrm_interpolates ... ok
+test tests::motion_path_parse_and_eval ... ok
+test tests::morph_pairs_take_the_first_unused_match_in_slide_order ... ok
+test tests::morph_pairs_by_name_text_and_geometry ... ok
+test tests::morph_frame_lists_texts_for_words_and_characters ... ok
+test tests::morph_frame_morphs_the_outline_of_a_changed_geometry ... ok
+test tests::morph_frame_morphs_a_picture_crop ... ok
+test tests::negative_zero_content_still_pairs ... ok
+test tests::on_click_starts_steps ... ok
+test tests::morph_frame_moves_blends_and_fades ... ok
+test tests::morph_pairs_leaves_unrelated_text_boxes_alone ... ok
+test tests::mid_transitions_mix_sources ... ok
+test tests::rewind_reverts_entrance ... ok
+test tests::repeat_and_auto_reverse_extend_duration ... ok
+test tests::same_name_changed_text_fades_in_place ... ok
+test tests::same_name_pairs_a_picture_after_an_incompatible_same_media_candidate ... ok
+test tests::random_is_deterministic ... ok
+test tests::custom_show_with_many_entries_resolves_quickly ... ok
+test tests::playing_a_custom_show_stays_on_its_slides ... ok
+test tests::many_by_paragraph_animations_on_one_shape_share_paragraph_targets ... ok
+test tests::same_name_pictures_with_different_images_fade_in_place ... ok
+test tests::malformed_paths_dont_panic ... ok
+test tests::honeycomb_cells_reach_the_bottom_before_the_slide_ends ... ok
+test tests::same_name_skips_an_incompatible_candidate ... ok
+test tests::preset_paths_move ... ok
+test tests::same_text_morphs_even_by_objects ... ok
+test tests::show_auto_advance ... ok
+test tests::sink_down_and_peek_out_to_bottom_move_down ... ok
+test tests::start_of_seeks_the_play_all_clock_to_an_effect ... ok
+test tests::timeline_targets_the_first_shape_with_a_duplicate_id ... ok
+test tests::transitions_hostile_t ... ok
+test tests::text_build_by_paragraph ... ok
+test tests::trigger_sequences_keep_first_appearance_order_when_interleaved ... ok
+test tests::triggered_sequences ... ok
+test tests::show_custom_show_and_range ... ok
+test tests::wipe_clips ... ok
+test tests::show_empty_and_all_hidden ... ok
+test tests::show_loops ... ok
+test tests::with_previous_joins_step ... ok
+test tests::show_follows_links ... ok
+test tests::show_steps_through_builds ... ok
+test tests::show_skips_hidden_slides ... ok
+test tests::show_remembers_a_slide_was_reached_by_going_back ... ok
+test tests_interact::a_playing_main_step_is_finished_when_the_show_leaves ... ok
+test tests::show_returns_to_the_zoom_slide ... ok
+test tests::show_back_leaves_a_slide_whose_first_step_is_automatic ... ok
+test tests_interact::advance_on_click_off_still_plays_animation_steps ... ok
+test tests_interact::a_slide_comes_back_the_way_it_was_left ... ok
+test tests_interact::a_shape_without_an_action_blocks_the_one_beneath_it ... ok
+test tests_interact::clocks_and_pointers_with_hostile_numbers_are_harmless ... ok
+test tests_interact::a_slide_entered_going_forward_again_starts_over ... ok
+test tests_interact::pointer_outside_a_shape_is_not_on_it ... ok
+test tests_interact::groups_answer_for_their_children ... ok
+test timeline::tests::indexes_keep_pane_order_and_media_cue_boundaries ... ok
+test tests_interact::show_without_animation_ignores_triggers ... ok
+test timeline::tests::playback_follows_pane_order_and_the_order_triggers_were_clicked ... ok
+test transition_tests::cover_and_uncover_match_measured_positions ... ok
+test transition_tests::clock_hand_sweeps_at_constant_speed ... ok
+test tests_interact::background_click_advances_when_the_slide_allows_it ... ok
+test transition_tests::cube_turns_toward_the_option ... ok
+test transition_tests::fade_follows_powerpoints_s_curve ... ok
+test transition_tests::dynamic_content_curves ... ok
+test transition_tests::push_moves_both_slides_with_an_eased_curve ... ok
+test tests_interact::hidden_shapes_stay_hidden_when_the_show_comes_back ... ok
+test transition_tests::split_and_shape_open_from_the_middle ... ok
+test transition_tests::switch_swaps_the_cards_past_halfway ... ok
+test transition_tests::wipe_has_a_wide_soft_edge ... ok
+test tests_interact::a_ring_of_triggers_goes_round_and_round ... ok
+test transition_tests::hostile_aspects_are_safe ... ok
+test tests_interact::each_click_plays_one_step_of_a_trigger_and_a_click_completes_a_playing_step ... ok
+test tests::repeated_same_named_pictures_pair_in_slide_order ... ok
+test tests::every_animation_evaluates_finite ... ok
+test transition_tests::options_change_the_frame ... ok
+test tests_interact::a_shape_with_a_link_and_an_animation_follows_the_link_without_waiting ... ok
+test tests_interact::a_link_is_followed_at_once_and_the_animation_goes_on_where_it_stopped ... ok
+test tests::every_transition_finite_and_complete ... ok
+test transition_tests::frames_stay_cheap ... ok
+test tests::paragraph_states_of_a_large_build_stay_linear ... ok
+test tests::many_distinct_triggers_past_the_effect_cap_build_in_order ... ok
+test tests::morph_of_large_slides_stays_linear ... ok
+test tests::many_same_name_pictures_with_distinct_alpha_stay_linear ... ok
+test tests::many_same_name_shapes_with_distinct_text_stay_linear ... ok
+
+test result: ok. 115 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.00s
+
+     Running unittests src\lib.rs (D:/VietSlide/target\debug\build\deckcraft-engine/eb9dad4cb7ae791e\out\deckcraft_engine-eb9dad4cb7ae791e.exe)
+
+running 682 tests
+test cmd::animation::tests::a_bad_path_is_refused_and_changes_nothing ... ok
+test cmd::animation::tests::a_custom_path_takes_its_points ... ok
+test cmd::animation::tests::a_raw_path_string_is_kept_and_options_edits_it ... ok
+test cmd::animation::tests::an_armed_animation_painter_can_disarm_without_a_source_but_cannot_rearm ... ok
+test cmd::animation::tests::animation_painter_copies_effects_between_shapes ... ok
+test cmd::animation::tests::clear_rejects_invalid_index ... ok
+test cmd::animation::tests::add_and_timing_set_animation_easing_without_resetting_omitted_values ... ok
+test cmd::animation::tests::deleting_a_group_clears_triggers_of_its_children ... ok
+test cmd::animation::tests::direction_words_resolve_to_codes ... ok
+test cmd::animation::tests::animation_painter_sticky_mode ... ok
+test cmd::animation::tests::deleting_a_trigger_shape_clears_the_trigger ... ok
+test cmd::arrange::guides_tests::add_move_delete_and_undo ... ok
+test cmd::animation::tests::invalid_index_is_an_error_not_the_selection ... ok
+test cmd::background::tests::matte_clears_the_gradient_and_keeps_the_subject ... ok
+test cmd::arrange::guides_tests::replacing_guides_validates_atomically_and_undoes_the_whole_vector ... ok
+test cmd::arrange::guides_tests::drag_a_guide_drop_it_off_the_slide_and_snap_shapes_to_it ... ok
+test cmd::compress::tests::huge_pictures_are_not_decoded ... ok
+test cmd::background::tests::remove_background_replaces_the_picture_and_undoes ... ok
+test cmd::design::slide_setup::header_footer_date_tests::a_fixed_date_turned_automatic_again_comes_back_on_the_remembered_format ... ok
+test cmd::design::tests::background_all_applies_to_master_and_new_slides_inherit ... ok
+test cmd::design::tests::background_picture_options_tile_transparency_and_copy ... ok
+test cmd::design::slide_setup::header_footer_date_tests::an_apply_with_no_format_leaves_each_slides_own_format_alone ... ok
+test cmd::design::slide_setup::header_footer_date_tests::the_automatic_date_takes_the_format_it_is_given ... ok
+test cmd::design::tests::civil_dates ... ok
+test cmd::design::tests::background_rejects_invalid_index ... ok
+test cmd::design::browse_theme_tests::effect_scheme_replaces_format_and_keeps_colours_and_fonts ... ok
+test cmd::compress::tests::grouped_pictures_use_their_displayed_size ... ok
+test cmd::design::tests::background_reset_all_preserves_master_and_layout_backgrounds ... ok
+test cmd::design::tests::background_copy_from_slide_following_master_preserves_master_and_layout_backgrounds ... ok
+test cmd::design::tests::background_all_clears_layout_overrides_even_if_slides_and_master_match ... ok
+test cmd::design::tests::background_all_only_touches_used_masters ... ok
+test cmd::design::tests::colors_dialog_apply_and_reject ... ok
+test cmd::file::tests::slide_range_rejects_plus_sign ... ok
+test cmd::find::tests::a_match_never_spans_a_line_break ... ok
+test cmd::design::tests::layout_commands_reject_invalid_index ... ok
+test cmd::find::tests::matching_honours_case_and_whole_words ... ok
+test cmd::find::tests::offsets_count_a_line_break_as_one_char ... ok
+test cmd::find::tests::splice_after_a_line_break_keeps_the_break ... ok
+test cmd::design::tests::fonts_dialog_apply_and_reject ... ok
+test cmd::find::tests::splice_across_runs_keeps_the_first_runs_format ... ok
+test cmd::design::master_view_tests::a_master_view_command_with_toggle_closes_the_master_it_shows ... ok
+test cmd::design::browse_theme_tests::preserve_and_placeholders_edit_the_open_master_or_layout ... ok
+test cmd::format::tests::an_armed_format_painter_can_disarm_without_a_source_but_cannot_rearm ... ok
+test cmd::format::tests::columns_set_the_number_and_spacing_and_a_left_out_key_keeps_its_value ... ok
+test cmd::format::tests::columns_reject_a_bad_number_or_spacing_without_editing ... ok
+test cmd::format::tests::columns_with_no_fields_open_the_dialog_with_the_shapes_values ... ok
+test cmd::file::tests::write_file_failed_rename_keeps_destination_and_cleans_up ... ok
+test cmd::format::tests::font_dialog_applies_character_formatting_in_one_undo ... ok
+test cmd::format::tests::font_dialog_changes_only_the_fields_it_is_given ... ok
+test cmd::format::tests::font_dialog_color_mods_round_trip_and_unknown_ops_are_errors ... ok
+test cmd::design::browse_theme_tests::a_template_brings_its_master_and_layouts_and_slides_follow ... ok
+test cmd::format::tests::font_dialog_with_no_fields_asks_the_ui_to_open ... ok
+test cmd::file::tests::write_file_does_not_touch_a_predictable_saving_sibling ... ok
+test cmd::format::tests::font_dialog_rejects_bad_fields_without_editing ... ok
+test cmd::design::browse_theme_tests::a_preserved_master_stays_beside_the_template ... ok
+test cmd::format::tests::paragraph_dialog_rejects_bad_fields_without_editing ... ok
+test cmd::format::tests::paragraph_dialog_applies_alignment_indent_and_spacing_in_one_undo ... ok
+test cmd::format::tests::paragraph_dialog_first_line_and_exact_spacing_replace_only_those_fields ... ok
+test cmd::format::tests::paragraph_dialog_with_no_fields_asks_the_ui_to_open ... ok
+test cmd::format::tests::font_dialog_ok_without_color_keeps_colors_a_command_cannot_give ... ok
+test cmd::ideas::tests::an_empty_box_filled_through_its_style_blocks_ideas ... ok
+test cmd::ideas::tests::an_empty_box_with_an_explicit_no_fill_does_not_block_ideas ... ok
+test cmd::ideas::tests::cover_crop_matches_the_box_aspect ... ok
+test cmd::design::browse_theme_tests::applies_the_theme_of_another_deck_and_undoes ... ok
+test cmd::ideas::tests::an_empty_text_box_blocks_ideas_only_when_it_shows ... ok
+test cmd::ideas::tests::a_title_fill_set_by_the_user_survives_other_ideas ... ok
+test cmd::format::tests::tabs_dialog_sets_stops_in_one_undo_and_opens_with_no_fields ... ok
+test cmd::ideas::tests::an_invalid_slide_index_is_refused_not_replaced_by_the_selection ... ok
+test cmd::file::color_at_tests::a_see_through_fill_gives_the_colour_it_is_drawn_with ... ok
+test cmd::ideas::tests::full_bleed_covers_the_slide_and_puts_the_title_on_a_band ... ok
+test cmd::format::tests::font_dialog_ok_keeps_the_text_color ... ok
+test cmd::ideas::tests::switching_from_full_bleed_removes_the_title_band ... ok
+test cmd::ideas::tests::full_bleed_twice_keeps_the_band_and_undo_after_switching_brings_it_back ... ok
+test cmd::ideas::tests::picture_slides_get_layout_ideas_and_text_slides_get_text_ideas ... ok
+test cmd::ideas::tests::picture_left_puts_text_beside_the_picture_cropped_to_fill ... ok
+test cmd::arrange::guides_tests::guides_round_trip_through_pptx ... ok
+test cmd::ideas::tests::switching_ideas_removes_a_band_saved_by_earlier_versions ... ok
+test cmd::ideas::tests::slides_with_diagrams_or_other_graphics_get_no_ideas ... ok
+test cmd::ideas::tests::two_visible_pictures_get_no_ideas_but_a_hidden_second_one_does_not_count ... ok
+test cmd::ideas::tests::the_band_goes_on_the_visible_title_not_a_hidden_one_before_it ... ok
+test cmd::insert::album::seed_tests::slide_level_settings_count_as_slide_content ... ok
+test cmd::insert::album::seed_tests::empty_svg_album_input_cannot_edit_the_document ... ok
+test cmd::compress::tests::pack_deletes_cropped_areas_or_keeps_them ... ok
+test cmd::insert::icon_and_picture_tests::bad_input_adds_no_slides ... ok
+test cmd::insert::icon_and_picture_tests::a_named_run_without_a_marker_still_reflows ... ok
+test cmd::ideas::tests::every_idea_keeps_shapes_on_the_slide_and_unknown_ideas_are_refused ... ok
+test cmd::insert::icon_and_picture_tests::edit_reflows_the_album_in_one_undo ... ok
+test cmd::insert::icon_and_picture_tests::edit_without_pictures_reopens_the_dialog ... ok
+test cmd::insert::icon_and_picture_tests::frames_set_the_picture_line ... ok
+test cmd::insert::icon_and_picture_tests::fit_is_larger_than_one_picture_and_four_up_is_one_slide ... ok
+test cmd::insert::icon_and_picture_tests::no_pictures_opens_the_dialog_without_editing ... ok
+test cmd::insert::icon_and_picture_tests::two_albums_stay_independent ... ok
+test cmd::insert::icon_and_picture_tests::two_pictures_one_per_slide_are_one_undo ... ok
+test cmd::insert::icon_and_picture_tests::picture_options_and_theme_are_one_step ... ok
+test cmd::insert::icon_and_picture_tests::two_up_shares_one_slide ... ok
+test cmd::insert::picture::tests::audio_content_type_maps_every_audio_only_container ... ok
+test cmd::insert::icon_and_picture_tests::unknown_theme_and_a_plain_slide_change_nothing ... ok
+test cmd::insert::tests::a_format_at_the_caret_is_one_updating_field ... ok
+test cmd::insert::tests::a_long_british_date_puts_the_day_first ... ok
+test cmd::insert::tests::no_params_opens_the_dialog_and_edits_nothing ... ok
+test cmd::insert::tests::a_named_format_in_french_and_a_bad_value_change_nothing ... ok
+test cmd::insert::tests::update_false_inserts_plain_text_in_the_chosen_language ... ok
+test cmd::ideas::tests::switching_ideas_removes_the_band_after_a_pptx_round_trip ... ok
+test cmd::insert::tests::without_a_caret_the_date_lands_on_this_slide_only ... ok
+test cmd::inspect::tests::slide_actions_lists_group_shape_and_text_actions ... ok
+test cmd::inspect::tests::slide_actions_refuses_a_bad_index_instead_of_using_the_selection ... ok
+test cmd::inspect::tests::slide_actions_returns_empty_array_for_slide_without_actions ... ok
+test cmd::media::tests::a_vp8_webm_is_playable_and_warns_that_only_the_audio_plays ... ok
+test cmd::media::tests::audio_only_ogv_saves_as_sound ... ok
+test cmd::media::tests::gif_play_pauses_and_resumes_an_animated_gif ... ok
+test cmd::media::tests::insert_audio_probes_and_play_requests_reach_the_host ... ok
+test cmd::media::tests::insert_video_still_rejects_an_audio_only_file ... ok
+test cmd::insert::album::seed_tests::reopening_an_album_seeds_at_most_the_items_an_album_takes ... ok
+test cmd::media::tests::a_video_container_inserted_as_video_stays_a_movie ... ok
+test cmd::media::tests::audio_only_asf_saves_as_sound ... ok
+test cmd::media::tests::media_commands_need_media ... ok
+test cmd::media::tests::unreadable_audio_is_still_refused ... ok
+test cmd::media::tests::wma_inserts_but_reports_unplayable ... ok
+test cmd::merge::tests::boolean_ops_have_the_expected_areas ... ok
+test cmd::media::tests::a_video_reopened_from_pptx_keeps_its_length_and_size ... ok
+test cmd::merge::tests::a_shape_in_a_group_is_refused ... ok
+test cmd::merge::tests::merge_cleans_animation_targets_and_triggers_for_every_operation_and_undo_restores_them ... ok
+test cmd::compress::tests::ungrouped_picture_still_compresses_and_deletes_its_crop ... ok
+test cmd::file::color_at_tests::a_point_in_a_shape_gives_its_fill_and_one_beside_it_the_background ... ok
+test cmd::reuse::tests::reuse_list_names_the_slides_and_the_picked_ones_come_in ... ok
+test cmd::reuse::tests::reused_master_keeps_a_tags_part_per_owner ... ok
+test cmd::reuse::tests::reused_slides_bring_every_media_reference ... ok
+test cmd::reuse::tests::reused_slide_content_fits_destination_size ... ok
+test cmd::review::accessibility_contrast_tests::a_clip_named_after_its_file_is_reported ... ok
+test cmd::reuse::tests::reused_slides_link_to_each_others_copies ... ok
+test cmd::reuse::tests::reused_table_style_definitions_are_deduplicated_or_remapped_on_collision ... ok
+test cmd::review::accessibility_contrast_tests::a_decorative_picture_with_a_spaced_file_name_is_not_reported_after_a_pptx_round_trip ... ok
+test cmd::review::accessibility_contrast_tests::alt_text_that_is_a_file_name_is_reported ... ok
+test cmd::review::accessibility_contrast_tests::contrast_checks_mixed_runs_later_paragraphs_and_group_descendants_once ... ok
+test cmd::review::accessibility_contrast_tests::a_description_that_mentions_a_file_is_not_reported_after_a_pptx_round_trip ... ok
+test cmd::review::accessibility_contrast_tests::spaced_file_names_are_recognised_by_shape ... ok
+test cmd::review::accessibility_contrast_tests::a_spaced_media_file_name_is_still_reported_after_a_pptx_round_trip ... ok
+test cmd::review::tests::delete_rejects_an_invalid_index_and_keeps_the_comments ... ok
+test cmd::review::tests::malformed_comment_navigation_index_does_not_change_selection ... ok
+test cmd::review::accessibility_contrast_tests::a_spaced_picture_file_name_is_still_reported_after_a_pptx_round_trip ... ok
+test cmd::review::tests::replace_word_matches_the_in_place_version ... ok
+test cmd::review::tests::setup_remembers_a_custom_show ... ok
+test cmd::review::tests::previous_and_next_comment_walk_the_deck ... ok
+test cmd::review::tests::the_clock_is_not_empty ... ok
+test cmd::review::tests::timestamps_are_iso_utc ... ok
+test cmd::review::tests::show_media_controls_follow_setup ... ok
+test cmd::richclip::tests::a_huge_fragment_is_refused ... ok
+test cmd::richclip::tests::a_newline_in_html_text_is_a_space ... ok
+test cmd::reuse::tests::reused_grouped_table_styles_survive_native_and_pptx_round_trips_and_undo ... ok
+test cmd::richclip::tests::bold_italic_and_underline_round_trip ... ok
+test cmd::richclip::tests::bare_ampersand_keeps_text_up_to_next_semicolon ... ok
+test cmd::richclip::tests::google_docs_normal_weight_wrapper_is_not_bold ... ok
+test cmd::richclip::tests::multibyte_after_ampersand_is_kept ... ok
+test cmd::richclip::tests::numeric_tab_entity_decodes_to_tab ... ok
+test cmd::richclip::tests::pages_style_and_escapes ... ok
+test cmd::richclip::tests::signed_numeric_entities_are_kept_as_typed ... ok
+test cmd::richclip::tests::style_attribute_is_found_after_attributes_containing_style ... ok
+test cmd::richclip::tests::style_on_other_tags_ends_at_their_close ... ok
+test cmd::richclip::tests::text_before_opening_block_tag_is_separate_paragraph ... ok
+test cmd::review::accessibility_contrast_tests::one_word_names_and_paths_are_still_reported_after_a_pptx_round_trip ... ok
+test cmd::selection::tests::bring_forward_and_send_backward_stay_inside_the_group ... ok
+test cmd::selection::tests::eye_show_all_and_hide_all ... ok
+test cmd::selection::tests::lock_cascades_through_groups_and_undoes ... ok
+test cmd::selection::tests::lock_group_with_its_child_targeted_leaves_child_locked ... ok
+test cmd::selection::tests::locked_objects_refuse_moving_sizing_rotating_but_take_formatting ... ok
+test cmd::selection::tests::locked_objects_are_picked_on_the_canvas_but_not_dragged ... ok
+test cmd::selection::tests::reorder_is_the_drag_and_drop_among_siblings ... ok
+test cmd::selection::tests::rename_from_the_pane_undoes ... ok
+test cmd::shape::appearance::tests::gradient_parameters_keep_flip_mode ... ok
+test cmd::richclip::tests::oversized_escaped_rich_text_puts_no_html_on_the_clipboard ... ok
+test cmd::selection::tests::select_from_the_pane ... ok
+test cmd::shape::size::size_position_tests::bad_fields_do_not_edit ... ok
+test cmd::shape::size::size_position_tests::no_fields_opens_the_dialog_without_editing ... ok
+test cmd::shape::size::size_position_tests::lock_aspect_and_scale_share_one_step ... ok
+test cmd::shape::size::size_position_tests::partial_fields_leave_the_rest_and_a_repeat_does_not_undo ... ok
+test cmd::shape::size::size_position_tests::scale_is_per_shape_and_nothing_selected_is_disabled ... ok
+test cmd::shape::size::size_position_tests::sets_position_size_and_rotation_in_one_undo ... ok
+test cmd::shape::tests::a_twist_is_one_undo_and_wraps_past_a_full_turn ... ok
+test cmd::shape::tests::ending_a_twist_does_not_commit_a_drag ... ok
+test cmd::shape::tests::background_fill_skips_pictures ... ok
+test cmd::shape::tests::group_fill_transparency_keeps_each_members_inherited_colour ... ok
+test cmd::shape::tests::group_fill_reaches_nested_members_in_one_undo_step ... ok
+test cmd::slide::tests::a_second_range_extends_from_the_original_anchor ... ok
+test cmd::shape::tests::background_fill_keeps_the_group_fill_a_picture_uses ... ok
+test cmd::shape::tests::background_fill_shows_the_slide_background_and_survives_a_save ... ok
+test cmd::slide::tests::consecutive_notes_edits_are_one_undo_step ... ok
+test cmd::slide::tests::delete_reports_only_slides_it_deleted ... ok
+test cmd::slide::tests::duplicate_keeps_section_order_in_step_with_slides ... ok
+test cmd::slide::tests::invalid_index_params_are_rejected_not_defaulted_to_selection ... ok
+test cmd::slide::tests::bad_ids_are_rejected_and_change_nothing ... ok
+test cmd::slide::tests::move_from_to_moves_one_slide ... ok
+test cmd::shape::tests::group_outline_reaches_members_without_resetting_their_other_properties ... ok
+test cmd::slide::tests::moved_slides_join_the_section_before_them ... ok
+test cmd::slide::tests::moving_a_slide_drops_the_range_anchor ... ok
+test cmd::slide::tests::move_ids_lands_them_as_one_run_in_deck_order ... ok
+test cmd::slide::tests::moving_several_slides_is_one_undo_step ... ok
+test cmd::slide::tests::deleting_slide_prunes_every_custom_show_in_one_undo_step ... ok
+test cmd::slide::tests::new_slide_body_leading_tabs_become_levels ... ok
+test cmd::slide::tests::removing_a_section_with_its_slides_prunes_them_from_custom_shows ... ok
+test cmd::slide::tests::removing_the_current_slides_section_moves_the_selection_to_the_new_current_slide ... ok
+test cmd::slide::tests::removing_an_earlier_section_with_its_slides_keeps_the_current_slide ... ok
+test cmd::slide::tests::select_range_add_keeps_the_existing_selection ... ok
+test cmd::slide::tests::select_range_clears_a_table_cell_selection_and_returns_to_the_slides ... ok
+test cmd::slide::tests::select_range_covers_every_slide_between ... ok
+test cmd::slide::tests::select_range_rejects_out_of_range_slides ... ok
+test cmd::slide::tests::select_range_rejects_an_invalid_from_instead_of_using_the_current_slide ... ok
+test cmd::smartart::tests::assistants_sit_beside_their_parent ... ok
+test cmd::smartart::tests::colour_variants_pick_accents ... ok
+test cmd::smartart::tests::layouts_map_nodes_to_shapes ... ok
+test cmd::smartart::tests::long_words_shrink_to_fit_their_shape ... ok
+test cmd::smartart::tests::outline_edits ... ok
+test cmd::tests::a_non_integer_colour_transform_is_skipped_not_zeroed ... ok
+test cmd::tests::base64_rejects_a_single_character_tail ... ok
+test cmd::tests::base64_rejects_data_after_padding ... ok
+test cmd::tests::color_mods_lists_follow_keyed_transforms ... ok
+test cmd::tests::preset_and_system_colors_keep_their_base ... ok
+test cmd::tests::color_mods_lists_longer_than_the_cap_are_invalid ... ok
+test cmd::tests::shared_encoder_preserves_rfc4648_and_all_byte_remainders ... ok
+test cmd::tests::the_palette_skips_a_command_that_needs_a_value ... ok
+test cmd::smartart::tests::every_layout_shows_every_node_inside_its_area ... ok
+test cmd::text::editing::rtl_promote_tests::right_aligns_only_when_no_alignment_is_set_or_inherited ... ok
+test cmd::compress::tests::media_still_used_as_an_artistic_original_is_kept ... ok
+test cmd::tests::shared_decoder_preserves_command_transport_admission ... ok
+test cmd::compress::tests::pack_downsamples_to_the_shown_size ... ok
+test cmd::text::formatting::replace_font_tests::nothing_to_replace_is_no_undo_step_and_bad_names_fail ... ok
+test cmd::compress::tests::anisotropic_nested_group_scaling_controls_sampling_dimensions ... ok
+test cmd::text::ime::ime_surrounding_tests::a_non_composing_ime_deletion_is_one_undo_step ... ok
+test cmd::text::ime::ime_surrounding_tests::byte_counts_round_inward_to_whole_characters ... ok
+test cmd::text::ime::ime_surrounding_tests::out_of_range_counts_clamp_instead_of_truncating ... ok
+test cmd::text::ime::ime_surrounding_tests::paragraph_marks_are_deletable_logical_text ... ok
+test cmd::text::ime::ime_surrounding_tests::selected_text_survives_the_requested_characters_or_bytes_around_it ... ok
+test cmd::text::ime::ime_surrounding_tests::soft_line_breaks_read_as_newlines ... ok
+test cmd::three_d::tests::known_presets_round_trip ... ok
+test cmd::three_d::tests::unknown_presets_from_a_file_are_not_written_back ... ok
+test cmd::transition::tests::invalid_index_params_are_rejected_not_defaulted_to_selection ... ok
+test compare::tests::a_flipped_shape_that_changed_shape_reports_both ... ok
+test compare::tests::a_flipped_shape_with_new_alt_text_reports_both ... ok
+test cmd::file::color_at_tests::points_outside_the_slide_and_bad_parameters_are_errors ... ok
+test compare::tests::a_moved_and_rotated_shape_reports_both ... ok
+test compare::tests::a_rejected_positional_revision_does_not_become_a_deletion_when_a_slide_is_inserted ... ok
+test compare::tests::a_rejected_positional_revision_stays_rejected_after_a_slide_is_inserted ... ok
+test compare::tests::a_reset_slide_is_not_rotated_against_its_earlier_copy ... ok
+test cmd::file::tests::broad_and_repeated_slide_ranges_expand_once ... ok
+test compare::tests::accepting_an_inherited_box_takes_the_files_box ... ok
+test compare::tests::an_accepted_slide_keeps_its_cell_picture_background_and_sound ... ok
+test compare::tests::an_inherited_rotation_counts_when_compared ... ok
+test cmd::format::ruler_tests::ruler_reports_the_text_area_and_indents ... ok
+test cmd::insert::icon_and_picture_tests::a_text_box_breaks_the_picture_row ... ok
+test cmd::merge::tests::text_merged_first_becomes_shapes_in_its_colour ... ok
+test cmd::review::spelling_change_range_tests::spelling_change_huge_start_is_bad_params ... ok
+test compare::tests::many_inserted_slides_and_same_named_pictures_compare_by_index ... ok
+test cmd::text::caret::select_paragraph_tests::select_paragraph_huge_at ... ok
+test cmd::text::formatting::replace_font_tests::replaces_runs_tables_notes_and_theme_and_undoes ... ok
+test cmd::merge::tests::a_picture_intersected_with_text_fills_the_letters ... ok
+test cmd::smartart::tests::command_eligibility_follows_the_selected_diagram_and_its_nodes ... ok
+test cmd::insert::icon_and_picture_tests::captions_and_titles_use_the_file_stem ... ok
+test cmd::insert::tests::on_a_page_master_the_date_fills_its_date_placeholder ... ok
+test drawtable::tests::pencil_splits_only_the_cells_it_crosses ... ok
+test compare::tests::unrelated_decks_match_by_position_and_bad_input_fails ... ok
+test drawtable::tests::eraser_merges_neighbours_and_keeps_text ... ok
+test cmd::text::font_script_tests::format_font_rejects_an_unusable_typeface_name ... ok
+test file_access::tests::device_names ... ok
+test cmd::insert::album::seed_tests::editing_an_album_with_a_drawing_slide_past_the_limit_is_refused ... ok
+test cmd::insert::album::seed_tests::editing_an_album_the_editor_cannot_hold_is_refused ... ok
+test file_access::tests::a_missing_root_is_an_error_and_none_is_no_confinement ... ok
+test file_access::tests::a_sibling_with_the_same_prefix_is_outside ... ok
+test file_access::tests::names_are_compared_exactly ... ok
+test cmd::insert::album::seed_tests::editing_an_album_with_a_notes_only_slide_past_the_limit_is_refused ... ok
+test file_access::tests::any_configured_root_grants_access ... ok
+test cmd::text::font_script_tests::format_font_sets_the_east_asian_and_complex_script_typefaces ... ok
+test compare::tests::accept_one_then_all_makes_the_decks_equal_and_undoes ... ok
+test cmd::format::ruler_tests::tabs_add_move_remove_clear_and_undo ... ok
+test compare::tests::lists_inserted_deleted_and_changed_slides ... ok
+test compare::tests::each_change_says_which_side_it_is_on ... ok
+test gif_export::tests::hostile_params_are_errors_not_panics ... ok
+test compare::tests::rejecting_one_revision_keeps_the_others_in_order ... ok
+test gif_export::tests::sizes_are_bounded ... ok
+test guard::tests::a_command_that_fails_after_editing_leaves_the_document_alone ... ok
+test compare::tests::accepted_slides_keep_sections_and_custom_shows_in_step ... ok
+test guard::tests::a_failed_picture_change_adds_no_media ... ok
+test guard::tests::a_panicking_command_is_an_error_and_keeps_the_document ... ok
+test guard::tests::a_panicking_command_keeps_the_remembered_point_type ... ok
+test file_access::tests::parent_traversal_is_resolved_or_refused ... ok
+test icons::tests::change_shape_clears_icon_identity_until_undone ... ok
+test file_access::tests::host_backed_reads_preserve_roots_regular_files_and_size_validation ... ok
+test inkshape::tests::scribbles_dots_and_garbage_stay_ink ... ok
+test inkshape::tests::rectangles_ellipses_triangles_and_lines ... ok
+test inkshape::tests::ink_to_shape_command_converts_and_undoes ... ok
+test io::tests::read_file_rejects_directory ... ok
+test file_access::tests::commands_do_not_touch_the_file_system_themselves ... ok
+test file_access::tests::links_are_followed_before_comparing ... ok
+test keys::tests::shortcut_parsing ... ok
+test icons::tests::every_icon_converts_and_a_second_subpath_keeps_its_own_origin ... ok
+test media_refs::tests::kept_parts_of_unmodelled_objects_are_references ... ok
+test keys::tests::keys_drive_editing ... ok
+test compare::tests::reject_keeps_the_open_deck_and_accept_all_skips_rejected_revisions ... ok
+test media_refs::tests::every_kind_of_reference_is_found ... ok
+test media_refs::tests::visit_mut_rewrites_every_reference ... ok
+test recovery::tests::instance_identity_is_stable_nonzero_and_json_safe ... ok
+test file_access::tests::relative_paths_resolve_against_the_working_directory ... ok
+test soak_tests::soak_long ... ignored, long soak; set DECKCRAFT_SOAK_STEPS
+test recovery::tests::uids_are_unique_beyond_this_process ... ok
+test file_access::tests::paths_inside_the_roots_pass_and_others_dont ... ok
+test file_access::tests::scopes_nest_and_stay_on_their_thread ... ok
+test io::tests::write_file_to_the_write_root_itself_creates_no_sibling_outside_it ... ok
+test spell::tests::a_confined_client_cannot_write_the_user_dictionary_outside_its_roots ... ok
+test io::tests::write_file_overwrites_file_with_name_near_the_length_limit ... ok
+test gif_export::tests::exports_one_frame_per_visible_slide ... ok
+test spell::tests::a_header_count_past_the_records_ends_with_them ... ok
+test file_access::tests::windows_finds_the_real_case_and_refuses_devices ... ok
+test spell::tests::a_first_part_before_a_hyphen_may_end_in_its_linking_s ... ok
+test spell::tests::a_prefix_completes_a_suffix_that_needs_another_affix ... ok
+test spell::tests::a_mark_on_trailing_punctuation_is_trimmed_with_it ... ok
+test spell::tests::a_script_is_read_only_from_a_script_subtag ... ok
+test sounds::tests::every_builtin_sound_is_a_playable_wav ... ok
+test spell::tests::a_language_tag_cannot_leave_the_dictionary_folders ... ok
+test spell::tests::a_word_longer_than_the_check_limit_is_not_checked ... ok
+test spell::tests::affixes_give_compound_parts_their_flags ... ok
+test spell::tests::affixes_that_need_another_or_only_live_in_compounds_follow_hunspell ... ok
+test spell::tests::an_affix_carrying_the_compound_end_flag_only_ends_a_compound ... ok
+test spell::tests::compounds_join_flagged_parts ... ok
+test spell::tests::curly_apostrophe_matches_ascii_entry ... ok
+test spell::tests::long_and_numeric_flags_and_latin1 ... ok
+test spell::tests::nfd_word_not_split ... ok
+test io::tests::write_file_preserves_permissions_and_writes_content ... ok
+test spell::tests::all_caps_words_get_uppercase_suggestions ... ok
+test spell::tests::repeated_words_and_no_proof_runs ... ok
+test recovery::tests::corrupt_entries_are_skipped ... ok
+test spell::tests::roots_affixes_and_cross_products_check ... ok
+test spell::tests::runs_give_words_their_language ... ok
+test icons::tests::insert_icon_strokes_the_outline_and_round_trips_through_pptx ... ok
+test file_access::tests::a_case_sensitive_folder_keeps_a_differently_cased_name_out ... ok
+test spell::tests::overlapping_compound_roots_with_a_failing_ending_stay_cheap ... ok
+test templates::tests::briefing_keeps_notes_columns_and_outline_levels ... ok
+test gif_export::tests::presets_ranges_hidden_slides_and_play_once ... ok
+test templates::tests::unknown_blank_and_theme_are_refused ... ok
+test spell::tests::dictionaries_are_found_by_locale_then_language ... ok
+test templates::tests::pitch_comparison_fills_both_columns ... ok
+test tests::a_cancelled_drag_inserts_nothing_and_puts_a_resize_back ... ok
+test templates::tests::search_matches_name_summary_and_theme ... ok
+test spell::tests::suggestions_come_from_edits_and_replacements ... ok
+test icons::tests::missing_icon_alt_text_is_reported_after_round_trips ... ok
+test tests::a_cancelled_move_leaves_no_smart_guide ... ok
+test templates::tests::every_starter_opens_on_its_theme_and_is_a_clean_document ... ok
+test tests::a_params_doc_spells_out_each_parameter ... ok
+test tests::a_pasted_placeholder_ignores_the_masters_font_reference ... ok
+test tests::a_pasted_or_duplicated_placeholder_keeps_its_inherited_look ... ok
+test tests::a_placeholder_duplicated_by_dragging_keeps_its_look ... ok
+test tests::a_pasted_placeholder_keeps_the_style_precedence_of_its_box ... ok
+test templates::tests::a_starter_round_trips_through_pptx ... ok
+test tests::a_shape_in_front_of_edited_text_takes_the_click ... ok
+test tests::action_button_fill_follows_the_theme ... ok
+test tests::a_click_in_a_selected_table_enters_the_clicked_cell ... ok
+test tests::a_slide_placeholder_pasted_in_slide_master_view_stays_a_placeholder ... ok
+test tests::action_settings_set_click_and_hover ... ok
+test tests::active_document_transitions_invalidate_captures_without_edits ... ok
+test tests::align_and_distribute_refuse_values_they_do_not_name ... ok
+test tests::align_and_distribute ... ok
+test tests::an_exhausted_id_space_refuses_growth ... ok
+test tests::a_shape_copied_from_a_group_pastes_where_it_was_drawn ... ok
+test tests::a_macos_hidden_system_font_is_not_reported_missing ... ok
+test tests::a_long_ink_stroke_is_extended_in_place_and_capped ... ok
+test tests::autocorrect_options_as_you_type ... ok
+test tests::a_failed_all_slides_export_says_what_was_written ... ok
+test tests::base64_roundtrip ... ok
+test tests::autocorrect_superscripts_ordinals_as_you_type ... ok
+test tests::align_and_distribute_refuse_dir_and_to_that_are_not_strings ... ok
+test tests::bold_copy_is_html_and_pages_html_pastes_bold ... ok
+test tests::bold_toggles_on_a_selected_table_cell ... ok
+test tests::caret_moves_by_line_in_a_wrapped_cell ... ok
+test tests::cell_fill_walks_only_the_cells_a_huge_selection_covers ... ok
+test gif_export::tests::gif_is_also_a_save_format_and_inferred_from_the_path ... ok
+test tests::autoformat_starts_bulleted_and_numbered_lists_as_you_type ... ok
+test tests::chart_options_text_color_sets_clears_and_refuses ... ok
+test tests::click_into_placeholder_starts_editing ... ok
+test tests::change_case_spans_formatting_runs ... ok
+test tests::artistic_effects_apply_change_remove_and_round_trip ... ok
+test tests::cell_text_is_laid_out_where_the_cell_draws_it ... ok
+test tests::clicking_a_resize_handle_does_not_change_or_refit_selected_shapes ... ok
+test tests::clicking_the_frame_of_a_selected_plain_shape_still_takes_the_caret ... ok
+test tests::clicking_the_frame_of_a_text_box_selects_it_whole ... ok
+test tests::clipboard_copy_paste_shapes_and_slides ... ok
+test tests::an_embedded_face_is_used_when_the_machine_lacks_it ... ok
+test tests::copied_shapes_are_not_pasted_while_the_notes_are_being_edited ... ok
+test tests::connectors_follow_glued_shapes ... ok
+test tests::column_width_can_keep_the_table_width ... ok
+test tests::copied_shapes_paste_as_shapes_while_a_text_box_is_being_edited ... ok
+test tests::clicks_in_flipped_shapes_hit_the_text_where_it_is_drawn ... ok
+test tests::copy_remap::a_slide_pasted_into_another_deck_keeps_its_table_pictures_and_transition_sound ... ok
+test tests::copy_remap::copied_connectors_follow_copied_ends_and_detach_from_the_rest ... ok
+test tests::copy_remap::a_table_pasted_into_another_deck_keeps_its_cell_background_and_bullet_pictures ... ok
+test tests::connector_default_sites_follow_the_dominant_direction ... ok
+test tests::copy_remap::paste_into_a_deck_with_a_colliding_media_id_shows_the_copied_picture ... ok
+test tests::copy_remap::paste_as_picture_into_a_deck_with_a_colliding_media_id_draws_the_copied_picture ... ok
+test tests::copy_remap::pictures_inserted_after_a_paste_from_another_deck_get_media_ids_of_their_own ... ok
+test tests::distribute_wide_middle_stays_in_selection_bounds ... ok
+test tests::double_click_edits_text_inside_group ... ok
+test tests::cut_with_only_a_caret_changes_nothing ... ok
+test tests::double_clicking_a_capped_freeform_keeps_its_vertices ... ok
+test tests::dragging_a_border_while_editing_a_cell_keeps_editing ... ok
+test tests::copy_remap::duplicated_and_pasted_slides_retarget_animations_and_triggers ... ok
+test recovery::tests::recovers_unsaved_presentations ... ok
+test tests::double_click_in_table_uses_grown_row_heights ... ok
+test tests::clicks_while_editing_a_cell_move_the_caret_between_cells ... ok
+test tests::dragging_inside_edited_text_selects_text ... ok
+test tests::dragging_the_frame_of_edited_text_moves_the_box ... ok
+test recovery::tests::another_running_instance_keeps_its_entries ... ok
+test tests::double_click_in_a_cell_selects_the_word_clicked ... ok
+test tests::dragging_a_row_border_sets_the_row_height ... ok
+test tests::duplicate_gives_the_next_automatic_name_and_keeps_a_chosen_one ... ok
+test tests::drawing_a_line_between_shapes_glues_it ... ok
+test tests::duplicate_numbers_from_the_shape_count_when_names_repeat ... ok
+test tests::duplicating_a_group_renames_its_automatic_children ... ok
+test tests::duplicating_a_group_does_not_repeat_the_names_of_its_members ... ok
+test tests::edit_points_add_and_delete_point_forget_the_point_type ... ok
+test tests::edit_points_add_point_at_the_start_of_an_open_outline ... ok
+test tests::duplicating_a_moved_copy_repeats_the_move ... ok
+test tests::edit_points_conversion_is_one_undo_step ... ok
+test tests::edit_points_delete_segment_opens_the_outline ... ok
+test tests::edit_points_escape_cancels_a_point_or_handle_drag ... ok
+test tests::background_loads_are_adopted_through_a_command ... ok
+test tests::duplicating_a_shape_in_a_group_copies_it_into_the_group ... ok
+test tests::edit_points_escape_takes_back_the_point_type_of_a_modifier_drag ... ok
+test tests::edit_points_path_parse_and_write ... ok
+test tests::edit_points_open_and_close_path ... ok
+test tests::edit_points_handle_drag_modifiers_set_the_point_type ... ok
+test tests::edit_points_right_click_on_a_handle_keeps_the_picked_vertex ... ok
+test tests::edit_points_right_click_picks_the_point_or_the_segment ... ok
+test tests::edit_points_right_click_records_the_place_on_the_segment ... ok
+test tests::edit_points_straight_and_curved_segments ... ok
+test tests::edit_points_types_and_handles ... ok
+test tests::a_png_export_can_leave_the_background_transparent ... ok
+test tests::edit_points_with_the_pointer_and_curves ... ok
+test tests::dragging_column_borders_resizes_columns ... ok
+test tests::every_command_id_is_registered_once ... ok
+test tests::edit_points_remembered_point_type_follows_undo_redo_and_its_shape ... ok
+test tests::editing_text_refits_a_saved_shrink ... ok
+test tests::editor_replacements_report_autocorrection_and_cancel_only_the_open_session ... ok
+test tests::every_params_doc_names_its_keys ... ok
+test tests::editing_a_cell_ends_the_selected_cell_range ... ok
+test tests::explicit_ltr_override_is_preserved_when_typing_rtl ... ok
+test tests::edit_points_turns_a_preset_into_a_freeform_and_moves_adds_deletes ... ok
+test tests::dragging_across_cells_selects_a_range_of_cells ... ok
+test tests::find_and_replace_across_shapes_and_notes ... ok
+test tests::find_and_replace_after_a_line_break ... ok
+test tests::editing_shrink_text_stores_the_layout_scale ... ok
+test tests::flip_is_refused_on_a_smartart_graphic_and_leaves_it_a_graphic ... ok
+test tests::file_info_reports_the_presentation ... ok
+test tests::flipping_a_rotated_shape_mirrors_its_outline ... ok
+test tests::format_language_marks_the_selected_text ... ok
+test tests::format_color_on_a_selected_chart_sets_its_text_color ... ok
+test tests::existing_unsupported_destination_is_untouched ... ok
+test spell::tests::serbian_finds_the_dictionary_of_its_script ... ok
+test tests::format_paragraph_align_names_match_format_align ... ok
+test tests::explicit_save_format_must_match_the_path ... ok
+test tests::frame_of_rotated_edited_text_follows_the_rotation ... ok
+test tests::freeform_tools_and_command ... ok
+test tests::explicit_txt_format_is_allowed_for_a_txt_path ... ok
+test tests::group_ungroup_roundtrip_positions ... ok
+test tests::editing_notes_keeps_their_formatting_through_pptx ... ok
+test tests::header_footer_fixed_date_is_the_slides_own_text ... ok
+test tests::highlight_with_an_invalid_colour_is_rejected_and_keeps_the_highlight ... ok
+test tests::damaged_native_file_opens_as_repaired_copy ... ok
+test tests::html_paste_keeps_a_blank_nbsp_paragraph_and_the_rich_path ... ok
+test tests::hyperlink_can_keep_highlight_click ... ok
+test tests::html_paste_with_a_source_newline_keeps_its_bold ... ok
+test tests::hyperlink_on_a_word_or_shape_links_it ... ok
+test tests::hyperlink_display_text_and_targets ... ok
+test tests::hyperlink_with_a_bare_caret_inserts_the_address ... ok
+test tests::image_export_scale_fits_the_largest_picture ... ok
+test tests::grown_table_frame_covers_its_drawn_rows ... ok
+test tests::exporting_a_slide_again_overwrites_the_png_with_the_edit ... ok
+test tests::ime_cancel_restores_the_text_and_selection ... ok
+test tests::ime_composition_replaces_its_preedit_and_commits_as_one_undo_step ... ok
+test tests::ime_on_a_selected_shape_replaces_its_text ... ok
+test tests::insert_shape_and_format ... ok
+test tests::inserted_hyperlinks_look_like_links ... ok
+test tests::invalid_ids_array_never_falls_back_to_the_selection ... ok
+test tests::inserting_after_duplicating_a_group_does_not_repeat_a_member_name ... ok
+test tests::insert_answers_carry_editing_in_master_and_layout_view ... ok
+test tests::invalid_slide_index_never_falls_back_to_the_selection_in_export_commands ... ok
+test tests::keep_source_formatting_in_slide_master_view_ignores_the_slides_colour_map ... ok
+test tests::language_all_marks_every_text_in_the_deck_with_nothing_selected ... ok
+test tests::language_marks_text_and_no_proof_and_repeats_are_reported ... ok
+test tests::keep_source_formatting_uses_the_slides_colour_map ... ok
+test tests::keep_source_formatting_maps_only_the_alias_colours ... ok
+test tests::handout_master_view_edits_and_round_trips ... ok
+test tests::layout_change_keeps_text ... ok
+test tests::markdown_outlines_take_headings_as_slides_and_lists_as_bullets ... ok
+test tests::moving_a_group_child_refits_the_group ... ok
+test tests::new_presentation_and_slides ... ok
+test tests::extensionless_export_with_an_explicit_format_still_writes ... ok
+test tests::master_layout_placeholder_format_inherits ... ok
+test tests::master_body_placeholder_format_keeps_per_level_formatting ... ok
+test tests::new_slide_body_tabs_match_text_set ... ok
+test tests::new_slide_body_goes_to_the_content_placeholder ... ok
+test tests::no_fill_locked_shape_keeps_outline_selection_without_moving ... ok
+test tests::no_fill_hit_testing_resolves_style_and_theme_fills ... ok
+test tests::motion_path_presets_have_paths_ids_and_round_trip ... ok
+test tests::no_fill_shape_allows_selecting_and_editing_underlying_text ... ok
+test tests::no_fill_shape_hit_testing_respects_rotation_and_pointer_tolerance ... ok
+test tests::no_fill_shape_without_text_or_outline_passes_interior_clicks ... ok
+test tests::no_fill_text_shapes_keep_their_interior_text_target ... ok
+test tests::numbering_takes_color_and_size ... ok
+test cmd::text::font_script_tests::a_cjk_run_takes_the_east_asian_typeface_and_each_script_is_set_on_its_own ... ok
+test tests::groups_nest_only_as_deep_as_a_saved_file_reopens ... ok
+test tests::opening_a_file_gives_repeated_shape_ids_fresh_ones ... ok
+test tests::notes_master_view_edits_and_saves ... ok
+test tests::md_export_keeps_lf ... ok
+test tests::paragraph_commands_clamp_a_direct_hostile_text_selection ... ok
+test tests::paragraph_commands_clamp_a_hostile_text_selection ... ok
+test tests::partial_alt_text_updates_preserve_mixed_descriptions_and_decorative_values ... ok
+test tests::pasted_shapes_get_the_next_automatic_name ... ok
+test tests::pasting_after_a_deleted_shape_does_not_repeat_a_name ... ok
+test tests::paste_special_keeps_source_look_picture_or_text ... ok
+test tests::opening_a_file_caps_absurd_effect_sizes ... ok
+test tests::pasting_on_another_slide_keeps_names_so_morph_still_pairs_them ... ok
+test tests::pdf_options_reject_unsupported_per_page ... ok
+test tests::pdf_options_take_paper_and_orientation ... ok
+test tests::pen_pressure_is_kept_and_a_mouse_draws_at_full_width ... ok
+test tests::opening_a_pptx_with_an_unreadable_slide_says_so ... ok
+test tests::opening_a_file_lists_the_fonts_it_uses_that_are_missing ... ok
+test tests::picture_reset_keeps_the_frame_shape ... ok
+test tests::pointer_draw_move_resize ... ok
+test tests::plain_outlines_are_unchanged ... ok
+test tests::resize_handles_beat_the_frame_of_edited_text ... ok
+test tests::resizing_a_flipped_box_snaps_the_dragged_edge ... ok
+test tests::outline_rtf_exports_and_opens_back ... ok
+test tests::resizing_is_not_shifted_by_a_fixed_edge_near_a_line ... ok
+test tests::picture_recolor_and_transparent_color ... ok
+test tests::pressing_a_table_outside_its_cells_with_a_range_selected_moves_the_table ... ok
+test tests::outline_rtf_keeps_empty_and_dash_titles_through_file_open_and_open_bytes ... ok
+test tests::resizing_past_the_opposite_edge_snaps_the_dragged_edge ... ok
+test tests::picture_styles_replace_each_other_in_one_step ... ok
+test tests::resizing_selected_shapes_does_not_snap_to_other_resize_targets ... ok
+test tests::outline_export_skips_footer_date_and_slide_number ... ok
+test tests::resizing_selected_shapes_is_one_undo_step ... ok
+test tests::resizing_selected_shapes_refits_text_in_the_same_undo_step ... ok
+test tests::resizing_selected_shapes_skips_locked_shapes_and_their_text_fit ... ok
+test tests::resizing_snaps_the_dragged_edge_when_the_fixed_edge_is_already_aligned ... ok
+test tests::right_click_selects_the_shape_under_the_pointer ... ok
+test tests::right_click_in_edited_text_keeps_the_text_selection ... ok
+test tests::resizing_selected_shapes_still_snaps_to_stationary_shapes ... ok
+test tests::right_to_left_paragraphs ... ok
+test tests::rtf_without_heading_paragraphs_opens_as_one_blank_slide ... ok
+test drawtable::tests::grid_is_capped ... ok
+test tests::resizing_selected_shapes_resizes_secondary_pictures ... ok
+test tests::rotated_tables_hit_the_cell_under_the_pointer ... ok
+test tests::repeated_target_ids_edit_the_shape_once ... ok
+test tests::select_all_slides_bad_scope_is_an_error ... ok
+test tests::select_all_slides_leaves_shape_select_all_alone ... ok
+test tests::select_all_slides_scope ... ok
+test tests::shape_adjust_and_quick_style_reject_invalid_index ... ok
+test tests::shape_connect_glues_to_a_shape_inside_a_group ... ok
+test tests::shape_effects_props_adjust_shadow_glow_and_reflection ... ok
+test tests::shape_fill_documents_each_gradient_key_and_kind ... ok
+test tests::shape_geometry_commands_limit_size_and_position ... ok
+test tests::shape_ids_beyond_u32_are_rejected_not_wrapped ... ok
+test tests::shape_line_sets_compound_and_arrow_sizes ... ok
+test tests::sample_placeholders_paste_with_their_look ... ok
+test tests::save_bytes_rejects_an_unknown_format ... ok
+test tests::shapes_off_the_slide_can_be_selected_and_moved ... ok
+test tests::shrinking_a_large_font_steps_down_one_size_at_a_time ... ok
+test tests::slide_master_view_rejects_invalid_indices ... ok
+test tests::slide_hide_and_layout_reject_invalid_index ... ok
+test tests::save_as_txt_uses_crlf ... ok
+test tests::slides_from_a_markdown_outline_file ... ok
+test tests::a_png_export_records_the_slide_resolution ... ok
+test tests::slides_from_outline_join_the_section_of_the_slide_they_follow ... ok
+test tests::save_and_reopen_native ... ok
+test tests::smart_quotes_and_autocorrect ... ok
+test tests::smartart_colors_layout_and_style_answer_the_regenerated_ids ... ok
+test tests::sample_deck_builds_and_renders ... ok
+test tests::save_to_image_path_is_an_error_not_zip_bytes ... ok
+test tests::shape_three_d_format_and_rotation_round_trip ... ok
+test tests::shape_picture_fill_options_tile_offset_and_round_trip ... ok
+test tests::spelling_without_a_dictionary_falls_back_to_common_misspellings ... ok
+test tests::smartart_text_pane_edits_regenerate_the_diagram ... ok
+test tests::style_commands_given_nothing_to_set_are_refused ... ok
+test tests::spelling_uses_a_dictionary_suggests_and_changes ... ok
+test tests::style_commands_refuse_only_nulls_and_take_one_key ... ok
+test tests::smartart_converts_to_and_from_text_and_shapes ... ok
+test tests::tab_moves_between_cells_skipping_merged_ones ... ok
+test tests::table_cell_align_sets_the_horizontal_alignment ... ok
+test tests::table_cell_commands_reject_an_invalid_cell_and_name_the_registered_command ... ok
+test tests::spelling_checks_each_run_in_its_language_and_learns_words ... ok
+test tests::smooth_corners_makes_a_squircle_outline ... ok
+test tests::table_borders_are_hit_where_they_are_drawn ... ok
+test tests::table_insert_and_delete_column_leave_other_widths_alone ... ok
+test tests::table_insert_below_or_right_of_a_huge_index_appends_at_the_end ... ok
+test tests::table_borders_margins_and_cell_alignment ... ok
+test tests::table_insert_column_beside_a_two_row_merge_copies_the_anchor_format ... ok
+test tests::table_insert_column_beside_a_merge_copies_the_anchor_format ... ok
+test tests::table_insert_column_near_the_slide_edge_grows_past_it_unless_it_keeps_its_width ... ok
+test tests::table_insert_column_refuses_a_keep_width_that_is_not_a_bool ... ok
+test tests::table_resize_in_range_still_works ... ok
+test tests::table_resize_names_the_source_of_an_out_of_range_implicit_index ... ok
+test tests::table_row_col_commands_reject_an_invalid_index ... ok
+test tests::smartart_round_trips_through_pptx_as_a_diagram ... ok
+test tests::text_insert_keeps_the_formatting_set_in_an_empty_editor ... ok
+test tests::smartart_pictures_3d_styles_and_colour_variants ... ok
+test tests::text_set_keeps_the_formatting_of_an_empty_shape ... ok
+test tests::text_transform_sets_and_clears_a_warp ... ok
+test tests::text_transparency_keeps_the_colour_and_sets_alpha ... ok
+test tests::ime_composition_is_kept_by_a_key_a_click_or_another_command ... ok
+test tests::table_resize_rejects_a_row_or_column_past_the_table ... ok
+test tests::text_editing_flow ... ok
+test tests::text_set_crlf_makes_clean_paragraphs ... ok
+test tests::table_insert_column_with_keep_width_keeps_the_table_width_and_copies_the_neighbour_format ... ok
+test tests::three_d_reset_and_flat_shapes_drop_the_xml ... ok
+test tests::transition_timing_invalid_after_keeps_value ... ok
+test tests::transparent_color_at_a_point_finds_a_grouped_picture_without_its_own_box ... ok
+test tests::themes_and_slide_size ... ok
+test tests::transparent_color_at_a_point_follows_the_pictures_3d_camera ... ok
+test tests::txt_export_does_not_double_existing_crlf ... ok
+test tests::transparent_color_at_a_point_takes_the_topmost_selected_picture ... ok
+test tests::transparent_color_at_a_point_takes_the_pictures_own_pixel_there ... ok
+test tests::txt_export_replaces_a_lone_cr_with_a_space ... ok
+test tests::txt_outline_export_round_trips_two_slides ... ok
+test tests::txt_outline_decodes_utf16_boms ... ok
+test tests::txt_outline_strips_utf8_bom_and_keeps_plain_utf8 ... ok
+test tests::table_cell_commands_refuse_a_malformed_cells_list ... ok
+test tests::undo_takes_back_only_the_autocorrect ... ok
+test tests::typing_kurdish_or_arabic_auto_detects_rtl_and_advances_caret_smoothly ... ok
+test tests::tables_with_a_file_defined_style_edit_and_resize ... ok
+test tests::ungrouping_a_top_level_group_with_a_group_inside_it_frees_both ... ok
+test tests::ungrouping_nested_groups_in_any_order_returns_only_freed_shapes ... ok
+test tests::ungrouping_a_nested_group_frees_its_shapes_into_the_outer_group ... ok
+test tests::theme_variants_apply_and_report_the_current_one ... ok
+test spell::tests::a_long_paragraph_with_a_huge_language_is_checked_in_linear_work ... ok
+test tests::wordart_adjust_handle_drags_and_undoes ... ok
+test tests::writable_format_for_path_rejects_formats_deckcraft_does_not_write ... ok
+test tests::txt_export_uses_crlf_even_with_explicit_outline ... ok
+test tests_keys::alignment_keys ... ok
+test tests::unsupported_export_paths_are_refused ... ok
+test tests_keys::bold_italic_underline_and_clear_on_a_caret_in_a_word ... ok
+test tests::unsupported_extensionless_save_is_refused_even_with_an_explicit_format ... ok
+test tests::unsupported_paths_are_refused_even_with_an_explicit_format ... ok
+test tests_keys::ctrl_arrows_leave_a_selection_from_its_ends ... ok
+test tests_keys::ctrl_arrows_cross_paragraphs_line_breaks_and_tabs ... ok
+test tests_keys::ctrl_backspace_and_delete ... ok
+test tests_keys::ctrl_shift_arrows_extend_by_words ... ok
+test tests::undo_history_counts_slide_notes ... ok
+test tests_keys::font_size_keys ... ok
+test tests_keys::format_painter_applies_to_a_dragged_text_selection ... ok
+test tests_keys::format_painter_applies_to_a_triple_clicked_paragraph ... ok
+test tests::freeform_command_keeps_points_up_to_the_gesture_cap ... ok
+test tests::undo_history_is_capped_by_memory_as_well_as_steps ... ok
+test tests_keys::format_painter_ignores_a_shift_press_that_leaves_the_selection ... ok
+test tests_keys::ctrl_up_down_move_by_paragraph ... ok
+test tests_keys::format_painter_ignores_a_double_click_that_selects_nothing ... ok
+test tests_keys::format_painter_on_part_of_a_bulleted_line_keeps_its_bullet ... ok
+test tests::supported_paths_still_save ... ok
+test tests_keys::format_painter_waits_for_a_range_on_a_plain_click ... ok
+test tests_keys::format_painter_triple_click_leaves_the_next_paragraph_alone ... ok
+test tests_keys::ctrl_arrows_stop_where_powerpoint_does ... ok
+test tests_keys::mac_keys ... ok
+test tests_keys::select_into_another_body_settles_the_composition ... ok
+test tests_keys::shift_enter_and_word_and_paragraph_selection ... ok
+test tests_keys::format_painter_paints_only_the_paragraphs_a_selection_covers ... ok
+test tests_keys::right_to_left_paragraphs_swap_left_and_right ... ok
+test tests_keys::select_into_another_table_cell_settles_the_composition ... ok
+test tests_keys::home_end_and_ctrl_home_end ... ok
+test thesaurus::tests::data_is_well_formed ... ok
+test tools::tests::resize_corner_and_flip ... ok
+test tools::tests::resize_rotated_keeps_opposite_corner ... ok
+test thesaurus::tests::commands_look_up_and_replace_the_word_at_the_caret ... ok
+test thesaurus::tests::senses_endings_and_case ... ok
+test tests_keys::shift_f3_cycles_case ... ok
+test tests::slide_ranges_parse_like_powerpoints_print_box ... ok
+test tests::unsupported_save_paths_are_refused_and_write_nothing ... ok
+test tests::what_a_command_acts_on_names_only_keys_it_takes ... ok
+test soak_tests::undo_stack_stays_bounded_and_drains ... ok
+test tests::many_distinct_fonts_are_listed_once_each_without_a_quadratic_scan ... ok
+test tests::font_add_refuses_non_fonts_and_rescan_reports_the_catalog ... ok
+test tests_keys::ctrl_arrows_over_cjk_rtl_emoji_and_marks ... ok
+test tests::forward_delete_removes_whole_grapheme_cluster ... ok
+test drawtable::tests::pencil_refuses_a_row_past_the_cell_cap ... ok
+test tests_keys::keys_never_panic_on_any_text ... ok
+test tests::table_edits_past_the_cell_cap_are_refused_not_trimmed ... ok
+test tests::every_command_survives_empty_and_hostile_params ... ok
+test soak_tests::soak_random_edits_keep_the_document_valid ... ok
+
+test result: ok. 681 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 9.74s
+
+     Running unittests src\lib.rs (D:/VietSlide/target\debug\build\deckcraft-format/36b1400be335a5ab\out\deckcraft_format-36b1400be335a5ab.exe)
+
+running 65 tests
+test rtf::tests::a_style_the_stylesheet_does_not_call_a_heading_is_a_body_paragraph ... ok
+test rtf::tests::escaped_literals_match_hex_escaped_trail_bytes ... ok
+test rtf::tests::hex_escape_rejects_sign ... ok
+test rtf::tests::every_title_paragraph_is_exported ... ok
+test golden_tests::a_save_writes_the_golden_package_bytes ... FAILED
+test outline_table_rows_are_indented_and_do_not_become_slides ... ok
+test rtf::tests::multibyte_control_symbol_keeps_character_and_following_text ... ok
+test rtf::tests::huge_left_indent_gives_the_deepest_level ... ok
+test rtf::tests::multibyte_escapes_respect_unicode_fallback_and_group_boundaries ... ok
+test rtf::tests::non_ascii_text_after_escapes_does_not_panic ... ok
+test rtf::tests::export_writes_heading_styles ... ok
+test rtf::tests::an_empty_title_after_an_inherited_heading_style_is_kept ... ok
+test rtf::tests::export_reads_back_as_the_same_outline ... ok
+test rtf::tests::nul_escapes_do_not_drop_text_or_add_a_slide ... ok
+test rtf::tests::non_breaking_hyphen_is_kept ... ok
+test rtf::tests::escaped_unicode_titles_and_levels_beyond_nine_survive_slide_import ... ok
+test rtf::tests::raw_ascii_trail_bytes_match_hex_escaped_trail_bytes ... ok
+test rtf::tests::reads_powerpoint_outline_with_styles_and_empty_titles ... ok
+test rtf::tests::shared_cp1252_preserves_all_bytes ... ok
+test rtf::tests::reads_word_style_rtf_by_indent_and_hex_escapes ... ok
+test rtf::tests::outline_rtf_without_heading_styles_keeps_unicode_and_caps_deep_levels ... ok
+test chart_parts_tests::corrupt_chart_members_stop_before_reusing_the_inflation_budget ... ok
+test chart_parts_tests::chart_payloads_in_every_shape_owner_get_distinct_entries ... ok
+test golden_tests::a_load_of_a_damaged_package_gives_the_golden_report ... ok
+test chart_parts_tests::duplicate_physical_zip_names_are_indexed_and_inflated_once ... ok
+test rtf::tests::shared_escape_preserves_mixed_spans_and_append ... ok
+test rtf::tests::surrogate_pairs_bullets_and_binary_groups_survive_tokenization ... ok
+test rtf::tests::word_list_bullets_are_not_text_and_keep_the_indent ... ok
+test rtf::tests::unicode_fallback_control_symbols_are_skipped ... ok
+test rtf::tests::hex_escapes_decode_in_the_code_page_ansicpg_names ... ok
+test tests::chart_sidecars_are_optional_for_older_native_files ... ok
+test tests::markdown_headings_and_list_items ... ok
+test golden_tests::a_load_of_the_golden_package_gives_the_golden_presentation ... ok
+test tests::garbage_is_an_error_not_a_panic ... ok
+test tests::other_damage_is_still_reported ... ok
+test tests::a_video_crop_is_repaired_like_a_picture_crop ... ok
+test tests::outline_includes_table_text ... ok
+test chart_parts_tests::missing_or_corrupt_chart_payload_is_reported ... ok
+test tests::outline_keeps_leading_dash_text ... ok
+test tests::outline_roundtrip ... ok
+test tests::corrupt_media_is_charged_for_what_it_inflated ... ok
+test tests::outline_export_keeps_multi_paragraph_title_on_one_line ... ok
+test tests::a_file_saved_with_non_finite_numbers_reopens ... ok
+test chart_parts_tests::large_chart_payload_is_a_referenced_zip_entry ... ok
+test tests::repair_fixes_missing_layout_and_size ... ok
+test tests::a_bare_normautofit_body_round_trips ... ok
+test tests::repair_bounds_the_notes_page_size ... ok
+test tests::media_budget_is_cumulative ... ok
+test chart_parts_tests::legacy_inline_chart_bytes_are_budgeted_and_preserved ... ok
+test tests::repair_keeps_a_duplicate_it_cannot_reid ... ok
+test tests::oversized_manifest_is_refused_before_inflating ... ok
+test tests::older_files_with_null_numbers_open ... ok
+test chart_parts_tests::chart_parts_share_media_byte_and_item_budgets ... ok
+test tests::alternate_run_language_survives_two_native_saves_and_absence ... ok
+test tests::degenerate_slide_sizes_are_repaired ... ok
+test tests::roundtrip_with_media ... ok
+test tests::native_save_keeps_chart_relationships_and_payloads ... ok
+test tests::many_slides_on_missing_layouts_are_repaired ... ok
+test tests::missing_or_corrupt_media_is_reported ... ok
+test tests::repeated_media_ids_are_read_once ... ok
+test tests::reflection_transform_survives_two_native_saves_and_absent_fields_stay_absent ... ok
+test tests::files_with_unreadable_slide_sizes_still_open ... ok
+test chart_parts_tests::chart_references_cannot_alias_other_members_or_mix_inline_bytes ... ok
+test tests::native_table_direction_and_column_text_survive_two_saves ... ok
+test rtf::tests::shared_escape_preserves_every_unicode_scalar ... ok
+
+failures:
+
+---- golden_tests::a_save_writes_the_golden_package_bytes stdout ----
+
+thread 'golden_tests::a_save_writes_the_golden_package_bytes' (18392) panicked at crates\format\src\golden_tests.rs:89:5:
+deck.deckcraft changed (6334 bytes, golden has 6334)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    golden_tests::a_save_writes_the_golden_package_bytes
+
+test result: FAILED. 64 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.64s
+
+error: test failed, to rerun pass `-p deckcraft-format --lib`

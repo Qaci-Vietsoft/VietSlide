@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "model": "gemini-3.1-flash-lite",
+  "scope": "Real provider + Rust engine, not a GUI acceptance test",
+  "cases": [
+    {
+      "case": "real_provider_generation_without_mutation",
+      "status": "PASS"
+    },
+    {
+      "case": "apply_real_draft",
+      "status": "PASS"
+    },
+    {
+      "case": "pptx_notes_roundtrip",
+      "status": "PASS"
+    },
+    {
+      "case": "undo_real_draft",
+      "status": "PASS"
+    }
+  ],
+  "error": null
+}

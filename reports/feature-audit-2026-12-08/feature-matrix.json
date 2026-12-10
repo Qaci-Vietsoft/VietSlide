@@ -1,0 +1,362 @@
+[
+  {
+    "id": 1,
+    "request": "File mới/mẫu, mở/lưu, PPT/ODP, PDF/ảnh/handout",
+    "status": "Một phần",
+    "spec": "file-io; workspace",
+    "finding": "Native/PPTX và PDF/PNG/JPEG/handout có lõi; PPT import có giới hạn. ODP không có. Save As đặt mặc định PPTX trong code, chưa nghiệm thu dialog GUI.",
+    "source": "crates/engine/src/cmd/file.rs; crates/ui-egui/src/backstage.rs",
+    "evidence": "A01, A02, A19, A20, N01, N02"
+  },
+  {
+    "id": 2,
+    "request": "Nhúng font khi giấy phép cho phép",
+    "status": "Một phần",
+    "spec": "Chưa đặc tả đầy đủ",
+    "finding": "Có đọc/giữ font nhúng khi round-trip; chưa tìm thấy luồng chọn font để nhúng mới và kiểm tra quyền embedding.",
+    "source": "crates/engine/src/fonts.rs; crates/pptx/src/convert.rs",
+    "evidence": "Cần integration embedded_fonts_round_trip và test UI bổ sung"
+  },
+  {
+    "id": 3,
+    "request": "Xuất video kèm thuyết minh",
+    "status": "Chưa có",
+    "spec": "Ngoài change hiện tại",
+    "finding": "MP4 bị từ chối; GIF hiện chỉ là khung theo slide, không tương đương video có thuyết minh.",
+    "source": "crates/engine/src/cmd/file.rs",
+    "evidence": "N02"
+  },
+  {
+    "id": 4,
+    "request": "Version history và in handout/notes",
+    "status": "Một phần",
+    "spec": "file-io một phần",
+    "finding": "Có recovery và in qua xuất PDF mở bằng PDF viewer; chưa có lịch sử snapshot phiên bản đầy đủ. Không gọi đây là in trực tiếp tới máy in.",
+    "source": "crates/ui-egui/src/backstage/print.rs; crates/ui-egui/src/app/files.rs",
+    "evidence": "A20; chưa test máy in thật"
+  },
+  {
+    "id": 5,
+    "request": "New Slide, Layout, Reset, Section",
+    "status": "Có lõi",
+    "spec": "slide-design",
+    "finding": "Có 11 layout trong fixture, lệnh slide và Section; các luồng cơ bản CLI đạt.",
+    "source": "crates/engine/src/cmd/slide.rs",
+    "evidence": "A03, A04, A05, A06"
+  },
+  {
+    "id": 6,
+    "request": "Reuse/Import slide từ file khác",
+    "status": "Có lõi",
+    "spec": "Chưa scenario riêng trong spec mới",
+    "finding": "Có reuseList/reuse, chuyển nội dung từ bài khác; cần test GUI chọn slide và formatting.",
+    "source": "crates/engine/src/cmd/reuse.rs",
+    "evidence": "A07"
+  },
+  {
+    "id": 7,
+    "request": "Font, Paragraph, Drawing và bộ 134 chữ Việt",
+    "status": "Một phần",
+    "spec": "slide-content",
+    "finding": "Có lõi định dạng và chữ Việt round-trip. Chưa xác nhận mọi theme font đủ 134 chữ; font pack chưa được cấp. IME hệ điều hành phải test tay.",
+    "source": "crates/engine/src/cmd/format.rs; crates/fonts/build.rs",
+    "evidence": "A08, P01"
+  },
+  {
+    "id": 8,
+    "request": "Dictate qua hệ điều hành",
+    "status": "Phụ thuộc OS",
+    "spec": "Chưa đặc tả",
+    "finding": "Chưa có luồng Dictate tích hợp trong Ribbon; có thể thử nhập giọng nói OS nhưng đó không chứng nhận tính năng app.",
+    "source": "crates/ui-egui/src/ribbon/home.rs",
+    "evidence": "Chưa chạy"
+  },
+  {
+    "id": 9,
+    "request": "AI gợi ý bố cục",
+    "status": "Một phần",
+    "spec": "AI ngoài change hiện tại",
+    "finding": "Có Design Ideas chạy luật offline, không phải model AI tạo bố cục theo yêu cầu mới.",
+    "source": "crates/engine/src/cmd/ideas.rs; crates/ui-egui/src/panels/designer.rs",
+    "evidence": "Có source, cần test GUI; không gọi AI"
+  },
+  {
+    "id": 10,
+    "request": "AI tạo bài từ dàn ý Việt/VietWord",
+    "status": "Chưa có",
+    "spec": "AI ngoài change hiện tại",
+    "finding": "Có CLI/MCP cho automation nhưng chưa thấy workflow AI người dùng cấu hình/preview/apply hoặc tích hợp VietWord.",
+    "source": "crates/ui-egui/src/agents.rs",
+    "evidence": "Chưa chạy; MCP không thay cho tính năng AI"
+  },
+  {
+    "id": 11,
+    "request": "Table, Pictures, Shapes, Text Box, WordArt, Header/Footer",
+    "status": "Một phần",
+    "spec": "slide-content; slide-design",
+    "finding": "Các thao tác lõi có; WordArt và các kiểu chữ nâng cao cần kiểm tra riêng, không đánh dấu cả nhóm hoàn tất.",
+    "source": "crates/engine/src/cmd/insert.rs",
+    "evidence": "A08, A09, A10, A12"
+  },
+  {
+    "id": 12,
+    "request": "Chart chỉnh dữ liệu, dán từ VietCell",
+    "status": "Một phần",
+    "spec": "slide-content",
+    "finding": "Có chart.data, dữ liệu 10→20 ghi vào PPTX; chưa thấy bridge VietCell giữ dữ liệu.",
+    "source": "crates/engine/src/cmd/insert/chart.rs",
+    "evidence": "A13, P02"
+  },
+  {
+    "id": 13,
+    "request": "SmartArt/Diagram",
+    "status": "Có lõi",
+    "spec": "Chưa scenario riêng trong spec mới",
+    "finding": "Có insert.smartArt, chỉnh text/layout và round-trip trong test nguồn; phạm vi layout còn giới hạn.",
+    "source": "crates/engine/src/cmd/insert.rs",
+    "evidence": "A21; cần GUI"
+  },
+  {
+    "id": 14,
+    "request": "Icons, 3D Models, Stock images, Cameo",
+    "status": "Một phần",
+    "spec": "Ảnh ghi không yêu cầu",
+    "finding": "Có icon vector tự dựng; stock/camera và 3D authoring đầy đủ chưa có. Cameo disabled. Nhóm này được ghi Không trong ảnh, không coi là lỗi scope.",
+    "source": "crates/engine/src/cmd/insert.rs; crates/ui-egui/src/ribbon/slide_show.rs",
+    "evidence": "A26 chỉ icon; chưa test GUI"
+  },
+  {
+    "id": 15,
+    "request": "Summary/Section/Slide Zoom",
+    "status": "Có lõi",
+    "spec": "Chưa scenario riêng trong spec mới",
+    "finding": "Có insert.zoom cho ba loại và điều hướng; cần nghiệm thu trực tiếp presentation.",
+    "source": "crates/engine/src/cmd/zoom.rs",
+    "evidence": "Có command, chưa chạy GUI"
+  },
+  {
+    "id": 16,
+    "request": "Link, Action, Comment",
+    "status": "Có lõi",
+    "spec": "Chưa bao phủ đủ trong spec mới",
+    "finding": "Có liên kết URL/slide và action; comment có thêm/trả lời/resolve. Không mở link mạng trong đợt audit.",
+    "source": "crates/engine/src/cmd/insert/links.rs; crates/engine/src/cmd/review.rs",
+    "evidence": "A15 chỉ chứng nhận comment"
+  },
+  {
+    "id": 17,
+    "request": "Video/audio máy, H.264/HEVC/VP9/AV1/Opus",
+    "status": "Một phần",
+    "spec": "media",
+    "finding": "Có decoder/backend và import audio; đã test chèn WAV, chưa chứng nhận video từng codec hoặc phát ra thiết bị thật/PPTX playback round-trip.",
+    "source": "crates/media/Cargo.toml; crates/engine/src/cmd/media.rs",
+    "evidence": "A23; unit media riêng; cần media fixture thật"
+  },
+  {
+    "id": 18,
+    "request": "Screen Recording và Photo Album",
+    "status": "Một phần",
+    "spec": "Ngoài/chưa nêu trong spec mới",
+    "finding": "Photo Album đã có code và dialog, khác chữ Chưa có trong ảnh. Screen Recording chưa có.",
+    "source": "crates/engine/src/cmd/insert/album.rs; crates/ui-egui/src/dialogs/photo_album.rs",
+    "evidence": "A25; chưa test GUI album"
+  },
+  {
+    "id": 19,
+    "request": "Draw và ink khi soạn/trình chiếu",
+    "status": "Một phần",
+    "spec": "Chưa đặc tả riêng",
+    "finding": "Có draw tools, pen/highlighter và ink to shape; cần test chuột/bút thật, lưu nét và Undo.",
+    "source": "crates/ui-egui/src/ribbon/draw.rs; crates/ui-egui/src/show.rs",
+    "evidence": "Source; không chứng nhận chỉ từ tab"
+  },
+  {
+    "id": 20,
+    "request": "Themes, Variants, Slide Size, Background",
+    "status": "Có lõi",
+    "spec": "slide-design",
+    "finding": "Có bộ theme, variants, kích thước và nền; cần kiểm 8 theme và mọi kiểu nền qua GUI.",
+    "source": "crates/model/src/theme.rs; crates/ui-egui/src/ribbon/design.rs",
+    "evidence": "A14, P04 theme Harbor sau lưu/mở"
+  },
+  {
+    "id": 21,
+    "request": "Transitions, Morph, timing, sound, advance",
+    "status": "Có lõi",
+    "spec": "effects một phần",
+    "finding": "Có transition gallery, Morph, timing và sound. Smoke xác nhận Fade 500 ms; các kiểu khác có unit test, không suy toàn bộ GUI đã đạt.",
+    "source": "crates/engine/src/cmd/transition.rs; crates/anim/src/transition_tests.rs",
+    "evidence": "A16; unit anim"
+  },
+  {
+    "id": 22,
+    "request": "Animations vào/nhấn/ra/path và Animation Pane",
+    "status": "Một phần",
+    "spec": "effects",
+    "finding": "Có animation engine, pane và motion path; số effect không phủ toàn bộ chuẩn tham chiếu. Smoke mới kiểm cấu hình Fade.",
+    "source": "crates/engine/src/cmd/animation.rs; crates/ui-egui/src/ribbon/animations.rs",
+    "evidence": "A17; unit anim"
+  },
+  {
+    "id": 23,
+    "request": "Slide Show từ đầu/hiện tại, Custom Show, Setup",
+    "status": "Có lõi",
+    "spec": "presentation một phần",
+    "finding": "Có lệnh engine và show UI. CLI request không chứng minh fullscreen và phím điều hướng; để ca trình chiếu riêng ở đợt sau.",
+    "source": "crates/engine/src/cmd/review.rs; crates/ui-egui/src/show.rs",
+    "evidence": "Chưa nghiệm thu GUI lượt này"
+  },
+  {
+    "id": 24,
+    "request": "Presenter View và màn hình thứ hai",
+    "status": "Một phần",
+    "spec": "presentation",
+    "finding": "Có current/next/notes/timer và cửa sổ Presenter. Chưa chứng nhận đặt đúng màn hình thứ hai; đoạn viewport chưa chỉ ra chọn monitor.",
+    "source": "crates/ui-egui/src/show/presenter.rs; crates/ui-egui/src/presenter_tests.rs",
+    "evidence": "Cần máy hai màn hình, không nằm trong 20 ca hôm nay"
+  },
+  {
+    "id": 25,
+    "request": "Rehearse timings và Record thuyết minh",
+    "status": "Một phần",
+    "spec": "Chưa đặc tả đủ; record ngoài scope",
+    "finding": "Record tab hiện dùng rehearsal. Có timing, chưa có ghi âm thuyết minh thật.",
+    "source": "crates/ui-egui/src/ribbon/slide_show.rs; crates/ui-egui/src/show.rs",
+    "evidence": "Source; chưa test microphone"
+  },
+  {
+    "id": 26,
+    "request": "Present Online, Live Subtitles, Audience Q&A",
+    "status": "Ngoài phạm vi",
+    "spec": "Ảnh ghi không yêu cầu",
+    "finding": "Không tìm thấy workflow sản phẩm tương ứng; ảnh ghi Không nên không đưa vào 20 ca.",
+    "source": "crates/ui-egui/src/ribbon/slide_show.rs",
+    "evidence": "Không chạy"
+  },
+  {
+    "id": 27,
+    "request": "Điều khiển điện thoại cùng Wi-Fi bằng QR",
+    "status": "Chưa có",
+    "spec": "Chưa đặc tả mới",
+    "finding": "Kênh control/MCP developer không phải web remote QR có xác thực cho điện thoại. Chưa tìm thấy workflow đó.",
+    "source": "crates/ui-egui/src/control.rs",
+    "evidence": "Không có bằng chứng luồng QR/LAN"
+  },
+  {
+    "id": 28,
+    "request": "Chính tả tiếng Việt và Thesaurus",
+    "status": "Một phần",
+    "spec": "Chưa đặc tả chuyên biệt",
+    "finding": "Có Hunspell/thesaurus nhưng không đóng gói từ điển Việt. Máy audit trả available:false cho vi-VN.",
+    "source": "crates/engine/src/spell.rs; crates/engine/src/thesaurus.rs",
+    "evidence": "A24 FAIL do thiếu dependency dữ liệu"
+  },
+  {
+    "id": 29,
+    "request": "Accessibility và AI Alt Text",
+    "status": "Một phần",
+    "spec": "AI ngoài change hiện tại",
+    "finding": "Có checker và sửa Alt Text thủ công; chưa có AI sinh alt text.",
+    "source": "crates/engine/src/cmd/review.rs; crates/ui-egui/src/dialogs/alt_text.rs",
+    "evidence": "Source; AI chưa có"
+  },
+  {
+    "id": 30,
+    "request": "AI Translate và đặt Language",
+    "status": "Một phần",
+    "spec": "AI ngoài change hiện tại",
+    "finding": "Có format.language; nút Translate bị disabled vì không kèm language model.",
+    "source": "crates/ui-egui/src/ribbon/review.rs",
+    "evidence": "Source enabled(false)"
+  },
+  {
+    "id": 31,
+    "request": "Comments trên slide/đối tượng",
+    "status": "Có lõi",
+    "spec": "Chưa scenario riêng trong spec mới",
+    "finding": "comment.add nhận shape id hoặc tọa độ, có reply/resolve/delete. Cần test bám đúng đối tượng khi GUI chỉnh sửa.",
+    "source": "crates/engine/src/cmd/review.rs",
+    "evidence": "A15"
+  },
+  {
+    "id": 32,
+    "request": "Compare",
+    "status": "Có lõi",
+    "spec": "Chưa scenario riêng trong spec mới",
+    "finding": "Có compare/revisions/accept/reject và UI; so sánh bài không tương đương version history hoặc real-time collaboration.",
+    "source": "crates/engine/src/cmd/review.rs; crates/ui-egui/src/ribbon/review.rs",
+    "evidence": "Source; chưa smoke Compare"
+  },
+  {
+    "id": 33,
+    "request": "Normal, Outline, Sorter, Notes Page, Reading View",
+    "status": "Có lõi",
+    "spec": "workspace; presentation một phần",
+    "finding": "Đã có command và UI view, cần kiểm chuyển chế độ và không sửa tài liệu.",
+    "source": "crates/ui-egui/src/ribbon/view.rs",
+    "evidence": "Source, cần GUI"
+  },
+  {
+    "id": 34,
+    "request": "Slide Master, Handout Master, Notes Master",
+    "status": "Có lõi",
+    "spec": "slide-design một phần",
+    "finding": "Cả ba có view/lệnh và test nguồn, khác tài liệu gaps cũ; chưa nghiệm thu toàn bộ editor/PDF qua GUI.",
+    "source": "crates/ui-egui/src/ribbon/view.rs; crates/ui-egui/src/ribbon/masters.rs; crates/engine/src/tests.rs",
+    "evidence": "Test nguồn handout_master_view_edits_and_round_trips, notes_master_view_edits_and_saves"
+  },
+  {
+    "id": 35,
+    "request": "Ruler, Gridlines, Guides, Zoom",
+    "status": "Có lõi",
+    "spec": "workspace một phần",
+    "finding": "Có điều khiển, grid options và zoom; cần kiểm trực tiếp snap/scale.",
+    "source": "crates/ui-egui/src/ribbon/view.rs",
+    "evidence": "Source; không tính render CLI là GUI zoom"
+  },
+  {
+    "id": 36,
+    "request": "Speaker notes và AI viết ghi chú",
+    "status": "Một phần",
+    "spec": "presentation; AI ngoài change",
+    "finding": "Notes thủ công có và lưu được; chưa có sinh note bằng AI/voice type tích hợp.",
+    "source": "crates/engine/src/cmd/slide.rs",
+    "evidence": "A18 chỉ notes/hide model"
+  },
+  {
+    "id": 37,
+    "request": "Arrange: order, align, distribute, rotate, group",
+    "status": "Có lõi",
+    "spec": "slide-content",
+    "finding": "Có nhóm/biến đổi, sắp lớp và căn/phân bố; smoke xác nhận rotate và group/ungroup.",
+    "source": "crates/engine/src/cmd/arrange.rs",
+    "evidence": "A10, A11"
+  },
+  {
+    "id": 38,
+    "request": "Skip slide và đổi theme",
+    "status": "Có lõi",
+    "spec": "slide-design; presentation",
+    "finding": "Có hidden và design.theme; cần kiểm trình chiếu bỏ qua slide ẩn.",
+    "source": "crates/engine/src/cmd/slide.rs; crates/engine/src/cmd/design.rs",
+    "evidence": "A18 model và A14; trình chiếu ẩn để đợt sau"
+  },
+  {
+    "id": 39,
+    "request": "Slide từ Markdown như Marp",
+    "status": "Một phần",
+    "spec": "Chưa đặc tả riêng",
+    "finding": "Có nhập outline Markdown: heading→slide, bullet→nội dung; không phải đầy đủ syntax/theme/render Marp.",
+    "source": "crates/engine/src/cmd/slide.rs",
+    "evidence": "A22"
+  },
+  {
+    "id": 40,
+    "request": "Share/cùng sửa, gộp slide, khóa/giao slide",
+    "status": "Một phần",
+    "spec": "Cộng tác cloud ngoài change",
+    "finding": "Reuse file phục vụ gộp thủ công; chưa có realtime, khóa phân tán hoặc giao slide cho thành viên.",
+    "source": "crates/engine/src/cmd/reuse.rs; crates/ui-egui/src/control.rs",
+    "evidence": "A07 chỉ gộp, không chứng nhận cùng sửa"
+  }
+]

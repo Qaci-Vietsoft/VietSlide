@@ -1,0 +1,18 @@
+# Local secrets
+.env
+.env.*
+!.env.example
+
+# Rust build artifacts
+/target
+
+
+# Build binaries, QA temp & caches
+/dist/
+*.exe
+*.pdb
+*.token
+__pycache__/
+qa-profile/
+.qa-session/
+/build/

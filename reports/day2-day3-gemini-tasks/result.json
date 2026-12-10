@@ -1,0 +1,25 @@
+{
+  "scope": "Real Gemini + Rust engine, synthetic inputs, not full GUI acceptance",
+  "cases": [
+    {
+      "task": "deck",
+      "status": "PASS"
+    },
+    {
+      "task": "layout",
+      "status": "PASS"
+    },
+    {
+      "task": "translate",
+      "status": "PASS"
+    },
+    {
+      "task": "proofread",
+      "status": "PASS"
+    },
+    {
+      "task": "altText",
+      "status": "PASS"
+    }
+  ]
+}

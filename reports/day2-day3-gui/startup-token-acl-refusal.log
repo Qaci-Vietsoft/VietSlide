@@ -1,0 +1,2 @@
+error: I/O: D:\VietSlide\tools\.qa-session\20261209\control-token.txt: control token file can be reached by others: another account, Administrators (S-1-5-32-544), has access to it; restrict it to its owner
+For more information, try '--help'.

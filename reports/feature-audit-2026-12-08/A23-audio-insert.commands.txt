@@ -1,0 +1,2 @@
+insert.audio={"path": "D:\\VietSlide\\reports\\feature-audit-2026-12-08\\sample-tone.wav"}
+slide.inspect

@@ -1,0 +1,3 @@
+COMPLETE: standard release build deployed to dist/VietSlide.exe and dist/VietSlide-Updated.exe.
+21 backstage tests, fmt and Clippy passed.
+Original legal notices retained. See verification.json and deployment.json.

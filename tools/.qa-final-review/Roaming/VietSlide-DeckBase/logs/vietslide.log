@@ -1,0 +1,7 @@
+2026-12-09T04:56:12.663Z WARN  [main] craft_ui_contract::runtime::commands::board: the app catalog defines edit.copy, which a linked command set defines: the set's definition is the command's
+2026-12-09T04:56:12.664Z WARN  [main] craft_ui_contract::runtime::commands::board: the app catalog defines edit.cut, which a linked command set defines: the set's definition is the command's
+2026-12-09T04:56:12.679Z WARN  [main] craft_ui_contract::runtime::commands::board: the app catalog defines edit.delete, which a linked command set defines: the set's definition is the command's
+2026-12-09T04:56:12.680Z WARN  [main] craft_ui_contract::runtime::commands::board: the app catalog defines edit.paste, which a linked command set defines: the set's definition is the command's
+2026-12-09T04:56:12.680Z WARN  [main] craft_ui_contract::runtime::commands::board: the app catalog defines edit.redo, which a linked command set defines: the set's definition is the command's
+2026-12-09T04:56:12.681Z WARN  [main] craft_ui_contract::runtime::commands::board: the app catalog defines edit.undo, which a linked command set defines: the set's definition is the command's
+2026-12-09T04:56:12.681Z WARN  [main] craft_ui_contract::runtime::commands::board: the app catalog defines show.end, which a linked command set defines: the set's definition is the command's

@@ -1,0 +1,4 @@
+insert.table={"rows": 2, "cols": 2}
+text.set={"cell": [0, 0], "text": "Ô tiếng Việt"}
+table.insertRowBelow
+slide.inspect

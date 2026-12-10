@@ -1,0 +1,18 @@
+[
+  {
+    "case": "wrong-provider-is-not-consent",
+    "status": "PASS"
+  },
+  {
+    "case": "missing-key-is-blocked",
+    "status": "PASS"
+  },
+  {
+    "case": "key-alone-is-not-pass",
+    "status": "PASS"
+  },
+  {
+    "case": "actual-draft-is-required",
+    "status": "PASS"
+  }
+]

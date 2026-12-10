@@ -1,0 +1,180 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1900" height="1400" viewBox="0 0 1900 1400"><rect width="1900" height="1400" fill="#f5f5f5"/>
+<text x="55" y="67" font-family="Arial,sans-serif" font-size="32" font-weight="700" fill="#303639">VIETSLIDE / 02 — NỘI DUNG SLIDE</text>
+<text x="55" y="102" font-family="Arial,sans-serif" font-size="19" font-weight="400" fill="#303639">Slide, đối tượng, hoạt ảnh và file tài nguyên • DECK / SLIDE_LAYOUT hiển thị khóa để nối với hình 01</text>
+<rect x="60" y="160" width="350" height="79" rx="9" fill="#fafafa" stroke="#7c8183"/><path d="M61 161H409V204H61Z" fill="#303639"/>
+<text x="78" y="191" font-family="Arial,sans-serif" font-size="21" font-weight="700" fill="#ffffff">DECK</text>
+<polyline points="109,205 109,239" fill="none" stroke="#71787a" stroke-width="2"/>
+<polyline points="60,239 410,239" fill="none" stroke="#71787a" stroke-width="2"/>
+<text x="68" y="228" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#303639">PK</text>
+<text x="120" y="229" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#303639">id</text>
+<text x="345" y="226" font-family="Arial,sans-serif" font-size="13" font-weight="400" fill="#767d80">int</text>
+<rect x="550" y="160" width="350" height="79" rx="9" fill="#fafafa" stroke="#7c8183"/><path d="M551 161H899V204H551Z" fill="#303639"/>
+<text x="568" y="191" font-family="Arial,sans-serif" font-size="21" font-weight="700" fill="#ffffff">SLIDE_LAYOUT</text>
+<polyline points="599,205 599,239" fill="none" stroke="#71787a" stroke-width="2"/>
+<polyline points="550,239 900,239" fill="none" stroke="#71787a" stroke-width="2"/>
+<text x="558" y="228" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#303639">PK</text>
+<text x="610" y="229" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#303639">id</text>
+<text x="835" y="226" font-family="Arial,sans-serif" font-size="13" font-weight="400" fill="#767d80">string</text>
+<rect x="550" y="400" width="350" height="351" rx="9" fill="#fafafa" stroke="#7c8183"/><path d="M551 401H899V444H551Z" fill="#303639"/>
+<text x="568" y="431" font-family="Arial,sans-serif" font-size="21" font-weight="700" fill="#ffffff">SLIDE</text>
+<polyline points="599,445 599,751" fill="none" stroke="#71787a" stroke-width="2"/>
+<polyline points="550,479 900,479" fill="none" stroke="#71787a" stroke-width="2"/>
+<text x="558" y="468" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#303639">PK</text>
+<text x="610" y="469" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#303639">id</text>
+<text x="835" y="466" font-family="Arial,sans-serif" font-size="13" font-weight="400" fill="#767d80">int</text>
+<text x="558" y="502" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#303639">FK</text>
+<text x="610" y="503" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#303639">deck_id</text>
+<text x="835" y="500" font-family="Arial,sans-serif" font-size="13" font-weight="400" fill="#767d80">int</text>
+<text x="558" y="536" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#303639">FK</text>
+<text x="610" y="537" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#303639">layout_id</text>
+<text x="835" y="534" font-family="Arial,sans-serif" font-size="13" font-weight="400" fill="#767d80">string</text>
+<text x="558" y="570" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#303639"></text>
+<text x="610" y="571" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#303639">order</text>
+<text x="835" y="568" font-family="Arial,sans-serif" font-size="13" font-weight="400" fill="#767d80">int</text>
+<text x="558" y="604" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#303639"></text>
+<text x="610" y="605" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#303639">hidden</text>
+<text x="835" y="602" font-family="Arial,sans-serif" font-size="13" font-weight="400" fill="#767d80">boolean</text>
+<text x="558" y="638" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#303639"></text>
+<text x="610" y="639" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#303639">custom_bg</text>
+<text x="835" y="636" font-family="Arial,sans-serif" font-size="13" font-weight="400" fill="#767d80">string</text>
+<text x="558" y="672" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#303639"></text>
+<text x="610" y="673" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#303639">transition_type</text>
+<text x="835" y="670" font-family="Arial,sans-serif" font-size="13" font-weight="400" fill="#767d80">string</text>
+<text x="558" y="706" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#303639"></text>
+<text x="610" y="707" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#303639">transition_ms</text>
+<text x="835" y="704" font-family="Arial,sans-serif" font-size="13" font-weight="400" fill="#767d80">int</text>
+<text x="558" y="740" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#303639"></text>
+<text x="610" y="741" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#303639">notes</text>
+<text x="835" y="738" font-family="Arial,sans-serif" font-size="13" font-weight="400" fill="#767d80">text</text>
+<rect x="1040" y="400" width="350" height="555" rx="9" fill="#fafafa" stroke="#7c8183"/><path d="M1041 401H1389V444H1041Z" fill="#303639"/>
+<text x="1058" y="431" font-family="Arial,sans-serif" font-size="21" font-weight="700" fill="#ffffff">ELEMENT</text>
+<polyline points="1089,445 1089,955" fill="none" stroke="#71787a" stroke-width="2"/>
+<polyline points="1040,479 1390,479" fill="none" stroke="#71787a" stroke-width="2"/>
+<text x="1048" y="468" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#303639">PK</text>
+<text x="1100" y="469" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#303639">id</text>
+<text x="1325" y="466" font-family="Arial,sans-serif" font-size="13" font-weight="400" fill="#767d80">int</text>
+<text x="1048" y="502" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#303639">FK</text>
+<text x="1100" y="503" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#303639">slide_id</text>
+<text x="1325" y="500" font-family="Arial,sans-serif" font-size="13" font-weight="400" fill="#767d80">int</text>
+<text x="1048" y="536" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#303639">FK</text>
+<text x="1100" y="537" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#303639">parent_id</text>
+<text x="1325" y="534" font-family="Arial,sans-serif" font-size="13" font-weight="400" fill="#767d80">int</text>
+<text x="1048" y="570" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#303639"></text>
+<text x="1100" y="571" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#303639">placeholder_idx</text>
+<text x="1325" y="568" font-family="Arial,sans-serif" font-size="13" font-weight="400" fill="#767d80">int</text>
+<text x="1048" y="604" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#303639"></text>
+<text x="1100" y="605" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#303639">type</text>
+<text x="1325" y="602" font-family="Arial,sans-serif" font-size="13" font-weight="400" fill="#767d80">enum</text>
+<text x="1048" y="638" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#303639"></text>
+<text x="1100" y="639" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#303639">local_transform</text>
+<text x="1325" y="636" font-family="Arial,sans-serif" font-size="13" font-weight="400" fill="#767d80">json</text>
+<text x="1048" y="672" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#303639"></text>
+<text x="1100" y="673" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#303639">x</text>
+<text x="1325" y="670" font-family="Arial,sans-serif" font-size="13" font-weight="400" fill="#767d80">float</text>
+<text x="1048" y="706" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#303639"></text>
+<text x="1100" y="707" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#303639">y</text>
+<text x="1325" y="704" font-family="Arial,sans-serif" font-size="13" font-weight="400" fill="#767d80">float</text>
+<text x="1048" y="740" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#303639"></text>
+<text x="1100" y="741" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#303639">w</text>
+<text x="1325" y="738" font-family="Arial,sans-serif" font-size="13" font-weight="400" fill="#767d80">float</text>
+<text x="1048" y="774" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#303639"></text>
+<text x="1100" y="775" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#303639">h</text>
+<text x="1325" y="772" font-family="Arial,sans-serif" font-size="13" font-weight="400" fill="#767d80">float</text>
+<text x="1048" y="808" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#303639"></text>
+<text x="1100" y="809" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#303639">rotation</text>
+<text x="1325" y="806" font-family="Arial,sans-serif" font-size="13" font-weight="400" fill="#767d80">float</text>
+<text x="1048" y="842" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#303639"></text>
+<text x="1100" y="843" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#303639">z_index</text>
+<text x="1325" y="840" font-family="Arial,sans-serif" font-size="13" font-weight="400" fill="#767d80">int</text>
+<text x="1048" y="876" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#303639"></text>
+<text x="1100" y="877" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#303639">opacity</text>
+<text x="1325" y="874" font-family="Arial,sans-serif" font-size="13" font-weight="400" fill="#767d80">float</text>
+<text x="1048" y="910" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#303639">FK</text>
+<text x="1100" y="911" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#303639">asset_id</text>
+<text x="1325" y="908" font-family="Arial,sans-serif" font-size="13" font-weight="400" fill="#767d80">string</text>
+<text x="1048" y="944" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#303639"></text>
+<text x="1100" y="945" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#303639">content</text>
+<text x="1325" y="942" font-family="Arial,sans-serif" font-size="13" font-weight="400" fill="#767d80">json</text>
+<rect x="1490" y="400" width="350" height="351" rx="9" fill="#fafafa" stroke="#7c8183"/><path d="M1491 401H1839V444H1491Z" fill="#303639"/>
+<text x="1508" y="431" font-family="Arial,sans-serif" font-size="21" font-weight="700" fill="#ffffff">ANIMATION</text>
+<polyline points="1539,445 1539,751" fill="none" stroke="#71787a" stroke-width="2"/>
+<polyline points="1490,479 1840,479" fill="none" stroke="#71787a" stroke-width="2"/>
+<text x="1498" y="468" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#303639">PK</text>
+<text x="1550" y="469" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#303639">id</text>
+<text x="1775" y="466" font-family="Arial,sans-serif" font-size="13" font-weight="400" fill="#767d80">int</text>
+<text x="1498" y="502" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#303639">FK</text>
+<text x="1550" y="503" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#303639">slide_id</text>
+<text x="1775" y="500" font-family="Arial,sans-serif" font-size="13" font-weight="400" fill="#767d80">int</text>
+<text x="1498" y="536" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#303639">FK</text>
+<text x="1550" y="537" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#303639">element_id</text>
+<text x="1775" y="534" font-family="Arial,sans-serif" font-size="13" font-weight="400" fill="#767d80">int</text>
+<text x="1498" y="570" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#303639"></text>
+<text x="1550" y="571" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#303639">category</text>
+<text x="1775" y="568" font-family="Arial,sans-serif" font-size="13" font-weight="400" fill="#767d80">enum</text>
+<text x="1498" y="604" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#303639"></text>
+<text x="1550" y="605" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#303639">effect</text>
+<text x="1775" y="602" font-family="Arial,sans-serif" font-size="13" font-weight="400" fill="#767d80">string</text>
+<text x="1498" y="638" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#303639"></text>
+<text x="1550" y="639" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#303639">trigger</text>
+<text x="1775" y="636" font-family="Arial,sans-serif" font-size="13" font-weight="400" fill="#767d80">enum</text>
+<text x="1498" y="672" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#303639"></text>
+<text x="1550" y="673" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#303639">duration_ms</text>
+<text x="1775" y="670" font-family="Arial,sans-serif" font-size="13" font-weight="400" fill="#767d80">int</text>
+<text x="1498" y="706" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#303639"></text>
+<text x="1550" y="707" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#303639">delay_ms</text>
+<text x="1775" y="704" font-family="Arial,sans-serif" font-size="13" font-weight="400" fill="#767d80">int</text>
+<text x="1498" y="740" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#303639"></text>
+<text x="1550" y="741" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#303639">order</text>
+<text x="1775" y="738" font-family="Arial,sans-serif" font-size="13" font-weight="400" fill="#767d80">int</text>
+<rect x="60" y="700" width="350" height="249" rx="9" fill="#fafafa" stroke="#7c8183"/><path d="M61 701H409V744H61Z" fill="#303639"/>
+<text x="78" y="731" font-family="Arial,sans-serif" font-size="21" font-weight="700" fill="#ffffff">ASSET</text>
+<polyline points="109,745 109,949" fill="none" stroke="#71787a" stroke-width="2"/>
+<polyline points="60,779 410,779" fill="none" stroke="#71787a" stroke-width="2"/>
+<text x="68" y="768" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#303639">PK</text>
+<text x="120" y="769" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#303639">id</text>
+<text x="345" y="766" font-family="Arial,sans-serif" font-size="13" font-weight="400" fill="#767d80">string</text>
+<text x="68" y="802" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#303639">FK</text>
+<text x="120" y="803" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#303639">deck_id</text>
+<text x="345" y="800" font-family="Arial,sans-serif" font-size="13" font-weight="400" fill="#767d80">int</text>
+<text x="68" y="836" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#303639"></text>
+<text x="120" y="837" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#303639">file_name</text>
+<text x="345" y="834" font-family="Arial,sans-serif" font-size="13" font-weight="400" fill="#767d80">string</text>
+<text x="68" y="870" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#303639"></text>
+<text x="120" y="871" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#303639">mime_type</text>
+<text x="345" y="868" font-family="Arial,sans-serif" font-size="13" font-weight="400" fill="#767d80">string</text>
+<text x="68" y="904" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#303639"></text>
+<text x="120" y="905" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#303639">size_bytes</text>
+<text x="345" y="902" font-family="Arial,sans-serif" font-size="13" font-weight="400" fill="#767d80">int</text>
+<text x="68" y="938" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#303639"></text>
+<text x="120" y="939" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#303639">data</text>
+<text x="345" y="936" font-family="Arial,sans-serif" font-size="13" font-weight="400" fill="#767d80">bytes</text>
+<polyline points="410,225 465,225 465,465 550,465" fill="none" stroke="#71787a" stroke-width="2"/>
+<text x="415" y="216" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#303639">1</text>
+<text x="555" y="456" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#303639">N</text>
+<polyline points="700,239 700,400" fill="none" stroke="#71787a" stroke-width="2"/>
+<text x="705" y="230" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#303639">1</text>
+<text x="705" y="391" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#303639">N</text>
+<polyline points="170,239 170,700" fill="none" stroke="#71787a" stroke-width="2"/>
+<text x="175" y="230" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#303639">1</text>
+<text x="175" y="691" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#303639">N</text>
+<polyline points="900,465 1040,465" fill="none" stroke="#71787a" stroke-width="2"/>
+<text x="905" y="456" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#303639">1</text>
+<text x="1045" y="456" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#303639">N</text>
+<polyline points="1390,485 1490,485" fill="none" stroke="#71787a" stroke-width="2"/>
+<text x="1395" y="476" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#303639">1</text>
+<text x="1495" y="476" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#303639">N</text>
+<polyline points="810,400 810,325 1630,325 1630,400" fill="none" stroke="#71787a" stroke-width="2"/>
+<text x="815" y="391" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#303639">1</text>
+<text x="1635" y="391" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#303639">N</text>
+<polyline points="410,820 970,820 970,905 1040,905" fill="none" stroke="#71787a" stroke-width="2"/>
+<text x="415" y="811" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#303639">0..1</text>
+<text x="1045" y="896" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#303639">N</text>
+<polyline points="1390,575 1440,575 1440,705 1390,705" fill="none" stroke="#71787a" stroke-width="2"/>
+<text x="1395" y="566" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#303639">0..1</text>
+<text x="1395" y="696" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#303639">N</text>
+<text x="60" y="1120" font-family="Arial,sans-serif" font-size="20" font-weight="400" fill="#303639">ELEMENT.type: text / image / shape / table / chart / video / audio / group</text>
+<text x="60" y="1160" font-family="Arial,sans-serif" font-size="20" font-weight="400" fill="#303639">content chứa nội dung riêng theo loại đối tượng. parent_id trỏ đến nhóm cha.</text>
+<text x="60" y="1200" font-family="Arial,sans-serif" font-size="20" font-weight="400" fill="#303639">local_transform là ma trận chuẩn; x/y/rotation là giá trị UI suy ra; w/h là kích thước hình học.</text>
+<text x="60" y="1240" font-family="Arial,sans-serif" font-size="20" font-weight="400" fill="#303639">SLIDE_MASTER.logo_asset_id (hình 01) cũng tham chiếu ASSET.id.</text>
+<text x="55" y="1339" font-family="Arial,sans-serif" font-size="19" font-weight="400" fill="#303639">PK: khóa chính    FK: khóa tham chiếu    1 / N: một / nhiều    0..1: tùy chọn</text>
+<text x="55" y="1369" font-family="Arial,sans-serif" font-size="17" font-weight="400" fill="#303639">Mô hình dữ liệu logic của VietSlide; không phải schema SQL. Đường nét đứt: tạo bản sao từ mẫu.</text></svg>

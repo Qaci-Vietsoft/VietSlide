@@ -1,0 +1,111 @@
+{
+  "changeName": "vietslide-deckcraft-product-spec",
+  "schemaName": "spec-driven",
+  "planningHome": {
+    "kind": "repo",
+    "root": "D:\\VietSlide",
+    "changesDir": "D:\\VietSlide\\openspec\\changes",
+    "defaultSchema": "spec-driven"
+  },
+  "changeRoot": "D:\\VietSlide\\openspec\\changes\\vietslide-deckcraft-product-spec",
+  "artifactPaths": {
+    "proposal": {
+      "outputPath": "proposal.md",
+      "resolvedOutputPath": "D:\\VietSlide\\openspec\\changes\\vietslide-deckcraft-product-spec\\proposal.md",
+      "existingOutputPaths": [
+        "D:\\VietSlide\\openspec\\changes\\vietslide-deckcraft-product-spec\\proposal.md"
+      ]
+    },
+    "specs": {
+      "outputPath": "specs/**/*.md",
+      "resolvedOutputPath": "D:\\VietSlide\\openspec\\changes\\vietslide-deckcraft-product-spec\\specs\\**\\*.md",
+      "existingOutputPaths": [
+        "D:\\VietSlide\\openspec\\changes\\vietslide-deckcraft-product-spec\\specs\\vietslide-effects\\spec.md",
+        "D:\\VietSlide\\openspec\\changes\\vietslide-deckcraft-product-spec\\specs\\vietslide-file-io\\spec.md",
+        "D:\\VietSlide\\openspec\\changes\\vietslide-deckcraft-product-spec\\specs\\vietslide-media\\spec.md",
+        "D:\\VietSlide\\openspec\\changes\\vietslide-deckcraft-product-spec\\specs\\vietslide-platform\\spec.md",
+        "D:\\VietSlide\\openspec\\changes\\vietslide-deckcraft-product-spec\\specs\\vietslide-presentation\\spec.md",
+        "D:\\VietSlide\\openspec\\changes\\vietslide-deckcraft-product-spec\\specs\\vietslide-slide-content\\spec.md",
+        "D:\\VietSlide\\openspec\\changes\\vietslide-deckcraft-product-spec\\specs\\vietslide-slide-design\\spec.md",
+        "D:\\VietSlide\\openspec\\changes\\vietslide-deckcraft-product-spec\\specs\\vietslide-workspace\\spec.md"
+      ]
+    },
+    "design": {
+      "outputPath": "design.md",
+      "resolvedOutputPath": "D:\\VietSlide\\openspec\\changes\\vietslide-deckcraft-product-spec\\design.md",
+      "existingOutputPaths": [
+        "D:\\VietSlide\\openspec\\changes\\vietslide-deckcraft-product-spec\\design.md"
+      ]
+    },
+    "tasks": {
+      "outputPath": "tasks.md",
+      "resolvedOutputPath": "D:\\VietSlide\\openspec\\changes\\vietslide-deckcraft-product-spec\\tasks.md",
+      "existingOutputPaths": [
+        "D:\\VietSlide\\openspec\\changes\\vietslide-deckcraft-product-spec\\tasks.md"
+      ]
+    }
+  },
+  "isPlanningComplete": true,
+  "isComplete": true,
+  "applyRequires": [
+    "tasks"
+  ],
+  "nextSteps": [
+    "All planning artifacts are complete. Run openspec instructions apply --change \"vietslide-deckcraft-product-spec\" --json to inspect implementation progress."
+  ],
+  "actionContext": {
+    "mode": "repo-local",
+    "sourceOfTruth": "repo",
+    "planningArtifacts": [
+      "proposal",
+      "specs",
+      "design",
+      "tasks"
+    ],
+    "linkedContext": [],
+    "allowedEditRoots": [
+      "D:\\VietSlide"
+    ],
+    "requiresAffectedAreaSelection": false,
+    "constraints": [
+      "Repo-local change artifacts and implementation edits are scoped to this project."
+    ]
+  },
+  "artifacts": [
+    {
+      "id": "proposal",
+      "outputPath": "proposal.md",
+      "status": "done",
+      "requires": []
+    },
+    {
+      "id": "specs",
+      "outputPath": "specs/**/*.md",
+      "status": "done",
+      "requires": [
+        "proposal"
+      ]
+    },
+    {
+      "id": "design",
+      "outputPath": "design.md",
+      "status": "done",
+      "requires": [
+        "proposal"
+      ]
+    },
+    {
+      "id": "tasks",
+      "outputPath": "tasks.md",
+      "status": "done",
+      "requires": [
+        "specs",
+        "design"
+      ]
+    }
+  ],
+  "root": {
+    "path": "D:\\VietSlide",
+    "source": "nearest"
+  }
+}

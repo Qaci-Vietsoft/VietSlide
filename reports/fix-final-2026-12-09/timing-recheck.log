@@ -1,0 +1,7 @@
+
+running 2 tests
+test backstage::tests::a_file_that_cant_be_opened_says_why ... ok
+test huge_deck_tests::a_settled_sorter_renders_nothing_more ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 393 filtered out; finished in 3.73s
+

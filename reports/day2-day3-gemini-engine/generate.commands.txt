@@ -1,0 +1,4 @@
+slide.new={"title": "VietSlide", "body": "Ứng dụng soạn bài trình chiếu. Có trang chiếu và ghi chú diễn giả."}
+slide.notes={"text": "Ghi chú gốc do người dùng viết."}
+ai.generate={"task": "notes", "confirm": true, "allowExternal": true, "config": {"provider": "gemini", "endpoint": "https://generativelanguage.googleapis.com/v1beta/openai", "model": "gemini-3.1-flash-lite", "key_env": "GEMINI_API_KEY"}}
+slide.inspect={}

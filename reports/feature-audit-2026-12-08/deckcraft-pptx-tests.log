@@ -1,0 +1,276 @@
+warning: unused workspace dependency `craft-ui`
+  --> Cargo.toml:83:1
+   |
+83 | craft-ui = { git = "https://github.com/storytold/craft-libs", rev = "82ae5969349f2f70175011e01983eea32e4ae905", version = "=0.1.0" }
+   | ^^^^^^^^
+   |
+   = note: `cargo::unused_workspace_dependencies` is set to `warn` by default
+help: consider removing the workspace dependency `craft-ui`
+warning: unused workspace dependency `proptest`
+  --> Cargo.toml:53:1
+   |
+53 | proptest = "1"
+   | ^^^^^^^^
+   |
+help: consider removing the workspace dependency `proptest`
+warning: unused workspace dependency `rayon`
+  --> Cargo.toml:54:1
+   |
+54 | rayon = "1"
+   | ^^^^^
+   |
+help: consider removing the workspace dependency `rayon`
+warning: unused field `rust-version` in `workspace.package`
+  --> Cargo.toml:10:1
+   |
+10 | rust-version = "1.95"
+   | ^^^^^^^^^^^^
+   |
+   = note: `cargo::unused_workspace_package_fields` is set to `warn` by default
+help: consider removing the field `workspace.package.rust-version`
+warning: unused field `repository` in `workspace.package`
+  --> Cargo.toml:11:1
+   |
+11 | repository = "https://github.com/storytold/deckcraft"
+   | ^^^^^^^^^^
+   |
+help: consider removing the field `workspace.package.repository`
+warning: workspace (manifest) generated 5 warnings
+warning: patch `egui_demo_lib v0.37.0 (https://github.com/storytold/egui.git?rev=07c20531f89717e461c0f387dd1f9649553f9321#07c20531)` was not used in the crate graph
+warning: patch `egui_extras v0.37.0 (https://github.com/storytold/egui.git?rev=07c20531f89717e461c0f387dd1f9649553f9321#07c20531)` was not used in the crate graph
+warning: patch `egui_inspection v0.37.0 (https://github.com/storytold/egui.git?rev=07c20531f89717e461c0f387dd1f9649553f9321#07c20531)` was not used in the crate graph
+warning: patch `egui_system_font_provider v0.37.0 (https://github.com/storytold/egui.git?rev=07c20531f89717e461c0f387dd1f9649553f9321#07c20531)` was not used in the crate graph
+help: Check that the patched package version and available features are compatible
+      with the dependency requirements. If the patch has a different version from
+      what is locked in the Cargo.lock file, run `cargo update` to use the new
+      version. This may also occur with an optional dependency that is not enabled.
+   Compiling deckcraft-fonts v0.20.0 (D:\VietSlide\deckcraft-base\crates\fonts)
+   Compiling craft-metafile v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+warning: deckcraft-fonts@0.20.0: building without craft-fonts: D:\VietSlide\deckcraft-base\../craft-fonts\fonts/manifest.txt: The system cannot find the path specified. (os error 3)
+   Compiling deckcraft-text v0.20.0 (D:\VietSlide\deckcraft-base\crates\text)
+   Compiling deckcraft-render v0.20.0 (D:\VietSlide\deckcraft-base\crates\render)
+   Compiling deckcraft-pdf v0.20.0 (D:\VietSlide\deckcraft-base\crates\pdf)
+   Compiling deckcraft-engine v0.20.0 (D:\VietSlide\deckcraft-base\crates\engine)
+   Compiling deckcraft-pptx v0.20.0 (D:\VietSlide\deckcraft-base\crates\pptx)
+    Finished `test` profile [optimized] target(s) in 1m 35s
+     Running unittests src\lib.rs (D:/VietSlide/target\debug\build\deckcraft-pptx/e3078ea2fc13b8a3\out\deckcraft_pptx-e3078ea2fc13b8a3.exe)
+
+running 11 tests
+test cfb::tests::a_password_protected_presentation_is_named_as_such ... ok
+test cfb::tests::reads_directory_names ... ok
+test shape_owner_scoping_tests::patch_large_geom_adjs_does_not_leak_from_group_into_child_shape ... ok
+test shape_owner_scoping_tests::patch_pic_grp_fill_does_not_cross_into_following_pic ... ok
+test import_theme_tests::non_theme_packages_are_errors ... ok
+test cfb::tests::hostile_headers_never_panic ... ok
+test import_theme_tests::reads_the_theme_of_a_pptx_and_of_a_thmx ... ok
+test group_fill_roundtrip_tests::group_picture_fill_survives_a_pptx_round_trip ... ok
+test table_direction_tests::table_direction_and_column_order_survive_two_pptx_saves ... ok
+test table_direction_tests::over_cap_table_export_is_refused ... ok
+test table_direction_tests::over_cap_table_on_notes_and_handout_master_is_refused ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.65s
+
+     Running tests\autocraft_regression_1977.rs (D:/VietSlide/target\debug\build\deckcraft-pptx/69cc7321472ccc43\out\autocraft_regression_1977-69cc7321472ccc43.exe)
+
+running 1 test
+test series_dlbls_delete_hides_that_series_labels ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests\chart_data_labels.rs (D:/VietSlide/target\debug\build\deckcraft-pptx/b1aac3c5f68d616f\out\chart_data_labels-b1aac3c5f68d616f.exe)
+
+running 5 tests
+test series_label_settings_round_trip ... ok
+test a_combo_chart_keeps_each_groups_own_label_setting ... ok
+test bare_series_showval_shows_labels ... ok
+test series_showval_false_hides_labels ... ok
+test chart_options_data_labels_on_overrides_series_off ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+     Running tests\header_footer_date.rs (D:/VietSlide/target\debug\build\deckcraft-pptx/21690884dab57bfb\out\header_footer_date-21690884dab57bfb.exe)
+
+running 2 tests
+test a_deck_without_a_date_placeholder_claims_no_format ... ok
+test an_automatic_dates_format_survives_a_round_trip ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests\it\main.rs (D:/VietSlide/target\debug\build\deckcraft-pptx/fb385cd22fd48430\out\it-fb385cd22fd48430.exe)
+
+running 166 tests
+test comments::package_carries_both_parts_and_the_slide_anchor ... ok
+test comments::every_written_xml_part_binds_its_prefixes ... ok
+test comments::threads_and_resolved_round_trip ... ok
+test anim_auto_reverse::grow_shrink_reads_auto_reverse_from_its_behaviour_node ... ok
+test comments::comments_on_several_slides_round_trip ... ok
+test comments::owned_modern_part_still_suppresses_later_legacy ... ok
+test comments::modern_only_package_imports ... ok
+test anim_auto_reverse::color_pulse_behaviour_auto_reverse_is_not_the_option ... ok
+test chart_embed::an_edited_chart_does_not_write_a_stale_workbook ... ok
+test chart_embed::a_chart_past_the_point_budget_is_saved_whole ... ok
+test corpus_media::an_ink_content_part_still_uses_its_fallback_picture ... ok
+test comments::legacy_only_package_imports ... ok
+test corpus_elements::comments_links_shows_groups_and_inherited_placeholders_round_trip ... ok
+test chart_embed::an_unchanged_chart_keeps_its_embedded_workbook ... ok
+test corpus_media::an_alternate_content_model_keeps_the_glb_and_its_poster ... ok
+test chart_embed::an_unchanged_chartex_keeps_its_embedded_workbook ... ok
+test corpus_charts::chart_table_and_text_corpus_round_trips ... ok
+test fills::a_fill_overlay_round_trips ... ok
+test corpus_style::text_and_group_3d_survive ... ok
+test corpus_style::style_kinds_round_trip ... ok
+test chart_embed::kept_chart_parts_never_collide_with_written_parts ... ok
+test fills::a_gradient_without_stops_is_saved_without_stops ... ok
+test corpus_media::object_corpus_round_trips ... ok
+test fills::a_gradient_tile_rect_is_read_and_round_trips ... ok
+test fills::black_and_white_and_inverted_alpha_pictures_round_trip ... ok
+test locks::lock_writes_powerpoints_full_attribute_set ... ok
+test locks::lock_and_hidden_round_trip ... ok
+test fills::a_table_naming_no_style_is_drawn_with_the_table_grid ... ok
+test fills::a_shape_picture_fill_without_stretch_or_tile_tiles ... ok
+test default_text_style::an_absent_presentation_text_style_stays_empty_after_two_saves ... ok
+test default_text_style::an_empty_presentation_text_style_stays_empty_after_two_saves ... ok
+test corpus_themes::effects_and_links_survive_a_round_trip ... ok
+test locks::empty_locks_element_is_unlocked ... ok
+test locks::partial_locks_are_not_lock ... ok
+test fills::an_upright_picture_fill_round_trips ... ok
+test malformed::random_bytes_and_empty ... ok
+test default_text_style::authored_presentation_text_styles_survive_two_saves ... ok
+test malformed::a_shared_notes_part_is_read_once ... ok
+test corpus_themes::themes_masters_and_layouts_survive_a_round_trip ... ok
+test malformed::truncated_zip ... ok
+test malformed::zip_without_presentation ... ok
+test malformed::huge_numbers_and_nonsense_attributes ... ok
+test corpus_style::paragraph_build_without_bld_lst_still_folds_into_by_paragraph ... ok
+test malformed::deep_nesting_is_bounded ... ok
+test malformed::relationship_cycles_and_bad_targets ... ok
+test malformed::export_of_odd_models_is_valid ... ok
+test corpus::owned_corpus_round_trip_keeps_parts_and_text ... ok
+test master_text_styles::an_explicit_unbulleted_body_style_keeps_its_properties ... ok
+test malformed::missing_slide_relationships_are_reported ... ok
+test math_ns::math_namespace_declared_on_an_enclosing_wrapper_is_kept ... ok
+test math_ns::math_namespace_declared_on_the_slide_root_is_kept ... ok
+test master_text_styles::newly_authored_presentations_keep_their_populated_master_defaults ... ok
+test master_text_styles::an_imported_empty_master_keeps_its_unbulleted_subtitle_after_two_saves ... ok
+test malformed::unreadable_slide_is_reported ... ok
+test media_timing::video_settings_are_read_from_the_timing_tree ... ok
+test media_timing::muted_audio_has_no_volume_and_other_clips_keep_theirs ... ok
+test ole::an_ole_object_without_a_matching_vml_shape_has_no_preview ... ok
+test notes::notes_import_keeps_bold_levels_and_indents ... ok
+test ole::an_old_ole_object_shows_its_vml_preview ... ok
+test notes::empty_notes_slide_is_preserved_on_save_and_reopen ... ok
+test ole_vml::a_vml_preview_inside_a_conditional_comment_is_found_by_its_o_spid ... ok
+test notes::notes_formatting_survives_a_round_trip ... ok
+test ole_vml::activex_controls_show_their_pictures ... ok
+test ole_vml::an_ole_object_without_a_picture_shows_its_vml_preview ... ok
+test media_timing::media_autoplay_respects_ancestor_conditions_and_delays ... ok
+test parent_delays::a_delayed_click_effect_sorted_after_a_with_effect_keeps_the_click_on_the_group ... ok
+test parent_delays::effects_placed_by_parent_delay_play_when_powerpoint_plays_them ... ok
+test ole_vml::many_objects_sharing_one_vml_drawing_each_get_their_preview ... ok
+test media_timing::media_only_slide_exports_and_round_trips_video_and_audio_timing_nodes ... ok
+test parent_delays::a_timeline_already_in_order_is_read_unchanged ... ok
+test placeholders::a_picture_placeholder_without_geometry_takes_its_layouts ... ok
+test roundtrip::a_picture_duotone_round_trips ... ok
+test picture_backing::an_object_saved_as_its_picture_preview_keeps_its_inherited_group_backing ... ok
+test picture_backing::a_transparent_picture_keeps_its_inherited_group_backing ... ok
+test roundtrip::a_table_fill_round_trips ... ok
+test ole::an_ole_objects_fallback_picture_gives_it_its_fill_and_outline ... ok
+test roundtrip::bisect_slide_variants ... ok
+test roundtrip::bisect_variants ... ok
+test placeholders::a_placeholder_without_geometry_takes_its_layouts ... ok
+test roundtrip::an_embedded_font_list_already_in_the_package_is_read ... ok
+test roundtrip::animation_rewind_survives ... ok
+test roundtrip::bullet_follow_text_resets_survive_two_pptx_round_trips ... ok
+test roundtrip::centered_cell_anchor_survives_two_pptx_round_trips ... ok
+test roundtrip::bullet_size_in_points_survives_two_pptx_round_trips ... ok
+test roundtrip::alternate_run_language_survives_pptx_saves_and_absence ... ok
+test roundtrip::color_pulse_keeps_its_effect_colour_and_duration ... ok
+test picture_backing::unfilled_and_directly_filled_pictures_keep_their_own_backing ... ok
+test roundtrip::colour_map_overrides_round_trip ... ok
+test roundtrip::date_fields_keep_their_type_and_saved_text ... ok
+test roundtrip::comments_round_trip ... ok
+test roundtrip::default_durations_match_powerpoint ... ok
+test roundtrip::chartex_waterfall_reads_and_round_trips ... ok
+test roundtrip::compatible_line_spacing_mode_survives_two_pptx_round_trips ... ok
+test roundtrip::darken_and_desaturate_write_powerpoints_hsl_shift ... ok
+test roundtrip::every_animation_effect_survives ... ok
+test roundtrip::float_down_is_preset_47_both_ways ... ok
+test roundtrip::charts_round_trip ... ok
+test roundtrip::deck_level_round_trip ... ok
+test roundtrip::embedded_fonts_round_trip ... ok
+test roundtrip::every_transition_kind_survives ... ok
+test roundtrip::chartex_levels_and_quartiles_round_trip ... ok
+test export_scale::many_media_sections_and_table_styles_export ... ok
+test roundtrip::horizontal_ellipsis_is_not_written_because_only_vertical_overflow_has_it ... ok
+test roundtrip::chartex_new_charts_save_as_their_own_type ... ok
+test roundtrip::linked_pictures_are_written_with_r_link ... ok
+test roundtrip::line_break_options_round_trip ... ok
+test roundtrip::hidden_media_controls_survive_save_and_reopen ... ok
+test roundtrip::line_alignment_survives_two_pptx_round_trips ... ok
+test roundtrip::large_connector_adjustments_keep_their_elbows_through_two_saves ... ok
+test roundtrip::legacy_ole_object_is_written_in_the_fallback_form ... ok
+test roundtrip::notes_master_placeholders_and_colour_map_survive_save ... ok
+test malformed::zip_bomb_entry_is_capped ... ok
+test roundtrip::line_miter_limit_survives_two_pptx_round_trips ... ok
+test roundtrip::pressured_ink_exports_at_its_mean_width ... ok
+test roundtrip::normalized_character_height_survives_two_pptx_round_trips ... ok
+test roundtrip::literal_line_ends_in_run_text_read_as_breaks_and_survive_save ... ok
+test roundtrip::single_guide_names_follow_the_preset ... ok
+test roundtrip::rich_deck_writes_to_dir ... ok
+test roundtrip::reflection_angles_and_skews_out_of_range_are_written_inside_the_schema ... ok
+test roundtrip::pictures_media_and_ink_round_trip ... ok
+test roundtrip::gradient_flip_mode_survives_two_pptx_round_trips ... ok
+test roundtrip::shapes_fills_lines_effects_round_trip ... ok
+test roundtrip::rtl_paragraphs_script_fonts_and_just_low_round_trip ... ok
+test roundtrip::smartart_without_a_drawing_keeps_its_parts ... ok
+test roundtrip::text_transparency_round_trips ... ok
+test corpus_kinds::authored_kinds_round_trip_parts_and_text ... ok
+test roundtrip::reuse_slides_from_another_presentation ... ok
+test roundtrip::tables_round_trip ... ok
+test roundtrip::text_overflow_policies_survive_two_pptx_round_trips ... ok
+test roundtrip::radar_stock_and_combo_round_trip ... ok
+test roundtrip::text_and_formatting_round_trip ... ok
+test roundtrip::transition_sound_is_set_saved_and_removed ... ok
+test roundtrip::thai_distributed_alignment_survives_two_pptx_round_trips ... ok
+test sample::external_file_imports ... ok
+test roundtrip::transition_sound_options_round_trip ... ok
+test sniff::sniff_rejects_non_packages ... ok
+test roundtrip::transition_xml_matches_powerpoints_elements ... ok
+test roundtrip::transitions_and_animations_round_trip ... ok
+test roundtrip::wordart_warps_and_their_adjusts_round_trip ... ok
+test roundtrip::templates_and_slide_shows_declare_their_own_main_content_type ... ok
+test table_styles::table_style_no_table_uses_is_kept_on_save ... ok
+test table_styles::table_styles_the_file_defines_are_read_used_and_kept ... ok
+test transition_xml::missing_spd_is_fast_for_a_plain_transition ... ok
+test transition_xml::powerpoint_half_second_morph_without_spd ... ok
+test transition_xml::spd_and_dur_still_apply ... ok
+test roundtrip::pptx_potx_ppsx_export_parity_preserves_masters_charts_themes_and_timing ... ok
+test trigger_steps::triggered_click_steps_survive_import_edit_save_reopen ... ok
+test trigger_steps::triggered_paragraph_build_keeps_a_click_for_each_paragraph ... ok
+test malformed::missing_parts_still_import ... ok
+test roundtrip::transition_defaults_read_like_powerpoint ... ok
+test malformed::notes_master_and_handout_master_shape_count_bounds ... ok
+test roundtrip::compress_pictures_shrinks_the_file_and_keeps_shared_originals ... ok
+test malformed::bad_xml_in_each_part ... ok
+test malformed::over_limit_slide_lists_are_refused ... ok
+test malformed::oversized_table_warns_on_import_and_refuses_export ... ok
+test smartart::smartart_text_follows_tx_xfrm ... ok
+test roundtrip::zoom_inserts_linked_slide_pictures ... ok
+test tags::tags_survive_round_trip ... ok
+test sample::sample_deck_round_trips ... ok
+test sniff::sniff_accepts_content_types_anywhere_in_the_archive ... ok
+test kept_parts::custom_xml_label_and_custom_properties_survive_save ... ok
+test anchor::shapes_keep_their_middle_anchor_and_files_without_one_anchor_at_the_top ... ok
+test tags::a_tags_part_listed_many_times_is_copied_once_and_capped ... ok
+test tags::new_tag_parts_are_not_parsed_or_cached_after_the_budget_is_exhausted ... ok
+test tags::empty_tags_count_against_the_budget ... ok
+test malformed::fuzz_mutations ... ok
+
+test result: ok. 166 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 17.79s
+
+   Doc-tests deckcraft_pptx
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

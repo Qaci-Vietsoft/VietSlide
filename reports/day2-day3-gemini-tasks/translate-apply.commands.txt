@@ -1,0 +1,5 @@
+slide.go={"index": 1}
+edit.select={"ids": [262]}
+ai.apply={"task": "translate", "draft": "Presentation software. Includes slides and speaker notes.", "shape": 262}
+slide.inspect={}
+file.info={}

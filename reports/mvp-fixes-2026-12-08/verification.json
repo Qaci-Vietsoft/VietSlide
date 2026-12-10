@@ -1,0 +1,92 @@
+{
+  "date": "2026-12-08",
+  "source": "D:/VietSlide/deckcraft-base",
+  "status": "completed_with_documented_limits_and_baseline_test_failures",
+  "executables": [
+    {
+      "path": "D:\\VietSlide\\dist\\VietSlide.exe",
+      "bytes": 155509760,
+      "sha256": "A39DA9C259E7B6A6866F0E80D8D11222D53C3E91E389FB2102233EEC1558834F"
+    },
+    {
+      "path": "D:\\VietSlide\\dist\\VietSlide-Updated.exe",
+      "bytes": 155509760,
+      "sha256": "A39DA9C259E7B6A6866F0E80D8D11222D53C3E91E389FB2102233EEC1558834F"
+    }
+  ],
+  "product_name": "VietSlide",
+  "version_output": "VietSlide 0.20.0",
+  "release_exit": 0,
+  "fmt_exit": 0,
+  "clippy_exit": 0,
+  "regression_exit": 101,
+  "regression": [
+    {
+      "module": "deckcraft-engine",
+      "status": "ok",
+      "passed": 685,
+      "failed": 0,
+      "ignored": 1
+    },
+    {
+      "module": "deckcraft-model",
+      "status": "ok",
+      "passed": 109,
+      "failed": 0,
+      "ignored": 0
+    },
+    {
+      "module": "deckcraft-odp",
+      "status": "ok",
+      "passed": 5,
+      "failed": 0,
+      "ignored": 0
+    },
+    {
+      "module": "deckcraft-pdf",
+      "status": "ok",
+      "passed": 21,
+      "failed": 0,
+      "ignored": 0
+    },
+    {
+      "module": "deckcraft-render",
+      "status": "ok",
+      "passed": 236,
+      "failed": 0,
+      "ignored": 0
+    },
+    {
+      "module": "deckcraft-ui-egui",
+      "status": "FAILED",
+      "passed": 387,
+      "failed": 2,
+      "ignored": 1
+    }
+  ],
+  "totals": {
+    "passed": 1443,
+    "failed": 2,
+    "ignored": 2
+  },
+  "failed_tests": [
+    "tests::interface_text_in_every_shipped_script_has_ink",
+    "ui_soak_tests::ui_soak_random_input_keeps_the_app_sound"
+  ],
+  "baseline_failed_tests": [
+    "tests::interface_text_in_every_shipped_script_has_ink",
+    "ui_soak_tests::ui_soak_random_input_keeps_the_app_sound"
+  ],
+  "all_failed_test_names_reproduced_on_old_binary": true,
+  "baseline_binary": "D:/VietSlide/target/debug/build/deckcraft-ui-egui/a3153d1645631967/out/deckcraft_ui_egui-a3153d1645631967.exe",
+  "backup": "D:\\VietSlide\\reports\\mvp-fixes-2026-12-08\\VietSlide-before-mvp-fixes.exe",
+  "backup_sha256": "3F1387BD2B81D050338E630DBE75ECD19ABED57C6CEA725FB2C24F9CD68B7994",
+  "limits": [
+    "Vietnamese localization is partial",
+    "Templates are original VietSlide templates, not official FPT templates",
+    "ODP is basic editable interchange, not full fidelity; no external LibreOffice/PowerPoint qualification",
+    "Notes Master formatting is applied in unfocused Notes Page preview and PDF; the focused editor remains the existing notes editor",
+    "Full multilingual font coverage still has the two reproduced baseline failures",
+    "Windows checks only; WASM not tested"
+  ]
+}

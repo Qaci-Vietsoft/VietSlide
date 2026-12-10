@@ -1,0 +1,252 @@
+[
+  {
+    "label": "Advanced Animation",
+    "file": "crates\\ui-egui\\src\\ribbon\\animations.rs",
+    "line": 130
+  },
+  {
+    "label": "Customize",
+    "file": "crates\\ui-egui\\src\\ribbon\\design.rs",
+    "line": 92
+  },
+  {
+    "label": "Illustrations",
+    "file": "crates\\ui-egui\\src\\ribbon\\insert.rs",
+    "line": 81
+  },
+  {
+    "label": "Edit Master",
+    "file": "crates\\ui-egui\\src\\ribbon\\masters.rs",
+    "line": 28
+  },
+  {
+    "label": "Master Layout",
+    "file": "crates\\ui-egui\\src\\ribbon\\masters.rs",
+    "line": 37
+  },
+  {
+    "label": "Placeholders",
+    "file": "crates\\ui-egui\\src\\ribbon\\masters.rs",
+    "line": 104
+  },
+  {
+    "label": "Page Layout",
+    "file": "crates\\ui-egui\\src\\ribbon\\masters.rs",
+    "line": 142
+  },
+  {
+    "label": "Placeholders",
+    "file": "crates\\ui-egui\\src\\ribbon\\masters.rs",
+    "line": 160
+  },
+  {
+    "label": "Playback",
+    "file": "crates\\ui-egui\\src\\ribbon\\playback.rs",
+    "line": 18
+  },
+  {
+    "label": "Media Options",
+    "file": "crates\\ui-egui\\src\\ribbon\\playback.rs",
+    "line": 31
+  },
+  {
+    "label": "Volume",
+    "file": "crates\\ui-egui\\src\\ribbon\\playback.rs",
+    "line": 53
+  },
+  {
+    "label": "Proofing",
+    "file": "crates\\ui-egui\\src\\ribbon\\review.rs",
+    "line": 11
+  },
+  {
+    "label": "Accessibility",
+    "file": "crates\\ui-egui\\src\\ribbon\\review.rs",
+    "line": 19
+  },
+  {
+    "label": "Language",
+    "file": "crates\\ui-egui\\src\\ribbon\\review.rs",
+    "line": 26
+  },
+  {
+    "label": "Compare",
+    "file": "crates\\ui-egui\\src\\ribbon\\review.rs",
+    "line": 39
+  },
+  {
+    "label": "Comments",
+    "file": "crates\\ui-egui\\src\\ribbon\\review.rs",
+    "line": 55
+  },
+  {
+    "label": "Insert Shapes",
+    "file": "crates\\ui-egui\\src\\ribbon\\shape_format.rs",
+    "line": 87
+  },
+  {
+    "label": "Shape Styles",
+    "file": "crates\\ui-egui\\src\\ribbon\\shape_format.rs",
+    "line": 131
+  },
+  {
+    "label": "Decorative Text Styles",
+    "file": "crates\\ui-egui\\src\\ribbon\\shape_format.rs",
+    "line": 177
+  },
+  {
+    "label": "Accessibility",
+    "file": "crates\\ui-egui\\src\\ribbon\\shape_format.rs",
+    "line": 227
+  },
+  {
+    "label": "Format",
+    "file": "crates\\ui-egui\\src\\ribbon\\shape_format.rs",
+    "line": 236
+  },
+  {
+    "label": "Start",
+    "file": "crates\\ui-egui\\src\\ribbon\\slide_show.rs",
+    "line": 11
+  },
+  {
+    "label": "Set Up",
+    "file": "crates\\ui-egui\\src\\ribbon\\slide_show.rs",
+    "line": 33
+  },
+  {
+    "label": "Rehearse",
+    "file": "crates\\ui-egui\\src\\ribbon\\slide_show.rs",
+    "line": 41
+  },
+  {
+    "label": "Show Options",
+    "file": "crates\\ui-egui\\src\\ribbon\\slide_show.rs",
+    "line": 54
+  },
+  {
+    "label": "Start",
+    "file": "crates\\ui-egui\\src\\ribbon\\slide_show.rs",
+    "line": 77
+  },
+  {
+    "label": "Learn More",
+    "file": "crates\\ui-egui\\src\\ribbon\\slide_show.rs",
+    "line": 96
+  },
+  {
+    "label": "Create Graphic",
+    "file": "crates\\ui-egui\\src\\ribbon\\smartart.rs",
+    "line": 29
+  },
+  {
+    "label": "Layouts",
+    "file": "crates\\ui-egui\\src\\ribbon\\smartart.rs",
+    "line": 76
+  },
+  {
+    "label": "Diagram Styles",
+    "file": "crates\\ui-egui\\src\\ribbon\\smartart.rs",
+    "line": 106
+  },
+  {
+    "label": "Table Style Options",
+    "file": "crates\\ui-egui\\src\\ribbon\\table.rs",
+    "line": 33
+  },
+  {
+    "label": "Table Styles",
+    "file": "crates\\ui-egui\\src\\ribbon\\table.rs",
+    "line": 55
+  },
+  {
+    "label": "Shading",
+    "file": "crates\\ui-egui\\src\\ribbon\\table.rs",
+    "line": 98
+  },
+  {
+    "label": "Borders",
+    "file": "crates\\ui-egui\\src\\ribbon\\table.rs",
+    "line": 121
+  },
+  {
+    "label": "Draw Borders",
+    "file": "crates\\ui-egui\\src\\ribbon\\table.rs",
+    "line": 178
+  },
+  {
+    "label": "Rows & Columns",
+    "file": "crates\\ui-egui\\src\\ribbon\\table.rs",
+    "line": 245
+  },
+  {
+    "label": "Merge",
+    "file": "crates\\ui-egui\\src\\ribbon\\table.rs",
+    "line": 268
+  },
+  {
+    "label": "Cell Size",
+    "file": "crates\\ui-egui\\src\\ribbon\\table.rs",
+    "line": 273
+  },
+  {
+    "label": "Alignment",
+    "file": "crates\\ui-egui\\src\\ribbon\\table.rs",
+    "line": 279
+  },
+  {
+    "label": "Preview",
+    "file": "crates\\ui-egui\\src\\ribbon\\transitions.rs",
+    "line": 34
+  },
+  {
+    "label": "Transition to This Slide",
+    "file": "crates\\ui-egui\\src\\ribbon\\transitions.rs",
+    "line": 51
+  },
+  {
+    "label": "Sound",
+    "file": "crates\\ui-egui\\src\\ribbon\\transitions.rs",
+    "line": 111
+  },
+  {
+    "label": "Timing",
+    "file": "crates\\ui-egui\\src\\ribbon\\transitions.rs",
+    "line": 152
+  },
+  {
+    "label": "Apply To All",
+    "file": "crates\\ui-egui\\src\\ribbon\\transitions.rs",
+    "line": 156
+  },
+  {
+    "label": "Presentation Views",
+    "file": "crates\\ui-egui\\src\\ribbon\\view.rs",
+    "line": 22
+  },
+  {
+    "label": "Master Views",
+    "file": "crates\\ui-egui\\src\\ribbon\\view.rs",
+    "line": 33
+  },
+  {
+    "label": "Show",
+    "file": "crates\\ui-egui\\src\\ribbon\\view.rs",
+    "line": 40
+  },
+  {
+    "label": "Zoom",
+    "file": "crates\\ui-egui\\src\\ribbon\\view.rs",
+    "line": 53
+  },
+  {
+    "label": "Window",
+    "file": "crates\\ui-egui\\src\\ribbon\\view.rs",
+    "line": 79
+  },
+  {
+    "label": "Appearance",
+    "file": "crates\\ui-egui\\src\\ribbon\\view.rs",
+    "line": 87
+  }
+]

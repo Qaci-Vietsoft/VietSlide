@@ -1,0 +1,8 @@
+shape.insert={"preset": "roundRect", "rect": [80, 100, 700, 150], "text": "Bài thuyết trình tiếng Việt"}
+format.size={"size": 28}
+format.bold={"on": true}
+format.italic={"on": true}
+edit.undo
+edit.redo
+slide.new={"layout": "titleAndContent", "title": "Trang thứ hai", "body": "VietSlide sử dụng nền DeckCraft."}
+slide.go={"index": 0}

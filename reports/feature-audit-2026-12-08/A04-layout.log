@@ -1,0 +1,5 @@
+slide.new → {"id":260,"index":1}
+slide.layout → {"layout":45}
+slide.inspect → {"animations":[],"background":"#FFFFFF","comments":0,"hidden":false,"id":260,"index":1,"layout":"Title Only","notes":"","notesBody":{"body":{"anchor":null,"anchorCtr":null,"autofit":null,"colSpacing":null,"columns":null,"compatLnSpc":null,"horzOverflow":null,"insetB":null,"insetL":null,"insetR":null,"insetT":null,"rot":null,"rtlCol":null,"spaceFirstLast":null,"upright":null,"vert":null,"vertOverflow":null,"warp":null,"wrap":null},"paragraphs":[]},"shapes":[{"box":[60.0,29.0,840.0,104.0],"fill":"none","id":261,"kind":"placeholder","name":"Title 1","placeholder":"title","preset":"rect","rotation":0.0,"text":"Giữ chữ"},{"box":[60.0,144.0,840.0,343.0],"fill":"none","id":262,"kind":"placeholder","name":"Content Placeholder 2","placeholder":"obj","preset":"rect","rotation":0.0,"text":"Giữ nội dung"}],"title":"Giữ chữ","transition":null}
+
+STDERR

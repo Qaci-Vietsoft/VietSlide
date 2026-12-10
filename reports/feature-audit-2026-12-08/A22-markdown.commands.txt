@@ -1,0 +1,2 @@
+slide.fromOutline={"text": "# Tiêu đề A\n- Nội dung A\n# Tiêu đề B\n- Nội dung B", "markdown": true}
+file.info

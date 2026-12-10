@@ -1,0 +1,3 @@
+slide.go={"index": 1}
+edit.select={"ids": [262]}
+ai.generate={"task": "altText", "confirm": true, "allowExternal": true, "config": {"provider": "gemini", "endpoint": "https://generativelanguage.googleapis.com/v1beta/openai", "model": "gemini-3.1-flash-lite", "key_env": "GEMINI_API_KEY"}, "includeImage": true}

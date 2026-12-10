@@ -1,0 +1,8 @@
+shape.insert → {"id":260}
+shape.insert → {"id":261}
+edit.select → {"selected":[260,261]}
+arrange.group → {"id":262}
+slide.inspect → {"animations":[],"background":"#FFFFFF","comments":0,"hidden":false,"id":257,"index":0,"layout":"Title Slide","notes":"","notesBody":{"body":{"anchor":null,"anchorCtr":null,"autofit":null,"colSpacing":null,"columns":null,"compatLnSpc":null,"horzOverflow":null,"insetB":null,"insetL":null,"insetR":null,"insetT":null,"rot":null,"rtlCol":null,"spaceFirstLast":null,"upright":null,"vert":null,"vertOverflow":null,"warp":null,"wrap":null},"paragraphs":[]},"shapes":[{"box":[120.0,88.0,720.0,188.0],"fill":"none","id":258,"kind":"placeholder","name":"Title 1","placeholder":"ctrTitle","preset":"rect","rotation":0.0},{"box":[120.0,284.0,720.0,130.0],"fill":"none","id":259,"kind":"placeholder","name":"Subtitle 2","placeholder":"subTitle","preset":"rect","rotation":0.0},{"box":[80.0,90.0,420.0,110.0],"children":[{"box":[80.0,90.0,200.0,100.0],"id":260,"kind":"shape","name":"Rectangle 3","preset":"rect","rotation":0.0,"text":"Bài thuyết trình tiếng Việt"},{"box":[400.0,100.0,100.0,100.0],"id":261,"kind":"shape","name":"Oval 4","preset":"ellipse","rotation":0.0}],"fill":"none","id":262,"kind":"group","name":"Group 5","rotation":0.0}],"title":"","transition":null}
+arrange.ungroup → {"ids":[260,261]}
+
+STDERR

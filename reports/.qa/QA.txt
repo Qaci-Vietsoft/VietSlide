@@ -1,0 +1,2 @@
+DOCX: native styles, tables, page break and source link checked structurally. Native visual render unavailable: no LibreOffice.
+PDF companion: built independently from the same content; two pages rendered and inspected. Not a DOCX render.

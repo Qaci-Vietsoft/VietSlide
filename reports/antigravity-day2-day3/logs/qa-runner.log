@@ -1,0 +1,32 @@
+GUI hash: 48ED1918D1508A6B76DBD15CF6F42B60BCE18D5C1CB9B4388B74CCF5BF5B8B9C
+CLI hash: 158746B24F0609069D2BF306392C8D952BD521C3D54B7743157FB3E7B83FDFB2
+Fixtures created successfully.
+Opened sample deck in GUI: 6 slides
+[PASS] D2-01 (row 24): Transitions Fade/Push/Wipe -> Saved & verified transitions: slide0=push, slide2=wipe
+[PASS] D2-02 (row 24): Morph transition frames -> Rendered 3 frames, 3 distinct hashes (rc=0)
+[BLOCKED] D2-03 (row 24): Transition sound, On Click, After, Apply All -> Commands & save succeeded; audible playback requires physical speaker (BLOCKED for audio listening, 
+[PASS] D2-04 (row 25): Animations entrance/emphasis/exit/path -> Animation pane captured; animation.get returned 4
+[PASS] D2-05 (row 25): Animation trigger, Painter, Undo/Redo -> Trigger, Animation Painter, Undo and Redo all executed cleanly
+[PASS] D2-06 (row 26): Slide Show navigation & hidden slide skip -> Show started/navigated/exited; slide 2 hidden persisted=True
+[PASS] D2-07 (row 26): Custom Show & Setup range/loop -> Custom show QA_Custom created, started, navigated, and exited cleanly
+[BLOCKED] D2-08 (row 27): Presenter View (single-screen & dual-monitor) -> Single-screen Presenter View PASS (captured); dual-monitor hardware test BLOCKED
+[BLOCKED] D2-09 (row 31): Spelling/Thesaurus Vietnamese dictionary check -> vi-VN dictionary available=False, folders=['D:\\VietSlide\\reports\\antigravity-day2-day3\\qa-profil
+[PASS] D2-10 (row 41): Hide slide & Change theme + Undo + roundtrip -> Applied theme 'Harbor', hidden persisted=True, native saved=True
+[PASS] D3-01 (row 5): Home -> Embed Fonts (rights, PPTX parts, dedup) -> embed1=4 skipped=4, font_parts=4, reopen_rc=0
+[BLOCKED] D3-02 (row 11): Home -> System Voice Typing (Windows+H) -> Guidance UI verified (screenshot captured); physical microphone dictation BLOCKED
+[PASS] D3-03 (row 12): AI Layout (valid design.ideas ID & reject unknown) -> Valid ID 'fullBleed' applied & undone; invalid ID rejected=True
+[PASS] D3-04 (row 13): AI Create Slides from Vietnamese outline -> slides: before=6, after_gen=6, after_apply=8, after_undo=6
+[PASS] D3-05 (row 13): Import report DOCX/TXT/MD & limits -> valid_extracted=True, corrupt_rejected=True, oversize_rejected=True
+[PASS] D3-06 (row 16): Diagram insert, edit nodes, style, save/reopen -> Diagram id=312, nodes=4, saved=True
+[PASS] D3-07 (row 18): Zoom slide/section/summary & PPTX roundtrip -> Inserted slide/section zooms, PPTX reopen rc=0
+[PASS] D3-08 (row 28): Rehearse Timings & Use Timings -> Rehearse Timings session ran & exited; show.setup(useTimings=true) succeeded
+[BLOCKED] D3-09 (row 30): Phone Remote Control (loopback & LAN Wi-Fi) -> Loopback GET=200, POST_in_show=303, POST_out_show=409; physical Wi-Fi phone test BLOCKED
+[PASS] D3-10 (row 30): Phone Remote security (403, escape, allowlist, revoke) -> no_tok=403, bad_tok=403, escaped=True, bad_act=403, revoked=True, new_tok=True
+[PASS] D3-11 (row 31/33): AI Proofread & Translate + Proofing Language -> Proofread & translate applied to target shape and undone cleanly; format.languageAll(vi-VN) succeede
+[PASS] D3-12 (row 32): AI Alt Text (metadata default vs includeImage + decorative) -> default_has_img=False, includeImage_has_img=True, Apply & decorative succeeded
+[PASS] D3-13 (row 39): AI Speaker Notes (real Ollama qwen2.5:7b + Notes Page + Undo) -> Ollama qwen2.5:7b generated 390 chars in 7.47s; Apply & Undo verified
+[PASS] D3-14 (row AI): AI error handling (unreachable, 500, bad JSON, empty) -> Error cases rejected: {'unreachable': True, 'http500': True, 'bad_json': True, 'empty': True}; UI re
+[PASS] D3-15 (row AI): AI dialog cancel & stale-draft anchoring -> Ribbon button opened AI dialog, Cancel left doc untouched; stale-draft anchoring verified in Rust GU
+[BLOCKED] D3-16 (row AI): External consent and real Gemini -> Exact consent rejection verified; real Gemini BLOCKED: no environment key
+[BLOCKED] D3-17 (row UI): Vietnamese UI, dark/light mode, accessibility tree -> Dark/Light captured; complete keyboard and DPI 150/200% qualification remains BLOCKED
+SUMMARY: PASS=20, FAIL=0, BLOCKED=7, TOTAL=27

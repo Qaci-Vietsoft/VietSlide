@@ -1,0 +1,13 @@
+{
+  "scope": "literal tl! keys in non-test UI source; does not include all framework words, contexts or dynamic labels",
+  "source_keys": 525,
+  "translated_exact_keys": 520,
+  "missing_exact_keys": 5,
+  "examples": [
+    "A+",
+    "A-",
+    "AaBbCcDd",
+    "MIT OR Apache-2.0 · © 2026 ArtCraft Team and the DeckCraft contributors",
+    "VietSlide"
+  ]
+}

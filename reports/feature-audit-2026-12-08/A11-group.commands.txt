@@ -1,0 +1,6 @@
+shape.insert={"preset": "rect", "rect": [80, 90, 200, 100], "text": "Bài thuyết trình tiếng Việt"}
+shape.insert={"preset": "ellipse", "rect": [400, 100, 100, 100]}
+edit.select={"ids": [260, 261]}
+arrange.group
+slide.inspect
+arrange.ungroup

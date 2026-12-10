@@ -1,0 +1,1 @@
+review.dictionary={"lang": "vi-VN"}

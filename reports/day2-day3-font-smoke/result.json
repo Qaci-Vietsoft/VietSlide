@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "fixture": "Contributor-original CC0 legacy-regular.ttf; editable fsType variant made only in test output, with valid SFNT checksums",
+  "cases": [
+    "preview-only font is refused with an explanation",
+    "a new document embeds the editable font",
+    "embedding twice does not duplicate identical font media",
+    "PPTX retains the font bytes and reopens"
+  ],
+  "font_parts": 1
+}

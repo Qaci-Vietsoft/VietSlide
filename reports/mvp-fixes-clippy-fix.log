@@ -1,0 +1,493 @@
+warning: unused workspace dependency `craft-ui`
+  --> Cargo.toml:85:1
+   |
+85 | craft-ui = { git = "https://github.com/storytold/craft-libs", rev = "82ae5969349f2f70175011e01983eea32e4ae905", version = "=0.1.0" }
+   | ^^^^^^^^
+   |
+   = note: `cargo::unused_workspace_dependencies` is set to `warn` by default
+help: consider removing the workspace dependency `craft-ui`
+warning: unused workspace dependency `proptest`
+  --> Cargo.toml:55:1
+   |
+55 | proptest = "1"
+   | ^^^^^^^^
+   |
+help: consider removing the workspace dependency `proptest`
+warning: unused workspace dependency `rayon`
+  --> Cargo.toml:56:1
+   |
+56 | rayon = "1"
+   | ^^^^^
+   |
+help: consider removing the workspace dependency `rayon`
+warning: unused field `rust-version` in `workspace.package`
+  --> Cargo.toml:10:1
+   |
+10 | rust-version = "1.95"
+   | ^^^^^^^^^^^^
+   |
+   = note: `cargo::unused_workspace_package_fields` is set to `warn` by default
+help: consider removing the field `workspace.package.rust-version`
+warning: unused field `repository` in `workspace.package`
+  --> Cargo.toml:11:1
+   |
+11 | repository = "https://github.com/storytold/deckcraft"
+   | ^^^^^^^^^^
+   |
+help: consider removing the field `workspace.package.repository`
+warning: workspace (manifest) generated 5 warnings
+warning: patch `egui_demo_lib v0.37.0 (https://github.com/storytold/egui.git?rev=07c20531f89717e461c0f387dd1f9649553f9321#07c20531)` was not used in the crate graph
+warning: patch `egui_extras v0.37.0 (https://github.com/storytold/egui.git?rev=07c20531f89717e461c0f387dd1f9649553f9321#07c20531)` was not used in the crate graph
+warning: patch `egui_inspection v0.37.0 (https://github.com/storytold/egui.git?rev=07c20531f89717e461c0f387dd1f9649553f9321#07c20531)` was not used in the crate graph
+warning: patch `egui_system_font_provider v0.37.0 (https://github.com/storytold/egui.git?rev=07c20531f89717e461c0f387dd1f9649553f9321#07c20531)` was not used in the crate graph
+help: Check that the patched package version and available features are compatible
+      with the dependency requirements. If the patch has a different version from
+      what is locked in the Cargo.lock file, run `cargo update` to use the new
+      version. This may also occur with an optional dependency that is not enabled.
+    Blocking waiting for file lock on build directory
+    Checking xcap v0.9.8
+    Checking fontique v0.11.1
+    Checking craft-behavior v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+    Checking deckcraft-geom v0.20.0 (D:\VietSlide\deckcraft-base\crates\geom)
+    Checking deckcraft-color v0.20.0 (D:\VietSlide\deckcraft-base\crates\color)
+   Compiling deckcraft-fonts v0.20.0 (D:\VietSlide\deckcraft-base\crates\fonts)
+    Checking gpu-allocator v0.28.0
+    Checking wgpu-naga-bridge v30.0.1
+    Checking deckcraft-media v0.20.0 (D:\VietSlide\deckcraft-base\crates\media)
+    Checking accesskit_windows v0.35.1
+   Compiling deckcraft-ui-egui v0.20.0 (D:\VietSlide\deckcraft-base\crates\ui-egui)
+    Checking deckcraft-model v0.20.0 (D:\VietSlide\deckcraft-base\crates\model)
+    Checking craft-platform v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+    Checking wgpu-hal v30.0.1
+warning: deckcraft-fonts@0.20.0: building without craft-fonts: D:\VietSlide\deckcraft-base\../craft-fonts\fonts/manifest.txt: The system cannot find the path specified. (os error 3)
+    Checking craft-font-catalog v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+    Checking accesskit_winit v0.34.1
+    Checking egui-winit v0.37.0 (https://github.com/storytold/egui.git?rev=07c20531f89717e461c0f387dd1f9649553f9321#07c20531)
+    Checking craft-font-store v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+    Checking craft-control v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+error[E0308]: mismatched types
+   --> C:\Users\Admin\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\wgpu-hal-30.0.1\src\dx12\suballocation.rs:83:71
+    |
+ 83 |             device: gpu_allocator::d3d12::ID3D12DeviceVersion::Device(raw.clone()),
+    |                     ------------------------------------------------- ^^^^^^^^^^^ expected `ID3D12Device`, found a different `ID3D12Device`
+    |                     |
+    |                     arguments to this enum variant are incorrect
+    |
+note: there are multiple different versions of crate `windows` in the dependency graph
+   --> C:\Users\Admin\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\windows-core-0.54.0\src\imp\mod.rs:99:9
+    |
+ 99 |         pub struct $name(::windows_core::IUnknown);
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ this is the expected type
+    |
+   ::: C:\Users\Admin\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\windows-core-0.62.2\src\imp\mod.rs:64:9
+    |
+ 64 |         pub struct $name(::windows_core::IUnknown);
+    |         ------------------------------------------- this is the found type
+    |
+   ::: C:\Users\Admin\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\windows-0.54.0\src\Windows\Win32\Graphics\Direct3D12\mod.rs:764:1
+    |
+764 | ::windows_core::imp::com_interface!(ID3D12Device, ID3D12Device_Vtbl, 0x189819f1_1db6_4b57_be54_1821339b85f7);
+    | ------------------------------------------------------------------------------------------------------------ in this macro invocation
+    = help: you can use `cargo tree` to explore your dependency tree
+note: tuple variant defined here
+   --> C:\Users\Admin\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\gpu-allocator-0.28.0\src\d3d12\mod.rs:142:5
+    |
+142 |     Device(ID3D12Device),
+    |     ^^^^^^
+    = note: this error originates in the macro `::windows_core::imp::com_interface` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0277]: the trait bound `ResourceCategory: From<&D3D12_RESOURCE_DESC>` is not satisfied
+   --> C:\Users\Admin\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\wgpu-hal-30.0.1\src\dx12\suballocation.rs:299:32
+    |
+299 |             resource_category: gpu_allocator::d3d12::ResourceCategory::from(&raw_desc),
+    |                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the trait `From<&D3D12_RESOURCE_DESC>` is not implemented for `ResourceCategory`
+    |
+help: the trait `From<&D3D12_RESOURCE_DESC>` is not implemented for `ResourceCategory`
+      but trait `From<&windows::Win32::Graphics::Direct3D12::D3D12_RESOURCE_DESC>` is implemented for it
+   --> C:\Users\Admin\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\gpu-allocator-0.28.0\src\d3d12\mod.rs:79:1
+    |
+ 79 | impl From<&D3D12_RESOURCE_DESC> for ResourceCategory {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    = help: for that trait implementation, expected `windows::Win32::Graphics::Direct3D12::D3D12_RESOURCE_DESC`, found `D3D12_RESOURCE_DESC`
+
+error[E0277]: the trait bound `&ID3D12Heap: Param<ID3D12Heap, InterfaceType>` is not satisfied
+     --> C:\Users\Admin\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\wgpu-hal-30.0.1\src\dx12\suballocation.rs:306:17
+      |
+  305 |             self.raw.CreatePlacedResource(
+      |                      -------------------- required by a bound introduced by this call
+  306 |                 allocation.heap(),
+      |                 ^^^^^^^^^^^^^^^^^ the trait `Interface` is not implemented for `windows::Win32::Graphics::Direct3D12::ID3D12Heap`
+      |
+note: there are multiple different versions of crate `windows_core` in the dependency graph
+     --> C:\Users\Admin\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\windows-core-0.62.2\src\interface.rs:14:1
+      |
+   14 | pub unsafe trait Interface: Sized + Clone {
+      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ this is the expected trait
+      |
+     ::: C:\Users\Admin\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\windows-core-0.54.0\src\interface.rs:9:1
+      |
+    9 | pub unsafe trait Interface: Sized + Clone {
+      | ----------------------------------------- this is the found trait
+      = help: you can use `cargo tree` to explore your dependency tree
+help: item with same name found
+     --> C:\Users\Admin\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\windows-core-0.62.2\src\imp\mod.rs:64:9
+      |
+   64 |         pub struct $name(::windows_core::IUnknown);
+      |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      |
+     ::: C:\Users\Admin\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\windows-0.62.2\src\Windows\Win32\Graphics\Direct3D12\mod.rs:13557:1
+      |
+13557 | windows_core::imp::define_interface!(ID3D12Heap, ID3D12Heap_Vtbl, 0x6b3b2502_6e51_45b3_90ee_9884265e8df3);
+      | --------------------------------------------------------------------------------------------------------- in this macro invocation
+      = note: there are multiple different versions of crate `windows` in the dependency graph
+      = help: the following other types implement trait `Interface`:
+                AccessibilitySettings
+                ActivationViewSwitcher
+                ApplicationView
+                ApplicationViewConsolidatedEventArgs
+                ApplicationViewScaling
+                ApplicationViewTitleBar
+                ApplicationViewTransferContext
+                AsyncIAdviseSink
+              and 1019 others
+      = note: there are multiple different versions of crate `windows` in the dependency graph
+      = help: you can use `cargo tree` to explore your dependency tree
+      = note: required for `&windows::Win32::Graphics::Direct3D12::ID3D12Heap` to implement `Param<ID3D12Heap, windows_core::InterfaceType>`
+note: required by a bound in `windows::Win32::Graphics::Direct3D12::ID3D12Device::CreatePlacedResource`
+     --> C:\Users\Admin\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\windows-0.62.2\src\Windows\Win32\Graphics\Direct3D12\mod.rs:9456:13
+      |
+ 9322 | impl ID3D12Device {
+...
+ 9454 |     pub unsafe fn CreatePlacedResource<P0, T>(&self, pheap: P0, heapoffset: u64, pdesc: *const D3D12_RESOURCE_DESC, initialstate:...
+ 9455 |     where
+ 9456 |         P0: windows_core::Param<ID3D12Heap>,
+      |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `ID3D12Device::CreatePlacedResource`
+      = note: the full name for the type has been written to 'D:/VietSlide/target\debug\build\wgpu-hal/420b0b93ceb173df\out\wgpu_hal-420b0b93ceb173df.long-type-9179104704941659320.txt'
+      = note: consider using `--verbose` to print the full type name to the console
+      = note: this error originates in the macro `windows_core::imp::define_interface` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0277]: the trait bound `&ID3D12Heap: Param<ID3D12Heap, InterfaceType>` is not satisfied
+     --> C:\Users\Admin\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\wgpu-hal-30.0.1\src\dx12\suballocation.rs:306:17
+      |
+  305 |             self.raw.CreatePlacedResource(
+      |                      -------------------- required by a bound introduced by this call
+  306 |                 allocation.heap(),
+      |                 ^^^^^^^^^^^^^^^^^ the trait `windows_core::imp::CanInto<ID3D12Heap>` is not implemented for `windows::Win32::Graphics::Direct3D12::ID3D12Heap`
+      |
+note: there are multiple different versions of crate `windows_core` in the dependency graph
+     --> C:\Users\Admin\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\windows-core-0.62.2\src\imp\can_into.rs:1:1
+      |
+    1 | pub trait CanInto<T>: Sized {
+      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^ this is the expected trait
+      |
+     ::: C:\Users\Admin\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\windows-core-0.54.0\src\param.rs:21:1
+      |
+   21 | pub trait CanInto<T>: Sized {
+      | ---------------------------
+      | |
+      | this is the found trait
+      | this is the found trait
+      | this is the found trait
+      | this is the found trait
+      | this is the found trait
+      = help: you can use `cargo tree` to explore your dependency tree
+help: item with same name found
+     --> C:\Users\Admin\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\windows-core-0.62.2\src\imp\mod.rs:64:9
+      |
+   64 |         pub struct $name(::windows_core::IUnknown);
+      |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      |
+     ::: C:\Users\Admin\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\windows-0.62.2\src\Windows\Win32\Graphics\Direct3D12\mod.rs:13557:1
+      |
+13557 | windows_core::imp::define_interface!(ID3D12Heap, ID3D12Heap_Vtbl, 0x6b3b2502_6e51_45b3_90ee_9884265e8df3);
+      | --------------------------------------------------------------------------------------------------------- in this macro invocation
+      = note: there are multiple different versions of crate `windows` in the dependency graph
+help: the trait `windows_core::imp::CanInto<ID3D12Heap>` is implemented for `ID3D12Heap1`
+     --> C:\Users\Admin\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\windows-core-0.62.2\src\imp\mod.rs:22:9
+      |
+   22 |         impl ::windows_core::imp::CanInto<$parent> for $child {}
+      |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      |
+     ::: C:\Users\Admin\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\windows-0.62.2\src\Windows\Win32\Graphics\Direct3D12\mod.rs:13607:1
+      |
+13607 | windows_core::imp::interface_hierarchy!(ID3D12Heap1, windows_core::IUnknown, ID3D12Object, ID3D12DeviceChild, ID3D12Pageable, ID3D12Heap);
+      | ----------------------------------------------------------------------------------------------------------------------------------------- in this macro invocation
+      = note: required for `&windows::Win32::Graphics::Direct3D12::ID3D12Heap` to implement `Param<ID3D12Heap, windows_core::InterfaceType>`
+note: required by a bound in `windows::Win32::Graphics::Direct3D12::ID3D12Device::CreatePlacedResource`
+     --> C:\Users\Admin\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\windows-0.62.2\src\Windows\Win32\Graphics\Direct3D12\mod.rs:9456:13
+      |
+ 9322 | impl ID3D12Device {
+...
+ 9454 |     pub unsafe fn CreatePlacedResource<P0, T>(&self, pheap: P0, heapoffset: u64, pdesc: *const D3D12_RESOURCE_DESC, initialstate:...
+ 9455 |     where
+ 9456 |         P0: windows_core::Param<ID3D12Heap>,
+      |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `ID3D12Device::CreatePlacedResource`
+      = note: the full name for the type has been written to 'D:/VietSlide/target\debug\build\wgpu-hal/420b0b93ceb173df\out\wgpu_hal-420b0b93ceb173df.long-type-9179104704941659320.txt'
+      = note: consider using `--verbose` to print the full type name to the console
+      = note: this error originates in the macro `windows_core::imp::define_interface` which comes from the expansion of the macro `windows_core::imp::interface_hierarchy` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0277]: the trait bound `ResourceCategory: From<&D3D12_RESOURCE_DESC>` is not satisfied
+   --> C:\Users\Admin\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\wgpu-hal-30.0.1\src\dx12\suballocation.rs:338:32
+    |
+338 |             resource_category: gpu_allocator::d3d12::ResourceCategory::from(&raw_desc),
+    |                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the trait `From<&D3D12_RESOURCE_DESC>` is not implemented for `ResourceCategory`
+    |
+help: the trait `From<&D3D12_RESOURCE_DESC>` is not implemented for `ResourceCategory`
+      but trait `From<&windows::Win32::Graphics::Direct3D12::D3D12_RESOURCE_DESC>` is implemented for it
+   --> C:\Users\Admin\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\gpu-allocator-0.28.0\src\d3d12\mod.rs:79:1
+    |
+ 79 | impl From<&D3D12_RESOURCE_DESC> for ResourceCategory {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    = help: for that trait implementation, expected `windows::Win32::Graphics::Direct3D12::D3D12_RESOURCE_DESC`, found `D3D12_RESOURCE_DESC`
+
+error[E0277]: the trait bound `&ID3D12Heap: Param<ID3D12Heap, InterfaceType>` is not satisfied
+     --> C:\Users\Admin\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\wgpu-hal-30.0.1\src\dx12\suballocation.rs:345:17
+      |
+  344 |             self.raw.CreatePlacedResource(
+      |                      -------------------- required by a bound introduced by this call
+  345 |                 allocation.heap(),
+      |                 ^^^^^^^^^^^^^^^^^ the trait `Interface` is not implemented for `windows::Win32::Graphics::Direct3D12::ID3D12Heap`
+      |
+note: there are multiple different versions of crate `windows_core` in the dependency graph
+     --> C:\Users\Admin\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\windows-core-0.62.2\src\interface.rs:14:1
+      |
+   14 | pub unsafe trait Interface: Sized + Clone {
+      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ this is the expected trait
+      |
+     ::: C:\Users\Admin\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\windows-core-0.54.0\src\interface.rs:9:1
+      |
+    9 | pub unsafe trait Interface: Sized + Clone {
+      | ----------------------------------------- this is the found trait
+      = help: you can use `cargo tree` to explore your dependency tree
+help: item with same name found
+     --> C:\Users\Admin\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\windows-core-0.62.2\src\imp\mod.rs:64:9
+      |
+   64 |         pub struct $name(::windows_core::IUnknown);
+      |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      |
+     ::: C:\Users\Admin\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\windows-0.62.2\src\Windows\Win32\Graphics\Direct3D12\mod.rs:13557:1
+      |
+13557 | windows_core::imp::define_interface!(ID3D12Heap, ID3D12Heap_Vtbl, 0x6b3b2502_6e51_45b3_90ee_9884265e8df3);
+      | --------------------------------------------------------------------------------------------------------- in this macro invocation
+      = note: there are multiple different versions of crate `windows` in the dependency graph
+      = help: the following other types implement trait `Interface`:
+                AccessibilitySettings
+                ActivationViewSwitcher
+                ApplicationView
+                ApplicationViewConsolidatedEventArgs
+                ApplicationViewScaling
+                ApplicationViewTitleBar
+                ApplicationViewTransferContext
+                AsyncIAdviseSink
+              and 1019 others
+      = note: there are multiple different versions of crate `windows` in the dependency graph
+      = help: you can use `cargo tree` to explore your dependency tree
+      = note: required for `&windows::Win32::Graphics::Direct3D12::ID3D12Heap` to implement `Param<ID3D12Heap, windows_core::InterfaceType>`
+note: required by a bound in `windows::Win32::Graphics::Direct3D12::ID3D12Device::CreatePlacedResource`
+     --> C:\Users\Admin\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\windows-0.62.2\src\Windows\Win32\Graphics\Direct3D12\mod.rs:9456:13
+      |
+ 9322 | impl ID3D12Device {
+...
+ 9454 |     pub unsafe fn CreatePlacedResource<P0, T>(&self, pheap: P0, heapoffset: u64, pdesc: *const D3D12_RESOURCE_DESC, initialstate:...
+ 9455 |     where
+ 9456 |         P0: windows_core::Param<ID3D12Heap>,
+      |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `ID3D12Device::CreatePlacedResource`
+      = note: the full name for the type has been written to 'D:/VietSlide/target\debug\build\wgpu-hal/420b0b93ceb173df\out\wgpu_hal-420b0b93ceb173df.long-type-9179104704941659320.txt'
+      = note: consider using `--verbose` to print the full type name to the console
+      = note: this error originates in the macro `windows_core::imp::define_interface` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0277]: the trait bound `&ID3D12Heap: Param<ID3D12Heap, InterfaceType>` is not satisfied
+     --> C:\Users\Admin\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\wgpu-hal-30.0.1\src\dx12\suballocation.rs:345:17
+      |
+  344 |             self.raw.CreatePlacedResource(
+      |                      -------------------- required by a bound introduced by this call
+  345 |                 allocation.heap(),
+      |                 ^^^^^^^^^^^^^^^^^ the trait `windows_core::imp::CanInto<ID3D12Heap>` is not implemented for `windows::Win32::Graphics::Direct3D12::ID3D12Heap`
+      |
+note: there are multiple different versions of crate `windows_core` in the dependency graph
+     --> C:\Users\Admin\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\windows-core-0.62.2\src\imp\can_into.rs:1:1
+      |
+    1 | pub trait CanInto<T>: Sized {
+      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^ this is the expected trait
+      |
+     ::: C:\Users\Admin\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\windows-core-0.54.0\src\param.rs:21:1
+      |
+   21 | pub trait CanInto<T>: Sized {
+      | ---------------------------
+      | |
+      | this is the found trait
+      | this is the found trait
+      | this is the found trait
+      | this is the found trait
+      | this is the found trait
+      = help: you can use `cargo tree` to explore your dependency tree
+help: item with same name found
+     --> C:\Users\Admin\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\windows-core-0.62.2\src\imp\mod.rs:64:9
+      |
+   64 |         pub struct $name(::windows_core::IUnknown);
+      |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      |
+     ::: C:\Users\Admin\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\windows-0.62.2\src\Windows\Win32\Graphics\Direct3D12\mod.rs:13557:1
+      |
+13557 | windows_core::imp::define_interface!(ID3D12Heap, ID3D12Heap_Vtbl, 0x6b3b2502_6e51_45b3_90ee_9884265e8df3);
+      | --------------------------------------------------------------------------------------------------------- in this macro invocation
+      = note: there are multiple different versions of crate `windows` in the dependency graph
+help: the trait `windows_core::imp::CanInto<ID3D12Heap>` is implemented for `ID3D12Heap1`
+     --> C:\Users\Admin\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\windows-core-0.62.2\src\imp\mod.rs:22:9
+      |
+   22 |         impl ::windows_core::imp::CanInto<$parent> for $child {}
+      |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      |
+     ::: C:\Users\Admin\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\windows-0.62.2\src\Windows\Win32\Graphics\Direct3D12\mod.rs:13607:1
+      |
+13607 | windows_core::imp::interface_hierarchy!(ID3D12Heap1, windows_core::IUnknown, ID3D12Object, ID3D12DeviceChild, ID3D12Pageable, ID3D12Heap);
+      | ----------------------------------------------------------------------------------------------------------------------------------------- in this macro invocation
+      = note: required for `&windows::Win32::Graphics::Direct3D12::ID3D12Heap` to implement `Param<ID3D12Heap, windows_core::InterfaceType>`
+note: required by a bound in `windows::Win32::Graphics::Direct3D12::ID3D12Device::CreatePlacedResource`
+     --> C:\Users\Admin\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\windows-0.62.2\src\Windows\Win32\Graphics\Direct3D12\mod.rs:9456:13
+      |
+ 9322 | impl ID3D12Device {
+...
+ 9454 |     pub unsafe fn CreatePlacedResource<P0, T>(&self, pheap: P0, heapoffset: u64, pdesc: *const D3D12_RESOURCE_DESC, initialstate:...
+ 9455 |     where
+ 9456 |         P0: windows_core::Param<ID3D12Heap>,
+      |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `ID3D12Device::CreatePlacedResource`
+      = note: the full name for the type has been written to 'D:/VietSlide/target\debug\build\wgpu-hal/420b0b93ceb173df\out\wgpu_hal-420b0b93ceb173df.long-type-9179104704941659320.txt'
+      = note: consider using `--verbose` to print the full type name to the console
+      = note: this error originates in the macro `windows_core::imp::define_interface` which comes from the expansion of the macro `windows_core::imp::interface_hierarchy` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0277]: the trait bound `ResourceCategory: From<&D3D12_RESOURCE_DESC>` is not satisfied
+   --> C:\Users\Admin\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\wgpu-hal-30.0.1\src\dx12\suballocation.rs:377:32
+    |
+377 |             resource_category: gpu_allocator::d3d12::ResourceCategory::from(&raw_desc),
+    |                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the trait `From<&D3D12_RESOURCE_DESC>` is not implemented for `ResourceCategory`
+    |
+help: the trait `From<&D3D12_RESOURCE_DESC>` is not implemented for `ResourceCategory`
+      but trait `From<&windows::Win32::Graphics::Direct3D12::D3D12_RESOURCE_DESC>` is implemented for it
+   --> C:\Users\Admin\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\gpu-allocator-0.28.0\src\d3d12\mod.rs:79:1
+    |
+ 79 | impl From<&D3D12_RESOURCE_DESC> for ResourceCategory {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    = help: for that trait implementation, expected `windows::Win32::Graphics::Direct3D12::D3D12_RESOURCE_DESC`, found `D3D12_RESOURCE_DESC`
+
+error[E0277]: the trait bound `&ID3D12Heap: Param<ID3D12Heap, InterfaceType>` is not satisfied
+     --> C:\Users\Admin\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\wgpu-hal-30.0.1\src\dx12\suballocation.rs:384:17
+      |
+  383 |             self.raw.CreatePlacedResource(
+      |                      -------------------- required by a bound introduced by this call
+  384 |                 allocation.heap(),
+      |                 ^^^^^^^^^^^^^^^^^ the trait `Interface` is not implemented for `windows::Win32::Graphics::Direct3D12::ID3D12Heap`
+      |
+note: there are multiple different versions of crate `windows_core` in the dependency graph
+     --> C:\Users\Admin\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\windows-core-0.62.2\src\interface.rs:14:1
+      |
+   14 | pub unsafe trait Interface: Sized + Clone {
+      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ this is the expected trait
+      |
+     ::: C:\Users\Admin\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\windows-core-0.54.0\src\interface.rs:9:1
+      |
+    9 | pub unsafe trait Interface: Sized + Clone {
+      | ----------------------------------------- this is the found trait
+      = help: you can use `cargo tree` to explore your dependency tree
+help: item with same name found
+     --> C:\Users\Admin\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\windows-core-0.62.2\src\imp\mod.rs:64:9
+      |
+   64 |         pub struct $name(::windows_core::IUnknown);
+      |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      |
+     ::: C:\Users\Admin\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\windows-0.62.2\src\Windows\Win32\Graphics\Direct3D12\mod.rs:13557:1
+      |
+13557 | windows_core::imp::define_interface!(ID3D12Heap, ID3D12Heap_Vtbl, 0x6b3b2502_6e51_45b3_90ee_9884265e8df3);
+      | --------------------------------------------------------------------------------------------------------- in this macro invocation
+      = note: there are multiple different versions of crate `windows` in the dependency graph
+      = help: the following other types implement trait `Interface`:
+                AccessibilitySettings
+                ActivationViewSwitcher
+                ApplicationView
+                ApplicationViewConsolidatedEventArgs
+                ApplicationViewScaling
+                ApplicationViewTitleBar
+                ApplicationViewTransferContext
+                AsyncIAdviseSink
+              and 1019 others
+      = note: there are multiple different versions of crate `windows` in the dependency graph
+      = help: you can use `cargo tree` to explore your dependency tree
+      = note: required for `&windows::Win32::Graphics::Direct3D12::ID3D12Heap` to implement `Param<ID3D12Heap, windows_core::InterfaceType>`
+note: required by a bound in `windows::Win32::Graphics::Direct3D12::ID3D12Device::CreatePlacedResource`
+     --> C:\Users\Admin\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\windows-0.62.2\src\Windows\Win32\Graphics\Direct3D12\mod.rs:9456:13
+      |
+ 9322 | impl ID3D12Device {
+...
+ 9454 |     pub unsafe fn CreatePlacedResource<P0, T>(&self, pheap: P0, heapoffset: u64, pdesc: *const D3D12_RESOURCE_DESC, initialstate:...
+ 9455 |     where
+ 9456 |         P0: windows_core::Param<ID3D12Heap>,
+      |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `ID3D12Device::CreatePlacedResource`
+      = note: the full name for the type has been written to 'D:/VietSlide/target\debug\build\wgpu-hal/420b0b93ceb173df\out\wgpu_hal-420b0b93ceb173df.long-type-9179104704941659320.txt'
+      = note: consider using `--verbose` to print the full type name to the console
+      = note: this error originates in the macro `windows_core::imp::define_interface` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0277]: the trait bound `&ID3D12Heap: Param<ID3D12Heap, InterfaceType>` is not satisfied
+     --> C:\Users\Admin\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\wgpu-hal-30.0.1\src\dx12\suballocation.rs:384:17
+      |
+  383 |             self.raw.CreatePlacedResource(
+      |                      -------------------- required by a bound introduced by this call
+  384 |                 allocation.heap(),
+      |                 ^^^^^^^^^^^^^^^^^ the trait `windows_core::imp::CanInto<ID3D12Heap>` is not implemented for `windows::Win32::Graphics::Direct3D12::ID3D12Heap`
+      |
+note: there are multiple different versions of crate `windows_core` in the dependency graph
+     --> C:\Users\Admin\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\windows-core-0.62.2\src\imp\can_into.rs:1:1
+      |
+    1 | pub trait CanInto<T>: Sized {
+      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^ this is the expected trait
+      |
+     ::: C:\Users\Admin\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\windows-core-0.54.0\src\param.rs:21:1
+      |
+   21 | pub trait CanInto<T>: Sized {
+      | ---------------------------
+      | |
+      | this is the found trait
+      | this is the found trait
+      | this is the found trait
+      | this is the found trait
+      | this is the found trait
+      = help: you can use `cargo tree` to explore your dependency tree
+help: item with same name found
+     --> C:\Users\Admin\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\windows-core-0.62.2\src\imp\mod.rs:64:9
+      |
+   64 |         pub struct $name(::windows_core::IUnknown);
+      |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      |
+     ::: C:\Users\Admin\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\windows-0.62.2\src\Windows\Win32\Graphics\Direct3D12\mod.rs:13557:1
+      |
+13557 | windows_core::imp::define_interface!(ID3D12Heap, ID3D12Heap_Vtbl, 0x6b3b2502_6e51_45b3_90ee_9884265e8df3);
+      | --------------------------------------------------------------------------------------------------------- in this macro invocation
+      = note: there are multiple different versions of crate `windows` in the dependency graph
+help: the trait `windows_core::imp::CanInto<ID3D12Heap>` is implemented for `ID3D12Heap1`
+     --> C:\Users\Admin\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\windows-core-0.62.2\src\imp\mod.rs:22:9
+      |
+   22 |         impl ::windows_core::imp::CanInto<$parent> for $child {}
+      |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      |
+     ::: C:\Users\Admin\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\windows-0.62.2\src\Windows\Win32\Graphics\Direct3D12\mod.rs:13607:1
+      |
+13607 | windows_core::imp::interface_hierarchy!(ID3D12Heap1, windows_core::IUnknown, ID3D12Object, ID3D12DeviceChild, ID3D12Pageable, ID3D12Heap);
+      | ----------------------------------------------------------------------------------------------------------------------------------------- in this macro invocation
+      = note: required for `&windows::Win32::Graphics::Direct3D12::ID3D12Heap` to implement `Param<ID3D12Heap, windows_core::InterfaceType>`
+note: required by a bound in `windows::Win32::Graphics::Direct3D12::ID3D12Device::CreatePlacedResource`
+     --> C:\Users\Admin\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\windows-0.62.2\src\Windows\Win32\Graphics\Direct3D12\mod.rs:9456:13
+      |
+ 9322 | impl ID3D12Device {
+...
+ 9454 |     pub unsafe fn CreatePlacedResource<P0, T>(&self, pheap: P0, heapoffset: u64, pdesc: *const D3D12_RESOURCE_DESC, initialstate:...
+ 9455 |     where
+ 9456 |         P0: windows_core::Param<ID3D12Heap>,
+      |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `ID3D12Device::CreatePlacedResource`
+      = note: the full name for the type has been written to 'D:/VietSlide/target\debug\build\wgpu-hal/420b0b93ceb173df\out\wgpu_hal-420b0b93ceb173df.long-type-9179104704941659320.txt'
+      = note: consider using `--verbose` to print the full type name to the console
+      = note: this error originates in the macro `windows_core::imp::define_interface` which comes from the expansion of the macro `windows_core::imp::interface_hierarchy` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+Some errors have detailed explanations: E0277, E0308.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `wgpu-hal` (lib) due to 10 previous errors
+warning: build failed, waiting for other jobs to finish...
+       Fixed crates\model\src\notes.rs (1 fix)

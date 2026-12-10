@@ -1,0 +1,106 @@
+{
+  "rust_totals": {
+    "passed": 1124,
+    "failed": 1,
+    "ignored": 1
+  },
+  "runs": [
+    {
+      "log": "cargo-core-tests.log",
+      "passed": 115,
+      "failed": 0,
+      "ignored": 0
+    },
+    {
+      "log": "cargo-core-tests.log",
+      "passed": 681,
+      "failed": 0,
+      "ignored": 1
+    },
+    {
+      "log": "cargo-core-tests.log",
+      "passed": 64,
+      "failed": 1,
+      "ignored": 0
+    },
+    {
+      "log": "deckcraft-media-tests.log",
+      "passed": 28,
+      "failed": 0,
+      "ignored": 0
+    },
+    {
+      "log": "deckcraft-media-tests.log",
+      "passed": 22,
+      "failed": 0,
+      "ignored": 0
+    },
+    {
+      "log": "deckcraft-media-tests.log",
+      "passed": 0,
+      "failed": 0,
+      "ignored": 0
+    },
+    {
+      "log": "deckcraft-pdf-tests.log",
+      "passed": 21,
+      "failed": 0,
+      "ignored": 0
+    },
+    {
+      "log": "deckcraft-pdf-tests.log",
+      "passed": 0,
+      "failed": 0,
+      "ignored": 0
+    },
+    {
+      "log": "deckcraft-pptx-tests.log",
+      "passed": 11,
+      "failed": 0,
+      "ignored": 0
+    },
+    {
+      "log": "deckcraft-pptx-tests.log",
+      "passed": 1,
+      "failed": 0,
+      "ignored": 0
+    },
+    {
+      "log": "deckcraft-pptx-tests.log",
+      "passed": 5,
+      "failed": 0,
+      "ignored": 0
+    },
+    {
+      "log": "deckcraft-pptx-tests.log",
+      "passed": 2,
+      "failed": 0,
+      "ignored": 0
+    },
+    {
+      "log": "deckcraft-pptx-tests.log",
+      "passed": 166,
+      "failed": 0,
+      "ignored": 0
+    },
+    {
+      "log": "deckcraft-pptx-tests.log",
+      "passed": 0,
+      "failed": 0,
+      "ignored": 0
+    },
+    {
+      "log": "engine-integration-tests.log",
+      "passed": 8,
+      "failed": 0,
+      "ignored": 0
+    }
+  ],
+  "smoke_totals": {
+    "PASS": 29,
+    "FAIL": 1,
+    "EXPECTED_REJECTION": 2
+  },
+  "manual_count": 20,
+  "manual_status": "Not executed by agent"
+}

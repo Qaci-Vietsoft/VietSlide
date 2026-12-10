@@ -1,0 +1,20 @@
+{
+  "status": "complete",
+  "build": "cargo build --release --locked -p deckcraft; standard thin-LTO profile, 12 build jobs",
+  "version": "VietSlide 0.20.0",
+  "checks": {
+    "fmt": "pass",
+    "clippy_engine_ui_desktop_all_targets": "pass",
+    "backstage_tests": "21 passed, 365 filtered out"
+  },
+  "legal_files_unchanged": {
+    "LICENSE-MIT": true,
+    "LICENSE-APACHE": true,
+    "NOTICE": true,
+    "ATTRIBUTION.md": true
+  },
+  "binary_sha256": "3f1387bd2b81d050338e630dbe75ecd19abed57c6cea725fb2c24f9cd68b7994",
+  "scope": "VietSlide display labels, theme display aliases, save/open, About/credits entry, Presenter, startup/promotional links, product errors and built-in sample text.",
+  "preserved": "Original copyright/credits/licenses, native .deckcraft extension, stored theme IDs, command IDs, existing user files.",
+  "limits": "No fresh live GUI screenshot or WASM validation. Earlier superseded builds were cancelled; an incompatible per-app no-LTO attempt was not delivered."
+}

@@ -1,0 +1,2 @@
+insert.picture={"path": "D:\\VietSlide\\reports\\feature-audit-2026-12-08\\sample-picture.png"}
+slide.inspect

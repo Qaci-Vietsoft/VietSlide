@@ -1,0 +1,6 @@
+shape.insert={"preset": "rect", "rect": [80, 90, 200, 100], "text": "Bài thuyết trình tiếng Việt"}
+format.bold={"on": true}
+format.italic={"on": true}
+text.get
+edit.undo
+edit.redo

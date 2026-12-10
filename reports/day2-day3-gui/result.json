@@ -1,0 +1,360 @@
+{
+  "status": "PASS",
+  "cases": [
+    "real Ribbon button opens Gemini preset",
+    "hosted dialog calls real Gemini",
+    "generation does not modify notes",
+    "GUI Apply updates notes",
+    "Notes Page captured with accessibility tree"
+  ],
+  "evidence": [
+    {
+      "method": "ui.inspect",
+      "status": "PASS"
+    },
+    {
+      "method": "ui.inspect",
+      "status": "PASS"
+    },
+    {
+      "method": "ui.dialog.cancel",
+      "status": "PASS"
+    },
+    {
+      "method": "ui.inspect",
+      "status": "PASS"
+    },
+    {
+      "method": "engine.execute",
+      "status": "PASS"
+    },
+    {
+      "method": "engine.execute",
+      "status": "PASS"
+    },
+    {
+      "method": "engine.execute",
+      "status": "PASS"
+    },
+    {
+      "method": "engine.execute",
+      "status": "PASS"
+    },
+    {
+      "method": "ui.set",
+      "status": "PASS"
+    },
+    {
+      "method": "ui.click",
+      "status": "PASS"
+    },
+    {
+      "method": "ui.inspect",
+      "status": "PASS"
+    },
+    {
+      "method": "ui.dialog.set",
+      "status": "PASS"
+    },
+    {
+      "method": "ui.dialog.set",
+      "status": "PASS"
+    },
+    {
+      "method": "ui.screenshot",
+      "status": "PASS"
+    },
+    {
+      "method": "ui.accessTree",
+      "status": "PASS"
+    },
+    {
+      "method": "ui.dialog.confirm",
+      "status": "PASS"
+    },
+    {
+      "method": "ui.inspect",
+      "status": "PASS"
+    },
+    {
+      "method": "ui.inspect",
+      "status": "PASS"
+    },
+    {
+      "method": "ui.inspect",
+      "status": "PASS"
+    },
+    {
+      "method": "ui.inspect",
+      "status": "PASS"
+    },
+    {
+      "method": "ui.inspect",
+      "status": "PASS"
+    },
+    {
+      "method": "ui.inspect",
+      "status": "PASS"
+    },
+    {
+      "method": "ui.inspect",
+      "status": "PASS"
+    },
+    {
+      "method": "ui.inspect",
+      "status": "PASS"
+    },
+    {
+      "method": "ui.inspect",
+      "status": "PASS"
+    },
+    {
+      "method": "ui.inspect",
+      "status": "PASS"
+    },
+    {
+      "method": "ui.inspect",
+      "status": "PASS"
+    },
+    {
+      "method": "ui.inspect",
+      "status": "PASS"
+    },
+    {
+      "method": "ui.inspect",
+      "status": "PASS"
+    },
+    {
+      "method": "ui.inspect",
+      "status": "PASS"
+    },
+    {
+      "method": "ui.inspect",
+      "status": "PASS"
+    },
+    {
+      "method": "ui.inspect",
+      "status": "PASS"
+    },
+    {
+      "method": "ui.inspect",
+      "status": "PASS"
+    },
+    {
+      "method": "ui.inspect",
+      "status": "PASS"
+    },
+    {
+      "method": "ui.inspect",
+      "status": "PASS"
+    },
+    {
+      "method": "ui.inspect",
+      "status": "PASS"
+    },
+    {
+      "method": "ui.inspect",
+      "status": "PASS"
+    },
+    {
+      "method": "ui.inspect",
+      "status": "PASS"
+    },
+    {
+      "method": "ui.inspect",
+      "status": "PASS"
+    },
+    {
+      "method": "ui.inspect",
+      "status": "PASS"
+    },
+    {
+      "method": "ui.inspect",
+      "status": "PASS"
+    },
+    {
+      "method": "ui.inspect",
+      "status": "PASS"
+    },
+    {
+      "method": "ui.inspect",
+      "status": "PASS"
+    },
+    {
+      "method": "ui.inspect",
+      "status": "PASS"
+    },
+    {
+      "method": "ui.inspect",
+      "status": "PASS"
+    },
+    {
+      "method": "ui.inspect",
+      "status": "PASS"
+    },
+    {
+      "method": "ui.inspect",
+      "status": "PASS"
+    },
+    {
+      "method": "ui.inspect",
+      "status": "PASS"
+    },
+    {
+      "method": "ui.inspect",
+      "status": "PASS"
+    },
+    {
+      "method": "ui.inspect",
+      "status": "PASS"
+    },
+    {
+      "method": "ui.inspect",
+      "status": "PASS"
+    },
+    {
+      "method": "ui.inspect",
+      "status": "PASS"
+    },
+    {
+      "method": "ui.inspect",
+      "status": "PASS"
+    },
+    {
+      "method": "ui.inspect",
+      "status": "PASS"
+    },
+    {
+      "method": "ui.inspect",
+      "status": "PASS"
+    },
+    {
+      "method": "ui.inspect",
+      "status": "PASS"
+    },
+    {
+      "method": "ui.inspect",
+      "status": "PASS"
+    },
+    {
+      "method": "ui.inspect",
+      "status": "PASS"
+    },
+    {
+      "method": "ui.inspect",
+      "status": "PASS"
+    },
+    {
+      "method": "ui.inspect",
+      "status": "PASS"
+    },
+    {
+      "method": "ui.inspect",
+      "status": "PASS"
+    },
+    {
+      "method": "ui.inspect",
+      "status": "PASS"
+    },
+    {
+      "method": "ui.inspect",
+      "status": "PASS"
+    },
+    {
+      "method": "ui.inspect",
+      "status": "PASS"
+    },
+    {
+      "method": "ui.inspect",
+      "status": "PASS"
+    },
+    {
+      "method": "ui.inspect",
+      "status": "PASS"
+    },
+    {
+      "method": "ui.inspect",
+      "status": "PASS"
+    },
+    {
+      "method": "ui.inspect",
+      "status": "PASS"
+    },
+    {
+      "method": "ui.inspect",
+      "status": "PASS"
+    },
+    {
+      "method": "ui.inspect",
+      "status": "PASS"
+    },
+    {
+      "method": "ui.inspect",
+      "status": "PASS"
+    },
+    {
+      "method": "ui.inspect",
+      "status": "PASS"
+    },
+    {
+      "method": "ui.inspect",
+      "status": "PASS"
+    },
+    {
+      "method": "ui.inspect",
+      "status": "PASS"
+    },
+    {
+      "method": "ui.inspect",
+      "status": "PASS"
+    },
+    {
+      "method": "ui.inspect",
+      "status": "PASS"
+    },
+    {
+      "method": "ui.inspect",
+      "status": "PASS"
+    },
+    {
+      "method": "engine.execute",
+      "status": "PASS"
+    },
+    {
+      "method": "ui.screenshot",
+      "status": "PASS"
+    },
+    {
+      "method": "ui.accessTree",
+      "status": "PASS"
+    },
+    {
+      "method": "ui.dialog.confirm",
+      "status": "PASS"
+    },
+    {
+      "method": "engine.execute",
+      "status": "PASS"
+    },
+    {
+      "method": "ui.set",
+      "status": "PASS"
+    },
+    {
+      "method": "ui.screenshot",
+      "status": "PASS"
+    },
+    {
+      "method": "ui.accessTree",
+      "status": "PASS"
+    },
+    {
+      "method": "engine.execute",
+      "status": "PASS"
+    },
+    {
+      "method": "app.quit",
+      "status": "PASS"
+    }
+  ]
+}

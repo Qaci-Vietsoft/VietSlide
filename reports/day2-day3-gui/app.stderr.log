@@ -1,0 +1,8 @@
+deckcraft: control token file: D:\VietSlide\tools\.qa-session\20261209\control-token.txt
+2026-12-09T04:14:50.739Z WARN  [main] craft_ui_contract::runtime::commands::board: the app catalog defines edit.copy, which a linked command set defines: the set's definition is the command's
+2026-12-09T04:14:50.739Z WARN  [main] craft_ui_contract::runtime::commands::board: the app catalog defines edit.cut, which a linked command set defines: the set's definition is the command's
+2026-12-09T04:14:50.739Z WARN  [main] craft_ui_contract::runtime::commands::board: the app catalog defines edit.delete, which a linked command set defines: the set's definition is the command's
+2026-12-09T04:14:50.739Z WARN  [main] craft_ui_contract::runtime::commands::board: the app catalog defines edit.paste, which a linked command set defines: the set's definition is the command's
+2026-12-09T04:14:50.753Z WARN  [main] craft_ui_contract::runtime::commands::board: the app catalog defines edit.redo, which a linked command set defines: the set's definition is the command's
+2026-12-09T04:14:50.753Z WARN  [main] craft_ui_contract::runtime::commands::board: the app catalog defines edit.undo, which a linked command set defines: the set's definition is the command's
+2026-12-09T04:14:50.753Z WARN  [main] craft_ui_contract::runtime::commands::board: the app catalog defines show.end, which a linked command set defines: the set's definition is the command's

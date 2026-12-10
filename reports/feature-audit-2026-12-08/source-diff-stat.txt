@@ -1,0 +1,15 @@
+ ATTRIBUTION.md                           |  4 ++++
+ apps/deckcraft/build.rs                  | 11 +++++-----
+ apps/deckcraft/src/app_dirs.rs           | 30 +++++++++++++++-----------
+ apps/deckcraft/src/build_channel.rs      |  5 +++--
+ apps/deckcraft/src/main.rs               | 37 ++++++++++++++++++--------------
+ apps/deckcraft/src/platform_dir.rs       |  7 +++---
+ apps/deckcraft/src/profile_root.rs       | 34 ++++++++++++++++++-----------
+ crates/ui-egui/src/backstage/files.rs    |  5 +++--
+ crates/ui-egui/src/backstage/info.rs     |  7 +++---
+ crates/ui-egui/src/dialogs/about.rs      | 11 +++++-----
+ crates/ui-egui/src/dialogs/updates_ui.rs |  7 +++---
+ crates/ui-egui/src/flavor.rs             |  5 +++--
+ crates/ui-egui/src/os_window.rs          | 17 ++++++++-------
+ crates/ui-egui/src/ribbon/title_bar.rs   |  3 ++-
+ 14 files changed, 108 insertions(+), 75 deletions(-)

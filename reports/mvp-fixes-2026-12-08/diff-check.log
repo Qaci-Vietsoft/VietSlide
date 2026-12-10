@@ -1,0 +1,15 @@
+warning: in the working copy of 'Cargo.lock', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'crates/engine/src/templates.rs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'crates/engine/src/tests.rs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'crates/model/src/lib.rs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'crates/ui-egui/build.rs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'crates/ui-egui/src/app/files.rs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'crates/ui-egui/src/backstage/files.rs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'crates/ui-egui/src/dialogs/insert_forms.rs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'crates/ui-egui/src/dialogs/photo_album.rs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'crates/ui-egui/src/i18n.rs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'crates/ui-egui/src/panels/designer.rs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'crates/ui-egui/src/ribbon/design.rs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'crates/ui-egui/src/ribbon/home.rs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'crates/ui-egui/src/ribbon/masters.rs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'crates/ui-egui/src/sorter.rs', LF will be replaced by CRLF the next time Git touches it

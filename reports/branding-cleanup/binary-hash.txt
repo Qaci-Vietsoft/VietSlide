@@ -1,0 +1,5 @@
+
+Algorithm : SHA256
+Hash      : 3F1387BD2B81D050338E630DBE75ECD19ABED57C6CEA725FB2C24F9CD68B7994
+Path      : D:\VietSlide\dist\VietSlide-Updated.exe
+

@@ -1,0 +1,16 @@
+[package]
+name = "deckcraft-odp"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "VietSlide's bounded, editable OpenDocument presentation interchange"
+
+[lints]
+workspace = true
+
+[dependencies]
+craft-odf.workspace = true
+craft-xml.workspace = true
+deckcraft-model.workspace = true
+deckcraft-geom.workspace = true
+thiserror.workspace = true

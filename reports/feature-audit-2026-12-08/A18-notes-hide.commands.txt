@@ -1,0 +1,3 @@
+slide.notes={"text": "Ghi chú riêng"}
+slide.hide={"hidden": true}
+slide.inspect

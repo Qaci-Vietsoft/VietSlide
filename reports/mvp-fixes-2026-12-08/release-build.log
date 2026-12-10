@@ -1,0 +1,99 @@
+warning: unused workspace dependency `craft-ui`
+  --> Cargo.toml:85:1
+   |
+85 | craft-ui = { git = "https://github.com/storytold/craft-libs", rev = "82ae5969349f2f70175011e01983eea32e4ae905", version = "=0.1.0" }
+   | ^^^^^^^^
+   |
+   = note: `cargo::unused_workspace_dependencies` is set to `warn` by default
+help: consider removing the workspace dependency `craft-ui`
+warning: unused workspace dependency `proptest`
+  --> Cargo.toml:55:1
+   |
+55 | proptest = "1"
+   | ^^^^^^^^
+   |
+help: consider removing the workspace dependency `proptest`
+warning: unused workspace dependency `rayon`
+  --> Cargo.toml:56:1
+   |
+56 | rayon = "1"
+   | ^^^^^
+   |
+help: consider removing the workspace dependency `rayon`
+warning: unused field `rust-version` in `workspace.package`
+  --> Cargo.toml:10:1
+   |
+10 | rust-version = "1.95"
+   | ^^^^^^^^^^^^
+   |
+   = note: `cargo::unused_workspace_package_fields` is set to `warn` by default
+help: consider removing the field `workspace.package.rust-version`
+warning: unused field `repository` in `workspace.package`
+  --> Cargo.toml:11:1
+   |
+11 | repository = "https://github.com/storytold/deckcraft"
+   | ^^^^^^^^^^
+   |
+help: consider removing the field `workspace.package.repository`
+warning: workspace (manifest) generated 5 warnings
+warning: patch `egui_demo_lib v0.37.0 (https://github.com/storytold/egui.git?rev=07c20531f89717e461c0f387dd1f9649553f9321#07c20531)` was not used in the crate graph
+warning: patch `egui_extras v0.37.0 (https://github.com/storytold/egui.git?rev=07c20531f89717e461c0f387dd1f9649553f9321#07c20531)` was not used in the crate graph
+warning: patch `egui_inspection v0.37.0 (https://github.com/storytold/egui.git?rev=07c20531f89717e461c0f387dd1f9649553f9321#07c20531)` was not used in the crate graph
+warning: patch `egui_system_font_provider v0.37.0 (https://github.com/storytold/egui.git?rev=07c20531f89717e461c0f387dd1f9649553f9321#07c20531)` was not used in the crate graph
+help: Check that the patched package version and available features are compatible
+      with the dependency requirements. If the patch has a different version from
+      what is locked in the Cargo.lock file, run `cargo update` to use the new
+      version. This may also occur with an optional dependency that is not enabled.
+   Compiling typenum v1.20.1
+   Compiling deckcraft-model v0.20.0 (D:\VietSlide\deckcraft-base\crates\model)
+   Compiling craft-zip v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+   Compiling cmov v0.5.4
+   Compiling const-oid v0.10.3
+   Compiling cpufeatures v0.3.1
+   Compiling cpubits v0.1.1
+   Compiling deckcraft-fonts v0.20.0 (D:\VietSlide\deckcraft-base\crates\fonts)
+   Compiling deckcraft-ui-egui v0.20.0 (D:\VietSlide\deckcraft-base\crates\ui-egui)
+warning: deckcraft-fonts@0.20.0: building without craft-fonts: D:\VietSlide\deckcraft-base\../craft-fonts\fonts/manifest.txt: The system cannot find the path specified. (os error 3)
+   Compiling ctutils v0.4.9
+   Compiling craft-opc v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+   Compiling craft-deckcraft-format v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+   Compiling generic-array v0.14.7
+   Compiling hybrid-array v0.4.15
+   Compiling craft-pptx v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+   Compiling crypto-common v0.2.2
+   Compiling block-buffer v0.12.2
+   Compiling inout v0.2.6
+   Compiling block-buffer v0.10.4
+   Compiling crypto-common v0.1.7
+   Compiling digest v0.10.7
+   Compiling sha2 v0.10.9
+   Compiling md-5 v0.10.6
+   Compiling curve25519-dalek v4.1.3
+   Compiling hmac v0.12.1
+   Compiling craft-cms v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+   Compiling craft-font-store v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+   Compiling craft-automation v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+   Compiling digest v0.11.3
+   Compiling cipher v0.5.2
+   Compiling sha1 v0.11.0
+   Compiling hmac v0.13.0
+   Compiling sha2 v0.11.3
+   Compiling aes v0.9.4
+   Compiling ed25519-dalek v2.2.0
+   Compiling craft-update v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+   Compiling craft-odf v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+   Compiling craft-color-ui v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+   Compiling craft-font-manager v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+   Compiling deckcraft-anim v0.20.0 (D:\VietSlide\deckcraft-base\crates\anim)
+   Compiling deckcraft-format v0.20.0 (D:\VietSlide\deckcraft-base\crates\format)
+   Compiling deckcraft-pptx v0.20.0 (D:\VietSlide\deckcraft-base\crates\pptx)
+   Compiling deckcraft-ppt v0.20.0 (D:\VietSlide\deckcraft-base\crates\ppt)
+   Compiling deckcraft-odp v0.20.0 (D:\VietSlide\deckcraft-base\crates\odp)
+   Compiling craft-draw v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+   Compiling craft v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+   Compiling deckcraft-text v0.20.0 (D:\VietSlide\deckcraft-base\crates\text)
+   Compiling deckcraft-render v0.20.0 (D:\VietSlide\deckcraft-base\crates\render)
+   Compiling deckcraft-pdf v0.20.0 (D:\VietSlide\deckcraft-base\crates\pdf)
+   Compiling deckcraft-engine v0.20.0 (D:\VietSlide\deckcraft-base\crates\engine)
+   Compiling deckcraft v0.20.0 (D:\VietSlide\deckcraft-base\apps\deckcraft)
+    Finished `release` profile [optimized] target(s) in 21m 33s

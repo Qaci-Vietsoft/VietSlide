@@ -1,0 +1,17 @@
+[
+  {
+    "Algorithm": "SHA256",
+    "Hash": "48ED1918D1508A6B76DBD15CF6F42B60BCE18D5C1CB9B4388B74CCF5BF5B8B9C",
+    "Path": "D:\\VietSlide\\dist\\VietSlide.exe"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "48ED1918D1508A6B76DBD15CF6F42B60BCE18D5C1CB9B4388B74CCF5BF5B8B9C",
+    "Path": "D:\\VietSlide\\dist\\VietSlide-Day2-Day3.exe"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "158746B24F0609069D2BF306392C8D952BD521C3D54B7743157FB3E7B83FDFB2",
+    "Path": "D:\\VietSlide\\dist\\VietSlide-CLI.exe"
+  }
+]

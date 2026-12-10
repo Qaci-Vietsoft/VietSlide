@@ -1,0 +1,187 @@
+warning: unused workspace dependency `craft-ui`
+  --> Cargo.toml:85:1
+   |
+85 | craft-ui = { git = "https://github.com/storytold/craft-libs", rev = "82ae5969349f2f70175011e01983eea32e4ae905", version = "=0.1.0" }
+   | ^^^^^^^^
+   |
+   = note: `cargo::unused_workspace_dependencies` is set to `warn` by default
+help: consider removing the workspace dependency `craft-ui`
+warning: unused workspace dependency `proptest`
+  --> Cargo.toml:55:1
+   |
+55 | proptest = "1"
+   | ^^^^^^^^
+   |
+help: consider removing the workspace dependency `proptest`
+warning: unused workspace dependency `rayon`
+  --> Cargo.toml:56:1
+   |
+56 | rayon = "1"
+   | ^^^^^
+   |
+help: consider removing the workspace dependency `rayon`
+warning: unused field `rust-version` in `workspace.package`
+  --> Cargo.toml:10:1
+   |
+10 | rust-version = "1.95"
+   | ^^^^^^^^^^^^
+   |
+   = note: `cargo::unused_workspace_package_fields` is set to `warn` by default
+help: consider removing the field `workspace.package.rust-version`
+warning: unused field `repository` in `workspace.package`
+  --> Cargo.toml:11:1
+   |
+11 | repository = "https://github.com/storytold/deckcraft"
+   | ^^^^^^^^^^
+   |
+help: consider removing the field `workspace.package.repository`
+warning: workspace (manifest) generated 5 warnings
+warning: patch `egui_demo_lib v0.37.0 (https://github.com/storytold/egui.git?rev=07c20531f89717e461c0f387dd1f9649553f9321#07c20531)` was not used in the crate graph
+warning: patch `egui_extras v0.37.0 (https://github.com/storytold/egui.git?rev=07c20531f89717e461c0f387dd1f9649553f9321#07c20531)` was not used in the crate graph
+warning: patch `egui_inspection v0.37.0 (https://github.com/storytold/egui.git?rev=07c20531f89717e461c0f387dd1f9649553f9321#07c20531)` was not used in the crate graph
+warning: patch `egui_system_font_provider v0.37.0 (https://github.com/storytold/egui.git?rev=07c20531f89717e461c0f387dd1f9649553f9321#07c20531)` was not used in the crate graph
+help: Check that the patched package version and available features are compatible
+      with the dependency requirements. If the patch has a different version from
+      what is locked in the Cargo.lock file, run `cargo update` to use the new
+      version. This may also occur with an optional dependency that is not enabled.
+    Blocking waiting for file lock on build directory
+    Checking hashbrown v0.17.1
+    Checking zlib-rs v0.6.8
+    Checking num-traits v0.2.19
+    Checking windows-sys v0.61.2
+    Checking emath v0.37.0 (https://github.com/storytold/egui.git?rev=07c20531f89717e461c0f387dd1f9649553f9321#07c20531)
+    Checking windows v0.62.2
+    Checking raw-window-handle v0.6.2
+   Compiling deckcraft-fonts v0.20.0 (D:\VietSlide\deckcraft-base\crates\fonts)
+    Checking unicode-width v0.2.2
+    Checking static_assertions v1.1.0
+    Checking rustc-hash v1.1.0
+    Checking windows-sys v0.52.0
+    Checking windows-result v0.1.2
+    Checking libloading v0.8.9
+    Checking bit-vec v0.9.1
+    Checking codespan-reporting v0.13.1
+    Checking windows-core v0.54.0
+    Checking spirv v0.4.0+sdk-1.4.341.0
+    Checking ecolor v0.37.0 (https://github.com/storytold/egui.git?rev=07c20531f89717e461c0f387dd1f9649553f9321#07c20531)
+    Checking bit-set v0.10.0
+    Checking indexmap v2.14.2
+    Checking craft-theme v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+warning: deckcraft-fonts@0.20.0: building without craft-fonts: D:\VietSlide\deckcraft-base\../craft-fonts\fonts/manifest.txt: The system cannot find the path specified. (os error 3)
+    Checking unicode-ident v1.0.26
+    Checking chrono v0.4.45
+    Checking euclid v0.22.14
+    Checking half v2.7.1
+    Checking moxcms v0.8.1
+    Checking float-cmp v0.9.0
+    Checking allocator-api2 v0.2.21
+    Checking strict-num v0.1.1
+    Checking flate2 v1.1.10
+    Checking guillotiere v0.7.0
+    Checking tiny-skia-path v0.12.0
+    Checking toml_edit v0.25.15+spec-1.1.0
+    Checking write-fonts v0.48.1
+    Checking naga-types v30.0.1
+    Checking png v0.18.1
+    Checking tiff v0.11.3
+    Checking png v0.17.16
+    Checking craft-i18n v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+    Checking usvg v0.48.1
+    Checking craft-drawingml v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+    Checking vello_common v0.2.0
+    Checking tiny-skia v0.12.0
+    Checking naga v30.0.1
+    Checking wgpu-types v30.0.1
+    Checking hashbrown v0.16.1
+    Checking windows v0.54.0
+    Checking libc v0.2.190
+    Checking glifo v0.3.0
+    Checking ash v0.38.0+1.3.281
+    Checking resvg v0.48.1
+    Checking image v0.25.10
+    Checking vello_cpu v0.2.0
+    Checking presser v0.3.1
+    Checking craft-svg v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+    Checking khronos-egl v6.0.0
+    Checking glutin_wgl_sys v0.6.1
+    Checking ordered-float v5.5.0
+    Checking pin-project-lite v0.2.17
+    Checking renderdoc-sys v1.1.0
+    Checking range-alloc v0.1.5
+    Checking tracing-core v0.1.36
+    Checking epaint v0.37.0 (https://github.com/storytold/egui.git?rev=07c20531f89717e461c0f387dd1f9649553f9321#07c20531)
+    Checking glow v0.17.0
+    Checking tracing v0.1.44
+    Checking accesskit_consumer v0.39.1
+    Checking cursor-icon v1.2.0
+    Checking smol_str v0.2.2
+    Checking craft-metafile v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+    Checking dpi v0.1.2
+    Checking deckcraft-media v0.20.0 (D:\VietSlide\deckcraft-base\crates\media)
+    Checking winit v0.30.13 (https://github.com/storytold/winit.git?rev=0dfcec0eb62fda5904137a63a6dd0c3d83295f45#0dfcec0e)
+    Checking craft-mime v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+    Checking memory-stats v1.2.0
+    Checking egui v0.37.0 (https://github.com/storytold/egui.git?rev=07c20531f89717e461c0f387dd1f9649553f9321#07c20531)
+    Checking type-map v0.5.1
+    Checking anyhow v1.0.104
+   Compiling deckcraft-ui-egui v0.20.0 (D:\VietSlide\deckcraft-base\crates\ui-egui)
+    Checking getopts v0.2.24
+    Checking colored v2.2.0
+    Checking pollster v1.0.1
+    Checking kittest v0.5.0
+    Checking dify v0.8.0
+    Checking open v5.4.4
+    Checking zopfli v0.8.3
+    Checking hayro-syntax v0.7.2
+    Checking subsetter v0.2.6
+    Checking zip v3.0.0
+    Checking krilla v0.8.2 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+    Checking dirs-sys v0.5.0
+    Checking zip v9.1.0
+    Checking rustls-platform-verifier v0.7.1
+    Checking dirs v7.0.0
+    Checking craft-font-os-windows v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+    Checking craft-flags v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+    Checking ureq v3.5.0
+    Checking craft-ai-agents v0.1.0 (https://github.com/storytold/craft-ai-integrations?rev=d94a3593adcff504eaaad9e5aee4c84fd2f07a72#d94a3593)
+    Checking tempfile v3.27.0
+    Checking cap-primitives v4.0.3
+    Checking deckcraft-geom v0.20.0 (D:\VietSlide\deckcraft-base\crates\geom)
+    Checking deckcraft-color v0.20.0 (D:\VietSlide\deckcraft-base\crates\color)
+    Checking verifysign v1.0.1
+    Checking deckcraft-model v0.20.0 (D:\VietSlide\deckcraft-base\crates\model)
+    Checking craft-zip v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+    Checking craft-opc v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+    Checking craft-odf v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+    Checking craft-deckcraft-format v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+    Checking craft-pptx v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+    Checking craft-pdf v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+    Checking craft-host v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+    Checking craft-quit v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+    Checking craft-cloud-ui v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+    Checking craft-keymap v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+    Checking craft-settings v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+error: this `if` statement can be collapsed
+  --> crates\model\src\notes.rs:24:13
+   |
+24 | /             if body.list_style.level(level as u8).is_none() {
+25 | |                 if let Some(style) = style {
+26 | |                     body.list_style.set(level as u8, style.clone());
+27 | |                 }
+28 | |             }
+   | |_____________^
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#collapsible_if
+   = note: `-D clippy::collapsible-if` implied by `-D warnings`
+   = help: to override `-D warnings` add `#[allow(clippy::collapsible_if)]`
+help: collapse nested if block
+   |
+24 ~             if body.list_style.level(level as u8).is_none()
+25 ~                 && let Some(style) = style {
+26 |                     body.list_style.set(level as u8, style.clone());
+27 ~                 }
+   |
+
+error: could not compile `deckcraft-model` (lib) due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `deckcraft-model` (lib test) due to 1 previous error

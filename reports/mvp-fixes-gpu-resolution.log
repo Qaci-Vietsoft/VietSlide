@@ -1,0 +1,16 @@
+    Updating crates.io index
+warning: patch `egui_demo_lib v0.37.0 (https://github.com/storytold/egui.git?rev=07c20531f89717e461c0f387dd1f9649553f9321#07c20531)` was not used in the crate graph
+warning: patch `egui_extras v0.37.0 (https://github.com/storytold/egui.git?rev=07c20531f89717e461c0f387dd1f9649553f9321#07c20531)` was not used in the crate graph
+warning: patch `egui_inspection v0.37.0 (https://github.com/storytold/egui.git?rev=07c20531f89717e461c0f387dd1f9649553f9321#07c20531)` was not used in the crate graph
+warning: patch `egui_system_font_provider v0.37.0 (https://github.com/storytold/egui.git?rev=07c20531f89717e461c0f387dd1f9649553f9321#07c20531)` was not used in the crate graph
+help: Check that the patched package version and available features are compatible
+      with the dependency requirements. If the patch has a different version from
+      what is locked in the Cargo.lock file, run `cargo update` to use the new
+      version. This may also occur with an optional dependency that is not enabled.
+     Locking 5 packages to highest Rust 1.100.1 compatible versions
+    Updating allocator-api2 v0.2.21 -> v0.2.22
+    Updating equivalent v1.0.2 -> v1.0.3
+    Updating log v0.4.34 -> v0.4.35
+    Updating syn v3.0.6 -> v3.0.10
+    Updating unicode-ident v1.0.26 -> v1.0.27
+note: pass `--verbose` to see 160 unchanged dependencies behind latest

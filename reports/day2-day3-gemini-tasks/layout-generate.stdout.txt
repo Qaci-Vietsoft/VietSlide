@@ -1,0 +1,3 @@
+slide.go → {"index":1}
+edit.select → {"selected":[262]}
+ai.generate → {"context":{"ideas":[{"id":"titleColumn","label":"Title column beside the text"},{"id":"centred","label":"Centred title over the text"},{"id":"titleBottom","label":"Text above, title at the foot"}],"images":[],"input":"","language":"vi","notice":"Optional image contains the entire slide. Without an image, descriptions use metadata only. Review accuracy before applying.","object":{"description":"","name":"Content Placeholder 2","transform":null},"slideText":"VietSlide\nỨng dụng soạn bài trình chiếu. Có trang chiếu và ghi chú diễn giả.","task":"layout"},"draft":"titleColumn"}

@@ -1,0 +1,84 @@
+{
+  "Advanced Animation": [
+    "crates\\ui-egui\\src\\ribbon\\animations.rs"
+  ],
+  "Illustrations": [
+    "crates\\ui-egui\\src\\ribbon\\insert.rs"
+  ],
+  "Edit Master": [
+    "crates\\ui-egui\\src\\ribbon\\masters.rs"
+  ],
+  "Master Layout": [
+    "crates\\ui-egui\\src\\ribbon\\masters.rs"
+  ],
+  "Placeholders": [
+    "crates\\ui-egui\\src\\ribbon\\masters.rs",
+    "crates\\ui-egui\\src\\ribbon\\masters.rs"
+  ],
+  "Page Layout": [
+    "crates\\ui-egui\\src\\ribbon\\masters.rs"
+  ],
+  "Playback": [
+    "crates\\ui-egui\\src\\ribbon\\playback.rs"
+  ],
+  "Media Options": [
+    "crates\\ui-egui\\src\\ribbon\\playback.rs"
+  ],
+  "Proofing": [
+    "crates\\ui-egui\\src\\ribbon\\review.rs"
+  ],
+  "Insert Shapes": [
+    "crates\\ui-egui\\src\\ribbon\\shape_format.rs"
+  ],
+  "Decorative Text Styles": [
+    "crates\\ui-egui\\src\\ribbon\\shape_format.rs"
+  ],
+  "Set Up": [
+    "crates\\ui-egui\\src\\ribbon\\slide_show.rs"
+  ],
+  "Rehearse": [
+    "crates\\ui-egui\\src\\ribbon\\slide_show.rs"
+  ],
+  "Show Options": [
+    "crates\\ui-egui\\src\\ribbon\\slide_show.rs"
+  ],
+  "Create Graphic": [
+    "crates\\ui-egui\\src\\ribbon\\smartart.rs"
+  ],
+  "Table Style Options": [
+    "crates\\ui-egui\\src\\ribbon\\table.rs"
+  ],
+  "Table Styles": [
+    "crates\\ui-egui\\src\\ribbon\\table.rs"
+  ],
+  "Draw Borders": [
+    "crates\\ui-egui\\src\\ribbon\\table.rs"
+  ],
+  "Rows & Columns": [
+    "crates\\ui-egui\\src\\ribbon\\table.rs"
+  ],
+  "Merge": [
+    "crates\\ui-egui\\src\\ribbon\\table.rs"
+  ],
+  "Cell Size": [
+    "crates\\ui-egui\\src\\ribbon\\table.rs"
+  ],
+  "Alignment": [
+    "crates\\ui-egui\\src\\ribbon\\table.rs"
+  ],
+  "Transition to This Slide": [
+    "crates\\ui-egui\\src\\ribbon\\transitions.rs"
+  ],
+  "Apply To All": [
+    "crates\\ui-egui\\src\\ribbon\\transitions.rs"
+  ],
+  "Presentation Views": [
+    "crates\\ui-egui\\src\\ribbon\\view.rs"
+  ],
+  "Master Views": [
+    "crates\\ui-egui\\src\\ribbon\\view.rs"
+  ],
+  "Window": [
+    "crates\\ui-egui\\src\\ribbon\\view.rs"
+  ]
+}

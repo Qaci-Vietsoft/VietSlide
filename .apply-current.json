@@ -1,0 +1,640 @@
+{
+  "changeName": "powerpoint-2016-functional-parity",
+  "changeDir": "D:\\VietSlide\\openspec\\changes\\powerpoint-2016-functional-parity",
+  "schemaName": "spec-driven",
+  "contextFiles": {
+    "proposal": [
+      "D:\\VietSlide\\openspec\\changes\\powerpoint-2016-functional-parity\\proposal.md"
+    ],
+    "specs": [
+      "D:\\VietSlide\\openspec\\changes\\powerpoint-2016-functional-parity\\specs\\compatibility-reporting\\spec.md",
+      "D:\\VietSlide\\openspec\\changes\\powerpoint-2016-functional-parity\\specs\\media-production\\spec.md",
+      "D:\\VietSlide\\openspec\\changes\\powerpoint-2016-functional-parity\\specs\\presentation-effects\\spec.md",
+      "D:\\VietSlide\\openspec\\changes\\powerpoint-2016-functional-parity\\specs\\review-and-print\\spec.md",
+      "D:\\VietSlide\\openspec\\changes\\powerpoint-2016-functional-parity\\specs\\ribbon-workspace\\spec.md",
+      "D:\\VietSlide\\openspec\\changes\\powerpoint-2016-functional-parity\\specs\\slide-design\\spec.md",
+      "D:\\VietSlide\\openspec\\changes\\powerpoint-2016-functional-parity\\specs\\text-formatting\\spec.md",
+      "D:\\VietSlide\\openspec\\changes\\powerpoint-2016-functional-parity\\specs\\visual-authoring\\spec.md"
+    ],
+    "design": [
+      "D:\\VietSlide\\openspec\\changes\\powerpoint-2016-functional-parity\\design.md"
+    ],
+    "tasks": [
+      "D:\\VietSlide\\openspec\\changes\\powerpoint-2016-functional-parity\\tasks.md"
+    ]
+  },
+  "progress": {
+    "total": 85,
+    "complete": 13,
+    "remaining": 72
+  },
+  "tasks": [
+    {
+      "id": "1",
+      "description": "1.1 Ghi edition/build PowerPoint 2016 và font của máy đối chiếu; xác minh bằng fixture có metadata và ảnh chuẩn.",
+      "done": false,
+      "sourcePath": "D:\\VietSlide\\openspec\\changes\\powerpoint-2016-functional-parity\\tasks.md",
+      "line": 7
+    },
+    {
+      "id": "2",
+      "description": "1.2 Đối chiếu các gate Phase 0 còn mở và ghi bằng chứng hoặc blocker riêng; không đánh dấu đạt nếu chưa chạy.",
+      "done": false,
+      "sourcePath": "D:\\VietSlide\\openspec\\changes\\powerpoint-2016-functional-parity\\tasks.md",
+      "line": 8
+    },
+    {
+      "id": "3",
+      "description": "1.3 Hoàn thiện Start, recent, template và unsaved guard; kiểm tra tạo/mở/hủy đóng không mất dữ liệu.",
+      "done": false,
+      "sourcePath": "D:\\VietSlide\\openspec\\changes\\powerpoint-2016-functional-parity\\tasks.md",
+      "line": 9
+    },
+    {
+      "id": "4",
+      "description": "1.4 Tạo Ribbon có nhóm ngữ cảnh và capability state; kiểm tra lệnh chưa hỗ trợ không báo thành công.",
+      "done": false,
+      "sourcePath": "D:\\VietSlide\\openspec\\changes\\powerpoint-2016-functional-parity\\tasks.md",
+      "line": 10
+    },
+    {
+      "id": "5",
+      "description": "1.5 Thêm quick access, tìm lệnh và tùy chỉnh Ribbon; xác minh cấu hình giữ sau khởi động lại.",
+      "done": false,
+      "sourcePath": "D:\\VietSlide\\openspec\\changes\\powerpoint-2016-functional-parity\\tasks.md",
+      "line": 11
+    },
+    {
+      "id": "6",
+      "description": "1.6 Bổ sung cửa sổ tài liệu, properties và recovery; kiểm tra đóng một cửa sổ không đổi tài liệu khác.",
+      "done": false,
+      "sourcePath": "D:\\VietSlide\\openspec\\changes\\powerpoint-2016-functional-parity\\tasks.md",
+      "line": 12
+    },
+    {
+      "id": "7",
+      "description": "1.7 Cập nhật hướng dẫn workspace và trạng thái ma trận; xác minh phím tắt và luồng UI thực tế.",
+      "done": false,
+      "sourcePath": "D:\\VietSlide\\openspec\\changes\\powerpoint-2016-functional-parity\\tasks.md",
+      "line": 13
+    },
+    {
+      "id": "8",
+      "description": "2.1 Hoàn thiện CRUD, reorder, hidden và section; chạy test ID, thứ tự và Undo một bước.",
+      "done": false,
+      "sourcePath": "D:\\VietSlide\\openspec\\changes\\powerpoint-2016-functional-parity\\tasks.md",
+      "line": 17
+    },
+    {
+      "id": "9",
+      "description": "2.2 Thêm slide size và lựa chọn scale; kiểm tra hai tỉ lệ và lưu mở lại.",
+      "done": false,
+      "sourcePath": "D:\\VietSlide\\openspec\\changes\\powerpoint-2016-functional-parity\\tasks.md",
+      "line": 18
+    },
+    {
+      "id": "10",
+      "description": "2.3 Thêm theme, nhiều master và layout; test ghi đè màu riêng không bị đổi theo theme.",
+      "done": false,
+      "sourcePath": "D:\\VietSlide\\openspec\\changes\\powerpoint-2016-functional-parity\\tasks.md",
+      "line": 19
+    },
+    {
+      "id": "11",
+      "description": "2.4 Thêm placeholder mapping và reset; test layout thiếu placeholder không mất chữ.",
+      "done": false,
+      "sourcePath": "D:\\VietSlide\\openspec\\changes\\powerpoint-2016-functional-parity\\tasks.md",
+      "line": 20
+    },
+    {
+      "id": "12",
+      "description": "2.5 Thêm background, header/footer, page number và photo album; đối chiếu fixture PPTX từng loại.",
+      "done": false,
+      "sourcePath": "D:\\VietSlide\\openspec\\changes\\powerpoint-2016-functional-parity\\tasks.md",
+      "line": 21
+    },
+    {
+      "id": "13",
+      "description": "2.6 Thêm POTX/PPSX và mẫu nội bộ; kiểm tra nội dung, MIME và chế độ mở đúng.",
+      "done": false,
+      "sourcePath": "D:\\VietSlide\\openspec\\changes\\powerpoint-2016-functional-parity\\tasks.md",
+      "line": 22
+    },
+    {
+      "id": "14",
+      "description": "2.7 Cập nhật tài liệu thiết kế và ma trận sau đối chiếu trên 2016; đính kèm kết quả repair và sai khác.",
+      "done": false,
+      "sourcePath": "D:\\VietSlide\\openspec\\changes\\powerpoint-2016-functional-parity\\tasks.md",
+      "line": 23
+    },
+    {
+      "id": "15",
+      "description": "3.1 Thêm model run/paragraph và migration nội dung cũ; test đọc lại tài liệu cũ.",
+      "done": false,
+      "sourcePath": "D:\\VietSlide\\openspec\\changes\\powerpoint-2016-functional-parity\\tasks.md",
+      "line": 27
+    },
+    {
+      "id": "16",
+      "description": "3.2 Thêm caret, selection, IME trực tiếp; kiểm tra UniKey/EVKey và p95 trên máy tham chiếu.",
+      "done": false,
+      "sourcePath": "D:\\VietSlide\\openspec\\changes\\powerpoint-2016-functional-parity\\tasks.md",
+      "line": 28
+    },
+    {
+      "id": "17",
+      "description": "3.3 Thêm định dạng font, màu, superscript/subscript và vùng chọn; test Undo và PPTX roundtrip.",
+      "done": false,
+      "sourcePath": "D:\\VietSlide\\openspec\\changes\\powerpoint-2016-functional-parity\\tasks.md",
+      "line": 29
+    },
+    {
+      "id": "18",
+      "description": "3.4 Thêm bullets, numbering, spacing và indent; đối chiếu fixture nhiều cấp.",
+      "done": false,
+      "sourcePath": "D:\\VietSlide\\openspec\\changes\\powerpoint-2016-functional-parity\\tasks.md",
+      "line": 30
+    },
+    {
+      "id": "19",
+      "description": "3.5 Thêm columns, vertical/RTL và autofit; kiểm tra tràn khung và font fallback có cảnh báo.",
+      "done": false,
+      "sourcePath": "D:\\VietSlide\\openspec\\changes\\powerpoint-2016-functional-parity\\tasks.md",
+      "line": 31
+    },
+    {
+      "id": "20",
+      "description": "3.6 Thêm rich clipboard, paste special và format painter; kiểm tra copy giữa hai tài liệu.",
+      "done": false,
+      "sourcePath": "D:\\VietSlide\\openspec\\changes\\powerpoint-2016-functional-parity\\tasks.md",
+      "line": 32
+    },
+    {
+      "id": "21",
+      "description": "3.7 Thêm WordArt theo tập hỗ trợ; đối chiếu fixture và công bố hiệu ứng còn thiếu.",
+      "done": false,
+      "sourcePath": "D:\\VietSlide\\openspec\\changes\\powerpoint-2016-functional-parity\\tasks.md",
+      "line": 33
+    },
+    {
+      "id": "22",
+      "description": "3.8 Cập nhật hướng dẫn và ma trận chữ; lưu bằng chứng nhập tiếng Việt và PDF cùng bố cục.",
+      "done": false,
+      "sourcePath": "D:\\VietSlide\\openspec\\changes\\powerpoint-2016-functional-parity\\tasks.md",
+      "line": 34
+    },
+    {
+      "id": "23",
+      "description": "4.1 Hoàn thiện multiselect, resize, rotate và z-order; test tọa độ độc lập zoom và Undo.",
+      "done": false,
+      "sourcePath": "D:\\VietSlide\\openspec\\changes\\powerpoint-2016-functional-parity\\tasks.md",
+      "line": 38
+    },
+    {
+      "id": "24",
+      "description": "4.2 Thêm snap, align, distribute và selection pane; kiểm tra chọn đối tượng bị che.",
+      "done": false,
+      "sourcePath": "D:\\VietSlide\\openspec\\changes\\powerpoint-2016-functional-parity\\tasks.md",
+      "line": 39
+    },
+    {
+      "id": "25",
+      "description": "4.3 Hoàn thiện nested group và ungroup; test sai số bốn góc không quá 0.1 đơn vị.",
+      "done": false,
+      "sourcePath": "D:\\VietSlide\\openspec\\changes\\powerpoint-2016-functional-parity\\tasks.md",
+      "line": 40
+    },
+    {
+      "id": "26",
+      "description": "4.4 Thêm crop, poster ảnh, corrections và transparency; kiểm tra nguồn ảnh được giữ sau Undo.",
+      "done": false,
+      "sourcePath": "D:\\VietSlide\\openspec\\changes\\powerpoint-2016-functional-parity\\tasks.md",
+      "line": 41
+    },
+    {
+      "id": "27",
+      "description": "4.5 Thêm shape paths, connectors, fills, strokes và merge shapes; test nhóm hình giao nhau.",
+      "done": false,
+      "sourcePath": "D:\\VietSlide\\openspec\\changes\\powerpoint-2016-functional-parity\\tasks.md",
+      "line": 42
+    },
+    {
+      "id": "28",
+      "description": "4.6 Thêm bảng chỉnh sửa dữ liệu và style; test merge/split cell và PPTX roundtrip.",
+      "done": false,
+      "sourcePath": "D:\\VietSlide\\openspec\\changes\\powerpoint-2016-functional-parity\\tasks.md",
+      "line": 43
+    },
+    {
+      "id": "29",
+      "description": "4.7 Thêm chart dữ liệu và trục theo từng loại; kiểm tra thay dữ liệu cập nhật hình và tệp.",
+      "done": false,
+      "sourcePath": "D:\\VietSlide\\openspec\\changes\\powerpoint-2016-functional-parity\\tasks.md",
+      "line": 44
+    },
+    {
+      "id": "30",
+      "description": "4.8 Thêm SmartArt theo tập layout công bố; test dữ liệu chỉnh sửa được và giữ phần chưa hỗ trợ.",
+      "done": false,
+      "sourcePath": "D:\\VietSlide\\openspec\\changes\\powerpoint-2016-functional-parity\\tasks.md",
+      "line": 45
+    },
+    {
+      "id": "31",
+      "description": "4.9 Thêm equation, link/action và screenshot; kiểm tra quyền nền tảng và lưu mở lại.",
+      "done": false,
+      "sourcePath": "D:\\VietSlide\\openspec\\changes\\powerpoint-2016-functional-parity\\tasks.md",
+      "line": 46
+    },
+    {
+      "id": "32",
+      "description": "4.10 Cập nhật ma trận visual và fixture PDF/PPTX; đo drag p95 với 30–50 slide.",
+      "done": false,
+      "sourcePath": "D:\\VietSlide\\openspec\\changes\\powerpoint-2016-functional-parity\\tasks.md",
+      "line": 47
+    },
+    {
+      "id": "33",
+      "description": "5.1 Thêm normal, outline, sorter, notes, reading và master views; kiểm tra selection đồng bộ.",
+      "done": false,
+      "sourcePath": "D:\\VietSlide\\openspec\\changes\\powerpoint-2016-functional-parity\\tasks.md",
+      "line": 51
+    },
+    {
+      "id": "34",
+      "description": "5.2 Hoàn thiện fullscreen, custom show và hidden slide; kiểm tra Escape và thứ tự điều hướng.",
+      "done": false,
+      "sourcePath": "D:\\VietSlide\\openspec\\changes\\powerpoint-2016-functional-parity\\tasks.md",
+      "line": 52
+    },
+    {
+      "id": "35",
+      "description": "5.3 Thêm Presenter và chọn màn hình; đo độ trễ đồng bộ Native/WASM riêng.",
+      "done": false,
+      "sourcePath": "D:\\VietSlide\\openspec\\changes\\powerpoint-2016-functional-parity\\tasks.md",
+      "line": 53
+    },
+    {
+      "id": "36",
+      "description": "5.4 Thêm timeline cùng click/with/after previous; test replay cho cùng trạng thái cuối.",
+      "done": false,
+      "sourcePath": "D:\\VietSlide\\openspec\\changes\\powerpoint-2016-functional-parity\\tasks.md",
+      "line": 54
+    },
+    {
+      "id": "37",
+      "description": "5.5 Thêm transition và nhóm effect theo fixture; kiểm tra duration, delay và apply all.",
+      "done": false,
+      "sourcePath": "D:\\VietSlide\\openspec\\changes\\powerpoint-2016-functional-parity\\tasks.md",
+      "line": 55
+    },
+    {
+      "id": "38",
+      "description": "5.6 Thêm motion path, trigger, repeat và per-paragraph; test tương tác thứ tự độc lập.",
+      "done": false,
+      "sourcePath": "D:\\VietSlide\\openspec\\changes\\powerpoint-2016-functional-parity\\tasks.md",
+      "line": 56
+    },
+    {
+      "id": "39",
+      "description": "5.7 Thêm ink, rehearse và timing; kiểm tra quay lại slide không làm bẩn nội dung ngoài ý muốn.",
+      "done": false,
+      "sourcePath": "D:\\VietSlide\\openspec\\changes\\powerpoint-2016-functional-parity\\tasks.md",
+      "line": 57
+    },
+    {
+      "id": "40",
+      "description": "5.8 Cập nhật ma trận effect theo tên cụ thể và hướng dẫn; đối chiếu PPTX trong 2016.",
+      "done": false,
+      "sourcePath": "D:\\VietSlide\\openspec\\changes\\powerpoint-2016-functional-parity\\tasks.md",
+      "line": 58
+    },
+    {
+      "id": "41",
+      "description": "6.1 Chốt decoder/encoder bằng PoC codec và capability report; chạy fixture có audio và seek.",
+      "done": false,
+      "sourcePath": "D:\\VietSlide\\openspec\\changes\\powerpoint-2016-functional-parity\\tasks.md",
+      "line": 62
+    },
+    {
+      "id": "42",
+      "description": "6.2 Thêm video/audio insert và playback controls; kiểm tra volume, loop và autoplay.",
+      "done": false,
+      "sourcePath": "D:\\VietSlide\\openspec\\changes\\powerpoint-2016-functional-parity\\tasks.md",
+      "line": 63
+    },
+    {
+      "id": "43",
+      "description": "6.3 Thêm trim, bookmark, across-slide và poster; kiểm tra đồng bộ thời gian sau seek.",
+      "done": false,
+      "sourcePath": "D:\\VietSlide\\openspec\\changes\\powerpoint-2016-functional-parity\\tasks.md",
+      "line": 64
+    },
+    {
+      "id": "44",
+      "description": "6.4 Thêm record narration và camera khi có quyền; kiểm tra từ chối quyền không mất dữ liệu.",
+      "done": false,
+      "sourcePath": "D:\\VietSlide\\openspec\\changes\\powerpoint-2016-functional-parity\\tasks.md",
+      "line": 65
+    },
+    {
+      "id": "45",
+      "description": "6.5 Thêm video export có tiến độ và hủy; test không ghi đè tệp đích khi lỗi.",
+      "done": false,
+      "sourcePath": "D:\\VietSlide\\openspec\\changes\\powerpoint-2016-functional-parity\\tasks.md",
+      "line": 66
+    },
+    {
+      "id": "46",
+      "description": "6.6 Thêm compress và package media/font theo khả năng sử dụng; kiểm tra package mở lại độc lập.",
+      "done": false,
+      "sourcePath": "D:\\VietSlide\\openspec\\changes\\powerpoint-2016-functional-parity\\tasks.md",
+      "line": 67
+    },
+    {
+      "id": "47",
+      "description": "6.7 Thêm online media adapter tùy chọn; kiểm tra offline/provider lỗi không treo ứng dụng.",
+      "done": false,
+      "sourcePath": "D:\\VietSlide\\openspec\\changes\\powerpoint-2016-functional-parity\\tasks.md",
+      "line": 68
+    },
+    {
+      "id": "48",
+      "description": "6.8 Cập nhật ma trận codec và nền tảng; kiểm chứng media trong PowerPoint 2016.",
+      "done": false,
+      "sourcePath": "D:\\VietSlide\\openspec\\changes\\powerpoint-2016-functional-parity\\tasks.md",
+      "line": 69
+    },
+    {
+      "id": "49",
+      "description": "7.1 Thêm find/replace theo phạm vi; test replace-all Undo một bước.",
+      "done": false,
+      "sourcePath": "D:\\VietSlide\\openspec\\changes\\powerpoint-2016-functional-parity\\tasks.md",
+      "line": 73
+    },
+    {
+      "id": "50",
+      "description": "7.2 Thêm comments, compare và merge theo revision; test xung đột không ghi đè âm thầm.",
+      "done": false,
+      "sourcePath": "D:\\VietSlide\\openspec\\changes\\powerpoint-2016-functional-parity\\tasks.md",
+      "line": 74
+    },
+    {
+      "id": "51",
+      "description": "7.3 Thêm spellcheck và dictionary tiếng Việt; test thiếu từ điển và từ tùy chỉnh.",
+      "done": false,
+      "sourcePath": "D:\\VietSlide\\openspec\\changes\\powerpoint-2016-functional-parity\\tasks.md",
+      "line": 75
+    },
+    {
+      "id": "52",
+      "description": "7.4 Thêm accessibility checker và inspector metadata; kiểm tra điều hướng tới đối tượng lỗi.",
+      "done": false,
+      "sourcePath": "D:\\VietSlide\\openspec\\changes\\powerpoint-2016-functional-parity\\tasks.md",
+      "line": 76
+    },
+    {
+      "id": "53",
+      "description": "7.5 Hoàn thiện PDF vector và image export; đối chiếu font, clip và transform bằng fixture CPU.",
+      "done": false,
+      "sourcePath": "D:\\VietSlide\\openspec\\changes\\powerpoint-2016-functional-parity\\tasks.md",
+      "line": 77
+    },
+    {
+      "id": "54",
+      "description": "7.6 Thêm print preview, slide/notes/handout và page range; kiểm tra đầu ra trên máy in PDF hệ điều hành.",
+      "done": false,
+      "sourcePath": "D:\\VietSlide\\openspec\\changes\\powerpoint-2016-functional-parity\\tasks.md",
+      "line": 78
+    },
+    {
+      "id": "55",
+      "description": "7.7 Cập nhật hướng dẫn review/print và ma trận; lưu kết quả đối chiếu trang in 2016.",
+      "done": false,
+      "sourcePath": "D:\\VietSlide\\openspec\\changes\\powerpoint-2016-functional-parity\\tasks.md",
+      "line": 79
+    },
+    {
+      "id": "56",
+      "description": "8.1 Thêm báo cáo import/export theo part và feature; test UI-only không được đánh dấu hoàn tất.",
+      "done": false,
+      "sourcePath": "D:\\VietSlide\\openspec\\changes\\powerpoint-2016-functional-parity\\tasks.md",
+      "line": 83
+    },
+    {
+      "id": "57",
+      "description": "8.2 Thêm bảo toàn macro, OLE, ActiveX và add-in metadata; test không thực thi và không mất payload.",
+      "done": false,
+      "sourcePath": "D:\\VietSlide\\openspec\\changes\\powerpoint-2016-functional-parity\\tasks.md",
+      "line": 84
+    },
+    {
+      "id": "58",
+      "description": "8.3 Thêm chính sách legacy PPT/WMF/EMF với adapter tùy chọn; test cảnh báo khi adapter thiếu.",
+      "done": false,
+      "sourcePath": "D:\\VietSlide\\openspec\\changes\\powerpoint-2016-functional-parity\\tasks.md",
+      "line": 85
+    },
+    {
+      "id": "59",
+      "description": "8.4 Thêm xử lý password/encryption theo định dạng hỗ trợ; test mật khẩu sai không sửa tệp.",
+      "done": false,
+      "sourcePath": "D:\\VietSlide\\openspec\\changes\\powerpoint-2016-functional-parity\\tasks.md",
+      "line": 86
+    },
+    {
+      "id": "60",
+      "description": "8.5 Thêm cảnh báo chữ ký và IRM; test chỉnh sửa không được báo giữ chữ ký hợp lệ.",
+      "done": false,
+      "sourcePath": "D:\\VietSlide\\openspec\\changes\\powerpoint-2016-functional-parity\\tasks.md",
+      "line": 87
+    },
+    {
+      "id": "61",
+      "description": "8.6 Phân loại cloud/coauthor/dịch vụ Microsoft thành dependency riêng; kiểm tra không tự gửi dữ liệu.",
+      "done": false,
+      "sourcePath": "D:\\VietSlide\\openspec\\changes\\powerpoint-2016-functional-parity\\tasks.md",
+      "line": 88
+    },
+    {
+      "id": "62",
+      "description": "8.7 Đối chiếu toàn bộ ID trong ma trận với fixture, build và trạng thái; liệt kê còn thiếu thay vì tuyên bố clone hoàn chỉnh.",
+      "done": false,
+      "sourcePath": "D:\\VietSlide\\openspec\\changes\\powerpoint-2016-functional-parity\\tasks.md",
+      "line": 89
+    },
+    {
+      "id": "63",
+      "description": "8.8 Chạy cargo test, cargo clippy và luồng E2E trên Windows; ghi riêng kết quả Mac/Linux/WASM chưa chạy.",
+      "done": false,
+      "sourcePath": "D:\\VietSlide\\openspec\\changes\\powerpoint-2016-functional-parity\\tasks.md",
+      "line": 90
+    },
+    {
+      "id": "64",
+      "description": "8.9 Cập nhật giới hạn, tài liệu sử dụng và release label theo bằng chứng; xác minh mọi tuyên bố hoàn tất có kết quả tương ứng.",
+      "done": false,
+      "sourcePath": "D:\\VietSlide\\openspec\\changes\\powerpoint-2016-functional-parity\\tasks.md",
+      "line": 91
+    },
+    {
+      "id": "65",
+      "description": "9.1 Nối đổi thứ tự slide và nhân bản/xóa/thứ tự lớp đối tượng vào UI; test ID, Undo và giữ ảnh dùng chung.",
+      "done": true,
+      "sourcePath": "D:\\VietSlide\\openspec\\changes\\powerpoint-2016-functional-parity\\tasks.md",
+      "line": 97
+    },
+    {
+      "id": "66",
+      "description": "9.2 Thêm inspector vị trí/kích thước/màu hình và sửa lỗi chọn/thả chuột; test input egui không còn pending drag.",
+      "done": true,
+      "sourcePath": "D:\\VietSlide\\openspec\\changes\\powerpoint-2016-functional-parity\\tasks.md",
+      "line": 98
+    },
+    {
+      "id": "67",
+      "description": "9.3 Sửa chữ trực tiếp, giữ style ngoài vùng sửa và tách IME preedit khỏi model; test widget với preedit/commit tiếng Việt.",
+      "done": true,
+      "sourcePath": "D:\\VietSlide\\openspec\\changes\\powerpoint-2016-functional-parity\\tasks.md",
+      "line": 99
+    },
+    {
+      "id": "68",
+      "description": "9.4 Dùng CPU DisplayList trên canvas và giữ font/màu/cỡ chữ/đậm khi định dạng; chạy test layout/screen/PDF và clippy.",
+      "done": true,
+      "sourcePath": "D:\\VietSlide\\openspec\\changes\\powerpoint-2016-functional-parity\\tasks.md",
+      "line": 100
+    },
+    {
+      "id": "69",
+      "description": "9.5 Nối F5/Shift F5 với trình chiếu fullscreen cùng phím điều hướng/Escape; test đúng slide bắt đầu và xác minh cửa sổ thực.",
+      "done": true,
+      "sourcePath": "D:\\VietSlide\\openspec\\changes\\powerpoint-2016-functional-parity\\tasks.md",
+      "line": 101
+    },
+    {
+      "id": "70",
+      "description": "9.6 Kiểm tra luồng ảnh thật, hai slide, lưu/mở lại/sửa/lưu tiếp và PDF; test roundtrip, trích chữ và xem trang PDF bằng công cụ độc lập.",
+      "done": true,
+      "sourcePath": "D:\\VietSlide\\openspec\\changes\\powerpoint-2016-functional-parity\\tasks.md",
+      "line": 102
+    },
+    {
+      "id": "71",
+      "description": "9.7 Cập nhật hướng dẫn, giới hạn và kết quả kiểm chứng; chạy fmt, clippy, toàn bộ test và build bản ứng dụng mới.",
+      "done": true,
+      "sourcePath": "D:\\VietSlide\\openspec\\changes\\powerpoint-2016-functional-parity\\tasks.md",
+      "line": 103
+    },
+    {
+      "id": "72",
+      "description": "10.1 Tải DeckCraft, cố định revision, kiểm kê lệnh từng tab và giữ MIT notice; xác minh source/JSON inventory và giấy phép trong repo.",
+      "done": true,
+      "sourcePath": "D:\\VietSlide\\openspec\\changes\\powerpoint-2016-functional-parity\\tasks.md",
+      "line": 107
+    },
+    {
+      "id": "73",
+      "description": "10.2 Chuyển Clipboard, Format Painter, căn theo slide và ngăn chọn; test paste ảnh khác bài, ID collision, Undo, format và hình học.",
+      "done": true,
+      "sourcePath": "D:\\VietSlide\\openspec\\changes\\powerpoint-2016-functional-parity\\tasks.md",
+      "line": 108
+    },
+    {
+      "id": "74",
+      "description": "10.3 Chuyển căn đoạn và Find/Replace; test qua nhiều run/slide, một Undo và giữ alignment sau PPTX roundtrip/layout.",
+      "done": true,
+      "sourcePath": "D:\\VietSlide\\openspec\\changes\\powerpoint-2016-functional-parity\\tasks.md",
+      "line": 109
+    },
+    {
+      "id": "75",
+      "description": "10.4 Hoàn thiện phần Home còn lại trong DECKCRAFT_PORT.md; kiểm chứng command, Undo, persistence và UI tương ứng.",
+      "done": false,
+      "sourcePath": "D:\\VietSlide\\openspec\\changes\\powerpoint-2016-functional-parity\\tasks.md",
+      "line": 110
+    },
+    {
+      "id": "76",
+      "description": "10.5 Chuyển các lệnh Insert còn thiếu; kiểm chứng nội dung chỉnh sửa được, Undo và PPTX/PDF roundtrip.",
+      "done": false,
+      "sourcePath": "D:\\VietSlide\\openspec\\changes\\powerpoint-2016-functional-parity\\tasks.md",
+      "line": 111
+    },
+    {
+      "id": "77",
+      "description": "10.6 Chuyển Draw và Design; kiểm chứng ink, theme/master/layout/size, Undo và đầu ra.",
+      "done": false,
+      "sourcePath": "D:\\VietSlide\\openspec\\changes\\powerpoint-2016-functional-parity\\tasks.md",
+      "line": 112
+    },
+    {
+      "id": "78",
+      "description": "10.7 Chuyển Transitions và Animations; kiểm chứng scheduler, preview và OOXML.",
+      "done": false,
+      "sourcePath": "D:\\VietSlide\\openspec\\changes\\powerpoint-2016-functional-parity\\tasks.md",
+      "line": 113
+    },
+    {
+      "id": "79",
+      "description": "10.8 Chuyển Slide Show và Record; kiểm chứng cửa sổ native, ghi media, timing, export và cleanup.",
+      "done": false,
+      "sourcePath": "D:\\VietSlide\\openspec\\changes\\powerpoint-2016-functional-parity\\tasks.md",
+      "line": 114
+    },
+    {
+      "id": "80",
+      "description": "10.9 Chuyển Review và View còn thiếu; kiểm chứng dữ liệu nhận xét, các view, phím tắt và file.",
+      "done": false,
+      "sourcePath": "D:\\VietSlide\\openspec\\changes\\powerpoint-2016-functional-parity\\tasks.md",
+      "line": 115
+    },
+    {
+      "id": "81",
+      "description": "10.10 Build bản chạy sau từng nhóm port và cập nhật bằng chứng; không báo toàn bộ Ribbon hoàn tất khi còn command thiếu.",
+      "done": false,
+      "sourcePath": "D:\\VietSlide\\openspec\\changes\\powerpoint-2016-functional-parity\\tasks.md",
+      "line": 116
+    },
+    {
+      "id": "82",
+      "description": "11.1 Thêm placeholder theo cặp idx/role, bốn layout dựng sẵn và UI Apply/Reset; test giữ nội dung khi đổi layout và Undo khôi phục bảng layout.",
+      "done": true,
+      "sourcePath": "D:\\VietSlide\\openspec\\changes\\powerpoint-2016-functional-parity\\tasks.md",
+      "line": 120
+    },
+    {
+      "id": "83",
+      "description": "11.2 Lưu/mở layout và placeholder bằng PresentationML, cập nhật quan hệ khi đổi layout trên file đã mở; test roundtrip, graph hợp lệ và giữ extension Master.",
+      "done": true,
+      "sourcePath": "D:\\VietSlide\\openspec\\changes\\powerpoint-2016-functional-parity\\tasks.md",
+      "line": 121
+    },
+    {
+      "id": "84",
+      "description": "11.3 Dùng định dạng placeholder trong render, editor và clipboard; test cỡ chữ kế thừa, paste/duplicate thành đối tượng tự do và không xuất hint ra PDF.",
+      "done": true,
+      "sourcePath": "D:\\VietSlide\\openspec\\changes\\powerpoint-2016-functional-parity\\tasks.md",
+      "line": 122
+    },
+    {
+      "id": "85",
+      "description": "11.4 Thêm Section, ẩn slide và điều hướng bỏ qua slide ẩn; test command, Undo, UI và PPTX roundtrip trước khi đánh dấu đạt.",
+      "done": false,
+      "sourcePath": "D:\\VietSlide\\openspec\\changes\\powerpoint-2016-functional-parity\\tasks.md",
+      "line": 123
+    }
+  ],
+  "taskTrackingConfigured": true,
+  "state": "ready",
+  "instruction": "Read context files, work through pending tasks, mark complete as you go.\nPause if you hit blockers or need clarification.",
+  "context": "Language: Vietnamese\nAll artifacts must be written in Vietnamese.\nKeep OpenSpec structural headings and SHALL/MUST keywords in English.\n\nProject: VietSlide — Ứng dụng soạn thảo & trình chiếu slide viết bằng Rust (Native Desktop Windows/macOS/Linux + Browser WASM), tối ưu tiếng Việt, mở/lưu .pptx (OOXML) và xuất PDF vector nhất quán với màn hình.\n\nCore Architecture & References:\n- Scope & Risk-First Roadmap: docs/SCOPE.md\n- Technical Architecture & PoC Gates: docs/TECHNICAL.md\n- Database ERD (10 core tables + post-MVP extensions): docs/DATABASE_ERD.md\n- Master 10-Module Feature Catalog: docs/ALL_FEATURES_CATALOG.md\n- Detailed Feature Specs: docs/features/01-slide-layout-theme.md .. 10-ai-in-slides.md\n\nNon-Negotiable Architectural Rules:\n- Tech stack: Rust (Cargo Workspace starting lean with 5 crates in Phase 0-1), egui + eframe + wgpu, cosmic-text (TextEditorBridge for Vietnamese IME UniKey/EVKey), shared CPU SlideDisplayList decoupling Screen Render and Vector PDF.\n- Release labels MVP/Extension/Pro are distinct from implementation milestones Phase 0-6; docs/SCOPE.md owns milestone numbering.\n- Data model: DECK 1-N SLIDE_MASTER (MVP UI edits 1 primary master), PLACEHOLDER identified by (idx, role), nested groups via ELEMENT.parent_id with relative transforms, Command Bus with 1-step Undo/Redo and Undo-safe AssetStore GC.\n- Safe persistence: OS/filesystem-aware Atomic Save with failure recovery, revisioned Autosave, PackageRelGraph plus XML patch preservation; GC includes passthrough dependencies and in-flight snapshots. Follow docs/TECHNICAL.md sections 6 and 8.\n- Codec policy: Explicitly distinguish Rust video candidate (WebM/AV1 requires demux/audio PoC; VP9 decoder unselected) vs optional native-ffmpeg feature flag (MP4 H.264).\n- Measurable SLOs only (reference: i5/R5, 16GB RAM, 30-50 slides): drag p95 <= 16.7ms, IME latency p95 <= 25ms, Presenter sync <= 33ms Native / <= 100ms WASM. Never claim \"0ms\" or unconditioned \"60fps\".\n- AI features: configurable providers/models, local-only option, explicit cloud consent and budget checks before fallback/repair/caching. Preview plans carry document identity and base revision; apply atomically through Command Bus after revalidation. Cancel preserves current model, revision and dirty state. No unconditional cost/latency/privacy/PPTX guarantees.\n",
+  "operationGuidance": [
+    "Không tự ý bỏ qua các cổng PoC ở Phase 0 (IME tiếng Việt, PPTX round-trip, DisplayList Screen/PDF).",
+    "Giữ tóm tắt kết quả test ngắn gọn, rõ ràng."
+  ],
+  "root": {
+    "path": "D:\\VietSlide",
+    "source": "nearest"
+  }
+}

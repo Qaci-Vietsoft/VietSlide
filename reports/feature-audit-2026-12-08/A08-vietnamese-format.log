@@ -1,0 +1,8 @@
+shape.insert → {"id":260}
+format.bold → null
+format.italic → null
+text.get → {"paragraphs":[{"level":0,"text":"Bài thuyết trình tiếng Việt"}],"text":"Bài thuyết trình tiếng Việt"}
+edit.undo → {"label":"Italic"}
+edit.redo → {"label":"Italic"}
+
+STDERR

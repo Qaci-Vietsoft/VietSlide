@@ -1,0 +1,1 @@
+Original: deckcraft-base/crates/fonts/tests/fixtures/legacy-regular.ttf, DeckCraft contributors, CC0-1.0, see ATTRIBUTION.md. Only fsType permission flags and checksums changed in the editable test variant. No system font redistributed.

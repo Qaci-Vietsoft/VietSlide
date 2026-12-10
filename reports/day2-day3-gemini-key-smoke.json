@@ -1,0 +1,11 @@
+{
+  "status": 200,
+  "model": "gemini-3.1-flash-lite",
+  "text": "Dưới đây là một câu gợi ý dành cho bạn:\n\n\"Chào mừng quý vị đến với VietSlide – giải pháp đột phá giúp bạn kiến tạo những bài thuyết trình ấn tượng, chuyên nghiệp và giàu bản sắc Việt.\"",
+  "usage": {
+    "completion_tokens": 46,
+    "prompt_tokens": 22,
+    "total_tokens": 68
+  },
+  "scope": "Provider compatibility smoke test; not GUI acceptance"
+}

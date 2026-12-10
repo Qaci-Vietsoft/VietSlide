@@ -1,0 +1,125 @@
+[
+  {
+    "command": "slide.new",
+    "params": {
+      "title": "Trang 1: Giới thiệu VietSlide",
+      "body": "Ứng dụng trình chiếu tiếng Việt trên nền Rust native."
+    }
+  },
+  {
+    "command": "slide.notes",
+    "params": {
+      "text": "Ghi chú trang 1: Chào mừng và giới thiệu tổng quan."
+    }
+  },
+  {
+    "command": "shape.insert",
+    "params": {
+      "preset": "roundRect",
+      "rect": [
+        100,
+        320,
+        180,
+        90
+      ],
+      "text": "Khối Morph A"
+    }
+  },
+  {
+    "command": "shape.insert",
+    "params": {
+      "preset": "ellipse",
+      "rect": [
+        320,
+        320,
+        120,
+        90
+      ],
+      "text": "Khối Morph B"
+    }
+  },
+  {
+    "command": "section.add",
+    "params": {
+      "name": "Phần 1: Tổng quan",
+      "at": 0
+    }
+  },
+  {
+    "command": "slide.duplicate",
+    "params": {}
+  },
+  {
+    "command": "slide.notes",
+    "params": {
+      "text": "Ghi chú trang 2: Chuyển cảnh Morph giữa hai trang."
+    }
+  },
+  {
+    "command": "slide.new",
+    "params": {
+      "title": "Trang 3: Hình ảnh minh họa",
+      "body": "Kiểm thử chèn ảnh và mô tả đối tượng AI."
+    }
+  },
+  {
+    "command": "insert.picture",
+    "params": {
+      "path": "D:\\VietSlide\\reports\\antigravity-day2-day3\\fixtures\\sample_chart.png",
+      "x": 120,
+      "y": 240,
+      "w": 240,
+      "h": 150
+    }
+  },
+  {
+    "command": "slide.notes",
+    "params": {
+      "text": "Ghi chú trang 3: Giải thích biểu đồ minh họa."
+    }
+  },
+  {
+    "command": "section.add",
+    "params": {
+      "name": "Phần 2: Nội dung chi tiết",
+      "at": 2
+    }
+  },
+  {
+    "command": "slide.new",
+    "params": {
+      "title": "Trang 4: Bảng số liệu",
+      "body": ""
+    }
+  },
+  {
+    "command": "insert.table",
+    "params": {
+      "rows": 3,
+      "cols": 3,
+      "x": 100,
+      "y": 160,
+      "w": 500,
+      "h": 200
+    }
+  },
+  {
+    "command": "slide.notes",
+    "params": {
+      "text": "Ghi chú trang 4: Phân tích bảng số liệu."
+    }
+  },
+  {
+    "command": "slide.new",
+    "params": {
+      "title": "Trang 5: Kết luận",
+      "body": "Tài liệu ngiên cứu và tổng kết dự án."
+    }
+  },
+  {
+    "command": "slide.notes",
+    "params": {
+      "text": "Ghi chú trang 5: Cảm ơn và hỏi đáp."
+    }
+  }
+]

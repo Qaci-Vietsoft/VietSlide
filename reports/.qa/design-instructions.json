@@ -1,0 +1,38 @@
+{
+  "changeName": "vietslide-deckcraft-product-spec",
+  "artifactId": "design",
+  "schemaName": "spec-driven",
+  "changeDir": "D:\\VietSlide\\openspec\\changes\\vietslide-deckcraft-product-spec",
+  "planningHome": {
+    "kind": "repo",
+    "root": "D:\\VietSlide",
+    "changesDir": "D:\\VietSlide\\openspec\\changes",
+    "defaultSchema": "spec-driven"
+  },
+  "outputPath": "design.md",
+  "resolvedOutputPath": "D:\\VietSlide\\openspec\\changes\\vietslide-deckcraft-product-spec\\design.md",
+  "existingOutputPaths": [],
+  "description": "Technical design document with implementation details",
+  "instruction": "Create the design document that explains HOW to implement the change.\n\nWhen to include design.md (create only if any apply):\n- Cross-cutting change (multiple services/modules) or new architectural pattern\n- New external dependency or significant data model changes\n- Security, performance, or migration complexity\n- Ambiguity that benefits from technical decisions before coding\n\nSections:\n- **Context**: Only the current state and constraints needed to explain the approach. Reference the proposal for motivation instead of restating it (e.g., \"See proposal.md - Why\").\n- **Goals / Non-Goals**: What this design achieves and explicitly excludes. Don't restate the proposal's scope - add only design-level boundaries.\n- **Decisions**: Key technical choices with rationale (why X over Y?). Include alternatives considered for each decision.\n- **Risks / Trade-offs**: Known limitations, things that could go wrong. Format: [Risk] → Mitigation\n- **Migration Plan**: Steps to deploy, rollback strategy (if applicable)\n- **Open Questions**: Unknowns that can safely be answered later without\n  changing the specs, the approach, or the task breakdown. Omit if none.\n\nOpen questions are for genuinely deferrable unknowns, not decisions you\nskipped. If a question would change the specs, the chosen approach, or\nthe task breakdown, resolve it now - ask the user instead of guessing.\n\nFocus on architecture and approach, not line-by-line implementation.\nThe proposal covers why and what; design covers how. Reference the\nproposal for motivation and, once written, the specs for requirements -\nif a section would only restate them, point to them instead.\n\nGood design docs explain the \"why\" behind technical decisions.\n",
+  "context": "Language: Vietnamese\nAll artifacts must be written in Vietnamese.\nKeep OpenSpec structural headings and SHALL/MUST keywords in English.\n\nProject: VietSlide — Ứng dụng soạn thảo & trình chiếu slide viết bằng Rust (Native Desktop Windows/macOS/Linux + Browser WASM), tối ưu tiếng Việt, mở/lưu .pptx (OOXML) và xuất PDF vector nhất quán với màn hình.\n\nCore Architecture & References:\n- Scope & Risk-First Roadmap: docs/SCOPE.md\n- Technical Architecture & PoC Gates: docs/TECHNICAL.md\n- Database ERD (10 core tables + post-MVP extensions): docs/DATABASE_ERD.md\n- Master 10-Module Feature Catalog: docs/ALL_FEATURES_CATALOG.md\n- Detailed Feature Specs: docs/features/01-slide-layout-theme.md .. 10-ai-in-slides.md\n\nNon-Negotiable Architectural Rules:\n- Tech stack: Rust (Cargo Workspace starting lean with 5 crates in Phase 0-1), egui + eframe + wgpu, cosmic-text (TextEditorBridge for Vietnamese IME UniKey/EVKey), shared CPU SlideDisplayList decoupling Screen Render and Vector PDF.\n- Release labels MVP/Extension/Pro are distinct from implementation milestones Phase 0-6; docs/SCOPE.md owns milestone numbering.\n- Data model: DECK 1-N SLIDE_MASTER (MVP UI edits 1 primary master), PLACEHOLDER identified by (idx, role), nested groups via ELEMENT.parent_id with relative transforms, Command Bus with 1-step Undo/Redo and Undo-safe AssetStore GC.\n- Safe persistence: OS/filesystem-aware Atomic Save with failure recovery, revisioned Autosave, PackageRelGraph plus XML patch preservation; GC includes passthrough dependencies and in-flight snapshots. Follow docs/TECHNICAL.md sections 6 and 8.\n- Codec policy: Explicitly distinguish Rust video candidate (WebM/AV1 requires demux/audio PoC; VP9 decoder unselected) vs optional native-ffmpeg feature flag (MP4 H.264).\n- Measurable SLOs only (reference: i5/R5, 16GB RAM, 30-50 slides): drag p95 <= 16.7ms, IME latency p95 <= 25ms, Presenter sync <= 33ms Native / <= 100ms WASM. Never claim \"0ms\" or unconditioned \"60fps\".\n- AI features: configurable providers/models, local-only option, explicit cloud consent and budget checks before fallback/repair/caching. Preview plans carry document identity and base revision; apply atomically through Command Bus after revalidation. Cancel preserves current model, revision and dirty state. No unconditional cost/latency/privacy/PPTX guarantees.",
+  "rules": [
+    "Tách rõ phần đã kiểm chứng và phần giả định cần PoC.",
+    "Đảm bảo không để PDF phụ thuộc GPU và mọi thao tác sửa dữ liệu đi qua Command Bus (Undoable)."
+  ],
+  "template": "# Design\n\n## Context\n\n<!-- Current state and constraints that shape the approach. See proposal.md for motivation - don't restate it -->\n\n## Goals / Non-Goals\n\n**Goals:**\n<!-- What this design aims to achieve -->\n\n**Non-Goals:**\n<!-- What is explicitly out of scope -->\n\n## Decisions\n\n<!-- Key design decisions with rationale and alternatives considered -->\n\n## Risks / Trade-offs\n\n<!-- Known risks and trade-offs -->\n",
+  "dependencies": [
+    {
+      "id": "proposal",
+      "done": true,
+      "path": "proposal.md",
+      "description": "Initial proposal document outlining the change"
+    }
+  ],
+  "unlocks": [
+    "tasks"
+  ],
+  "root": {
+    "path": "D:\\VietSlide",
+    "source": "nearest"
+  }
+}

@@ -1,0 +1,25 @@
+[package]
+name = "vietslide-desktop"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[features]
+default = ["screen"]
+screen = ["render/screen", "dep:eframe", "dep:egui", "dep:egui_extras"]
+wasm-harness = []
+
+[dependencies]
+model.workspace = true
+engine.workspace = true
+render = { workspace = true, default-features = false, features = ["layout", "pdf"] }
+pptx.workspace = true
+
+egui = { workspace = true, optional = true }
+eframe = { workspace = true, optional = true }
+
+egui_extras = { version = "0.38", features = ["svg"], optional = true }
+serde_json.workspace = true
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+rfd = "0.17"

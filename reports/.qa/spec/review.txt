@@ -1,0 +1,7 @@
+OpenSpec strict validation: PASS.
+8 capability specs, 28 unique requirement IDs, 44 scenarios, 35 unchecked implementation tasks.
+All requirement IDs present in DOCX and companion PDF; source hashes recorded in checks.json.
+Companion PDF: 21 pages rendered and visually inspected; no missing Vietnamese glyphs or overlapping text observed.
+DOCX: native structure and source hyperlink checked; visual rendering unavailable because LibreOffice soffice.exe is missing.
+The companion PDF was generated independently from the same structured content, not by rendering DOCX.
+No product implementation or existing checklist completion changed in this task.

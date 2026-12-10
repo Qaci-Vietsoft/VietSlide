@@ -1,0 +1,3 @@
+PPTX/native/PPTX roundtrip: 2 slides, Vietnamese text, bold and italic preserved.
+Undo and Redo returned Italic.
+PDF: 2 pages, Vietnamese strings extracted with pypdf.

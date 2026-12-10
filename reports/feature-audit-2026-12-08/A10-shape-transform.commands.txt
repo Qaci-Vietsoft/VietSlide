@@ -1,0 +1,4 @@
+shape.insert={"preset": "rect", "rect": [80, 90, 200, 100], "text": "Bài thuyết trình tiếng Việt"}
+shape.move={"dx": 20, "dy": 10}
+shape.rotate={"deg": 30}
+slide.inspect

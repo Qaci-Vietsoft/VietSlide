@@ -1,0 +1,5 @@
+file.new={}
+shape.insert={"preset": "rect", "rect": [40, 40, 200, 100], "text": "A"}
+format.font={"family": "DeckCraft Legacy"}
+font.embed={}
+font.embed={}

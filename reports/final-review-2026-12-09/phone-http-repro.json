@@ -1,0 +1,69 @@
+[
+  {
+    "body_bytes": 0,
+    "expected_409_received": 4,
+    "errors": [
+      {
+        "type": "ConnectionAbortedError",
+        "errno": 10053
+      }
+    ]
+  },
+  {
+    "body_bytes": 1,
+    "expected_409_received": 5,
+    "errors": []
+  },
+  {
+    "body_bytes": 4096,
+    "expected_409_received": 0,
+    "errors": [
+      {
+        "type": "ConnectionResetError",
+        "errno": 10054
+      },
+      {
+        "type": "ConnectionResetError",
+        "errno": 10054
+      },
+      {
+        "type": "ConnectionResetError",
+        "errno": 10054
+      },
+      {
+        "type": "ConnectionResetError",
+        "errno": 10054
+      },
+      {
+        "type": "ConnectionResetError",
+        "errno": 10054
+      }
+    ]
+  },
+  {
+    "body_bytes": 65536,
+    "expected_409_received": 0,
+    "errors": [
+      {
+        "type": "ConnectionResetError",
+        "errno": 10054
+      },
+      {
+        "type": "ConnectionResetError",
+        "errno": 10054
+      },
+      {
+        "type": "ConnectionResetError",
+        "errno": 10054
+      },
+      {
+        "type": "ConnectionResetError",
+        "errno": 10054
+      },
+      {
+        "type": "ConnectionResetError",
+        "errno": 10054
+      }
+    ]
+  }
+]

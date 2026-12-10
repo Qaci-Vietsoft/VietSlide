@@ -1,0 +1,6 @@
+comment.add → {"index":0}
+comment.reply → null
+comment.resolve → null
+comment.list → [{"author":"Presenter","date":"2026-12-08T03:21:13Z","initials":"P","replies":[{"author":"Presenter","date":"2026-12-08T03:21:13Z","initials":"","replies":[],"resolved":false,"shape":null,"text":"Đã xem","x":0.0,"y":0.0}],"resolved":true,"shape":null,"text":"Cần sửa tiêu đề","x":10.0,"y":10.0}]
+
+STDERR

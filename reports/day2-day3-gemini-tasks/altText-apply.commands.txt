@@ -1,0 +1,5 @@
+slide.go={"index": 1}
+edit.select={"ids": [262]}
+ai.apply={"task": "altText", "draft": "Content Placeholder 2 nằm ở vị trí trung tâm phía trên của slide, chứa văn bản giới thiệu về VietSlide và các tính năng chính của ứng dụng.", "shape": 262}
+slide.inspect={}
+file.info={}

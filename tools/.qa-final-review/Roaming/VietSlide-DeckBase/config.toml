@@ -1,0 +1,53 @@
+schema_version = 1
+
+[ui]
+brightness = "light"
+tab = "Home"
+ribbonCollapsed = false
+view = "normal"
+notes = true
+notesHeight = 78.0
+thumbsWidth = 236.0
+paneWidth = 300.0
+ruler = false
+gridlines = false
+handoutPerPage = 6
+guides = false
+smartGuides = true
+sorterZoom = 1.0
+recent = []
+presenterView = true
+showKeepCursor = false
+uiScale = 1.0
+formatTab = "fill"
+smartartRow = 0
+grayscale = false
+qat = [{ id = "app.home", label = "Home", icon = "home", literal = false }, { id = "file.save", label = "Save", icon = "save", literal = false }, { id = "app.exportDialog", label = "Export", icon = "export", literal = false }, { id = "edit.undo", label = "Undo", icon = "undo", literal = false }, { id = "edit.redo", label = "Redo", icon = "redo", literal = false }, { id = "show.fromStart", label = "Start from Beginning", icon = "play-from-start", literal = false }]
+language = "auto"
+
+[ui.ai]
+provider = "ollama"
+endpoint = "http://127.0.0.1:11434"
+model = "qwen2.5:7b"
+key_env = "VIETSLIDE_AI_KEY"
+
+[prefs]
+snapToGrid = true
+gridSpacing = 6.0
+smartGuides = true
+duplicateOffset = 12.0
+autocorrect = true
+smartQuotes = true
+acTwoInitials = true
+acSentenceCaps = true
+acDays = true
+acCapsLock = true
+acFractions = true
+acOrdinals = true
+acLists = true
+acEntries = []
+acRemoved = []
+author = "Presenter"
+undoLimit = 500
+recoveryMinutes = 1.0
+units = "inches"

@@ -1,0 +1,2884 @@
+{
+  "focus": 13826925289788388,
+  "nodes": [
+    {
+      "children": [
+        14852090786849827347
+      ],
+      "id": 17943883216849569280,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        16058302076478868666
+      ],
+      "id": 14748135069749321729,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 3457459496764465667,
+      "name": "Lines",
+      "role": "RadioButton"
+    },
+    {
+      "children": [
+        6112632617743269904
+      ],
+      "id": 18198599124330948100,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 3981559281152231941,
+      "name": "Xem trước",
+      "role": "Label",
+      "value": "Xem trước"
+    },
+    {
+      "children": [
+        1538095235604263703
+      ],
+      "id": 3818355461694885894,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        17916308920431577421
+      ],
+      "id": 4936868469284482567,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 5252009193056531976,
+      "name": "Pulse",
+      "role": "RadioButton"
+    },
+    {
+      "children": [
+        11647207428884441033
+      ],
+      "id": 11211442835103148550,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        9731506308796462323,
+        11594860159346916556,
+        8753414816666743473
+      ],
+      "id": 8952126853159139850,
+      "name": "d2_03_timing — Edited",
+      "role": "Group"
+    },
+    {
+      "children": [
+        4936868469284482567
+      ],
+      "id": 7925171780672040459,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 12572239978434774538,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 3559887041555918861,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 15228239876187387918,
+      "name": "Appear",
+      "role": "RadioButton"
+    },
+    {
+      "children": [
+        5352624474292697315
+      ],
+      "id": 17438216890058941966,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        10724863995900599385
+      ],
+      "id": 6112632617743269904,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        1417839210779758499
+      ],
+      "id": 13617733691201782286,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        14727769716690482784
+      ],
+      "id": 14074613026197698577,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 14852090786849827347,
+      "role": "Unknown"
+    },
+    {
+      "children": [
+        7685986527130009211
+      ],
+      "id": 16581595193151352340,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 17978833903213781509,
+      "name": "Trình chiếu",
+      "role": "Button"
+    },
+    {
+      "children": [],
+      "id": 918901777022108694,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        11338653450131427036
+      ],
+      "id": 13785095407198137879,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 4025644397841711126,
+      "name": "Chuyển trang",
+      "role": "Tab"
+    },
+    {
+      "children": [
+        11409828215800086766
+      ],
+      "id": 7535216655160598039,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        2443735046607952336
+      ],
+      "id": 13422934778220895769,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        1752461754755180188
+      ],
+      "id": 3232108917150937627,
+      "name": "Hoạt ảnh",
+      "role": "Group"
+    },
+    {
+      "children": [],
+      "id": 12242540762142232602,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        1650155042281819752
+      ],
+      "id": 1473894121138695191,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 15394522310047770649,
+      "name": "Fit slide to current window",
+      "role": "Button"
+    },
+    {
+      "children": [
+        12443616056889715101
+      ],
+      "id": 7360394708086735884,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 12114952773875670030,
+      "role": "Unknown"
+    },
+    {
+      "children": [
+        7263446159163384009
+      ],
+      "id": 13080501700665458702,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        8952126853159139850
+      ],
+      "id": 17785976016298422306,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 13149435222411924002,
+      "name": "Làm lại",
+      "role": "Button"
+    },
+    {
+      "children": [
+        2406284790659365335
+      ],
+      "id": 4394663213556073506,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        6848507719492071854
+      ],
+      "id": 10822362751689707555,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        7949607081184405808
+      ],
+      "id": 8290883746991258148,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 1928374376465601575,
+      "name": "Timing bar 1 end",
+      "role": "Slider"
+    },
+    {
+      "children": [],
+      "id": 16685377722585906200,
+      "name": "Slide picture",
+      "role": "Image"
+    },
+    {
+      "children": [
+        11238529003768216473
+      ],
+      "id": 9308490217838698538,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 18408714853724118058,
+      "name": "Spin",
+      "role": "RadioButton"
+    },
+    {
+      "children": [],
+      "id": 10625447143832893995,
+      "name": "Zoom In",
+      "role": "Button"
+    },
+    {
+      "children": [
+        9439739849249055149,
+        11689916111698926445,
+        5075342531701898448,
+        7733665016054791754,
+        6465836312818558253
+      ],
+      "id": 800994646004358188,
+      "name": "Title 1",
+      "role": "ListItem"
+    },
+    {
+      "children": [],
+      "id": 8467660455674590766,
+      "name": "Giao diện Sáng/Tối",
+      "role": "Button"
+    },
+    {
+      "children": [
+        1832638598042222005
+      ],
+      "id": 16177408111850983471,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        2615360211740236755
+      ],
+      "id": 10314214989912443950,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 14605465830023216689,
+      "name": "Trang đầu",
+      "role": "Button"
+    },
+    {
+      "children": [
+        6603022150907949917
+      ],
+      "id": 4714516592669447215,
+      "name": "Thời lượng",
+      "role": "SpinButton",
+      "value": "0.5 s"
+    },
+    {
+      "children": [],
+      "id": 2050072135388021294,
+      "name": "Timing bar 3 end",
+      "role": "Slider"
+    },
+    {
+      "children": [],
+      "id": 14089349370450425908,
+      "name": "Timing bar 4",
+      "role": "Slider",
+      "value": "Start: 1.10s, End: 1.70s"
+    },
+    {
+      "children": [
+        10532075068631187873,
+        9378762597859717421,
+        4145959790801719670,
+        8748756514183219267,
+        25222087899503013
+      ],
+      "id": 17126693702169164341,
+      "name": "Title 1",
+      "role": "ListItem"
+    },
+    {
+      "children": [],
+      "id": 14574771755274626614,
+      "role": "TextRun",
+      "value": "0.5 s"
+    },
+    {
+      "children": [
+        15408163381812280234
+      ],
+      "id": 6638356814294176307,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        1625592692753685601
+      ],
+      "id": 1618089822150978052,
+      "name": "Ghi chú diễn giả",
+      "role": "Group"
+    },
+    {
+      "children": [
+        17126693702169164341
+      ],
+      "id": 2361265413614338619,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        16451338285808642000,
+        10869024382866506153,
+        4189879031203520979
+      ],
+      "id": 12649084008388967996,
+      "name": "Dạng xem trình chiếu",
+      "role": "RadioGroup"
+    },
+    {
+      "children": [
+        12960884840872795524
+      ],
+      "id": 4138945872243355715,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 8748756514183219267,
+      "role": "Cell"
+    },
+    {
+      "children": [],
+      "id": 10337871312397111878,
+      "name": "Hoạt ảnh nâng cao",
+      "role": "Label",
+      "value": "Hoạt ảnh nâng cao"
+    },
+    {
+      "children": [],
+      "id": 6974353116652312647,
+      "name": "Fade",
+      "role": "RadioButton"
+    },
+    {
+      "children": [],
+      "id": 9666463249651604552,
+      "name": "Timing bar 2",
+      "role": "Slider",
+      "value": "Start: 0.10s, End: 0.50s"
+    },
+    {
+      "children": [
+        17574160287944413144,
+        17248081320933577540
+      ],
+      "id": 2318333437543967815,
+      "role": "MultilineTextInput",
+      "value": "Inter isn't installed on this computer. Text that uses it is shown in a similar font."
+    },
+    {
+      "children": [],
+      "id": 7733665016054791754,
+      "role": "Cell"
+    },
+    {
+      "children": [
+        5217620209807879804
+      ],
+      "id": 14659450548188277325,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 2030952284828078158,
+      "role": "TextRun",
+      "value": "83.11%"
+    },
+    {
+      "children": [
+        17227809592699218704
+      ],
+      "id": 2266924042064543823,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        7137574433064189088
+      ],
+      "id": 15879117526416856656,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        10314214989912443950
+      ],
+      "id": 13554151564940917840,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        14574771755274626614
+      ],
+      "id": 4514666684823436881,
+      "role": "TextInput",
+      "value": "0.5 s"
+    },
+    {
+      "children": [
+        9634675183843539674,
+        12356171892343909803
+      ],
+      "id": 11402078583928614482,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 6488552451439752275,
+      "name": "English (United States)",
+      "role": "Link"
+    },
+    {
+      "children": [
+        3432159995324718804,
+        17460429655470340426,
+        8556874496879707126,
+        1058428318180806372,
+        12203298337369633406,
+        4731895598229543796,
+        8929650198401596624,
+        16162298099118879104,
+        13217154038286138827,
+        18284745475274730222,
+        12918085370874197122,
+        17219370036471040861,
+        3481510809271297657,
+        9728779949369994669,
+        17582877202323040870
+      ],
+      "id": 197392845160559701,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 10530154245346572374,
+      "name": "Fly In",
+      "role": "RadioButton"
+    },
+    {
+      "children": [
+        9216943330552061653,
+        1563894202296437046,
+        451198484894603526
+      ],
+      "id": 13864864854737630807,
+      "role": "Group"
+    },
+    {
+      "children": [],
+      "id": 1051515278501545557,
+      "name": "Timing bar 3",
+      "role": "Slider",
+      "value": "Start: 0.70s, End: 1.10s"
+    },
+    {
+      "children": [
+        3037849553457098601
+      ],
+      "id": 10724863995900599385,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        13277879679036493965
+      ],
+      "id": 8404363556731391066,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 14434917130480405595,
+      "role": "Unknown"
+    },
+    {
+      "children": [
+        15201293874751404906
+      ],
+      "id": 14430243938545554524,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 12737685413306640988,
+      "name": "Trình chiếu",
+      "role": "Button"
+    },
+    {
+      "children": [
+        16065579142553797476
+      ],
+      "id": 10353852112602886749,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 741339983373140062,
+      "name": "Slide 2",
+      "role": "Image"
+    },
+    {
+      "children": [
+        11635389765453317041,
+        8290883746991258148
+      ],
+      "id": 14727769716690482784,
+      "name": "Status Bar",
+      "role": "Status"
+    },
+    {
+      "children": [
+        11211442835103148550
+      ],
+      "id": 4182666314272705121,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        7360394708086735884
+      ],
+      "id": 15678292215541502562,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        13533163589455853021,
+        17749922509578411502,
+        15487717394063319297,
+        2361265413614338619,
+        15509901414938608906
+      ],
+      "id": 4473680216997337693,
+      "name": "Animations",
+      "role": "List"
+    },
+    {
+      "children": [
+        13873448153582924390
+      ],
+      "id": 1625592692753685601,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        4648191918362854679,
+        16225405605927733535
+      ],
+      "id": 9395478969242859600,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 17582877202323040870,
+      "name": "Tùy chọn hiệu ứng",
+      "role": "Button"
+    },
+    {
+      "children": [],
+      "id": 2756426307937192039,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        15674560659812302690
+      ],
+      "id": 1650155042281819752,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 18244004345242872937,
+      "name": "Đóng",
+      "role": "Button"
+    },
+    {
+      "children": [
+        13403538180851305712
+      ],
+      "id": 13873448153582924390,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        8709998987760467813
+      ],
+      "id": 13783415228786146925,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 10825438780640987246,
+      "name": "Next row",
+      "role": "Button"
+    },
+    {
+      "children": [],
+      "id": 13370405766830201459,
+      "name": "Split",
+      "role": "RadioButton"
+    },
+    {
+      "children": [
+        9974750174743425486
+      ],
+      "id": 14269848108959993461,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 5740082508546716277,
+      "role": "Cell"
+    },
+    {
+      "children": [
+        8150717355947429123,
+        14430243938545554524
+      ],
+      "id": 5166130928232545400,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        12242540762142232602
+      ],
+      "id": 3481510809271297657,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        9181028822808540634
+      ],
+      "id": 7685986527130009211,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 5217620209807879804,
+      "name": "Xem trước",
+      "role": "Button"
+    },
+    {
+      "children": [
+        6066516414367776593
+      ],
+      "id": 5643158367354205820,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        422429092587936030
+      ],
+      "id": 12203298337369633406,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 12280042211174111871,
+      "name": "Lưu",
+      "role": "Button"
+    },
+    {
+      "children": [],
+      "id": 7005471840881728635,
+      "name": "Ngăn hoạt ảnh",
+      "role": "Button"
+    },
+    {
+      "children": [
+        9666463249651604552,
+        10237361739095792949
+      ],
+      "id": 14902557081540036223,
+      "name": "Timing bar 2",
+      "role": "Group",
+      "value": "Start: 0.10s, End: 0.50s"
+    },
+    {
+      "children": [
+        7726609239720746954
+      ],
+      "id": 12918085370874197122,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        11402078583928614482
+      ],
+      "id": 13521699405624760450,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        309297709423630326
+      ],
+      "id": 12072399717296362116,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        16432258600066792104
+      ],
+      "id": 9954159089671617668,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        9008002853355915249
+      ],
+      "id": 9625164088917079176,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 17550893472529669769,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        16657173357633174422
+      ],
+      "id": 2461604884604978314,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        13521699405624760450
+      ],
+      "id": 9917668907910121608,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        10115540110580913080,
+        15875546993439620918
+      ],
+      "id": 470820329826668170,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        5824940395267091890
+      ],
+      "id": 13277879679036493965,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 10187824176600386189,
+      "name": "Dismiss",
+      "role": "Button"
+    },
+    {
+      "children": [
+        18333593478458524612
+      ],
+      "id": 13541660047810242194,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 8700510495134561427,
+      "role": "Unknown"
+    },
+    {
+      "children": [],
+      "id": 16946656860368752276,
+      "name": "Title 1",
+      "role": "Cell"
+    },
+    {
+      "children": [
+        9668748949210465775
+      ],
+      "id": 2373179675639484056,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        9911179000307663130
+      ],
+      "id": 16077804354235910299,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        1935486931068480923
+      ],
+      "id": 1752461754755180188,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        14089349370450425908,
+        5907284204975056614
+      ],
+      "id": 12321423931432783005,
+      "name": "Timing bar 4",
+      "role": "Group",
+      "value": "Start: 1.10s, End: 1.70s"
+    },
+    {
+      "children": [
+        7215239265957061837
+      ],
+      "id": 1910452255608580255,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        3818355461694885894
+      ],
+      "id": 7137574433064189088,
+      "role": "Group"
+    },
+    {
+      "children": [
+        3818925046349716721
+      ],
+      "id": 3492731749126181024,
+      "name": "Trang chiếu",
+      "role": "Group"
+    },
+    {
+      "children": [
+        5643158367354205820
+      ],
+      "id": 16427731255945915554,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        2461604884604978314
+      ],
+      "id": 1197673990240252579,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        4469031944640311289
+      ],
+      "id": 6103788820632081060,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        5447483030238635278
+      ],
+      "id": 12863536436452185254,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        8290167758058180990,
+        12759955069614537179
+      ],
+      "id": 16432258600066792104,
+      "name": "Ngăn hoạt ảnh",
+      "role": "Group"
+    },
+    {
+      "children": [
+        13209646117549670235
+      ],
+      "id": 15432168309331659433,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        12199267528003766149
+      ],
+      "id": 7738474658324291242,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        7252327301431554404,
+        3118344918207390898,
+        11410026292841863978,
+        12419427582988595012,
+        15861296927748073450,
+        4025644397841711126,
+        18019099550943186118,
+        2167125284583927212,
+        12995987725953774358,
+        15120099093294312678,
+        17638573778483909507
+      ],
+      "id": 14446296272005336239,
+      "name": "Ribbon",
+      "role": "TabList"
+    },
+    {
+      "children": [],
+      "id": 10053293810434188463,
+      "name": "Float In",
+      "role": "RadioButton"
+    },
+    {
+      "children": [
+        8467660455674590766,
+        51215137786243253,
+        12737685413306640988,
+        4685432563424651674
+      ],
+      "id": 8753414816666743473,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 3118344918207390898,
+      "name": "Trang đầu",
+      "role": "Tab"
+    },
+    {
+      "children": [
+        9725836687032178877,
+        1928374376465601575
+      ],
+      "id": 5768019989871684275,
+      "name": "Timing bar 1",
+      "role": "Group",
+      "value": "Start: 0.00s, End: 0.50s"
+    },
+    {
+      "children": [
+        197392845160559701
+      ],
+      "id": 16698537200858427572,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 51215137786243253,
+      "name": "Bình luận",
+      "role": "Button"
+    },
+    {
+      "children": [
+        3232108917150937627
+      ],
+      "id": 16058302076478868666,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        10353852112602886749
+      ],
+      "id": 18126550081070124731,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        16177408111850983471
+      ],
+      "id": 2502271841926093500,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        17438216890058941966,
+        1473894121138695191,
+        17611382013623130447
+      ],
+      "id": 13626630561482113210,
+      "role": "Group"
+    },
+    {
+      "children": [
+        4819118271040114977
+      ],
+      "id": 9024471584999249598,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        9267638136961822021,
+        8700510495134561427,
+        2545935429202897909,
+        7816487730325036362,
+        12114952773875670030
+      ],
+      "id": 7895131664977261757,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        16581595193151352340
+      ],
+      "id": 14271315808369104064,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        9526352051263946666
+      ],
+      "id": 1319511760474111165,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        2674610356922489181
+      ],
+      "id": 12659328556711810754,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 9725836687032178877,
+      "name": "Timing bar 1",
+      "role": "Slider",
+      "value": "Start: 0.00s, End: 0.50s"
+    },
+    {
+      "children": [
+        4514666684823436881
+      ],
+      "id": 14306713369824237252,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 14280130124212260037,
+      "name": "Fade",
+      "role": "RadioButton"
+    },
+    {
+      "children": [],
+      "id": 18019099550943186118,
+      "name": "Hoạt ảnh",
+      "role": "Tab"
+    },
+    {
+      "children": [
+        13541660047810242194
+      ],
+      "id": 12374158536056105159,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        525954691566059821
+      ],
+      "id": 7263446159163384009,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        11804517892559935365
+      ],
+      "id": 11594860159346916556,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        2502271841926093500
+      ],
+      "id": 11830342761163479245,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        2380721883539847136,
+        4159840810619004858,
+        12522593222545038716
+      ],
+      "id": 7215239265957061837,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        4716123979982871324,
+        6078721451259047814,
+        14434917130480405595
+      ],
+      "id": 2091202903067009231,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 4711658238503455440,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        12572239978434774538
+      ],
+      "id": 8929650198401596624,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        11914839397611770703
+      ],
+      "id": 12057456420164236498,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        17387860119237275569
+      ],
+      "id": 16882557756165086928,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        15228239876187387918,
+        6974353116652312647,
+        10530154245346572374,
+        10053293810434188463,
+        13370405766830201459,
+        1519039598509527529,
+        7099823709628455896,
+        5252009193056531976,
+        18408714853724118058,
+        2240897745166188333,
+        14280130124212260037,
+        3313275787821096692,
+        3457459496764465667,
+        6797421825334906306,
+        10825438780640987246,
+        9986111088017314107
+      ],
+      "id": 3432159995324718804,
+      "name": "Hoạt ảnh",
+      "role": "RadioGroup"
+    },
+    {
+      "children": [
+        3515959915982300917
+      ],
+      "id": 9216943330552061653,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        2266924042064543823
+      ],
+      "id": 18432127629610556118,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 5075342531701898448,
+      "role": "Cell"
+    },
+    {
+      "children": [],
+      "id": 18340059567849624280,
+      "name": "Xuất",
+      "role": "Button"
+    },
+    {
+      "children": [
+        13372677861166580460
+      ],
+      "id": 4762302140902290137,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 9634675183843539674,
+      "name": "Slide 1 of 6",
+      "role": "Label",
+      "value": "Slide 1 of 6"
+    },
+    {
+      "children": [
+        17959007830068931444
+      ],
+      "id": 17904916588764933849,
+      "name": "4, Has animation or transition",
+      "role": "ListItem"
+    },
+    {
+      "children": [
+        17785976016298422306
+      ],
+      "id": 11338653450131427036,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        470820329826668170
+      ],
+      "id": 16695544173401084117,
+      "role": "Pane"
+    },
+    {
+      "children": [],
+      "id": 13136946851955926238,
+      "role": "Cell"
+    },
+    {
+      "children": [],
+      "id": 1320017255597616864,
+      "name": "Hoạt ảnh",
+      "role": "Label",
+      "value": "Hoạt ảnh"
+    },
+    {
+      "children": [],
+      "id": 5352624474292697315,
+      "name": "Bắt đầu",
+      "role": "Label",
+      "value": "Bắt đầu"
+    },
+    {
+      "children": [
+        17550893472529669769
+      ],
+      "id": 1058428318180806372,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        14605465830023216689,
+        12280042211174111871,
+        18340059567849624280,
+        9278920558474701651,
+        13149435222411924002,
+        17466169090160914341
+      ],
+      "id": 13447261121114880229,
+      "name": "Actions",
+      "role": "Group"
+    },
+    {
+      "children": [],
+      "id": 15120099093294312678,
+      "name": "Xem lại",
+      "role": "Tab"
+    },
+    {
+      "children": [],
+      "id": 9394208042891308772,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        7807565596000483806
+      ],
+      "id": 14362918803913049318,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        16946656860368752276,
+        9090767610995342676,
+        11061485645438660982,
+        16405280387433020203,
+        10767248417499692439
+      ],
+      "id": 3419281322875982053,
+      "name": "Title 1",
+      "role": "ListItem"
+    },
+    {
+      "children": [],
+      "id": 5907284204975056614,
+      "name": "Timing bar 4 end",
+      "role": "Slider"
+    },
+    {
+      "children": [
+        9308490217838698538
+      ],
+      "id": 13372677861166580460,
+      "role": "Group"
+    },
+    {
+      "children": [
+        5834052583400498928,
+        14748135069749321729,
+        14269848108959993461,
+        2715804331310605154
+      ],
+      "id": 11409828215800086766,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        16427731255945915554
+      ],
+      "id": 7009102885480354031,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        6450371813973665544
+      ],
+      "id": 5834052583400498928,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        5115556009189207457
+      ],
+      "id": 18284745475274730222,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        7895131664977261757
+      ],
+      "id": 3818925046349716721,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 9731506308796462323,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 3313275787821096692,
+      "name": "Fly Out",
+      "role": "RadioButton"
+    },
+    {
+      "children": [],
+      "id": 3515959915982300917,
+      "name": "Độ trễ",
+      "role": "Label",
+      "value": "Độ trễ"
+    },
+    {
+      "children": [
+        6739838318730342846
+      ],
+      "id": 13717750953651126518,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        13447261121114880229,
+        5118937705389240241,
+        13555290946436262207
+      ],
+      "id": 3587060310024054007,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 3311526852793642739,
+      "name": "Phần 2: Nội dung chi tiết (4)",
+      "role": "Button"
+    },
+    {
+      "children": [
+        10317699857835384149,
+        12652070302630175727
+      ],
+      "id": 13403538180851305712,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        5811645640615001993
+      ],
+      "id": 10729762896806943994,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        8516368767687165225
+      ],
+      "id": 15487717394063319297,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        14446296272005336239,
+        918901777022108694
+      ],
+      "id": 8150717355947429123,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        10729762896806943994
+      ],
+      "id": 2209712269187825413,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 451198484894603526,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        6417044500726642618
+      ],
+      "id": 6450371813973665544,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        13080501700665458702
+      ],
+      "id": 15509901414938608906,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        10822362751689707555
+      ],
+      "id": 408221398745179405,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        16698537200858427572
+      ],
+      "id": 5447483030238635278,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        11830342761163479245
+      ],
+      "id": 17227809592699218704,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        7009102885480354031
+      ],
+      "id": 10556600921867763473,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 12995987725953774358,
+      "name": "Ghi hình",
+      "role": "Tab"
+    },
+    {
+      "children": [
+        15191686338080831364,
+        8404363556731391066,
+        2373179675639484056,
+        534679183342890888
+      ],
+      "id": 1538095235604263703,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        10187824176600386189
+      ],
+      "id": 4648191918362854679,
+      "name": "Inter isn't installed on this computer. Text that uses it is shown in a similar font.",
+      "role": "Label",
+      "value": "Inter isn't installed on this computer. Text that uses it is shown in a similar font."
+    },
+    {
+      "children": [],
+      "id": 9911179000307663130,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 17776494662692261659,
+      "name": "Slide pasteboard",
+      "role": "Group"
+    },
+    {
+      "children": [
+        16882557756165086928
+      ],
+      "id": 4716123979982871324,
+      "name": "Editor",
+      "role": "Group"
+    },
+    {
+      "children": [],
+      "id": 422429092587936030,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        2318333437543967815
+      ],
+      "id": 16225405605927733535,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 12029981846239769376,
+      "name": "▶ Play All",
+      "role": "Button"
+    },
+    {
+      "children": [
+        12659328556711810754
+      ],
+      "id": 4819118271040114977,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        1370627298268713877
+      ],
+      "id": 7740579105670176034,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        17904916588764933849
+      ],
+      "id": 11700253359876858147,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        14297980907403090247
+      ],
+      "id": 15338066167686405412,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        1247260745109258034
+      ],
+      "id": 2339742115799750952,
+      "role": "Pane"
+    },
+    {
+      "children": [
+        741339983373140062
+      ],
+      "id": 5012427378253343017,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 11410026292841863978,
+      "name": "Chèn",
+      "role": "Tab"
+    },
+    {
+      "children": [],
+      "id": 16405280387433020203,
+      "role": "Cell"
+    },
+    {
+      "children": [
+        16325502016654205911,
+        4865383513918773160,
+        13136946851955926238,
+        5740082508546716277,
+        17166140545075700015
+      ],
+      "id": 8516368767687165225,
+      "name": "Title 1",
+      "role": "ListItem"
+    },
+    {
+      "children": [],
+      "id": 2240897745166188333,
+      "name": "Grow/Shrink",
+      "role": "RadioButton"
+    },
+    {
+      "children": [
+        14902557081540036223
+      ],
+      "id": 6465836312818558253,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        14039976446909914445
+      ],
+      "id": 17166140545075700015,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        12374158536056105159
+      ],
+      "id": 7949607081184405808,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 9378762597859717421,
+      "role": "Cell"
+    },
+    {
+      "children": [],
+      "id": 525954691566059821,
+      "name": "Seconds",
+      "role": "Group"
+    },
+    {
+      "children": [
+        1618089822150978052
+      ],
+      "id": 1247260745109258034,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        7020380960672071571
+      ],
+      "id": 13128866074456980277,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        10124182555428916601
+      ],
+      "id": 1563894202296437046,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        6956155399277402487
+      ],
+      "id": 13634821304892228919,
+      "name": "1, Has animation or transition",
+      "role": "ListItem"
+    },
+    {
+      "children": [],
+      "id": 10237361739095792949,
+      "name": "Timing bar 2 end",
+      "role": "Slider"
+    },
+    {
+      "children": [],
+      "id": 15875546993439620918,
+      "role": "Unknown"
+    },
+    {
+      "children": [],
+      "id": 9986111088017314107,
+      "name": "More",
+      "role": "Button"
+    },
+    {
+      "children": [
+        9363652945807440808,
+        7005471840881728635,
+        3050667641818841511,
+        1806435457774892530
+      ],
+      "id": 3005605013444727612,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        13634821304892228919
+      ],
+      "id": 4763148740422777659,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 13555290946436262207,
+      "name": "d2_03_timing — Edited",
+      "role": "Label",
+      "value": "d2_03_timing — Edited"
+    },
+    {
+      "children": [
+        14586101932566567750
+      ],
+      "id": 46891920851078975,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        963861233888281428
+      ],
+      "id": 3357142036669604674,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 12419427582988595012,
+      "name": "Vẽ",
+      "role": "Tab"
+    },
+    {
+      "children": [
+        12534716467133037892,
+        10961780503295845841,
+        1360042547702147939,
+        3311526852793642739,
+        4763148740422777659,
+        7738474658324291242,
+        13717750953651126518,
+        11700253359876858147,
+        17179887420990826864
+      ],
+      "id": 9267638136961822021,
+      "name": "Trang chiếu",
+      "role": "ListBox"
+    },
+    {
+      "children": [
+        3426052224875108284,
+        4935535930374003582,
+        4394663213556073506
+      ],
+      "id": 14586101932566567750,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 14297980907403090247,
+      "name": "Thời lượng",
+      "role": "Label",
+      "value": "Thời lượng"
+    },
+    {
+      "children": [
+        5861848063732715915
+      ],
+      "id": 16970150955054866247,
+      "role": "Pane"
+    },
+    {
+      "children": [],
+      "id": 12534716467133037892,
+      "name": "Phần 1: Tổng quan (2)",
+      "role": "Heading"
+    },
+    {
+      "children": [
+        525425707025168819
+      ],
+      "id": 7733484798404613450,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        12276088479675896816
+      ],
+      "id": 17460429655470340426,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 7816487730325036362,
+      "role": "Unknown"
+    },
+    {
+      "children": [
+        6103788820632081060
+      ],
+      "id": 17916308920431577421,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        9954159089671617668
+      ],
+      "id": 2818762382362616137,
+      "role": "Pane"
+    },
+    {
+      "children": [
+        1320017255597616864
+      ],
+      "id": 11914839397611770703,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 17611382013623130447,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        46891920851078975
+      ],
+      "id": 6066516414367776593,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        1051515278501545557,
+        2050072135388021294
+      ],
+      "id": 14039976446909914445,
+      "name": "Timing bar 3",
+      "role": "Group",
+      "value": "Start: 0.70s, End: 1.10s"
+    },
+    {
+      "children": [],
+      "id": 9278920558474701651,
+      "name": "Hoàn tác",
+      "role": "Button"
+    },
+    {
+      "children": [
+        7925171780672040459
+      ],
+      "id": 6462700702249382227,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        13554151564940917840
+      ],
+      "id": 963861233888281428,
+      "name": "Thời gian",
+      "role": "Group"
+    },
+    {
+      "children": [],
+      "id": 9090767610995342676,
+      "name": "1",
+      "role": "Cell"
+    },
+    {
+      "children": [],
+      "id": 10317699857835384149,
+      "name": "Ghi chú diễn giả",
+      "role": "MultilineTextInput"
+    },
+    {
+      "children": [
+        5895303019172007885
+      ],
+      "id": 1979271377974027608,
+      "name": "Độ trễ",
+      "role": "SpinButton",
+      "value": "0 s"
+    },
+    {
+      "children": [],
+      "id": 17248081320933577540,
+      "role": "TextRun",
+      "value": "is shown in a similar font."
+    },
+    {
+      "children": [
+        17776494662692261659,
+        16685377722585906200,
+        924507137145854943
+      ],
+      "id": 13209646117549670235,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        3559887041555918861
+      ],
+      "id": 17219370036471040861,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        12072399717296362116
+      ],
+      "id": 2674610356922489181,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 6603022150907949917,
+      "role": "TextRun",
+      "value": "0.5 s"
+    },
+    {
+      "children": [],
+      "id": 8343332932874379105,
+      "name": "Zoom Out",
+      "role": "Button"
+    },
+    {
+      "children": [
+        3357142036669604674
+      ],
+      "id": 2715804331310605154,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 15674560659812302690,
+      "name": "Bắt đầu",
+      "role": "ComboBox"
+    },
+    {
+      "children": [],
+      "id": 7252327301431554404,
+      "name": "Tệp",
+      "role": "Tab"
+    },
+    {
+      "children": [
+        14659450548188277325
+      ],
+      "id": 16065579142553797476,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        3005605013444727612
+      ],
+      "id": 8709998987760467813,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 1360042547702147939,
+      "name": "Phần 1: Tổng quan (2)",
+      "role": "Button"
+    },
+    {
+      "children": [
+        16650125318059281804
+      ],
+      "id": 12821922693339468136,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        5166130928232545400
+      ],
+      "id": 3037849553457098601,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        14271315808369104064
+      ],
+      "id": 15201293874751404906,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 8764164045013657953,
+      "role": "Status"
+    },
+    {
+      "children": [
+        18438948109957076420
+      ],
+      "id": 3484041808501376364,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 11689916111698926445,
+      "role": "Cell"
+    },
+    {
+      "children": [
+        1910452255608580255
+      ],
+      "id": 18241266860418648432,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        10337871312397111878
+      ],
+      "id": 4446846343154929009,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        10892793128663482228
+      ],
+      "id": 17179887420990826864,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        4711658238503455440
+      ],
+      "id": 4731895598229543796,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        4446566580455336387
+      ],
+      "id": 17959007830068931444,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        3484041808501376364
+      ],
+      "id": 10892793128663482228,
+      "name": "5, Has animation or transition",
+      "role": "ListItem"
+    },
+    {
+      "children": [
+        13743889884244835709
+      ],
+      "id": 6956155399277402487,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        15879117526416856656
+      ],
+      "id": 3219575665496309112,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        1979271377974027608,
+        13617733691201782286
+      ],
+      "id": 10124182555428916601,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 11061485645438660982,
+      "role": "Cell"
+    },
+    {
+      "children": [],
+      "id": 4145959790801719670,
+      "role": "Cell"
+    },
+    {
+      "children": [
+        408221398745179405
+      ],
+      "id": 12522593222545038716,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 13743889884244835709,
+      "name": "Slide 1",
+      "role": "Image"
+    },
+    {
+      "children": [
+        1928491011551690630
+      ],
+      "id": 4935535930374003582,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        13622346845585068971
+      ],
+      "id": 8290167758058180990,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        15459929786878511023
+      ],
+      "id": 16162298099118879104,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 17638573778483909507,
+      "name": "Hiển thị",
+      "role": "Tab"
+    },
+    {
+      "children": [
+        4327260929337418739
+      ],
+      "id": 15191686338080831364,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        3587060310024054007
+      ],
+      "id": 11804517892559935365,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        9394208042891308772
+      ],
+      "id": 1928491011551690630,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        14074613026197698577
+      ],
+      "id": 12960884840872795524,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        15678292215541502562
+      ],
+      "id": 534679183342890888,
+      "name": "Document",
+      "role": "Group"
+    },
+    {
+      "children": [
+        4446846343154929009
+      ],
+      "id": 5811645640615001993,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        5012427378253343017
+      ],
+      "id": 12199267528003766149,
+      "name": "2, Has animation or transition",
+      "role": "ListItem"
+    },
+    {
+      "children": [
+        3492731749126181024
+      ],
+      "id": 5861848063732715915,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        13422934778220895769
+      ],
+      "id": 16650125318059281804,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        15338066167686405412,
+        886647093063671223,
+        2774067688103672205
+      ],
+      "id": 4580676071089644941,
+      "role": "Group"
+    },
+    {
+      "children": [],
+      "id": 2774067688103672205,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 6078721451259047814,
+      "role": "Unknown"
+    },
+    {
+      "children": [
+        6462700702249382227
+      ],
+      "id": 7027835487178998161,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        2030952284828078158
+      ],
+      "id": 7020380960672071571,
+      "role": "TextInput",
+      "value": "83.11%"
+    },
+    {
+      "children": [
+        12029981846239769376,
+        4473680216997337693
+      ],
+      "id": 1370627298268713877,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 16657173357633174422,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 15301755341966982039,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        5768019989871684275
+      ],
+      "id": 10767248417499692439,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        7535216655160598039
+      ],
+      "id": 11238529003768216473,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 4685432563424651674,
+      "name": "Tìm lệnh",
+      "role": "Button"
+    },
+    {
+      "children": [
+        10556600921867763473
+      ],
+      "id": 1935486931068480923,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 15297086417216311196,
+      "name": "Thu phóng",
+      "role": "Slider",
+      "value": "83.11%"
+    },
+    {
+      "children": [
+        2091202903067009231
+      ],
+      "id": 12443616056889715101,
+      "role": "Pane"
+    },
+    {
+      "children": [
+        9625164088917079176,
+        14362918803913049318,
+        2209712269187825413
+      ],
+      "id": 10368542976171021728,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 5115556009189207457,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        436179450280568813
+      ],
+      "id": 18356943641707106210,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        6407253615559457697
+      ],
+      "id": 1417839210779758499,
+      "role": "TextInput",
+      "value": "0 s"
+    },
+    {
+      "children": [],
+      "id": 6407253615559457697,
+      "role": "TextRun",
+      "value": "0 s"
+    },
+    {
+      "children": [],
+      "id": 17466169090160914341,
+      "name": "Start from Beginning",
+      "role": "Button"
+    },
+    {
+      "children": [
+        12321423931432783005
+      ],
+      "id": 25222087899503013,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 3050667641818841511,
+      "name": "Kích hoạt",
+      "role": "Button"
+    },
+    {
+      "children": [
+        18432127629610556118
+      ],
+      "id": 2894750894790097320,
+      "name": "Hoạt ảnh nâng cao",
+      "role": "Group"
+    },
+    {
+      "children": [],
+      "id": 8455040111980653993,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 9363652945807440808,
+      "name": "Thêm hoạt ảnh",
+      "role": "Button"
+    },
+    {
+      "children": [
+        6488552451439752275
+      ],
+      "id": 12356171892343909803,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 2167125284583927212,
+      "name": "Trình chiếu",
+      "role": "Tab"
+    },
+    {
+      "children": [
+        15301755341966982039
+      ],
+      "id": 9728779949369994669,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        16073744634540434372
+      ],
+      "id": 6848507719492071854,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 15459929786878511023,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 10869024382866506153,
+      "name": "Sắp xếp trang chiếu",
+      "role": "RadioButton"
+    },
+    {
+      "children": [],
+      "id": 5118937705389240241,
+      "name": "Tùy chỉnh thanh truy cập nhanh",
+      "role": "Button"
+    },
+    {
+      "children": [
+        18198599124330948100
+      ],
+      "id": 5824940395267091890,
+      "name": "Ribbon",
+      "role": "Group"
+    },
+    {
+      "children": [
+        18126550081070124731,
+        1197673990240252579,
+        12821922693339468136
+      ],
+      "id": 525425707025168819,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        9917668907910121608
+      ],
+      "id": 11635389765453317041,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        15116842616722110901
+      ],
+      "id": 1832638598042222005,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        10368542976171021728
+      ],
+      "id": 15116842616722110901,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        11482513206490131923
+      ],
+      "id": 886647093063671223,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        16970150955054866247,
+        2818762382362616137,
+        16695544173401084117
+      ],
+      "id": 17387860119237275569,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 9526352051263946666,
+      "name": "Slide 3",
+      "role": "Image"
+    },
+    {
+      "children": [
+        7027835487178998161
+      ],
+      "id": 6417044500726642618,
+      "name": "Xem trước",
+      "role": "Group"
+    },
+    {
+      "children": [
+        16077804354235910299
+      ],
+      "id": 4159840810619004858,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        12863536436452185254
+      ],
+      "id": 3426052224875108284,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        18244004345242872937
+      ],
+      "id": 13622346845585068971,
+      "name": "Ngăn hoạt ảnh",
+      "role": "Heading"
+    },
+    {
+      "children": [
+        1319511760474111165
+      ],
+      "id": 6739838318730342846,
+      "name": "3, Has animation or transition",
+      "role": "ListItem"
+    },
+    {
+      "children": [],
+      "id": 9439739849249055149,
+      "name": "Title 1",
+      "role": "Cell"
+    },
+    {
+      "children": [],
+      "id": 4865383513918773160,
+      "role": "Cell"
+    },
+    {
+      "children": [
+        6638356814294176307
+      ],
+      "id": 10115540110580913080,
+      "name": "Ghi chú diễn giả",
+      "role": "Group"
+    },
+    {
+      "children": [],
+      "id": 6797421825334906306,
+      "name": "Previous row",
+      "role": "Button"
+    },
+    {
+      "children": [],
+      "id": 4446566580455336387,
+      "name": "Slide 4",
+      "role": "Image"
+    },
+    {
+      "children": [],
+      "id": 16073744634540434372,
+      "name": "Thời gian",
+      "role": "Label",
+      "value": "Thời gian"
+    },
+    {
+      "children": [
+        5687014216758995958,
+        13939883251912517623,
+        12649084008388967996,
+        17978833903213781509,
+        8343332932874379105,
+        15297086417216311196,
+        10625447143832893995,
+        3910462832895263177,
+        13128866074456980277,
+        15394522310047770649
+      ],
+      "id": 18333593478458524612,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 18438948109957076420,
+      "name": "Slide 5",
+      "role": "Image"
+    },
+    {
+      "children": [
+        2339742115799750952,
+        17018024767210553248
+      ],
+      "id": 15408163381812280234,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        18241266860418648432
+      ],
+      "id": 11647207428884441033,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 7726609239720746954,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        5706628297276457944
+      ],
+      "id": 13217154038286138827,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        4390981608885259775
+      ],
+      "id": 3910462832895263177,
+      "name": "Zoom level",
+      "role": "SpinButton",
+      "value": "83.11%"
+    },
+    {
+      "children": [],
+      "id": 5895303019172007885,
+      "role": "TextRun",
+      "value": "0 s"
+    },
+    {
+      "children": [
+        2894750894790097320
+      ],
+      "id": 9974750174743425486,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        3981559281152231941
+      ],
+      "id": 2443735046607952336,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 16451338285808642000,
+      "name": "Thông thường",
+      "role": "RadioButton"
+    },
+    {
+      "children": [],
+      "id": 10961780503295845841,
+      "name": "Phần 2: Nội dung chi tiết (4)",
+      "role": "Heading"
+    },
+    {
+      "children": [
+        4182666314272705121
+      ],
+      "id": 2615360211740236755,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        4714516592669447215,
+        14306713369824237252
+      ],
+      "id": 11482513206490131923,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 4189879031203520979,
+      "name": "Dạng xem đọc",
+      "role": "RadioButton"
+    },
+    {
+      "children": [],
+      "id": 10532075068631187873,
+      "name": "Title 1",
+      "role": "Cell"
+    },
+    {
+      "children": [
+        12057456420164236498
+      ],
+      "id": 2406284790659365335,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 5706628297276457944,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 7099823709628455896,
+      "name": "Zoom",
+      "role": "RadioButton"
+    },
+    {
+      "children": [
+        4762302140902290137
+      ],
+      "id": 9181028822808540634,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        7740579105670176034
+      ],
+      "id": 12759955069614537179,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 16325502016654205911,
+      "name": "Title 1",
+      "role": "Cell"
+    },
+    {
+      "children": [
+        3419281322875982053
+      ],
+      "id": 13533163589455853021,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        2756426307937192039
+      ],
+      "id": 7807565596000483806,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        15432168309331659433
+      ],
+      "id": 17018024767210553248,
+      "name": "Slide canvas",
+      "role": "Canvas"
+    },
+    {
+      "children": [
+        9024471584999249598
+      ],
+      "id": 2380721883539847136,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 924507137145854943,
+      "name": "Canvas scroll bars",
+      "role": "Group"
+    },
+    {
+      "children": [],
+      "id": 17574160287944413144,
+      "role": "TextRun",
+      "value": "Inter isn't installed on this computer. Text that uses it "
+    },
+    {
+      "children": [
+        18356943641707106210,
+        17943883216849569280,
+        9395478969242859600,
+        8764164045013657953
+      ],
+      "id": 13826925289788388,
+      "role": "Window"
+    },
+    {
+      "children": [],
+      "id": 1519039598509527529,
+      "name": "Wipe",
+      "role": "RadioButton"
+    },
+    {
+      "children": [],
+      "id": 15861296927748073450,
+      "name": "Thiết kế",
+      "role": "Tab"
+    },
+    {
+      "children": [
+        3219575665496309112
+      ],
+      "id": 436179450280568813,
+      "name": "Cửa sổ",
+      "role": "Group"
+    },
+    {
+      "children": [
+        800994646004358188
+      ],
+      "id": 17749922509578411502,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        4138945872243355715
+      ],
+      "id": 9668748949210465775,
+      "name": "Status",
+      "role": "Group"
+    },
+    {
+      "children": [],
+      "id": 12276088479675896816,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        13783415228786146925
+      ],
+      "id": 9008002853355915249,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 1806435457774892530,
+      "name": "Sao chép hoạt ảnh",
+      "role": "Button"
+    },
+    {
+      "children": [
+        13785095407198137879
+      ],
+      "id": 4327260929337418739,
+      "role": "Group"
+    },
+    {
+      "children": [],
+      "id": 12652070302630175727,
+      "role": "Unknown"
+    },
+    {
+      "children": [],
+      "id": 2545935429202897909,
+      "role": "Unknown"
+    },
+    {
+      "children": [
+        8455040111980653993
+      ],
+      "id": 8556874496879707126,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        13626630561482113210,
+        4580676071089644941,
+        13864864854737630807
+      ],
+      "id": 309297709423630326,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 5687014216758995958,
+      "name": "Ghi chú diễn giả",
+      "role": "Button"
+    },
+    {
+      "children": [
+        7733484798404613450
+      ],
+      "id": 4469031944640311289,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 13939883251912517623,
+      "name": "Bình luận",
+      "role": "Button"
+    },
+    {
+      "children": [],
+      "id": 4390981608885259775,
+      "role": "TextRun",
+      "value": "83.11%"
+    }
+  ],
+  "root": 13826925289788388
+}

@@ -1,0 +1,273 @@
+{
+  "focus": 13826925289788388,
+  "nodes": [
+    {
+      "children": [],
+      "id": 2579243996536990529,
+      "name": "Trang chiếu",
+      "role": "Image"
+    },
+    {
+      "children": [
+        10777881164874233370
+      ],
+      "id": 15191686338080831364,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        15713876569837656412
+      ],
+      "id": 1560348875335066821,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        1538095235604263703
+      ],
+      "id": 3818355461694885894,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 16253010994211414596,
+      "name": "End",
+      "role": "Button"
+    },
+    {
+      "children": [
+        6265108260087796177
+      ],
+      "id": 16272562126437225416,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 13792322452321073606,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 11686268900437228040,
+      "name": "Slide show",
+      "role": "GraphicsObject"
+    },
+    {
+      "children": [],
+      "id": 7762575807933993741,
+      "name": "Black",
+      "role": "Button"
+    },
+    {
+      "children": [],
+      "id": 17385051729071011470,
+      "name": "All",
+      "role": "Button"
+    },
+    {
+      "children": [
+        7137574433064189088
+      ],
+      "id": 15879117526416856656,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        1233256664348035242
+      ],
+      "id": 11180257903815211344,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        10352998142131679090
+      ],
+      "id": 6265108260087796177,
+      "name": "Slide show controls",
+      "role": "Toolbar"
+    },
+    {
+      "children": [
+        2579243996536990529
+      ],
+      "id": 8834115195733238550,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        15191686338080831364
+      ],
+      "id": 1538095235604263703,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 219250021236902553,
+      "name": "Slide show pasteboard",
+      "role": "Group"
+    },
+    {
+      "children": [
+        3385425149379014840
+      ],
+      "id": 10777881164874233370,
+      "name": "Document",
+      "role": "Group"
+    },
+    {
+      "children": [],
+      "id": 6353355370957797017,
+      "name": "Pen",
+      "role": "Button"
+    },
+    {
+      "children": [
+        13503006902241458291,
+        10216072156717765793,
+        6353355370957797017,
+        16493884915428953660,
+        7762575807933993741,
+        4552587606775560744,
+        17385051729071011470,
+        13637746709807826212,
+        16253010994211414596
+      ],
+      "id": 15713876569837656412,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        3818355461694885894
+      ],
+      "id": 7137574433064189088,
+      "role": "Group"
+    },
+    {
+      "children": [],
+      "id": 10216072156717765793,
+      "name": "Next",
+      "role": "Button"
+    },
+    {
+      "children": [
+        436179450280568813
+      ],
+      "id": 18356943641707106210,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 8764164045013657953,
+      "role": "Status"
+    },
+    {
+      "children": [
+        18356943641707106210,
+        8764164045013657953
+      ],
+      "id": 13826925289788388,
+      "role": "Window"
+    },
+    {
+      "children": [
+        15987749316860443251
+      ],
+      "id": 10135590613449537700,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 13637746709807826212,
+      "name": "Thu phóng",
+      "role": "Button"
+    },
+    {
+      "children": [
+        14032647655027118444
+      ],
+      "id": 3962894154483439656,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 4552587606775560744,
+      "name": "White",
+      "role": "Button"
+    },
+    {
+      "children": [
+        3962894154483439656
+      ],
+      "id": 1233256664348035242,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        1560348875335066821
+      ],
+      "id": 8957635003672526955,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        11686268900437228040,
+        10135590613449537700
+      ],
+      "id": 14032647655027118444,
+      "name": "Slide show",
+      "role": "Canvas"
+    },
+    {
+      "children": [
+        3219575665496309112
+      ],
+      "id": 436179450280568813,
+      "name": "Cửa sổ",
+      "role": "Group"
+    },
+    {
+      "children": [
+        8957635003672526955
+      ],
+      "id": 10352998142131679090,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        219250021236902553,
+        16272562126437225416,
+        13792322452321073606,
+        8834115195733238550
+      ],
+      "id": 15987749316860443251,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 13503006902241458291,
+      "name": "Previous",
+      "role": "Button"
+    },
+    {
+      "children": [
+        15879117526416856656
+      ],
+      "id": 3219575665496309112,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [
+        11180257903815211344
+      ],
+      "id": 3385425149379014840,
+      "role": "GenericContainer"
+    },
+    {
+      "children": [],
+      "id": 16493884915428953660,
+      "name": "Laser",
+      "role": "Button"
+    }
+  ],
+  "root": 13826925289788388
+}

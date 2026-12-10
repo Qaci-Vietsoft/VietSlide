@@ -1,0 +1,79 @@
+warning: unused workspace dependency `craft-ui`
+  --> Cargo.toml:83:1
+   |
+83 | craft-ui = { git = "https://github.com/storytold/craft-libs", rev = "82ae5969349f2f70175011e01983eea32e4ae905", version = "=0.1.0" }
+   | ^^^^^^^^
+   |
+   = note: `cargo::unused_workspace_dependencies` is set to `warn` by default
+help: consider removing the workspace dependency `craft-ui`
+warning: unused workspace dependency `proptest`
+  --> Cargo.toml:53:1
+   |
+53 | proptest = "1"
+   | ^^^^^^^^
+   |
+help: consider removing the workspace dependency `proptest`
+warning: unused workspace dependency `rayon`
+  --> Cargo.toml:54:1
+   |
+54 | rayon = "1"
+   | ^^^^^
+   |
+help: consider removing the workspace dependency `rayon`
+warning: unused field `rust-version` in `workspace.package`
+  --> Cargo.toml:10:1
+   |
+10 | rust-version = "1.95"
+   | ^^^^^^^^^^^^
+   |
+   = note: `cargo::unused_workspace_package_fields` is set to `warn` by default
+help: consider removing the field `workspace.package.rust-version`
+warning: unused field `repository` in `workspace.package`
+  --> Cargo.toml:11:1
+   |
+11 | repository = "https://github.com/storytold/deckcraft"
+   | ^^^^^^^^^^
+   |
+help: consider removing the field `workspace.package.repository`
+warning: workspace (manifest) generated 5 warnings
+warning: patch `egui_demo_lib v0.37.0 (https://github.com/storytold/egui.git?rev=07c20531f89717e461c0f387dd1f9649553f9321#07c20531)` was not used in the crate graph
+warning: patch `egui_extras v0.37.0 (https://github.com/storytold/egui.git?rev=07c20531f89717e461c0f387dd1f9649553f9321#07c20531)` was not used in the crate graph
+warning: patch `egui_inspection v0.37.0 (https://github.com/storytold/egui.git?rev=07c20531f89717e461c0f387dd1f9649553f9321#07c20531)` was not used in the crate graph
+warning: patch `egui_system_font_provider v0.37.0 (https://github.com/storytold/egui.git?rev=07c20531f89717e461c0f387dd1f9649553f9321#07c20531)` was not used in the crate graph
+help: Check that the patched package version and available features are compatible
+      with the dependency requirements. If the patch has a different version from
+      what is locked in the Cargo.lock file, run `cargo update` to use the new
+      version. This may also occur with an optional dependency that is not enabled.
+   Compiling craft-drawingml v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+   Compiling deckcraft-fonts v0.20.0 (D:\VietSlide\deckcraft-base\crates\fonts)
+   Compiling craft-opc v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+warning: deckcraft-fonts@0.20.0: building without craft-fonts: D:\VietSlide\deckcraft-base\../craft-fonts\fonts/manifest.txt: The system cannot find the path specified. (os error 3)
+   Compiling craft-behavior v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+   Compiling deckcraft-geom v0.20.0 (D:\VietSlide\deckcraft-base\crates\geom)
+   Compiling deckcraft-color v0.20.0 (D:\VietSlide\deckcraft-base\crates\color)
+   Compiling craft-pptx v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+   Compiling deckcraft-model v0.20.0 (D:\VietSlide\deckcraft-base\crates\model)
+   Compiling craft v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+   Compiling deckcraft-anim v0.20.0 (D:\VietSlide\deckcraft-base\crates\anim)
+   Compiling deckcraft-text v0.20.0 (D:\VietSlide\deckcraft-base\crates\text)
+   Compiling deckcraft-ppt v0.20.0 (D:\VietSlide\deckcraft-base\crates\ppt)
+   Compiling deckcraft-format v0.20.0 (D:\VietSlide\deckcraft-base\crates\format)
+   Compiling deckcraft-render v0.20.0 (D:\VietSlide\deckcraft-base\crates\render)
+   Compiling deckcraft-pptx v0.20.0 (D:\VietSlide\deckcraft-base\crates\pptx)
+   Compiling deckcraft-pdf v0.20.0 (D:\VietSlide\deckcraft-base\crates\pdf)
+   Compiling deckcraft-engine v0.20.0 (D:\VietSlide\deckcraft-base\crates\engine)
+    Finished `test` profile [optimized] target(s) in 2m 10s
+     Running tests\it\main.rs (D:/VietSlide/target\debug\build\deckcraft-engine/7edcb72619e8399f\out\it-7edcb72619e8399f.exe)
+
+running 8 tests
+test insert_metafile::a_photo_album_lays_out_a_metafile_with_its_own_aspect ... ok
+test insert_metafile::standalone_emf_and_wmf_files_insert_as_pictures_and_save_as_metafile_parts ... ok
+test chart_native::editing_chart_after_native_reopen_does_not_export_a_stale_workbook ... ok
+test chart_native::pptx_native_edit_save_reopen_keeps_chart_parts ... ok
+test show_clicks::saved_trigger_reveals_then_hides_on_separate_clicks ... ok
+test show_clicks::hidden_shapes_stay_hidden_and_dead_when_the_show_comes_back ... ok
+test show_clicks::a_game_board_hides_the_tiles_already_played ... ok
+test show_clicks::a_score_ring_goes_round ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.67s
+

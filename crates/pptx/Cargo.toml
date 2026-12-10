@@ -1,0 +1,13 @@
+[package]
+name = "pptx"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+model.workspace = true
+image.workspace = true
+zip.workspace = true
+quick-xml.workspace = true
+serde.workspace = true
+thiserror.workspace = true

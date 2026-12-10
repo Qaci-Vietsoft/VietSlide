@@ -1,0 +1,5 @@
+insert.photoAlbum → {"album":260,"first":1,"pictures":1,"slides":1}
+file.info → {"bytes":null,"dirty":true,"format":null,"hiddenSlides":0,"path":null,"properties":{"author":"","category":"","comments":"","company":"","created":"","keywords":"","lastModifiedBy":"","modified":"","revision":0,"subject":"","title":""},"sections":0,"slides":2,"title":"Presentation1"}
+slide.inspect → {"animations":[],"background":"#FFFFFF","comments":0,"hidden":false,"id":261,"index":1,"layout":"Blank","notes":"","notesBody":{"body":{"anchor":null,"anchorCtr":null,"autofit":null,"colSpacing":null,"columns":null,"compatLnSpc":null,"horzOverflow":null,"insetB":null,"insetL":null,"insetR":null,"insetT":null,"rot":null,"rtlCol":null,"spaceFirstLast":null,"upright":null,"vert":null,"vertOverflow":null,"warp":null,"wrap":null},"paragraphs":[]},"shapes":[{"altText":"sample-picture.png","box":[64.0,36.0,832.0,468.0],"fill":"none","id":263,"kind":"picture","name":"Picture 1","rotation":0.0}],"title":"","transition":null}
+
+STDERR

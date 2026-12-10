@@ -1,0 +1,94 @@
+warning: unused workspace dependency `craft-ui`
+  --> Cargo.toml:85:1
+   |
+85 | craft-ui = { git = "https://github.com/storytold/craft-libs", rev = "82ae5969349f2f70175011e01983eea32e4ae905", version = "=0.1.0" }
+   | ^^^^^^^^
+   |
+   = note: `cargo::unused_workspace_dependencies` is set to `warn` by default
+help: consider removing the workspace dependency `craft-ui`
+warning: unused workspace dependency `proptest`
+  --> Cargo.toml:55:1
+   |
+55 | proptest = "1"
+   | ^^^^^^^^
+   |
+help: consider removing the workspace dependency `proptest`
+warning: unused workspace dependency `rayon`
+  --> Cargo.toml:56:1
+   |
+56 | rayon = "1"
+   | ^^^^^
+   |
+help: consider removing the workspace dependency `rayon`
+warning: unused field `rust-version` in `workspace.package`
+  --> Cargo.toml:10:1
+   |
+10 | rust-version = "1.95"
+   | ^^^^^^^^^^^^
+   |
+   = note: `cargo::unused_workspace_package_fields` is set to `warn` by default
+help: consider removing the field `workspace.package.rust-version`
+warning: unused field `repository` in `workspace.package`
+  --> Cargo.toml:11:1
+   |
+11 | repository = "https://github.com/storytold/deckcraft"
+   | ^^^^^^^^^^
+   |
+help: consider removing the field `workspace.package.repository`
+warning: workspace (manifest) generated 5 warnings
+warning: patch `egui_demo_lib v0.37.0 (https://github.com/storytold/egui.git?rev=07c20531f89717e461c0f387dd1f9649553f9321#07c20531)` was not used in the crate graph
+warning: patch `egui_extras v0.37.0 (https://github.com/storytold/egui.git?rev=07c20531f89717e461c0f387dd1f9649553f9321#07c20531)` was not used in the crate graph
+warning: patch `egui_inspection v0.37.0 (https://github.com/storytold/egui.git?rev=07c20531f89717e461c0f387dd1f9649553f9321#07c20531)` was not used in the crate graph
+warning: patch `egui_system_font_provider v0.37.0 (https://github.com/storytold/egui.git?rev=07c20531f89717e461c0f387dd1f9649553f9321#07c20531)` was not used in the crate graph
+help: Check that the patched package version and available features are compatible
+      with the dependency requirements. If the patch has a different version from
+      what is locked in the Cargo.lock file, run `cargo update` to use the new
+      version. This may also occur with an optional dependency that is not enabled.
+   Compiling typenum v1.20.1
+   Compiling cmov v0.5.4
+   Compiling num-traits v0.2.19
+   Compiling const-oid v0.10.3
+   Compiling cpufeatures v0.3.1
+   Compiling serde_derive v1.0.229
+   Compiling flate2 v1.1.10
+   Compiling cpubits v0.1.1
+   Compiling ctutils v0.4.9
+   Compiling zip v9.1.0
+   Compiling hybrid-array v0.4.15
+   Compiling crypto-common v0.2.2
+   Compiling block-buffer v0.12.2
+   Compiling inout v0.2.6
+   Compiling chrono v0.4.45
+   Compiling digest v0.11.3
+   Compiling cipher v0.5.2
+   Compiling sha1 v0.11.0
+   Compiling sha2 v0.11.3
+   Compiling hmac v0.13.0
+   Compiling craft-zip v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+   Compiling aes v0.9.4
+   Compiling serde v1.0.229
+   Compiling craft-xml v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+   Compiling smallvec v1.16.2
+   Compiling kurbo v0.13.1
+   Compiling craft-odf v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+   Compiling craft-drawingml v0.1.0 (https://github.com/storytold/craft-libs?rev=82ae5969349f2f70175011e01983eea32e4ae905#82ae5969)
+   Compiling deckcraft-geom v0.20.0 (D:\VietSlide\deckcraft-base\crates\geom)
+   Compiling deckcraft-color v0.20.0 (D:\VietSlide\deckcraft-base\crates\color)
+   Compiling deckcraft-model v0.20.0 (D:\VietSlide\deckcraft-base\crates\model)
+   Compiling deckcraft-odp v0.20.0 (D:\VietSlide\deckcraft-base\crates\odp)
+    Finished `test` profile [optimized] target(s) in 35.50s
+     Running unittests src\lib.rs (D:/VietSlide/target\debug\build\deckcraft-odp/8a1e220e3709ee11\out\deckcraft_odp-8a1e220e3709ee11.exe)
+
+running 3 tests
+test tests::exporter_refuses_complex_objects_instead_of_flattening_them ... ok
+test tests::rejects_external_images_bad_dimensions_and_malformed_packages ... ok
+test tests::editable_vietnamese_text_and_geometry_survive_real_odp_package ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests deckcraft_odp
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
