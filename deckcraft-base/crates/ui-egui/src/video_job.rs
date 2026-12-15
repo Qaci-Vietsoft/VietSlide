@@ -66,29 +66,48 @@ impl SlideApp {
         }
     }
 }
-pub(crate) fn controls(app: &mut SlideApp, ui: &mut egui::Ui) {
+/// The Record tab's MP4 export and screen capture controls, drawn as flat toolbar buttons.
+pub(crate) fn controls(app: &mut SlideApp, ui: &mut egui::Ui, t: &crate::theme::Tokens) {
+    use crate::icons::Icon;
+    use crate::ribbon::flat_tool;
     let status = app.video_job.backend.as_ref().map(|b| b.status()).unwrap_or_default();
+    let screen = status["screen"] == true;
     if status["running"] == true {
-        if status["screen"] == true {
-            ui.add(egui::Label::new(status["message"].as_str().unwrap_or(tl!("Screen recording"))).truncate());
+        if screen {
+            ui.add(
+                egui::Label::new(
+                    egui::RichText::new(format!("● {}", status["message"].as_str().unwrap_or(tl!("Screen recording"))))
+                        .color(egui::Color32::from_rgb(220, 38, 38))
+                        .strong(),
+                )
+                .truncate(),
+            );
+            if flat_tool(ui, Some(Icon::Stop), tl!("Finish screen recording"), false, t).clicked() {
+                let _ = app.run("app.video.stop", json!({}));
+            }
         } else {
-            ui.add(egui::ProgressBar::new(status["progress"].as_f64().unwrap_or(0.0) as f32).desired_width(100.0).show_percentage());
+            ui.add(egui::ProgressBar::new(status["progress"].as_f64().unwrap_or(0.0) as f32).desired_width(110.0).show_percentage());
         }
-        if status["screen"] == true && ui.button(tl!("Finish screen recording")).clicked() {
-            let _ = app.run("app.video.stop", json!({}));
-        }
-        if ui.button(tl!("Cancel export")).clicked() {
+        // A screen capture is stopped with the button above; cancelling discards it.
+        let cancel = if screen { tl!("Discard recording") } else { tl!("Cancel export") };
+        if flat_tool(ui, Some(Icon::Close), cancel, false, t).clicked() {
             let _ = app.run("app.video.cancel", json!({}));
         }
     } else {
-        if ui.add_enabled(app.video_job.backend.is_some(), egui::Button::new(tl!("Export MP4"))).clicked() {
-            let _ = app.run("file.exportVideo", json!({}));
-        }
-        if ui.add_enabled(app.video_job.backend.is_some(), egui::Button::new(tl!("Record screen"))).clicked() {
-            let _ = app.run("app.screen.start", json!({"consent":true}));
-        }
+        let available = app.video_job.backend.is_some();
+        ui.add_enabled_ui(available, |ui| {
+            if flat_tool(ui, Some(Icon::Video), tl!("Export MP4"), false, t).clicked() {
+                let _ = app.run("file.exportVideo", json!({}));
+            }
+            if flat_tool(ui, Some(Icon::ScreenRecording), tl!("Record screen"), false, t)
+                .on_hover_text(tl!("Choose a window to record. Screen capture has no audio."))
+                .clicked()
+            {
+                let _ = app.run("app.screen.start", json!({"consent":true}));
+            }
+        });
         if let Some(message) = status["message"].as_str() {
-            ui.add(egui::Label::new(message).truncate()).on_hover_text(message);
+            ui.add(egui::Label::new(egui::RichText::new(message).color(t.text_dim)).truncate()).on_hover_text(message);
         }
     }
 }

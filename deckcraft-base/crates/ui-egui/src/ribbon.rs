@@ -33,6 +33,7 @@ mod slide_show;
 mod smartart;
 pub(crate) mod states;
 mod stitch_bar;
+pub(crate) use stitch_bar::flat_tool;
 mod table;
 mod title_bar;
 mod transitions;

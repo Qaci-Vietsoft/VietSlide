@@ -91,8 +91,9 @@ pub(crate) fn slide_show(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
 /// Opens rehearsal recording and its help link.
 pub(crate) fn record(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
     row.group(RibbonGroup::new("record.start", tl!("Start"), Icon::Record.id().into()), |ui| {
-        crate::narration::controls(app, ui);
-        crate::video_job::controls(app, ui);
+        let tokens = crate::theme::Tokens::get(ui);
+        crate::narration::controls(app, ui, &tokens);
+        crate::video_job::controls(app, ui, &tokens);
         Button::new(tl!("Cameo"))
             .icon(Icon::Cameo.id())
             .arrangement(Arrangement::Stacked)

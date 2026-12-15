@@ -26,7 +26,8 @@ pub fn title_bar(app: &mut SlideApp, ui: &mut egui::Ui, _cx: &mut BodyCx<'_>) {
             if rec { format!("{s} (Recovered)") } else { s }
         })
         .unwrap_or_else(|| "Bản trình bày mới".into());
-    let dirty = app.session.active().is_some_and(|doc| doc.is_dirty());
+    // A new presentation that was never written to a file is not "saved", even before its first edit.
+    let saved = app.session.active().map(|doc| doc.path.is_some() && !doc.is_dirty());
     let full_w = ui.available_width();
 
     egui::Frame::new().fill(t.chrome).stroke(Stroke::new(0.0, Color32::TRANSPARENT)).inner_margin(Margin::symmetric(14, 3)).show(ui, |ui| {
@@ -69,7 +70,9 @@ pub fn title_bar(app: &mut SlideApp, ui: &mut egui::Ui, _cx: &mut BodyCx<'_>) {
 
             // The document strip stays quiet; Save lives in QAT on the left, presentation/AI actions live beside tabs.
             ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                ui.label(RichText::new(if dirty { "Chưa lưu" } else { "Đã lưu" }).size(11.5).color(t.text_dim));
+                if let Some(saved) = saved {
+                    ui.label(RichText::new(if saved { tl!("Saved") } else { tl!("Not saved yet") }).size(11.5).color(t.text_dim));
+                }
                 ui.add_space(6.0);
                 if ui.add(egui::Button::new(RichText::new("Tìm lệnh").size(12.0).color(t.text)).frame(false)).clicked() {
                     let _ = app.run("app.palette", json!({}));

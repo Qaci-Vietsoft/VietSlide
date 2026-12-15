@@ -11,7 +11,7 @@ use crate::icons::Icon;
 mod reference_tools;
 
 /// Flat borderless icon + full untruncated label button (Stitch / VietWord style).
-fn flat_tool(ui: &mut Ui, glyph: Option<Icon>, label: &str, active: bool, t: &crate::theme::Tokens) -> egui::Response {
+pub(crate) fn flat_tool(ui: &mut Ui, glyph: Option<Icon>, label: &str, active: bool, t: &crate::theme::Tokens) -> egui::Response {
     let text_col = if !ui.is_enabled() { t.text_faint.gamma_multiply(0.6) } else { t.text };
     let font = egui::FontId::proportional(13.0);
     let galley = ui.painter().layout_no_wrap(label.to_owned(), font, text_col);
@@ -532,8 +532,10 @@ fn slide_show_tools(app: &mut SlideApp, ui: &mut Ui, t: crate::theme::Tokens) {
 }
 
 fn record_tools(app: &mut SlideApp, ui: &mut Ui, t: crate::theme::Tokens) {
-        crate::narration::controls(app, ui);
-        crate::video_job::controls(app, ui);
+    crate::narration::controls(app, ui, &t);
+    bar_sep(ui, &t);
+    crate::video_job::controls(app, ui, &t);
+    bar_sep(ui, &t);
     if flat_tool(ui, Some(Icon::Duration), "Tập thời gian từ đầu", false, &t).clicked() {
         let _ = app.run("show.start", json!({"rehearse": true}));
     }

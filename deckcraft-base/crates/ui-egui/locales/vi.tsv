@@ -361,7 +361,7 @@
 	End Show	Kết thúc trình chiếu
 	End of slide show	Hết bài trình chiếu
 	Exit Edit Points	Thoát chỉnh sửa điểm
-	Export the presentation as:	Xuất bài trình chiếu dưới dạng:
+	Export the presentation as:	Định dạng:
 	Fill	Tô nền
 	Fit	Vừa khít
 	Follow Path	Theo đường dẫn
@@ -816,7 +816,7 @@
 	Full version history is not available yet; recovery remains under Open.	Chưa có lịch sử đầy đủ; có thể khôi phục bản tự lưu trong mục Mở.
 	Proposal for slide {n}	Đề xuất cho Trang {n}
 	Back	Quay lại
-	New presentation	Mới
+	New presentation	Trang đầu
 	Save a copy	Lưu bản sao
 	Embed fonts	Nhúng font
 	PDF / ODP / Images	PDF / ODP / Ảnh
@@ -1010,3 +1010,19 @@
 	Refresh microphones	Tải lại danh sách mic
 	Choose a microphone, pause or resume, record across slides, recover drafts, export MP4, or capture a window. Screen capture has no audio.	Chọn mic, tạm dừng/tiếp tục, thu nhiều slide, khôi phục bản dở, xuất MP4 hoặc quay cửa sổ. Quay màn hình chưa kèm âm thanh.
 	Screen recording	Đang quay màn hình
+	Microphone	Micrô
+	Choose a window to record. Screen capture has no audio.	Chọn cửa sổ cần quay. Quay màn hình chưa kèm âm thanh.
+	Save the presentation to a file first.	Hãy lưu bài trình chiếu thành tệp trước.
+	Set up connection	Thiết lập kết nối
+	AI service unavailable, timed out, or rejected the request; verify endpoint, model and credentials	Không kết nối được dịch vụ AI (máy chủ chưa chạy, hết thời gian chờ hoặc bị từ chối). Hãy kiểm tra địa chỉ, mô hình và khóa API trong Thiết lập kết nối.
+	Basic Cycle	Chu trình cơ bản
+	Hierarchy	Sơ đồ phân cấp
+	Pyramid	Kim tự tháp
+	Matrix	Ma trận
+	Plan\nBuild\nLaunch	Lên kế hoạch\nThực hiện\nHoàn thành
+	Briefing	Bản tóm tắt
+	Lesson	Bài giảng
+	Pitch	Gọi vốn
+	Field Notes	Ghi chép thực địa
+	Quarterly	Báo cáo quý
+	Evening Talk	Buổi nói chuyện

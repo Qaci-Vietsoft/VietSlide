@@ -351,77 +351,81 @@ fn home_body(app: &mut SlideApp, ui: &mut Ui, out: &mut Outcome, t: &Tokens, wid
 
     ui.add_space(24.0);
 
-    // Section 2: Export & Fonts (4 clean export cards + 1 balanced font-embedding card; no disabled GIF clutter)
-    ui.label(egui::RichText::new(tl!("Export & Fonts")).font(studio::bold(18.0)).color(t.text));
-    ui.add_space(12.0);
+    // Section 2: Export & Fonts, only once there is a presentation to export; on the start screen
+    // with nothing open its cards could only be disabled.
+    if has_doc {
+        // Export & Fonts (4 clean export cards + 1 balanced font-embedding card; no disabled GIF clutter)
+        ui.label(egui::RichText::new(tl!("Export & Fonts")).font(studio::bold(18.0)).color(t.text));
+        ui.add_space(12.0);
 
-    let tiles = [
-        ("PPTX", "pptx", tl!("Editable format"), Icon::File, t.accent),
-        ("PDF", "pdf", tl!("Fixed document"), Icon::File, Color32::from_rgb(205, 58, 70)),
-        ("ODP", "odp", "OpenDocument", Icon::File, Color32::from_rgb(59, 130, 246)),
-        ("PNG / JPEG", "images", tl!("Static image"), Icon::Image, Color32::from_rgb(22, 163, 74)),
-    ];
-    let tile_gap = 14.0;
-    let font_card_w = (width * 0.30).clamp(220.0, 310.0);
-    let tile_w = ((width - font_card_w - tile_gap * 4.0) / 4.0).max(96.0);
-    let tile_h = 118.0;
+        let tiles = [
+            ("PPTX", "pptx", tl!("Editable format"), Icon::File, t.accent),
+            ("PDF", "pdf", tl!("Fixed document"), Icon::File, Color32::from_rgb(205, 58, 70)),
+            ("ODP", "odp", "OpenDocument", Icon::File, Color32::from_rgb(59, 130, 246)),
+            ("PNG / JPEG", "images", tl!("Static image"), Icon::Image, Color32::from_rgb(22, 163, 74)),
+        ];
+        let tile_gap = 14.0;
+        let font_card_w = (width * 0.30).clamp(220.0, 310.0);
+        let tile_w = ((width - font_card_w - tile_gap * 4.0) / 4.0).max(96.0);
+        let tile_h = 118.0;
 
-    let (exp_rect, _) = ui.allocate_exact_size(vec2(width, tile_h), egui::Sense::hover());
-    for (index, (title, format, subtitle, icon, tint)) in tiles.into_iter().enumerate() {
-        let x = exp_rect.left() + index as f32 * (tile_w + tile_gap);
-        let rect = Rect::from_min_size(pos2(x, exp_rect.top()), vec2(tile_w, tile_h));
-        let response = ui.add_enabled_ui(has_doc, |ui| studio::card(ui, rect, ("export", format), title, t)).inner;
-        if response.hovered() && has_doc {
-            ui.painter().rect_stroke(rect, CornerRadius::same(8), Stroke::new(1.5, tint), egui::StrokeKind::Inside);
-        }
-        let badge = Rect::from_min_size(pos2(rect.left() + 14.0, rect.top() + 14.0), vec2(34.0, 34.0));
-        ui.painter().rect_filled(badge, CornerRadius::same(8), tint.gamma_multiply(0.12));
-        studio::icon(ui, icon, badge.shrink(8.0), tint);
-        ui.painter().text(pos2(rect.left() + 14.0, rect.top() + 64.0), Align2::LEFT_TOP, title, studio::bold(13.5), t.text);
-        ui.painter().text(pos2(rect.left() + 14.0, rect.top() + 85.0), Align2::LEFT_TOP, subtitle, studio::font(11.5), t.text_dim);
-        if response.clicked() {
-            match format {
-                "pptx" => out.page = Some(Page::SaveAs),
-                "images" => out.page = Some(Page::Export),
-                _ => {
-                    app.export_as(format, json!({}));
+        let (exp_rect, _) = ui.allocate_exact_size(vec2(width, tile_h), egui::Sense::hover());
+        for (index, (title, format, subtitle, icon, tint)) in tiles.into_iter().enumerate() {
+            let x = exp_rect.left() + index as f32 * (tile_w + tile_gap);
+            let rect = Rect::from_min_size(pos2(x, exp_rect.top()), vec2(tile_w, tile_h));
+            let response = ui.add_enabled_ui(has_doc, |ui| studio::card(ui, rect, ("export", format), title, t)).inner;
+            if response.hovered() && has_doc {
+                ui.painter().rect_stroke(rect, CornerRadius::same(8), Stroke::new(1.5, tint), egui::StrokeKind::Inside);
+            }
+            let badge = Rect::from_min_size(pos2(rect.left() + 14.0, rect.top() + 14.0), vec2(34.0, 34.0));
+            ui.painter().rect_filled(badge, CornerRadius::same(8), tint.gamma_multiply(0.12));
+            studio::icon(ui, icon, badge.shrink(8.0), tint);
+            ui.painter().text(pos2(rect.left() + 14.0, rect.top() + 64.0), Align2::LEFT_TOP, title, studio::bold(13.5), t.text);
+            ui.painter().text(pos2(rect.left() + 14.0, rect.top() + 85.0), Align2::LEFT_TOP, subtitle, studio::font(11.5), t.text_dim);
+            if response.clicked() {
+                match format {
+                    "pptx" => out.page = Some(Page::SaveAs),
+                    "images" => out.page = Some(Page::Export),
+                    _ => {
+                        app.export_as(format, json!({}));
+                    }
                 }
             }
         }
-    }
 
-    let font_x = exp_rect.right() - font_card_w;
-    let font_rect = Rect::from_min_size(pos2(font_x, exp_rect.top()), vec2(font_card_w, tile_h));
-    let font_resp = ui.add_enabled_ui(has_doc, |ui| studio::card(ui, font_rect, "fonts", tl!("Embed Editable Fonts"), t)).inner;
-    if font_resp.hovered() && has_doc {
-        ui.painter().rect_stroke(font_rect, CornerRadius::same(8), Stroke::new(1.5, t.accent), egui::StrokeKind::Inside);
-    }
-    ui.painter().text(
-        pos2(font_rect.left() + 16.0, font_rect.top() + 16.0),
-        Align2::LEFT_TOP,
-        tl!("Licensed font embedding"),
-        studio::bold(13.5),
-        t.text,
-    );
-    studio::caption(
-        ui,
-        Rect::from_min_size(pos2(font_rect.left() + 16.0, font_rect.top() + 40.0), vec2(font_card_w - 32.0, 38.0)),
-        tl!("Fonts are embedded only when permitted"),
-        11.5,
-        t.text_dim,
-    );
-    ui.painter().text(
-        pos2(font_rect.left() + 16.0, font_rect.bottom() - 26.0),
-        Align2::LEFT_TOP,
-        format!("{} →", tl!("Manage fonts")),
-        studio::bold(12.0),
-        t.accent,
-    );
-    if font_resp.clicked() {
-        app.open_dialog("embedFonts", json!({}));
-    }
+        let font_x = exp_rect.right() - font_card_w;
+        let font_rect = Rect::from_min_size(pos2(font_x, exp_rect.top()), vec2(font_card_w, tile_h));
+        let font_resp = ui.add_enabled_ui(has_doc, |ui| studio::card(ui, font_rect, "fonts", tl!("Embed Editable Fonts"), t)).inner;
+        if font_resp.hovered() && has_doc {
+            ui.painter().rect_stroke(font_rect, CornerRadius::same(8), Stroke::new(1.5, t.accent), egui::StrokeKind::Inside);
+        }
+        ui.painter().text(
+            pos2(font_rect.left() + 16.0, font_rect.top() + 16.0),
+            Align2::LEFT_TOP,
+            tl!("Licensed font embedding"),
+            studio::bold(13.5),
+            t.text,
+        );
+        studio::caption(
+            ui,
+            Rect::from_min_size(pos2(font_rect.left() + 16.0, font_rect.top() + 40.0), vec2(font_card_w - 32.0, 38.0)),
+            tl!("Fonts are embedded only when permitted"),
+            11.5,
+            t.text_dim,
+        );
+        ui.painter().text(
+            pos2(font_rect.left() + 16.0, font_rect.bottom() - 26.0),
+            Align2::LEFT_TOP,
+            format!("{} →", tl!("Manage fonts")),
+            studio::bold(12.0),
+            t.accent,
+        );
+        if font_resp.clicked() {
+            app.open_dialog("embedFonts", json!({}));
+        }
 
-    ui.add_space(28.0);
+        ui.add_space(28.0);
+    }
 
     // Section 3: Recent Presentations (fills the lower viewport naturally with immediate utility)
     ui.horizontal(|ui| {

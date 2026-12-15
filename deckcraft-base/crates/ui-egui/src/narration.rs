@@ -212,46 +212,55 @@ impl SlideApp {
     }
 }
 
-pub(crate) fn controls(app: &mut SlideApp, ui: &mut egui::Ui) {
-    use craft::ui::buttons::Button;
-    use craft::ui::contract::{Props as _, Show as _};
+/// The Record tab's microphone controls, drawn as flat toolbar buttons so they match the other tabs.
+pub(crate) fn controls(app: &mut SlideApp, ui: &mut egui::Ui, t: &crate::theme::Tokens) {
+    use crate::icons::Icon;
+    use crate::ribbon::flat_tool;
     if app.narration.target.is_some() {
         let info = app.narration.recorder.as_ref().map(|r| r.info()).unwrap_or_default();
-        ui.label(format!("{} {:.0}s", tl!("Microphone recording in progress"), info["seconds"].as_f64().unwrap_or(0.0)));
         let paused = info["paused"].as_bool().unwrap_or(false);
-        if Button::new(if paused { tl!("Resume recording") } else { tl!("Pause recording") }).show(ui).clicked() {
+        let dot = if paused { t.text_dim } else { egui::Color32::from_rgb(220, 38, 38) };
+        ui.label(
+            egui::RichText::new(format!("● {} {:.0}s", tl!("Microphone recording in progress"), info["seconds"].as_f64().unwrap_or(0.0)))
+                .color(dot)
+                .strong(),
+        );
+        let (icon, label) = if paused { (Icon::Play, tl!("Resume recording")) } else { (Icon::Pause, tl!("Pause recording")) };
+        if flat_tool(ui, Some(icon), label, paused, t).clicked() {
             let _ = app.run("app.narration.pause", json!({"paused":!paused}));
         }
-        ui.add(egui::ProgressBar::new(info["level"].as_f64().unwrap_or(0.0) as f32).desired_width(55.0).text(tl!("Mic level")));
-        if Button::new(tl!("Stop and insert audio")).show(ui).clicked() {
+        ui.add(egui::ProgressBar::new(info["level"].as_f64().unwrap_or(0.0) as f32).desired_width(70.0).text(tl!("Mic level")));
+        if flat_tool(ui, Some(Icon::Stop), tl!("Stop and insert audio"), false, t).clicked() {
             let _ = app.run("app.narration.stop", json!({}));
         }
-        if Button::new(tl!("Discard recording")).show(ui).clicked() {
+        if flat_tool(ui, Some(Icon::Close), tl!("Discard recording"), false, t).clicked() {
             let _ = app.run("app.narration.cancel", json!({}));
         }
     } else {
-        ui.menu_button(tl!("Microphone settings"), |ui| {
+        let settings = flat_tool(ui, Some(Icon::Audio), &format!("{} ▾", tl!("Microphone settings")), false, t);
+        egui::Popup::menu(&settings).close_behavior(egui::PopupCloseBehavior::CloseOnClickOutside).show(|ui| {
+            ui.set_min_width(220.0);
+            ui.label(egui::RichText::new(tl!("Microphone")).strong());
+            let devices = app.narration.recorder.as_ref().map(|r| r.devices()).unwrap_or_default();
+            ui.radio_value(&mut app.narration.device, None, tl!("Default microphone"));
+            for (i, name) in devices.iter().enumerate() {
+                ui.radio_value(&mut app.narration.device, Some(i), name);
+            }
             if ui.button(tl!("Refresh microphones")).clicked() {
                 let _ = app.run("app.narration.refresh", json!({}));
             }
+            ui.separator();
             ui.checkbox(&mut app.narration.multi, tl!("Record across slides"));
-            let devices = app.narration.recorder.as_ref().map(|r| r.devices()).unwrap_or_default();
-            egui::ComboBox::from_id_salt("recording-device")
-                .width(110.0)
-                .selected_text(app.narration.device.and_then(|i| devices.get(i)).cloned().unwrap_or_else(|| tl!("Default microphone").to_string()))
-                .show_ui(ui, |ui| {
-                    ui.selectable_value(&mut app.narration.device, None, tl!("Default microphone"));
-                    for (i, name) in devices.iter().enumerate() {
-                        ui.selectable_value(&mut app.narration.device, Some(i), name);
-                    }
-                });
         });
-        if Button::new(tl!("Record microphone")).enabled(app.narration.recorder.is_some()).show(ui).clicked() {
-            let _ = app.run("app.narration.start", json!({"consent":true,"multiSlide":app.narration.multi}));
-        }
+        ui.add_enabled_ui(app.narration.recorder.is_some(), |ui| {
+            if flat_tool(ui, Some(Icon::Record), tl!("Record microphone"), false, t).clicked() {
+                let _ = app.run("app.narration.start", json!({"consent":true,"multiSlide":app.narration.multi}));
+            }
+        });
         let drafts = app.narration.recorder.as_ref().map(|r| r.drafts()).unwrap_or_default();
         if !drafts.is_empty() {
-            ui.menu_button(tl!("Recover recording"), |ui| {
+            let recover = flat_tool(ui, Some(Icon::Undo), &format!("{} ▾", tl!("Recover recording")), false, t);
+            egui::Popup::menu(&recover).show(|ui| {
                 for id in drafts {
                     if ui.button(&id).clicked() {
                         let _ = app.run("app.narration.recover", json!({"id":id}));

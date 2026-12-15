@@ -110,20 +110,30 @@ pub(super) fn info(app: &mut SlideApp, ui: &mut Ui, _cx: &mut BodyCx<'_>, bs: &m
             Text::new(tl!("Save a version here before major changes. Opening a version creates a copy and keeps your current edits."))
                 .shade(Shade::Muted)
                 .show(ui);
-            if Button::new(tl!("Save Local Version")).enabled(path.is_some()).show(ui).clicked() {
-                match app.session.execute("file.versions.snapshot", &json!({})) {
-                    Ok(_) => {
-                        bs.versions = app.session.execute("file.versions.list", &json!({})).ok();
-                        app.set_status(tl!("Local version saved"));
+            // Plain egui buttons: they measure and paint the label with one galley, so Vietnamese
+            // labels are never cut short with an ellipsis.
+            ui.horizontal_wrapped(|ui| {
+                let save = ui
+                    .add_enabled(path.is_some(), egui::Button::new(tl!("Save Local Version")).wrap_mode(egui::TextWrapMode::Extend))
+                    .on_disabled_hover_text(tl!("Save the presentation to a file first."));
+                if save.clicked() {
+                    match app.session.execute("file.versions.snapshot", &json!({})) {
+                        Ok(_) => {
+                            bs.versions = app.session.execute("file.versions.list", &json!({})).ok();
+                            app.set_status(tl!("Local version saved"));
+                        }
+                        Err(e) => app.set_status(e.to_string()),
                     }
-                    Err(e) => app.set_status(e.to_string()),
                 }
-            }
-            if Button::new(tl!("Refresh Version History")).show(ui).clicked() {
-                match app.session.execute("file.versions.list", &json!({})) {
-                    Ok(value) => bs.versions = Some(value),
-                    Err(e) => app.set_status(e.to_string()),
+                if ui.add(egui::Button::new(tl!("Refresh Version History")).wrap_mode(egui::TextWrapMode::Extend)).clicked() {
+                    match app.session.execute("file.versions.list", &json!({})) {
+                        Ok(value) => bs.versions = Some(value),
+                        Err(e) => app.set_status(e.to_string()),
+                    }
                 }
+            });
+            if path.is_none() {
+                Text::new(tl!("Save the presentation to a file first.")).shade(Shade::Muted).show(ui);
             }
             let mut delete_id = None;
             if let Some(rows) = bs.versions.as_ref().and_then(|v| v["versions"].as_array()) {
@@ -134,13 +144,15 @@ pub(super) fn info(app: &mut SlideApp, ui: &mut Ui, _cx: &mut BodyCx<'_>, bs: &m
                     let Some(id) = row["id"].as_str() else { continue };
                     let saved = row["saved"].as_str().unwrap_or("");
                     ui.push_id(id, |ui| {
-                        Text::new(saved.to_string()).show(ui);
-                        if Button::new(tl!("Open Version as Copy")).show(ui).clicked() {
-                            let _ = app.run("file.versions.open", json!({"id": id}));
-                        }
-                        if Button::new(tl!("Delete Local Version")).show(ui).clicked() {
-                            delete_id = Some(id.to_string());
-                        }
+                        ui.horizontal_wrapped(|ui| {
+                            ui.label(saved);
+                            if ui.add(egui::Button::new(tl!("Open Version as Copy")).wrap_mode(egui::TextWrapMode::Extend)).clicked() {
+                                let _ = app.run("file.versions.open", json!({"id": id}));
+                            }
+                            if ui.add(egui::Button::new(tl!("Delete Local Version")).wrap_mode(egui::TextWrapMode::Extend)).clicked() {
+                                delete_id = Some(id.to_string());
+                            }
+                        });
                     });
                 }
             }

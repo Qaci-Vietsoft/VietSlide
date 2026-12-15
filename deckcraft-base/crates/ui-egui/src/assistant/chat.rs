@@ -411,17 +411,6 @@ pub(super) fn show(app: &mut SlideApp, ui: &mut egui::Ui) {
         egui::Rect::from_min_max(egui::pos2(ui.max_rect().left(), visible_bottom - footer_h), egui::pos2(ui.max_rect().right(), visible_bottom));
     let space = (footer_rect.top() - ui.next_widget_position().y - 6.0).max(40.0);
     egui::ScrollArea::vertical().id_salt("ai-chat-history").max_height(space).auto_shrink([false, false]).stick_to_bottom(true).show(ui, |ui| {
-        if let Some(error) = &app.assistant.chat.error {
-            crate::theme::studio_card(&t).show(ui, |ui| {
-                ui.label(RichText::new(tl!("Request could not be completed")).strong().color(if t.dark {
-                    egui::Color32::LIGHT_RED
-                } else {
-                    egui::Color32::from_rgb(170, 30, 45)
-                }));
-                ui.add(egui::Label::new(error).wrap());
-            });
-            ui.add_space(8.0);
-        }
         if app.assistant.chat.context_open {
             match app.run("ai.chatContext", json!({"scope":app.assistant.chat.scope,"notes":app.assistant.chat.notes})) {
                 Ok(value) => {
@@ -636,7 +625,7 @@ pub(super) fn show(app: &mut SlideApp, ui: &mut egui::Ui) {
                             }
                             if ui
                                 .add(
-                                    egui::Button::new(RichText::new("Thiết lập kết nối").size(9.5).color(t.text))
+                                    egui::Button::new(RichText::new(tl!("Set up connection")).size(9.5).color(t.text))
                                         .fill(t.card)
                                         .stroke(egui::Stroke::new(1.0, t.card_border))
                                         .corner_radius(6),
@@ -655,6 +644,24 @@ pub(super) fn show(app: &mut SlideApp, ui: &mut egui::Ui) {
             ui.horizontal(|ui| {
                 ui.spinner();
                 ui.label(tl!("Preparing a response…"));
+            });
+        }
+        // The error answers the latest request, so it sits below it, with the fix one click away.
+        if let Some(error) = app.assistant.chat.error.clone() {
+            ui.add_space(4.0);
+            crate::theme::studio_card(&t).show(ui, |ui| {
+                ui.set_width(ui.available_width());
+                ui.label(RichText::new(tl!("Request could not be completed")).strong().color(if t.dark {
+                    egui::Color32::LIGHT_RED
+                } else {
+                    egui::Color32::from_rgb(170, 30, 45)
+                }));
+                ui.add(egui::Label::new(crate::i18n::t(&error)).wrap());
+                ui.add_space(4.0);
+                if ui.button(tl!("Set up connection")).clicked() {
+                    app.assistant.chat.settings_original = Some(app.ui.ai.clone());
+                    app.assistant.chat.settings = true;
+                }
             });
         }
     });
@@ -1010,7 +1017,7 @@ fn settings(app: &mut SlideApp, ctx: &egui::Context) {
                     });
                 });
                 if let Some(error) = &app.assistant.chat.error {
-                    ui.add(egui::Label::new(error).wrap());
+                    ui.add(egui::Label::new(crate::i18n::t(error)).wrap());
                 }
             });
             ui.separator();

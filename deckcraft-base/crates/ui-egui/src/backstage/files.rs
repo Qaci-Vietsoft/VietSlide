@@ -80,7 +80,7 @@ fn template_tiles(query: &str, limit: usize) -> Vec<NewTile> {
         .take(limit)
         .map(|starter| NewTile {
             key: NewChoice::Template(starter.name.to_owned()),
-            label: starter.name.to_owned(),
+            label: crate::i18n::t(starter.name).to_owned(),
             detail: starter.summary.to_owned(),
             theme: themes.iter().find(|theme| theme.name == starter.theme).cloned(),
         })
