@@ -22,3 +22,9 @@ __pycache__/
 qa-profile/
 .qa-session/
 /build/
+
+# Registry/editor metadata from the vendored capture crate
+/deckcraft-base/vendor/windows-capture/.cargo-ok
+/deckcraft-base/vendor/windows-capture/.cargo_vcs_info.json
+/deckcraft-base/vendor/windows-capture/.github/
+/deckcraft-base/vendor/windows-capture/.vscode/

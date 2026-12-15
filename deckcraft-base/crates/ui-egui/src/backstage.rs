@@ -20,8 +20,8 @@ pub(crate) mod print;
 mod studio_home;
 
 pub use files::split_path;
-pub use info::SAVE_TYPES;
 use info::PROPERTIES;
+pub use info::SAVE_TYPES;
 pub use print::{print_page_size, print_params, print_slides};
 
 /// A page of the File tab.
@@ -154,6 +154,8 @@ pub struct Backstage {
     pub query: String,
     /// Info: property drafts while a field is being edited.
     props: Vec<String>,
+    /// Info: local history fetched on demand, never read from disk during painting.
+    versions: Option<Value>,
     /// Which slides the print preview and output include.
     pub print_scope: PrintScope,
     /// A one-based slide range when the scope is custom.
@@ -193,6 +195,7 @@ impl Backstage {
             focus_shown: false,
             query: String::new(),
             props: vec![String::new(); PROPERTIES.len()],
+            versions: None,
             print_scope: PrintScope::All,
             print_range: String::new(),
             print_layout: "slides",

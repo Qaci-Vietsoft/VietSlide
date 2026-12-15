@@ -56,11 +56,11 @@ pub(crate) fn slide_show(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
             .label(crate::i18n::t_flat("Rehearse Timings"))
             .arrangement(Arrangement::Stacked)
             .show(ui);
-        if Button::new(crate::i18n::t_flat("Xuất Video MP4"))
-            .enabled(false)
+        if Button::new(tl!("Export MP4"))
+            .enabled(app.video_available())
             .icon(Icon::Record.id())
             .arrangement(Arrangement::Stacked)
-            .tooltip(TooltipSpec::new("Xuất MP4").disabled_text("Chưa có bộ xuất MP4 không dùng FFmpeg. Có thể xuất PDF hoặc ảnh slide."))
+            .tooltip(TooltipSpec::new("Xuất MP4").disabled_text("Nền tảng này chưa cài bộ xuất video."))
             .show(ui)
             .clicked()
         {
@@ -91,6 +91,8 @@ pub(crate) fn slide_show(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
 /// Opens rehearsal recording and its help link.
 pub(crate) fn record(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
     row.group(RibbonGroup::new("record.start", tl!("Start"), Icon::Record.id().into()), |ui| {
+        crate::narration::controls(app, ui);
+        crate::video_job::controls(app, ui);
         Button::new(tl!("Cameo"))
             .icon(Icon::Cameo.id())
             .arrangement(Arrangement::Stacked)
@@ -108,17 +110,14 @@ pub(crate) fn record(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
             .label(crate::i18n::t_flat("From Current Slide"))
             .arrangement(Arrangement::Stacked)
             .show(ui);
-        if Button::new(crate::i18n::t_flat("Xuất Video MP4")).icon(Icon::Record.id()).arrangement(Arrangement::Stacked).show(ui).clicked() {
-            export_video_quick(app);
-        }
     });
     row.group(RibbonGroup::new("record.help", tl!("Learn More"), Icon::Help.id().into()), |ui| {
         if Button::new(crate::i18n::t_flat("Learn More")).icon(Icon::Help.id()).arrangement(Arrangement::Stacked).show(ui).clicked() {
-            app.set_status(tl!("Recording currently supports rehearsal timings. Audio and camera recording are not available yet."));
+            app.set_status(tl!("Choose a microphone, pause or resume, record across slides, recover drafts, export MP4, or capture a window. Screen capture has no audio."));
         }
     });
 }
 
 fn export_video_quick(app: &mut SlideApp) {
-    app.set_status("Xuất MP4 chưa được hỗ trợ trong bản này. Bạn có thể xuất PDF hoặc ảnh slide; ứng dụng không gọi FFmpeg.");
+    let _ = app.run("file.exportVideo", json!({}));
 }

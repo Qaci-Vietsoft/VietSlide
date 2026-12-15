@@ -731,3 +731,27 @@ fn reference_home_cards_keep_their_rows_and_fit_the_viewport() {
         assert!(fonts.right() <= size.x && fonts.bottom() <= size.y);
     }
 }
+
+#[test]
+fn local_history_buttons_restore_a_copy_without_discarding_current_edits() {
+    let dir = temp_dir("local-versions");
+    let mut session = Session::with_new();
+    session.recovery_dir = Some(dir.join("profile/Recovery"));
+    let source = dir.join("source.pptx");
+    session.execute("file.save", &json!({"path": source})).unwrap();
+    let saved = session.active().unwrap().doc.clone();
+    session.execute("file.properties", &json!({"title": "Unsaved changes"})).unwrap();
+    let current = session.active().unwrap().doc.clone();
+    let mut h = harness(session, Arc::new(ScriptedFiles::new()));
+    h.state_mut().run("app.backstage", json!({"page": "info"})).unwrap();
+    h.run_steps(3);
+    page_button(&h, "Refresh Version History").click();
+    h.run_steps(3);
+    page_button(&h, "Open Version as Copy").click();
+    h.run_steps(3);
+    assert_eq!(h.state().session.documents().len(), 2);
+    assert_eq!(h.state().session.active().unwrap().doc, saved);
+    assert!(h.state().session.active().unwrap().path.is_none());
+    assert_eq!(h.state().session.documents()[0].doc, current);
+    std::fs::remove_dir_all(dir).unwrap();
+}

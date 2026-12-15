@@ -4,6 +4,77 @@
 //! roots ([`crate::file_access`]) are checked in one place. A command module that called
 //! `std::fs` itself would bypass them; a test in `file_access` keeps that from happening.
 
+/// Resolve the identity of an existing document, respecting automation read roots.
+pub fn canonical_read_path(path: &str) -> Result<String, String> {
+    crate::file_access::check_read(path)?;
+    std::fs::canonicalize(path).map(|p| p.to_string_lossy().into_owned()).map_err(|e| e.to_string())
+}
+
+/// Make an application data directory after checking its write permission.
+pub fn create_private_dir(path: &std::path::Path) -> Result<(), String> {
+    crate::file_access::check_write(&path.to_string_lossy())?;
+    let mut builder = std::fs::DirBuilder::new();
+    builder.recursive(true);
+    #[cfg(unix)]
+    std::os::unix::fs::DirBuilderExt::mode(&mut builder, 0o700);
+    builder.create(path).map_err(|e| e.to_string())
+}
+
+/// Delete an explicitly selected application snapshot, enforcing write roots.
+pub fn remove_snapshot(path: &std::path::Path) -> Result<(), String> {
+    crate::file_access::check_write(&path.to_string_lossy())?;
+    std::fs::remove_file(path).map_err(|e| e.to_string())
+}
+
+/// Serialize snapshot writers across application instances without blocking the UI.
+pub fn lock_snapshot_directory(dir: &std::path::Path) -> Result<std::fs::File, String> {
+    create_private_dir(dir)?;
+    let path = dir.join(".versions.lock");
+    crate::file_access::check_write(&path.to_string_lossy())?;
+    let mut options = std::fs::OpenOptions::new();
+    options.read(true).write(true).create(true).truncate(false);
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::OpenOptionsExt;
+        options.mode(0o600);
+    }
+    let file = options.open(path).map_err(|e| e.to_string())?;
+    file.try_lock().map_err(|e| format!("Local version history is busy; retry after the other save finishes: {e}"))?;
+    Ok(file)
+}
+
+/// List bounded immutable native snapshots. Ignore links and unrelated files.
+pub fn native_snapshot_entries(dir: &std::path::Path, limit: usize) -> Result<Vec<(String, String, u64)>, String> {
+    crate::file_access::check_read(&dir.to_string_lossy())?;
+    let files = match std::fs::read_dir(dir) {
+        Ok(files) => files,
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => return Ok(Vec::new()),
+        Err(e) => return Err(e.to_string()),
+    };
+    let mut result = Vec::new();
+    for file in files {
+        let file = file.map_err(|e| e.to_string())?;
+        let path = file.path();
+        let Some(id) = path.file_stem().and_then(|s| s.to_str()) else { continue };
+        if id.len() != 64
+            || !id.bytes().all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b))
+            || path.extension().and_then(|s| s.to_str()) != Some("deckcraft")
+            || !file.file_type().map_err(|e| e.to_string())?.is_file()
+        {
+            continue;
+        }
+        crate::file_access::check_read(&path.to_string_lossy())?;
+        let meta = file.metadata().map_err(|e| e.to_string())?;
+        let saved =
+            chrono::DateTime::<chrono::Utc>::from(meta.modified().map_err(|e| e.to_string())?).to_rfc3339_opts(chrono::SecondsFormat::Nanos, true);
+        result.push((id.to_string(), saved, meta.len()));
+        if result.len() > limit {
+            return Err(format!("Local version history exceeds {limit} snapshots"));
+        }
+    }
+    Ok(result)
+}
+
 /// A bounded font read, also used when restoring the application's font library.
 #[cfg(not(target_arch = "wasm32"))]
 pub fn read_font(path: &str) -> Result<Vec<u8>, String> {

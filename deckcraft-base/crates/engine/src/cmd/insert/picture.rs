@@ -239,7 +239,14 @@ fn media(s: &mut Session, p: &Value, video: bool) -> Result<Value> {
         }
     });
     let data = std::sync::Arc::try_unwrap(bytes).unwrap_or_else(|a| (*a).clone());
+    let narration = !video && p.get("narration").and_then(Value::as_bool).unwrap_or(false);
+    let slide_index = s.doc()?.selection.slide;
     let (media, poster) = s.edit(|doc, _| {
+        if narration && p.get("timing").and_then(Value::as_bool).unwrap_or(false) && let Some(slide) = doc.slides.get_mut(slide_index) {
+            let transition = std::sync::Arc::make_mut(slide).transition.get_or_insert_with(Default::default);
+            transition.advance_after_ms = Some(duration_ms.max(100));
+            transition.advance_on_click = false;
+        }
         let media = doc.add_media(&name, ct, data).ok_or_else(|| bad("insert.media", NO_ID_SPACE))?;
         let poster = match poster_png {
             Some(png) => Some(doc.add_media(&format!("{name}-poster.png"), "image/png", png).ok_or_else(|| bad("insert.media", NO_ID_SPACE))?),
@@ -247,7 +254,19 @@ fn media(s: &mut Session, p: &Value, video: bool) -> Result<Value> {
         };
         Ok((media, poster))
     })?;
-    let clip = MediaClip { media, video, poster, volume: 1.0, duration_ms, width, height, ..Default::default() };
+    let clip = MediaClip {
+        media,
+        video,
+        poster,
+        volume: 1.0,
+        duration_ms,
+        width,
+        height,
+        narration,
+        autoplay: p.get("autoplay").and_then(Value::as_bool).unwrap_or(false),
+        hide_while_not_playing: p.get("hide").and_then(Value::as_bool).unwrap_or(false),
+        ..Default::default()
+    };
     let id = add_shape(s, "insert.media", Shape { xfrm: Some(rect), kind: ShapeKind::Media(clip), descr: name, ..Default::default() }, true)?;
     if let Some(w) = &warning {
         s.ui_requests.push(crate::UiRequest::Message { text: w.clone() });

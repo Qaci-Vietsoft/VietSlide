@@ -58,7 +58,7 @@ pub fn specs() -> Vec<CommandSpec> {
             has_slide,
             fpt_template
         ),
-        cmd!(query "file.exportVideo", "Export Video (MP4)", [], None, "{path: string, width?: px, secondsPerSlide?: s, audio?: path} → export slides as H.264 MP4 video using slide timings and optional narration audio", has_slide, export_video),
+        cmd!(query "file.exportVideo", "Export Video (MP4)", [], None, "{path: string, width?: px, fps?: 1..30, secondsPerSlide?: s, useTimings?: bool, narration?: bool} → desktop Windows host exports H.264/AAC MP4 with timings and narration; headless engine has no native video host", has_slide, export_video),
     ]
 }
 

@@ -20,6 +20,9 @@
 mod agent_settings;
 mod app_dirs;
 mod audio;
+mod recording;
+#[cfg(windows)]
+mod video_native;
 #[cfg(test)]
 mod build_channel;
 mod build_flavor;
@@ -474,6 +477,9 @@ fn main() -> eframe::Result {
                 }
             }
             let mut app = SlideApp::new(ctx, platform)?;
+            app.set_narration_recorder(Box::new(recording::Microphone::default()));
+            #[cfg(windows)]
+            app.set_video_backend(Box::new(video_native::NativeVideo::default()));
             // A nightly and a run without preferences let no agents into the window.
             if !nightly
                 && deckcraft_ui_egui::os_window::stable_services_allowed()

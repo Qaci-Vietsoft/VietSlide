@@ -122,3 +122,11 @@ in craft-fonts, including the LXGW Reserved Font Names and original Klee notice.
 | `crates/engine/src/slide_design/` | VietSlide native layout recipes | VietSlide contributors; public layout concepts documented by Rich Liu | https://github.com/Rich627/slides-skill/tree/db697da83e97c4498e9ea1d2abbab7869308534c/references | MIT reference; locally authored geometry/tokens/text; upstream notice in licenses/slide-design/Rich627-MIT.txt | Native editable layout materializer; no upstream JavaScript runtime or images |
 | `../craft-fonts/presentation/Inter-variable.ttf` (optional input) | Inter variable, unmodified | The Inter Project Authors | Exact URL/hash in ../craft-fonts/presentation/sources.json, revision dbfdcd6cf817c18d0ea706577a40d9c490f2d821 | OFL-1.1; licences in craft-fonts/presentation and licenses/slide-design/Inter-OFL.txt | Open Vietnamese-capable document font; existing wasm Inter allowlist |
 | `crates/engine/tests/fixtures/design-briefs.json` | Synthetic Vietnamese design briefs | VietSlide contributors | Authored for this change; reproduced by examples/design_preview.rs | Repository licence; original test data | No private/user facts; numerical examples labelled synthetic |
+
+Dependency: windows-capture 2.0.1, MIT; https://crates.io/crates/windows-capture/2.0.1. Vendored from crates.io with the patches listed below; notice in licenses/windows-capture-2.0.1.txt.
+
+- `vendor/windows-capture/`: MIT windows-capture 2.0.1, crates.io; original license retained. VietSlide patch in `src/encoder.rs` supplies frame rate and pixel aspect ratio on raw source descriptors.
+
+- Additional windows-capture patch: safe retained picker source (`settings.rs`, `graphics_capture_picker.rs`, `graphics_capture_api.rs`) keeps the HWND/WinRT owner on its creation thread instead of adding unsafe Send.
+
+- Encoder patch also uses complete H264/AAC factory types, a software encoder for portability, and bounded frame/audio queues (3/8); original public API and MIT notice retained.

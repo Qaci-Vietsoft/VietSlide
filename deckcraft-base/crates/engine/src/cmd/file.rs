@@ -68,6 +68,10 @@ pub fn specs() -> Vec<CommandSpec> {
             properties
         ),
         cmd!(noundo "file.recovery.save", "Save AutoRecover Information", [], None, "{} → {written}", has_doc, recovery_save),
+        cmd!(query "file.versions.list", "Local Version History", [], None, "{} → {versions: [{id, saved, bytes}], limit}", has_doc, versions_list),
+        cmd!(noundo "file.versions.snapshot", "Save Local Version", [], None, "{} → {id, created}; immutable local snapshot, separate from AutoRecover", has_doc, versions_snapshot),
+        cmd!(noundo "file.versions.open", "Open Version as Copy", [], None, "{id} → {index, restoredAsCopy}; keeps current edits and source file", has_doc, versions_open),
+        cmd!(noundo "file.versions.delete", "Delete Local Version", [], None, "{id} → {deleted}; deletes only the selected snapshot, not the presentation", has_doc, versions_delete),
         cmd!(query "file.recovery.list", "Recovered Presentations", [], None, "{} → [{uid, path, title, saved}]", always, recovery_list),
         cmd!(noundo "file.recovery.open", "Open Recovered Presentations", [], None, "{} → {opened: [document index]}", always, recovery_open),
         cmd!(noundo "file.recovery.discard", "Discard Recovered Presentations", [], None, "{uid?: one entry (else all)}", always, recovery_discard),
@@ -842,6 +846,24 @@ fn recovery_save(s: &mut Session, _p: &Value) -> Result<Value> {
     Ok(json!({"written": crate::recovery::save(s, &dir)?}))
 }
 
+fn versions_list(s: &mut Session, _p: &Value) -> Result<Value> {
+    crate::versions::list(s)
+}
+
+fn versions_snapshot(s: &mut Session, _p: &Value) -> Result<Value> {
+    crate::versions::snapshot(s)
+}
+
+fn versions_open(s: &mut Session, p: &Value) -> Result<Value> {
+    let id = str_param(p, "id").ok_or_else(|| bad("file.versions.open", "give a version id"))?;
+    crate::versions::open_copy(s, id)
+}
+
+fn versions_delete(s: &mut Session, p: &Value) -> Result<Value> {
+    let id = str_param(p, "id").ok_or_else(|| bad("file.versions.delete", "give a version id"))?;
+    crate::versions::delete(s, id)
+}
+
 fn recovery_list(s: &mut Session, _p: &Value) -> Result<Value> {
     let dir = recovery_dir(s)?;
     Ok(Value::Array(
@@ -956,10 +978,19 @@ pub fn mark_saved_snapshot(s: &mut Session, uid: u64, snapshot: std::sync::Arc<d
         st.path = path;
     }
     st.revision += 1;
+    let saved_path = st.path.clone();
+    let saved_snapshot = st.saved_doc.clone();
     if !st.is_dirty()
         && let Some(dir) = &s.recovery_dir
     {
         crate::recovery::discard(dir, uid);
+    }
+    if s.recovery_dir.is_some()
+        && let Err(e) = crate::versions::save_snapshot(s, saved_path.as_deref(), &saved_snapshot)
+    {
+        s.ui_requests.push(crate::UiRequest::Message {
+            text: format!("Đã lưu tài liệu, nhưng chưa lưu được lịch sử phiên bản cục bộ: {e}")
+        });
     }
     Ok(())
 }

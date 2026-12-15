@@ -106,6 +106,50 @@ pub(super) fn info(app: &mut SlideApp, ui: &mut Ui, _cx: &mut BodyCx<'_>, bs: &m
             if task_row(ui, Icon::ResetSlide, "Revert", "Manage Presentation", detail, enabled) {
                 let _ = app.run("file.revert", json!({}));
             }
+            Text::new(tl!("Local Version History")).role(TypeRole::Heading).show(ui);
+            Text::new(tl!("Save a version here before major changes. Opening a version creates a copy and keeps your current edits."))
+                .shade(Shade::Muted)
+                .show(ui);
+            if Button::new(tl!("Save Local Version")).enabled(path.is_some()).show(ui).clicked() {
+                match app.session.execute("file.versions.snapshot", &json!({})) {
+                    Ok(_) => {
+                        bs.versions = app.session.execute("file.versions.list", &json!({})).ok();
+                        app.set_status(tl!("Local version saved"));
+                    }
+                    Err(e) => app.set_status(e.to_string()),
+                }
+            }
+            if Button::new(tl!("Refresh Version History")).show(ui).clicked() {
+                match app.session.execute("file.versions.list", &json!({})) {
+                    Ok(value) => bs.versions = Some(value),
+                    Err(e) => app.set_status(e.to_string()),
+                }
+            }
+            let mut delete_id = None;
+            if let Some(rows) = bs.versions.as_ref().and_then(|v| v["versions"].as_array()) {
+                if rows.is_empty() {
+                    Text::new(tl!("No local versions saved yet.")).shade(Shade::Muted).show(ui);
+                }
+                for row in rows {
+                    let Some(id) = row["id"].as_str() else { continue };
+                    let saved = row["saved"].as_str().unwrap_or("");
+                    ui.push_id(id, |ui| {
+                        Text::new(saved.to_string()).show(ui);
+                        if Button::new(tl!("Open Version as Copy")).show(ui).clicked() {
+                            let _ = app.run("file.versions.open", json!({"id": id}));
+                        }
+                        if Button::new(tl!("Delete Local Version")).show(ui).clicked() {
+                            delete_id = Some(id.to_string());
+                        }
+                    });
+                }
+            }
+            if let Some(id) = delete_id {
+                match app.session.execute("file.versions.delete", &json!({"id": id})) {
+                    Ok(_) => bs.versions = app.session.execute("file.versions.list", &json!({})).ok(),
+                    Err(e) => app.set_status(e.to_string()),
+                }
+            }
         });
         Stack::new().show(ui, |ui, _| {
             Text::new(tl!("Properties")).role(TypeRole::Heading).show(ui);
@@ -202,17 +246,13 @@ pub(super) fn save_as(app: &mut SlideApp, ui: &mut Ui, _cx: &mut BodyCx<'_>, bs:
     let t = crate::theme::Tokens::get(ui);
     let btn_label = if download { tl!("Download") } else { tl!("Save") };
     let save_btn = ui
-        .allocate_ui_with_layout(
-            egui::vec2(132.0, 34.0),
-            egui::Layout::centered_and_justified(egui::Direction::LeftToRight),
-            |ui| {
-                ui.add(
-                    egui::Button::new(egui::RichText::new(btn_label).color(t.accent_text).strong())
-                        .fill(t.accent)
-                        .corner_radius(egui::CornerRadius::same(7)),
-                )
-            },
-        )
+        .allocate_ui_with_layout(egui::vec2(132.0, 34.0), egui::Layout::centered_and_justified(egui::Direction::LeftToRight), |ui| {
+            ui.add(
+                egui::Button::new(egui::RichText::new(btn_label).color(t.accent_text).strong())
+                    .fill(t.accent)
+                    .corner_radius(egui::CornerRadius::same(7)),
+            )
+        })
         .inner
         .on_hover_text(hint);
     if save_btn.clicked() {

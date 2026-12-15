@@ -30,6 +30,7 @@ pub mod templates;
 pub mod thesaurus;
 pub mod tools;
 pub mod user_fonts;
+pub mod versions;
 
 use std::sync::Arc;
 

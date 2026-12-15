@@ -17,6 +17,19 @@ pub struct UiCommand {
 
 /// The UI commands shared by the app.
 pub static UI_COMMANDS: &[UiCommand] = &[
+    UiCommand { id: "app.narration.start", label: "Record microphone", params: "{consent:true, device?:index, multiSlide?:bool}; local microphone opt-in; segments and timings when multiSlide" },
+    UiCommand { id: "app.narration.stop", label: "Stop and insert audio", params: "{}; stops microphone and inserts WAV in one undo step" },
+    UiCommand { id: "app.narration.cancel", label: "Discard recording", params: "{}; releases microphone without changing document" },
+    UiCommand { id: "app.narration.refresh", label: "Refresh microphones", params: "{}" },
+    UiCommand { id: "app.narration.devices", label: "Microphones", params: "{}" },
+    UiCommand { id: "app.narration.pause", label: "Pause recording", params: "{paused:bool}" },
+    UiCommand { id: "app.narration.drafts", label: "Recording drafts", params: "{}" },
+    UiCommand { id: "app.narration.recover", label: "Recover recording", params: "{id:string}; selected slide, local only" },
+    UiCommand { id: "app.screen.start", label: "Record screen", params: "{consent:true,path?:string}; Windows picker" },
+    UiCommand { id: "app.video.status", label: "Video job status", params: "{}" },
+    UiCommand { id: "app.video.cancel", label: "Cancel export", params: "{}" },
+    UiCommand { id: "app.video.stop", label: "Finish screen recording", params: "{}" },
+    UiCommand { id: "app.narration.status", label: "Recording status", params: "{}" },
     UiCommand {
         id: "app.phoneControl",
         label: "Phone Control",

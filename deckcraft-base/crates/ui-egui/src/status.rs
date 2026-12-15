@@ -31,6 +31,15 @@ pub fn status_bar(app: &mut SlideApp, ui: &mut Ui) {
             ui.spacing_mut().item_spacing.x = 10.0;
 
             // Left: Slide counter + Vietnamese language indicator + live toast
+            if app.narration_active() {
+                ui.label(RichText::new(tl!("Microphone recording in progress")).strong().color(t.accent));
+                if ui.button(tl!("Stop and insert audio")).clicked() {
+                    let _ = app.run("app.narration.stop", json!({}));
+                }
+                if ui.button(tl!("Discard recording")).clicked() {
+                    let _ = app.run("app.narration.cancel", json!({}));
+                }
+            }
             ui.label(RichText::new(&counter).size(11.5).color(t.text_dim));
             ui.label(RichText::new("•").size(11.0).color(t.text_faint));
             if ui

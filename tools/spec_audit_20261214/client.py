@@ -4,7 +4,7 @@ from pathlib import Path
 ROOT=Path('D:/VietSlide')
 BASELINE_OUT=ROOT/'reports/spec-audit-2026-12-14'
 OUT=Path(os.environ.get('VIETSLIDE_AUDIT_RUN_DIR',str(ROOT/'reports/spec-audit-2026-12-14-v2')))
-EXPECTED_SHA256='25E2EAC6F3EFBD801F84E0257CA425240EED32AD2162097D9908F045CDB70080'
+EXPECTED_SHA256=os.environ.get('VIETSLIDE_AUDIT_EXPECTED_SHA256','25E2EAC6F3EFBD801F84E0257CA425240EED32AD2162097D9908F045CDB70080').upper()
 OUT.mkdir(parents=True,exist_ok=True)
 SESSION=OUT/'private/session.json'
 def write(name,value):
@@ -23,13 +23,15 @@ def call(method,params=None):
     return r.get('result')
 def cmd(name,params=None):return call('engine.execute',{'command':name,'params':params or {}})
 def capture(name):
+    call('app.focusWindow')
+    time.sleep(.15)
     r=call('ui.screenshot',{'path':str(OUT/'screenshots'/f'{name}.png')})
     write(f'screenshots/{name}.accessibility.json',call('ui.accessTree'))
     write(f'screenshots/{name}.state.json',call('ui.inspect'))
     return r
 def launch():
     if SESSION.exists():raise RuntimeError('This audit directory already has a session; preserve it and select a new run directory before relaunching.')
-    exe=ROOT/'dist/VietSlide.exe'
+    exe=Path(os.environ.get('VIETSLIDE_AUDIT_EXE',str(ROOT/'dist/VietSlide.exe')))
     digest=hashlib.sha256(exe.read_bytes()).hexdigest().upper()
     if digest!=EXPECTED_SHA256:raise RuntimeError('Distribution SHA-256 mismatch; audit refused.')
     dictionaries=[]

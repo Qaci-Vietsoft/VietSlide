@@ -2523,6 +2523,7 @@ dependencies = [
  "rfd",
  "serde_json",
  "thiserror 2.0.21",
+ "windows-capture",
  "winit",
  "winresource",
  "winsafe",
@@ -9310,6 +9311,17 @@ dependencies = [
  "windows-core 0.62.2",
  "windows-future",
  "windows-numerics",
+]
+
+[[package]]
+name = "windows-capture"
+version = "2.0.1"
+dependencies = [
+ "parking_lot",
+ "rayon",
+ "thiserror 2.0.21",
+ "windows 0.62.2",
+ "windows-future",
 ]
 
 [[package]]

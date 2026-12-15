@@ -45,7 +45,7 @@ pub(super) fn show_unified(
         ui.painter().vline(rail.right(), rail.y_range(), Stroke::new(1.0, t.card_border));
 
         Stack::new().label("File navigation").fill().show_at(ui, rail.shrink2(vec2(10.0, 10.0)), |ui, _| {
-            navigation(app, ui, rail, current, has_doc, bs, out, &t, focus);
+            navigation(app, ui, rail, bs, out, &t, focus);
         });
 
         let room = Rect::from_min_max(pos2(rail.right() + 1.0, bounds.top()), bounds.max);
@@ -111,13 +111,13 @@ fn navigation(
     app: &mut SlideApp,
     ui: &mut Ui,
     rail: Rect,
-    current: Page,
-    has_doc: bool,
     bs: &Backstage,
     out: &mut Outcome,
     t: &Tokens,
     focus: bool,
 ) {
+    let current = bs.page;
+    let has_doc = app.session.active().is_some();
     let mut y = rail.top() + 12.0;
 
     // Top Back button when a document is open

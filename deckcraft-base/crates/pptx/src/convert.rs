@@ -1768,6 +1768,7 @@ fn media_clip_from(m: craft_pptx::MediaClip) -> deckcraft_model::MediaClip {
     deckcraft_model::MediaClip {
         media: media_id_from(m.media),
         video: m.video,
+        narration: false,
         poster: m.poster.map(media_id_from),
         crop: m.crop,
         trim_start_ms: m.trim_start_ms,

@@ -144,6 +144,8 @@ struct InputTarget {
 
 /// Presentation sessions and the transient state of their window.
 pub struct SlideApp {
+    narration: narration::State,
+    video_job: video_job::State,
     /// Shared services also installed on the window context.
     pub(crate) host: craft::host::Host,
     control: Option<craft::automation::control::ControlChannel>,
@@ -321,3 +323,6 @@ mod thumb_source_tests;
 mod ui_soak_tests;
 #[cfg(test)]
 mod units_tests;
+
+pub mod narration;
+pub mod video_job;

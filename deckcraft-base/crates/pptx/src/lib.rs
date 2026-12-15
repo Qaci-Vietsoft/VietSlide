@@ -282,6 +282,7 @@ fn apply_media_timing(timing: &craft_xml::El, shapes: &mut [Shape]) {
         let Some(ShapeKind::Media(clip)) = deckcraft_model::find_shape_mut(shapes, deckcraft_model::ShapeId(spid)).map(|s| &mut s.kind) else {
             continue;
         };
+        clip.narration = node.attr_local("isNarration").is_some_and(|v| v == "1" || v == "true");
         if cm.child(craft_xml::Local("cTn")).and_then(|c| c.attr_local("fill")) == Some("remove") {
             clip.rewind = true;
         }
@@ -742,6 +743,7 @@ fn collect_grp_fill_pic_spids(shapes: &[Shape]) -> std::collections::HashSet<u32
 fn write_media_node(w: &mut craft_xml::Writer, id: &mut u32, spid: u32, clip: &deckcraft_model::MediaClip) {
     let tag = if clip.video { "p:video" } else { "p:audio" };
     let mut t = w.tag(tag);
+    if !clip.video && clip.narration { t = t.attr("isNarration", "1"); }
     if clip.video && clip.full_screen {
         t = t.attr("fullScrn", "1");
     }

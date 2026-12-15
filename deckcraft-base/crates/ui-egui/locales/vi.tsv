@@ -965,3 +965,48 @@
 	Animated GIF (.gif)	Ảnh động GIF (.gif)
 	Click to add first slide	Nhấn để thêm trang chiếu đầu tiên
 	See all	Xem tất cả
+
+	Local Version History	Lịch sử phiên bản cục bộ
+	Save a version here before major changes. Opening a version creates a copy and keeps your current edits.	Lưu phiên bản trước khi sửa lớn. Mở phiên bản sẽ tạo bản sao và giữ nguyên bài đang sửa.
+	Save Local Version	Lưu phiên bản
+	Local version saved	Đã lưu phiên bản cục bộ
+	Refresh Version History	Tải lại lịch sử phiên bản
+	No local versions saved yet.	Chưa có phiên bản được lưu.
+	Open Version as Copy	Mở phiên bản thành bản sao
+	Delete Local Version	Xóa phiên bản cục bộ
+	Preserve	Giữ lại
+	Footers	Chân trang
+	Title Slide	Trang tiêu đề
+	Record microphone	Thu âm
+	Stop and insert audio	Dừng & chèn
+	Discard recording	Hủy bản thu
+	Microphone recording in progress	Đang thu
+	Recording stopped without changing the slide: device error, size limit or target slide changed.	Đã dừng thu; bản dở được giữ để khôi phục. Kiểm tra mic, dung lượng hoặc trang đích.
+	Record microphone audio for the current slide, or rehearse timings. Camera and screen recording are not available yet.	Ghi âm mic cho trang hiện tại hoặc tập thời gian. Chưa hỗ trợ ghi camera và quay màn hình.
+	Pause recording	Tạm dừng
+	Resume recording	Tiếp tục thu
+	Mic level	Mức mic
+	Default microphone	Mic mặc định
+	Recover recording	Khôi phục bản thu
+	Record across slides	Thu nhiều slide
+	Export MP4	Xuất MP4
+	Record screen	Quay màn hình
+	Finish screen recording	Dừng quay
+	Cancel export	Hủy xuất
+	Microphone settings	Chọn mic & tùy chọn
+	Microphone recording requires explicit local consent	Chỉ thu âm khi bạn chủ động cho phép trên máy
+	A microphone recording is already active	Đang có bản thu hoạt động
+	Select a slide before recording	Chọn một slide trước khi thu âm
+	Microphone recording is unavailable on this platform	Nền tảng này chưa hỗ trợ thu âm mic
+	No microphone recording is active	Chưa có bản thu đang chạy
+	The target slide changed; recording was discarded	Trang đích đã đổi; bản thu không được chèn
+	Recorder unavailable	Không có bộ thu âm
+	Microphone requires local control	Điều khiển mic cần thao tác trên máy
+	A confined agent cannot commit microphone audio	Agent bị giới hạn không thể chèn âm thanh mic
+	Stop recording and select a local slide first	Dừng ghi âm và chọn slide trên máy trước
+	Select a slide before recovery	Chọn slide để khôi phục bản thu
+	Missing draft id	Thiếu mã bản thu
+	Unknown narration command	Lệnh ghi âm không hợp lệ
+	Refresh microphones	Tải lại danh sách mic
+	Choose a microphone, pause or resume, record across slides, recover drafts, export MP4, or capture a window. Screen capture has no audio.	Chọn mic, tạm dừng/tiếp tục, thu nhiều slide, khôi phục bản dở, xuất MP4 hoặc quay cửa sổ. Quay màn hình chưa kèm âm thanh.
+	Screen recording	Đang quay màn hình

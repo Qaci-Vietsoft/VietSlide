@@ -241,6 +241,8 @@ pub struct MediaClip {
     /// 0–1.
     pub volume: f64,
     pub autoplay: bool,
+    /// Dedicated speaker narration, separate from ordinary audio.
+    pub narration: bool,
     pub loop_play: bool,
     pub rewind: bool,
     pub play_across_slides: bool,

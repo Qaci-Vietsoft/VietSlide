@@ -117,3 +117,11 @@ VietSlide reference UI font input: Be Vietnam Pro, Copyright 2021 The Be Vietnam
 
 VietSlide slide design: public layout documentation reference, Copyright (c) 2026 Rich Liu, MIT. Source revision db697da83e97c4498e9ea1d2abbab7869308534c; full notice: licenses/slide-design/Rich627-MIT.txt. Layout geometry, typography tokens, text and procedural demonstration artwork are authored for VietSlide.
 Inter optional font input: Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter), unmodified under SIL OFL 1.1; full licence: licenses/slide-design/Inter-OFL.txt.
+
+windows-capture 2.0.1 — Copyright (c) 2023 NiiightmareXD. MIT.
+Source: https://github.com/NiiightmareXD/windows-capture
+Full notice: licenses/windows-capture-2.0.1.txt
+
+VietSlide vendors windows-capture 2.0.1 (MIT), with an identified source-descriptor timing patch in src/encoder.rs; original license retained in vendor/windows-capture/LICENCE.
+
+VietSlide encoder patch also uses complete H264/AAC factory media types, software encoding, and bounded frame/audio queues (3/8). No FFmpeg dependency.

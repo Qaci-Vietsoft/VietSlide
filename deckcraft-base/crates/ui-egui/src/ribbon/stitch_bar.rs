@@ -532,6 +532,8 @@ fn slide_show_tools(app: &mut SlideApp, ui: &mut Ui, t: crate::theme::Tokens) {
 }
 
 fn record_tools(app: &mut SlideApp, ui: &mut Ui, t: crate::theme::Tokens) {
+        crate::narration::controls(app, ui);
+        crate::video_job::controls(app, ui);
     if flat_tool(ui, Some(Icon::Duration), "Tập thời gian từ đầu", false, &t).clicked() {
         let _ = app.run("show.start", json!({"rehearse": true}));
     }

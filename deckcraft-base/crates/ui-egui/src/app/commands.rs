@@ -29,7 +29,9 @@ impl SlideApp {
         // The current slide by place and by id: a delete or an undo can put another slide at the same place.
         let current = |d: &deckcraft_engine::DocState| (d.uid, d.selection.slide, d.current_slide().map(|slide| slide.id));
         let before = self.session.active().map(current);
-        let r = if is_ui_command(id) {
+        let r = if id == "file.exportVideo" || id.starts_with("app.video.") || id == "app.screen.start" {
+            self.video_command(id,&params)
+        } else if is_ui_command(id) {
             self.run_ui(id, &params)
         } else if id == "file.save" && self.host.files().saves_to_page() && params.get("path").is_none() {
             match self.session.active() {
@@ -105,6 +107,7 @@ impl SlideApp {
             self.session.execute("view.closeMaster", &json!({})).map_err(|e| e.to_string())?;
         }
         match id {
+            id if id.starts_with("app.narration.") => return self.narration_command(id, p),
             "app.phoneControl" => {
                 #[cfg(not(target_arch = "wasm32"))]
                 return crate::phone::configure(self, p);

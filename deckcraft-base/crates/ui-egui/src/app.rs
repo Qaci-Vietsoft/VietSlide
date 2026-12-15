@@ -159,6 +159,8 @@ impl SlideApp {
         // PLAN: assumed OpeningJobs::new(Arc<dyn Jobs>, Wake) -> OpeningJobs (shell-w3)
         let opening_jobs = crate::opening::OpeningJobs::new(host.jobs_shared().clone(), wake);
         let mut app = Self {
+            narration: Default::default(),
+            video_job: Default::default(),
             host,
             control,
             control_roots: None,
@@ -471,6 +473,8 @@ impl SlideApp {
             self.host = self.host.with_lang(host_lang);
             self.host.clone().install(&ctx);
         }
+        self.poll_narration(&ctx);
+        self.poll_video(&ctx);
         let started = craft::platform::clock::monotonic_ms();
         self.media.sync_video_textures(&ctx);
         self.sync_backstage();
