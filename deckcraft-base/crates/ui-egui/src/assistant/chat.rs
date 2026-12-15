@@ -191,6 +191,10 @@ fn send(app: &mut SlideApp, ctx: &egui::Context, probe: bool, override_key: Opti
     if !probe && design::mentions_notes(&app.assistant.chat.input) {
         app.assistant.chat.notes = true;
     }
+    // "The whole deck" in the request widens the scope without opening the scope menu.
+    if !probe && design::mentions_deck(&app.assistant.chat.input) {
+        app.assistant.chat.scope = Scope::Deck;
+    }
     if !probe && (app.assistant.chat.design.enabled || design::wants_design(&app.assistant.chat.input)) {
         design::send(app, ctx);
         return;
@@ -587,6 +591,17 @@ pub(super) fn show(app: &mut SlideApp, ui: &mut egui::Ui) {
                 if design.clicked() {
                     app.assistant.chat.design.enabled = true;
                     app.assistant.chat.input = tl!("Redesign this slide with a cleaner, more attractive layout").into();
+                    quick_send = true;
+                }
+                ui.add_space(6.0);
+                let deck = ui.add_sized(
+                    [ui.available_width(), 34.0],
+                    egui::Button::new(RichText::new(tl!("Polish the whole presentation")).strong().color(t.accent)).corner_radius(8),
+                );
+                if deck.clicked() {
+                    app.assistant.chat.design.enabled = true;
+                    app.assistant.chat.scope = Scope::Deck;
+                    app.assistant.chat.input = tl!("Redesign the whole presentation with one consistent theme and fitting layouts").into();
                     quick_send = true;
                 }
                 ui.add_space(6.0);

@@ -48,7 +48,7 @@ fn repeated_overflow_stops_at_the_user_approved_repair_limit() -> Result<(), Box
     let mut requests = 0;
     let outcome = Job::capture(&source, &id)?.run_with(
         "Giữ nguyên văn và các số",
-        Options { output_tokens: 4096, max_repairs: 2 },
+        Options { output_tokens: 4096, max_repairs: 2, visual_review: false },
         &cancel,
         |messages, tokens| {
             if requests > 0 {
@@ -100,12 +100,38 @@ fn invalid_options_or_external_consent_refuse_before_network() -> Result<(), Box
     let refused = Job::capture(&source, &id)?.run(&Config::gemini(), "Thiết kế", Options::default(), false, None, &cancel);
     assert_eq!(refused.calls_used, 0);
     assert!(refused.result.is_err());
-    for options in [Options { output_tokens: 8192, max_repairs: 0 }, Options { output_tokens: 2048, max_repairs: 3 }] {
+    for options in
+        [Options { output_tokens: 8192, max_repairs: 0, visual_review: false }, Options { output_tokens: 2048, max_repairs: 3, visual_review: false }]
+    {
         let outcome = Job::capture(&source, &id)?.run_with("Thiết kế", options, &cancel, |_, _| Err("Must not call".into()));
         assert_eq!(outcome.calls_used, 0);
         assert!(outcome.result.is_err());
     }
     let unknown = Job::capture(&source, "forged-context");
     assert!(unknown.is_err());
+    Ok(())
+}
+
+#[test]
+fn visual_review_shows_the_passing_draft_once_and_keeps_it_when_the_second_look_fails() -> Result<(), Box<dyn std::error::Error>> {
+    let (source, id) = fixture()?;
+    let cancel = AtomicBool::new(false);
+    let options = Options { visual_review: true, ..Options::default() };
+    for second_look_valid in [true, false] {
+        let mut calls = 0;
+        let outcome = Job::capture(&source, &id)?.run_with("Làm đẹp hơn", options, &cancel, |messages, _| {
+            calls += 1;
+            let images = messages.last().and_then(|m| m["images"].as_array()).map_or(0, Vec::len);
+            if calls == 1 {
+                assert_eq!(images, 0, "the first request carries no images");
+                return Ok(reply(false));
+            }
+            assert!(images > 0, "the second look must carry renders of the draft");
+            Ok(if second_look_valid { reply(false).replace("Kết quả minh họa", "Kết quả sau khi xem") } else { "not an envelope".into() })
+        });
+        assert_eq!(outcome.calls_used, 2, "exactly one extra look");
+        let plan = json!(require_answer(outcome)?.plan.ok_or("Missing plan")?).to_string();
+        assert_eq!(plan.contains("Kết quả sau khi xem"), second_look_valid, "a failed second look keeps the passing draft");
+    }
     Ok(())
 }

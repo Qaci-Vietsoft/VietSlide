@@ -266,3 +266,16 @@ fn plain_text_carried_into_slots_is_not_duplicated_but_other_text_stays() -> Res
     assert!(page.shapes.iter().any(|o| o.id == kept.id), "text the layout does not carry must stay");
     Ok(())
 }
+
+#[test]
+fn two_stats_fill_the_width_without_an_empty_third_panel() -> Result<()> {
+    let mut s = Session::with_new();
+    let p = json!({"recipeId":"vs.stats","themeId":"vs.clean","slotValues":{"title":"Kết quả beta","value1":"26%","label1":"thời gian soạn bài giảm","value2":"9/10","label2":"muốn dùng tiếp"}});
+    s.execute("design.applyRecipe", &p)?;
+    let page = &s.doc()?.doc.slides[0];
+    let panels: Vec<_> = page.shapes.iter().filter(|o| o.name.contains("stat") && o.name.ends_with("-panel")).collect();
+    assert_eq!(panels.len(), 2, "no empty panel for a missing third value");
+    let right = panels.iter().filter_map(|o| o.xfrm.map(|x| x.x + x.w)).fold(0., f64::max);
+    assert!(right > s.doc()?.doc.slide_size.width * 0.85, "two panels still span the content width");
+    Ok(())
+}

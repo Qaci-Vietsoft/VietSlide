@@ -139,7 +139,7 @@ fn signed_in(agent: Agent, path: &Path) -> Option<bool> {
 /// not use, and the cache's own labels are not reliable either, so these are only candidates.
 fn codex_cached_models() -> Vec<String> {
     let Some(path) = home_dir().map(|home| home.join(".codex").join("models_cache.json")) else { return Vec::new() };
-    let Some(value) = std::fs::read_to_string(path).ok().and_then(|text| serde_json::from_str::<serde_json::Value>(&text).ok()) else {
+    let Some(value) = crate::io::agent_files::read_text(&path).and_then(|text| serde_json::from_str::<serde_json::Value>(&text).ok()) else {
         return Vec::new();
     };
     let mut models: Vec<(bool, String)> = value["models"]
@@ -173,6 +173,16 @@ fn refused_model(error: &str) -> bool {
 /// Sends `prompt` to `agent` and returns its reply text. Empty `model` means the tool's own default;
 /// when the account refuses a model, the next candidate is tried and the one that works is kept.
 pub fn ask(agent: Agent, model: &str, prompt: &str, cancel: &AtomicBool) -> Result<String, String> {
+    ask_with_images(agent, model, prompt, &[], cancel)
+}
+
+/// Whether `agent` can be shown PNG images with a request.
+pub fn sees_images(agent: Agent) -> bool {
+    agent == Agent::Codex
+}
+
+/// Like [`ask`], with PNG images attached; agents that cannot see images get the text only.
+pub fn ask_with_images(agent: Agent, model: &str, prompt: &str, images: &[Vec<u8>], cancel: &AtomicBool) -> Result<String, String> {
     let remembered = WORKING_MODEL.lock().ok().and_then(|known| known.iter().find(|(a, _)| *a == agent).map(|(_, m)| m.clone()));
     let mut candidates: Vec<String> = Vec::new();
     for candidate in remembered.into_iter().chain([model.trim().to_owned(), String::new()]) {
@@ -189,7 +199,7 @@ pub fn ask(agent: Agent, model: &str, prompt: &str, cancel: &AtomicBool) -> Resu
     }
     let mut last = format!("{} could not answer", agent.name());
     for candidate in candidates {
-        match ask_once(agent, &candidate, prompt, cancel) {
+        match ask_once(agent, &candidate, prompt, images, cancel) {
             Ok(text) => {
                 if let Ok(mut known) = WORKING_MODEL.lock() {
                     known.retain(|(a, _)| *a != agent);
@@ -204,18 +214,33 @@ pub fn ask(agent: Agent, model: &str, prompt: &str, cancel: &AtomicBool) -> Resu
     Err(if refused_model(&last) { format!("{}: no model available to this account answered", agent.name()) } else { last })
 }
 
-fn ask_once(agent: Agent, model: &str, prompt: &str, cancel: &AtomicBool) -> Result<String, String> {
+fn ask_once(agent: Agent, model: &str, prompt: &str, images: &[Vec<u8>], cancel: &AtomicBool) -> Result<String, String> {
     let path = agent.locate().ok_or_else(|| format!("{} is not installed", agent.name()))?;
     let model = model.trim();
     let model_ok = !model.is_empty() && model.len() <= 120 && model.chars().all(|c| c.is_ascii_alphanumeric() || "-._:/".contains(c));
     let reply_file = scratch_dir()?.join(format!("reply-{}-{}.txt", std::process::id(), SERIAL.fetch_add(1, Ordering::Relaxed)));
     let reply_arg = reply_file.to_string_lossy().into_owned();
+    let mut image_files = Vec::new();
+    if sees_images(agent) {
+        for (i, png) in images.iter().enumerate() {
+            let file = scratch_dir()?.join(format!("image-{}-{}-{i}.png", std::process::id(), SERIAL.fetch_add(1, Ordering::Relaxed)));
+            crate::io::agent_files::write_temp(&file, png).map_err(|e| format!("Could not prepare an image for {}: {e}", agent.name()))?;
+            image_files.push(file.to_string_lossy().into_owned());
+        }
+    }
     let mut args: Vec<&str> = match agent {
         // No tools and no saved session: the reply is text only.
         Agent::Claude => vec!["-p", "--output-format", "json", "--tools", "", "--no-session-persistence"],
-        Agent::Codex => vec!["exec", "--skip-git-repo-check", "--sandbox", "read-only", "--ephemeral", "--color", "never", "-o", &reply_arg],
+        Agent::Codex => vec!["exec"],
         Agent::Gemini => vec![],
     };
+    if agent == Agent::Codex {
+        // Images first: the next flag ends their value list, so "-" below stays the prompt.
+        for file in &image_files {
+            args.extend(["-i", file.as_str()]);
+        }
+        args.extend(["--skip-git-repo-check", "--sandbox", "read-only", "--ephemeral", "--color", "never", "-o", &reply_arg]);
+    }
     if model_ok {
         args.extend(["--model", model]);
     }
@@ -223,8 +248,11 @@ fn ask_once(agent: Agent, model: &str, prompt: &str, cancel: &AtomicBool) -> Res
         args.push("-");
     }
     let out = run(&path, &args, prompt, TIMEOUT, cancel);
-    let reply = std::fs::read_to_string(&reply_file).ok();
-    let _ = std::fs::remove_file(&reply_file);
+    let reply = crate::io::agent_files::read_text(&reply_file);
+    crate::io::agent_files::remove_temp(&reply_file);
+    for file in &image_files {
+        crate::io::agent_files::remove_temp(Path::new(file));
+    }
     let out = out?;
     match agent {
         Agent::Claude => {
@@ -316,9 +344,7 @@ fn run(program: &Path, args: &[&str], stdin: &str, timeout: Duration, cancel: &A
 
 /// An empty folder for the tools to run in, so they see no project files.
 fn scratch_dir() -> Result<PathBuf, String> {
-    let dir = std::env::temp_dir().join("vietslide-ai-cli");
-    std::fs::create_dir_all(&dir).map_err(|_| "Could not create a working folder for the AI tool")?;
-    Ok(dir)
+    crate::io::agent_files::work_dir()
 }
 
 fn home_dir() -> Option<PathBuf> {

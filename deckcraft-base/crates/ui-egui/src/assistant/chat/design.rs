@@ -145,6 +145,13 @@ pub(super) fn wants_design(prompt: &str) -> bool {
     .any(|word| text.contains(word))
 }
 
+pub(super) fn mentions_deck(prompt: &str) -> bool {
+    let text = prompt.to_lowercase();
+    ["cả bài", "toàn bộ", "tất cả slide", "tất cả các slide", "tất cả trang", "cả bộ", "whole deck", "whole presentation", "all slides"]
+        .iter()
+        .any(|word| text.contains(word))
+}
+
 pub(super) fn mentions_notes(prompt: &str) -> bool {
     let text = prompt.to_lowercase();
     ["ghi chú", "ghi chu", "diễn giả", "speaker notes", "lời thoại", "kịch bản nói"].iter().any(|word| text.contains(word))
@@ -204,8 +211,11 @@ pub(super) fn send(app: &mut SlideApp, ctx: &egui::Context) {
         let options = deckcraft_engine::cmd::ai_design::agent::Options {
             output_tokens: if agent { 4096 } else { state.tokens },
             max_repairs: if agent { state.repairs.max(1) } else { state.repairs },
+            // An agent that can see images looks at renders of its own draft once more.
+            visual_review: deckcraft_engine::cmd::ai_chat::cli::Agent::from_provider(&config.provider)
+                .is_some_and(deckcraft_engine::cmd::ai_chat::cli::sees_images),
         };
-        let reserved_calls = 1 + options.max_repairs;
+        let reserved_calls = 1 + options.max_repairs + u8::from(options.visual_review);
         let flag = Arc::new(AtomicBool::new(false));
         let cancel = flag.clone();
         let (tx, receiver) = mpsc::channel();

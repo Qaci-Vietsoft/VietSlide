@@ -174,6 +174,37 @@ pub fn read_report(_: &str) -> Result<Vec<u8>, String> {
     Err("Report files are currently imported through the desktop application".into())
 }
 
+/// Files of the command-line AI tools: their own settings (a model list they cache) and the
+/// app's private temporary folder they run in. Never a path a command names, so the automation
+/// roots do not apply, like the AutoRecover and dictionary folders.
+pub mod agent_files {
+    use std::path::{Path, PathBuf};
+
+    /// The empty temporary folder the tools run in, so they see no project files.
+    pub fn work_dir() -> Result<PathBuf, String> {
+        let dir = std::env::temp_dir().join("vietslide-ai-cli");
+        std::fs::create_dir_all(&dir).map_err(|_| "Could not create a working folder for the AI tool".to_owned())?;
+        Ok(dir)
+    }
+    /// Text of a tool's own settings or reply file; `None` when it is missing or unreadable.
+    pub fn read_text(path: &Path) -> Option<String> {
+        std::fs::read_to_string(path).ok()
+    }
+    /// Writes a temporary file inside [`work_dir`].
+    pub fn write_temp(path: &Path, bytes: &[u8]) -> Result<(), String> {
+        if !path.starts_with(work_dir()?) {
+            return Err("AI tool files stay in their working folder".into());
+        }
+        std::fs::write(path, bytes).map_err(|e| e.to_string())
+    }
+    /// Removes a temporary file inside [`work_dir`]; anything else is left alone.
+    pub fn remove_temp(path: &Path) {
+        if work_dir().is_ok_and(|dir| path.starts_with(dir)) {
+            let _ = std::fs::remove_file(path);
+        }
+    }
+}
+
 /// The bytes of the file at `path`, inside the automation read root when there is one.
 #[cfg(not(target_arch = "wasm32"))]
 pub fn read_file(path: &str) -> Result<Vec<u8>, String> {

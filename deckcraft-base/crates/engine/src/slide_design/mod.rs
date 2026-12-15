@@ -53,8 +53,8 @@ const CARDS: &[Slot] = &[
     text("card1", true),
     text("card2Title", true),
     text("card2", true),
-    text("card3Title", true),
-    text("card3", true),
+    text("card3Title", false),
+    text("card3", false),
     text("eyebrow", false),
     text("footer", false),
 ];
@@ -64,7 +64,7 @@ const FLOW: &[Slot] = &[
     text("step1Body", false),
     text("step2", true),
     text("step2Body", false),
-    text("step3", true),
+    text("step3", false),
     text("step3Body", false),
     text("eyebrow", false),
     text("footer", false),
@@ -75,8 +75,8 @@ const STATS: &[Slot] = &[
     text("label1", true),
     text("value2", true),
     text("label2", true),
-    text("value3", true),
-    text("label3", true),
+    text("value3", false),
+    text("label3", false),
     text("eyebrow", false),
     text("footer", false),
 ];
@@ -88,6 +88,48 @@ const IMAGE: &[Slot] = &[
     text("eyebrow", false),
     text("footer", false),
 ];
+const SECTION: &[Slot] = &[text("number", false), text("title", true), text("subtitle", false), text("footer", false)];
+const AGENDA: &[Slot] = &[
+    text("title", true),
+    text("item1", true),
+    text("item2", true),
+    text("item3", false),
+    text("item4", false),
+    text("item5", false),
+    text("item6", false),
+    text("eyebrow", false),
+    text("footer", false),
+];
+const QUOTE: &[Slot] = &[text("quote", true), text("author", false), text("role", false), text("footer", false)];
+const BIG_NUMBER: &[Slot] =
+    &[text("title", false), text("value", true), text("label", true), text("body", false), text("eyebrow", false), text("footer", false)];
+const TIMELINE: &[Slot] = &[
+    text("title", true),
+    text("m1", true),
+    text("m1Body", false),
+    text("m2", true),
+    text("m2Body", false),
+    text("m3", false),
+    text("m3Body", false),
+    text("m4", false),
+    text("m4Body", false),
+    text("eyebrow", false),
+    text("footer", false),
+];
+const GRID: &[Slot] = &[
+    text("title", true),
+    text("item1Title", true),
+    text("item1", false),
+    text("item2Title", true),
+    text("item2", false),
+    text("item3Title", true),
+    text("item3", false),
+    text("item4Title", true),
+    text("item4", false),
+    text("eyebrow", false),
+    text("footer", false),
+];
+const CLOSING: &[Slot] = &[text("title", true), text("subtitle", false), text("contact", false), text("footer", false)];
 pub const RECIPES: &[Recipe] = &[
     Recipe { id: "vs.title-body", version: 1, name: "Tiêu đề và nội dung", aspect: "16:9", slots: BODY },
     Recipe { id: "vs.two-column", version: 1, name: "Hai cột nội dung", aspect: "16:9", slots: COMPARE },
@@ -97,6 +139,13 @@ pub const RECIPES: &[Recipe] = &[
     Recipe { id: "vs.cover", version: 1, name: "Trang bìa", aspect: "16:9", slots: COVER },
     Recipe { id: "vs.compare", version: 1, name: "So sánh hai phương án", aspect: "16:9", slots: COMPARE },
     Recipe { id: "vs.image-text", version: 1, name: "Chữ và ảnh", aspect: "16:9", slots: IMAGE },
+    Recipe { id: "vs.section", version: 1, name: "Ngăn chương", aspect: "16:9", slots: SECTION },
+    Recipe { id: "vs.agenda", version: 1, name: "Mục lục", aspect: "16:9", slots: AGENDA },
+    Recipe { id: "vs.quote", version: 1, name: "Trích dẫn", aspect: "16:9", slots: QUOTE },
+    Recipe { id: "vs.big-number", version: 1, name: "Một con số lớn", aspect: "16:9", slots: BIG_NUMBER },
+    Recipe { id: "vs.timeline", version: 1, name: "Dòng thời gian", aspect: "16:9", slots: TIMELINE },
+    Recipe { id: "vs.grid", version: 1, name: "Lưới bốn ý", aspect: "16:9", slots: GRID },
+    Recipe { id: "vs.closing", version: 1, name: "Trang kết", aspect: "16:9", slots: CLOSING },
 ];
 
 #[derive(Clone, Copy, Debug, Serialize)]
@@ -105,10 +154,16 @@ pub struct Theme {
     pub id: &'static str,
     pub name: &'static str,
     pub font: &'static str,
+    /// Family for large bold text: a heavier or lighter Inter instance gives each theme its voice.
+    pub heading_font: &'static str,
     pub background: u32,
+    /// Bottom colour of a soft vertical background gradient; equal to `background` for a flat page.
+    pub background2: u32,
     pub ink: u32,
     pub muted: u32,
     pub accent: u32,
+    /// Second accent for decorative marks only, never for text.
+    pub accent2: u32,
     pub panel: u32,
 }
 pub const THEMES: &[Theme] = &[
@@ -116,31 +171,118 @@ pub const THEMES: &[Theme] = &[
         id: "vs.clean",
         name: "Sáng gọn",
         font: "Inter",
+        heading_font: "Inter ExtraBold",
         background: 0xFAFBFE,
+        background2: 0xEEF3FC,
         ink: 0x14213D,
         muted: 0x475569,
         accent: 0x155EEF,
+        accent2: 0x0D9488,
         panel: 0xEDF2FA,
     },
     Theme {
         id: "vs.night",
         name: "Tối tương phản",
         font: "Inter",
+        heading_font: "Inter ExtraBold",
         background: 0x111827,
+        background2: 0x0B1220,
         ink: 0xF1F5F9,
         muted: 0xCBD5E1,
         accent: 0x63D5D0,
+        accent2: 0xF59E8B,
         panel: 0x202E43,
     },
     Theme {
         id: "vs.editorial",
         name: "Báo cáo trang trọng",
         font: "Inter",
+        heading_font: "Inter SemiBold",
         background: 0xFFFDF7,
+        background2: 0xFFFDF7,
         ink: 0x302D28,
         muted: 0x6B5948,
         accent: 0x96552E,
+        accent2: 0x3F6E5B,
         panel: 0xF3EDE3,
+    },
+    Theme {
+        id: "vs.forest",
+        name: "Xanh tự nhiên",
+        font: "Inter",
+        heading_font: "Inter",
+        background: 0xF5FAF6,
+        background2: 0xE6F2E9,
+        ink: 0x12312A,
+        muted: 0x45604F,
+        accent: 0x18704B,
+        accent2: 0xB7791F,
+        panel: 0xE1EFE4,
+    },
+    Theme {
+        id: "vs.sunset",
+        name: "Cam ấm áp",
+        font: "Inter",
+        heading_font: "Inter Black",
+        background: 0xFFF8F1,
+        background2: 0xFFE8D4,
+        ink: 0x3A2215,
+        muted: 0x6E4A37,
+        accent: 0xB23A0A,
+        accent2: 0xBE185D,
+        panel: 0xFDE7D5,
+    },
+    Theme {
+        id: "vs.violet",
+        name: "Tím công nghệ",
+        font: "Inter",
+        heading_font: "Inter ExtraBold",
+        background: 0x1A1033,
+        background2: 0x2A1550,
+        ink: 0xF5F3FF,
+        muted: 0xD4C9FB,
+        accent: 0xB79CFF,
+        accent2: 0x5EEAD4,
+        panel: 0x2D1F58,
+    },
+    Theme {
+        id: "vs.mono",
+        name: "Trắng tối giản",
+        font: "Inter",
+        heading_font: "Inter Black",
+        background: 0xFFFFFF,
+        background2: 0xFFFFFF,
+        ink: 0x111111,
+        muted: 0x525252,
+        accent: 0x111111,
+        accent2: 0xE11D48,
+        panel: 0xF1F1F1,
+    },
+    Theme {
+        id: "vs.luxe",
+        name: "Đen sang trọng",
+        font: "Inter",
+        heading_font: "Inter Light",
+        background: 0x0D0C0B,
+        background2: 0x1D1A16,
+        ink: 0xF6F0E6,
+        muted: 0xC9BFAF,
+        accent: 0xD4AF6A,
+        accent2: 0xF6F0E6,
+        panel: 0x25211B,
+    },
+    Theme {
+        id: "vs.ocean",
+        name: "Xanh biển",
+        font: "Inter",
+        heading_font: "Inter",
+        background: 0xF0F8FF,
+        background2: 0xDCEEFE,
+        ink: 0x0B2545,
+        muted: 0x3B5575,
+        accent: 0x0369A1,
+        accent2: 0x0D8F8A,
+        panel: 0xDDEDFB,
     },
 ];
 #[derive(Clone, Debug, Deserialize, Serialize)]
@@ -184,6 +326,19 @@ fn color(n: u32) -> ColorRef {
 fn fill(n: u32) -> Fill {
     Fill::Solid { color: color(n) }
 }
+fn background(theme: &Theme) -> Fill {
+    if theme.background == theme.background2 {
+        return fill(theme.background);
+    }
+    let stop = |pos: f64, n: u32| deckcraft_model::style::GradientStop { pos, color: color(n) };
+    Fill::Gradient(deckcraft_model::style::Gradient {
+        stops: vec![stop(0., theme.background), stop(1., theme.background2)],
+        shape: deckcraft_model::style::GradientShape::Linear { angle: 90., scaled: false },
+        flip: None,
+        rotate_with_shape: true,
+        tile: [0.; 4],
+    })
+}
 fn owned(shape: &Shape) -> bool {
     shape.tags.iter().any(|(key, _)| key == "vietslide.design")
 }
@@ -218,7 +373,7 @@ pub fn materialize(doc: &mut Presentation, current: usize, input: &Composition) 
     shapes.extend(extras);
     let page = std::sync::Arc::make_mut(&mut b.doc.slides[index]);
     page.shapes = shapes;
-    page.background = Some(Background::Fill { fill: fill(theme.background) });
+    page.background = Some(Background::Fill { fill: background(theme) });
     page.tags.retain(|(key, _)| !key.starts_with("vietslide."));
     page.tags.push(("vietslide.recipe".into(), format!("{}@{}", recipe.id, recipe.version)));
     page.tags.push(("vietslide.theme".into(), theme.id.into()));
@@ -306,10 +461,12 @@ impl Builder<'_> {
         for p in &mut body.paragraphs {
             p.props.bullet = Some(Bullet::None);
             p.props.space_after = Some(Spacing::Pts(if size >= 18. { 10. * self.scale } else { 0. }));
+            // Large bold text uses the theme's heading instance, already at its own weight.
+            let heading = bold && size >= 22. && self.theme.heading_font != self.theme.font;
             for run in &mut p.runs {
-                run.props.font = Some(self.theme.font.into());
+                run.props.font = Some(if heading { self.theme.heading_font } else { self.theme.font }.into());
                 run.props.size = Some(if size >= 18. { (size * self.scale).max(18.) } else { size * self.scale });
-                run.props.bold = Some(bold);
+                run.props.bold = Some(bold && !heading);
                 run.props.fill = Some(fill(n));
                 run.props.lang = Some("vi-VN".into());
             }
