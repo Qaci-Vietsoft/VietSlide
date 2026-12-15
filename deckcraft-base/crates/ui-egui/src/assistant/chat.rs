@@ -182,7 +182,8 @@ fn send(app: &mut SlideApp, ctx: &egui::Context, probe: bool, override_key: Opti
         let user_text = app.assistant.chat.input.trim().to_owned();
         let trimmed = if text.len() > 28_000 { &text[..text.floor_char_boundary(28_000)] } else { text.as_str() };
         app.assistant.chat.input = if user_text.is_empty() {
-            format!("Hãy tạo các trang chiếu trình bày từ tài liệu đính kèm sau:\n\n[Tệp: {name}]\n{trimmed}")
+            // Worded so the request goes to the designer, which lays the pages out instead of plain bullets.
+            format!("Hãy tạo slide trình bày từ tài liệu đính kèm sau:\n\n[Tệp: {name}]\n{trimmed}")
         } else {
             format!("{user_text}\n\n[Tài liệu đính kèm: {name}]\n{trimmed}")
         };
@@ -849,8 +850,7 @@ fn settings(app: &mut SlideApp, ctx: &egui::Context) {
         )
         .default_width(464.0)
         .show(ctx, |ui| {
-            let t = crate::studio::style(ui, app.ui.brightness == crate::state::Brightness::Dark);
-            ui.painter().rect_filled(ui.max_rect(), 8.0, t.card);
+            let t = crate::studio::window_style(ui, app.ui.brightness == crate::state::Brightness::Dark);
             ui.spacing_mut().item_spacing.y = 10.0;
             ui.horizontal(|ui| {
                 let (badge, _) = ui.allocate_exact_size(egui::vec2(34.0, 34.0), egui::Sense::hover());
@@ -1017,7 +1017,9 @@ fn settings(app: &mut SlideApp, ctx: &egui::Context) {
                 }
             });
             ui.separator();
-            ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+            // One row tall: a bare right-to-left layout here would take the window's whole remaining
+            // height and centre the buttons in it, leaving a tall gap above them.
+            ui.allocate_ui_with_layout(egui::vec2(ui.available_width(), 32.0), egui::Layout::right_to_left(egui::Align::Center), |ui| {
                 if ui
                     .add_sized(
                         [124.0, 32.0],
@@ -1122,8 +1124,7 @@ fn connection_guide(app: &mut SlideApp, ctx: &egui::Context) {
         )
         .default_width(570.0)
         .show(ctx, |ui| {
-            let t = crate::studio::style(ui, app.ui.brightness == crate::state::Brightness::Dark);
-            ui.painter().rect_filled(ui.max_rect(), 8.0, t.card);
+            let t = crate::studio::window_style(ui, app.ui.brightness == crate::state::Brightness::Dark);
             ui.spacing_mut().item_spacing.y = 9.0;
 
             ui.horizontal(|ui| {
@@ -1386,7 +1387,7 @@ fn connection_guide(app: &mut SlideApp, ctx: &egui::Context) {
                 });
 
             ui.separator();
-            ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+            ui.allocate_ui_with_layout(egui::vec2(ui.available_width(), 30.0), egui::Layout::right_to_left(egui::Align::Center), |ui| {
                 if ui.add_sized([80.0, 30.0], egui::Button::new(tl!("Close")).corner_radius(8)).clicked() {
                     close = true;
                 }

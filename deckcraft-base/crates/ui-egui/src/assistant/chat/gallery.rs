@@ -185,7 +185,7 @@ pub(super) fn show(app: &mut SlideApp, ctx: &Context) {
         .collapsible(false)
         .anchor(egui::Align2::CENTER_CENTER, egui::Vec2::ZERO)
         .show(ctx, |ui| {
-            let t = studio::style(ui, app.ui.brightness == crate::state::Brightness::Dark);
+            let t = studio::window_style(ui, app.ui.brightness == crate::state::Brightness::Dark);
             let error_color = if t.dark { egui::Color32::LIGHT_RED } else { egui::Color32::from_rgb(170, 30, 45) };
             ui.horizontal(|ui| {
                 ui.heading(tl!("Layout gallery"));

@@ -3,6 +3,15 @@ use crate::{icons::Icon, theme::Tokens};
 use egui::{Color32, FontId, Rect, Response, Sense, Stroke, Ui};
 
 pub(crate) fn style(ui: &mut Ui, dark: bool) -> Tokens {
+    styled(ui, dark, true)
+}
+
+/// [`style`] for a window, whose own frame paints its background.
+pub(crate) fn window_style(ui: &mut Ui, dark: bool) -> Tokens {
+    styled(ui, dark, false)
+}
+
+fn styled(ui: &mut Ui, dark: bool, fill: bool) -> Tokens {
     let mut t = if dark { Tokens::dark() } else { Tokens::light() };
     if !dark {
         t.chrome = Color32::from_rgb(247, 248, 250);
@@ -12,7 +21,11 @@ pub(crate) fn style(ui: &mut Ui, dark: bool) -> Tokens {
         t.accent = Color32::from_rgb(38, 93, 245);
         t.selected = Color32::from_rgb(235, 239, 255);
     }
-    crate::theme::studio(ui, &t);
+    if fill {
+        crate::theme::studio(ui, &t);
+    } else {
+        crate::theme::studio_visuals(ui, &t);
+    }
     ui.spacing_mut().item_spacing = egui::vec2(6.0, 6.0);
     ui.spacing_mut().button_padding = egui::vec2(7.0, 3.0);
     ui.spacing_mut().interact_size.y = 21.0;

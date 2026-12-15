@@ -492,7 +492,7 @@ fn viewer(app: &mut SlideApp, ctx: &egui::Context, review: &mut Review, t: &crat
         .area(egui::Modal::default_area(id).accessible_name(tl!("Design preview")))
         .frame(egui::Frame::new().fill(t.card).stroke(egui::Stroke::new(1., t.card_border)).corner_radius(10).inner_margin(14))
         .show(ctx, |ui| {
-            crate::studio::style(ui, t.dark);
+            crate::studio::window_style(ui, t.dark);
             ui.set_width(width);
             ui.horizontal(|ui| {
                 ui.strong(tl!("Design preview"));

@@ -182,6 +182,12 @@ pub fn apply(ctx: &egui::Context, t: &Tokens) {
 pub(crate) fn studio(ui: &mut egui::Ui, t: &Tokens) {
     let visible = ui.max_rect().intersect(ui.clip_rect()).intersect(ui.ctx().content_rect());
     ui.painter().rect_filled(visible, 0.0, t.chrome);
+    studio_visuals(ui, t);
+}
+
+/// [`studio`]'s look without its chrome fill, for windows: a window's available area reaches far
+/// past its frame, so the fill would spill out below it.
+pub(crate) fn studio_visuals(ui: &mut egui::Ui, t: &Tokens) {
     let mut v = visuals(t);
     v.widgets.inactive.weak_bg_fill = t.card;
     v.widgets.inactive.bg_stroke = Stroke::new(1.0, t.card_border);
