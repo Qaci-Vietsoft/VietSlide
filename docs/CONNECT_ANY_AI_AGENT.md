@@ -1,5 +1,21 @@
 # Hướng dẫn & Prompt kết nối bất kỳ AI Agent nào với VietSlide
 
+## Cách nhanh nhất (v0.2-beta): Thiết lập tự động
+
+Nếu máy bạn đã cài và đăng nhập **Codex**, **Claude Code** hoặc **Gemini CLI**:
+mở **Trợ lý AI** → bấm **Thiết lập tự động**. VietSlide tự tìm công cụ đã đăng nhập, kết nối và dùng luôn gói tài khoản của bạn, không cần API key.
+
+| Công cụ | Cài đặt | Đăng nhập |
+|---|---|---|
+| Codex | `npm install -g @openai/codex` | `codex login` |
+| Claude Code | `npm install -g @anthropic-ai/claude-code` | `claude auth login` |
+| Gemini CLI | `npm install -g @google/gemini-cli` | chạy `gemini` một lần, chọn *Login with Google* |
+
+Sau đó chỉ cần gõ yêu cầu (ví dụ *"Làm slide này đẹp hơn"*) hoặc bấm **Thiết kế lại slide này bằng AI** / **Làm đẹp cả bài**.
+Các cách bên dưới (API key, Ollama, MCP, bridge) vẫn dùng được trong **Cấu hình AI → Tùy chọn khác**.
+
+---
+
 > **Mẹo nhanh nhất (không cần tự sửa đường dẫn):** Mở `VietSlide.exe` → bấm **Trợ lý AI** → **Xem hướng dẫn & Prompt** → tab **3. Nối AI Agent (Prompt)** → bấm **Sao chép Prompt kết nối Agent**. Ứng dụng sẽ **tự động điền đúng đường dẫn thư mục thực tế** mà bạn vừa giải nén trên máy!
 
 VietSlide hỗ trợ **3 cách kết nối AI**:
