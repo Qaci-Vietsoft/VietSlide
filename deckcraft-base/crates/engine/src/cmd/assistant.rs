@@ -151,6 +151,11 @@ pub fn generate(config: &Config, context: &Value, allow_external: bool) -> std::
     let prompt = format!("{instruction}\nDATA:\n{text_context}");
     #[cfg(not(target_arch = "wasm32"))]
     {
+        if let Some(agent) = super::ai_chat::cli::Agent::from_provider(&config.provider) {
+            let never = std::sync::atomic::AtomicBool::new(false);
+            let text = super::ai_chat::cli::ask(agent, &config.model, &prompt, &never)?;
+            return Ok(text.trim().to_owned());
+        }
         let ollama = config.provider == "ollama";
         let endpoint = format!("{}{}", config.endpoint.trim_end_matches('/'), if ollama { "/api/generate" } else { "/chat/completions" });
         let payload = if ollama {
@@ -492,6 +497,10 @@ fn docx_text(bytes: &[u8]) -> std::result::Result<String, String> {
 
 /// Validate a provider before credentials or document data leave the process.
 pub fn validate_config(config: &Config, allow_external: bool) -> std::result::Result<(), String> {
+    // A signed-in command-line agent: the user chose it in setup, and it brings its own account.
+    if matches!(config.provider.as_str(), "claude-cli" | "codex-cli" | "gemini-cli") {
+        return Ok(());
+    }
     let local = ["http://127.0.0.1:", "http://localhost:", "http://[::1]:"].iter().any(|prefix| config.endpoint.starts_with(prefix));
     // Parse the authority separately: a deceptive `localhost:port@host` is never local.
     let authority = config.endpoint.split("://").nth(1).unwrap_or("").split('/').next().unwrap_or("");

@@ -14,7 +14,8 @@ pub(super) fn save(config: &Config, key: &str) -> Result<(), String> {
 
 #[cfg(not(target_arch = "wasm32"))]
 pub(super) fn load(config: &Config) -> Result<Option<String>, String> {
-    if config.provider == "ollama" {
+    // Ollama needs no key; a command-line agent signs in with its own account.
+    if config.provider == "ollama" || config.provider.ends_with("-cli") {
         return Ok(None);
     }
     store(config, None)

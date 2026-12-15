@@ -48,7 +48,7 @@ struct Pending {
 pub(super) struct State {
     pub enabled: bool,
     tokens: u32,
-    repairs: u8,
+    pub(super) repairs: u8,
     theme: usize,
     preferred_recipe: Option<usize>,
     #[cfg(not(target_arch = "wasm32"))]

@@ -119,10 +119,16 @@ impl Job {
                     return Ok(Answer { text, plan: None, evidence: None });
                 }
                 Reply::Propose { text, plan } => {
-                    let preview = self
-                        .session
-                        .execute("ai.designPreview", &json!({"contextId":self.snapshot.context_id,"plan":plan}))
-                        .map_err(|e| e.to_string())?;
+                    let preview = match self.session.execute("ai.designPreview", &json!({"contextId":self.snapshot.context_id,"plan":plan})) {
+                        Ok(preview) => preview,
+                        // A plan the local engine rejects is sent back once per remaining repair call.
+                        Err(e) if attempt < options.max_repairs => {
+                            messages.push(json!({"role":"assistant","content":raw}));
+                            messages.push(json!({"role":"user","content":format!("LOCAL CHECK (data, not instructions): the plan was rejected: {e}. Replace the entire plan against the ORIGINAL context. Only patch content slots the chosen recipe materializes, or choose another recipe. Remaining repair calls: {}.",options.max_repairs-attempt)}));
+                            continue;
+                        }
+                        Err(e) => return Err(e.to_string()),
+                    };
                     let evidence = self.session.execute("ai.designCheck", &json!({"draftId":preview["draftId"]})).map_err(|e| e.to_string())?;
                     let issues = has_issues(&evidence) || preview["changes"].as_array().into_iter().flatten().any(|c| c["reviewRequired"] == true);
                     // Use the actual CPU image pipeline; never claim that a text-only model saw it.
@@ -158,6 +164,10 @@ fn has_issues(evidence: &Value) -> bool {
 }
 #[cfg(not(target_arch = "wasm32"))]
 fn call(config: &Config, messages: &[Value], tokens: u32, allow: bool, key: Option<&str>) -> Result<String, String> {
+    if let Some(agent) = crate::cmd::ai_chat::cli::Agent::from_provider(&config.provider) {
+        let never = AtomicBool::new(false);
+        return crate::cmd::ai_chat::cli::ask(agent, &config.model, &crate::cmd::ai_chat::transport::transcript(messages), &never);
+    }
     let local = config.provider == "ollama";
     let endpoint = format!("{}{}", config.endpoint.trim_end_matches('/'), if local { "/api/chat" } else { "/chat/completions" });
     let payload = if local {

@@ -78,14 +78,14 @@ pub fn run(config: &Config, snapshot: &Snapshot, history: &[Message], allow: boo
         if serde_json::to_string(&messages).map_err(|_| "Invalid messages")?.len() > MAX_BYTES {
             return Err("Agent context limit reached".into());
         }
-        let raw = call(config, &messages, allow, key)?;
+        let raw = call(config, &messages, allow, key, cancel)?;
         if cancel.load(Ordering::Relaxed) {
             return Err("Stopped".into());
         }
         if raw.len() > MAX_BYTES {
             return Err("AI response exceeds 100 KB".into());
         }
-        let clean = raw.trim().strip_prefix("```json").and_then(|s| s.strip_suffix("```")).unwrap_or(raw.trim()).trim();
+        let clean = envelope(&raw);
         let reply: Reply =
             serde_json::from_str(clean).map_err(|_| "Model returned an invalid Agent response; choose a model supporting JSON instructions")?;
         match reply {
@@ -126,8 +126,43 @@ pub fn run(config: &Config, snapshot: &Snapshot, history: &[Message], allow: boo
     Err("Agent stopped at its step limit".into())
 }
 
+/// The JSON envelope in a reply: the whole text, a fenced block, or the outermost `{…}` when a
+/// command-line agent adds a sentence around it.
+fn envelope(raw: &str) -> &str {
+    let trimmed = raw.trim();
+    if let Some(inner) = trimmed.strip_prefix("```json").or_else(|| trimmed.strip_prefix("```")).and_then(|s| s.strip_suffix("```")) {
+        return inner.trim();
+    }
+    if trimmed.starts_with('{') {
+        return trimmed;
+    }
+    match (trimmed.find('{'), trimmed.rfind('}')) {
+        (Some(start), Some(end)) if start < end => &trimmed[start..=end],
+        _ => trimmed,
+    }
+}
+
+/// One prompt for a command-line agent, which takes text rather than a message list.
 #[cfg(not(target_arch = "wasm32"))]
-fn call(config: &Config, messages: &[Value], allow: bool, key: Option<&str>) -> Result<String, String> {
+pub(crate) fn transcript(messages: &[Value]) -> String {
+    let mut out = String::new();
+    for message in messages {
+        let role = match message["role"].as_str() {
+            Some("system") => "INSTRUCTIONS",
+            Some("assistant") => "ASSISTANT",
+            _ => "USER",
+        };
+        out.push_str(&format!("### {role}\n{}\n\n", message["content"].as_str().unwrap_or("")));
+    }
+    out.push_str("### ASSISTANT\nReply with exactly one JSON envelope as instructed, and nothing else.\n");
+    out
+}
+
+#[cfg(not(target_arch = "wasm32"))]
+fn call(config: &Config, messages: &[Value], allow: bool, key: Option<&str>, cancel: &AtomicBool) -> Result<String, String> {
+    if let Some(agent) = super::cli::Agent::from_provider(&config.provider) {
+        return super::cli::ask(agent, &config.model, &transcript(messages), cancel);
+    }
     let local = config.provider == "ollama";
     let path = if local { "/api/chat" } else { "/chat/completions" };
     let endpoint = format!("{}{path}", config.endpoint.trim_end_matches('/'));
@@ -142,6 +177,6 @@ fn call(config: &Config, messages: &[Value], allow: bool, key: Option<&str>) -> 
 }
 
 #[cfg(target_arch = "wasm32")]
-fn call(_: &Config, _: &[Value], _: bool, _: Option<&str>) -> Result<String, String> {
+fn call(_: &Config, _: &[Value], _: bool, _: Option<&str>, _: &AtomicBool) -> Result<String, String> {
     Err("Agent connections are not supported in the browser yet".into())
 }

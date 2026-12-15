@@ -1,6 +1,7 @@
 //! Document-bound chat UI and worker lifecycle. No provider edits the live document.
 use super::credentials;
 
+mod agents;
 mod design;
 mod gallery;
 #[cfg(test)]
@@ -71,6 +72,7 @@ pub(super) struct State {
     guide_open: bool,
     guide_tab: u8,
     guide_notice: Option<&'static str>,
+    agents: agents::State,
 }
 
 fn fingerprint(config: &Config, scope: Scope, notes: bool) -> String {
@@ -113,6 +115,7 @@ fn consent_for(app: &SlideApp) -> String {
 
 pub(super) fn poll(app: &mut SlideApp, ctx: &egui::Context) {
     design::poll(app, ctx);
+    agents::poll(app, ctx);
     let Some(pending) = &app.assistant.chat.pending else { return };
     let result = match pending.receiver.try_recv() {
         Ok(result) => result,
@@ -140,7 +143,9 @@ pub(super) fn poll(app: &mut SlideApp, ctx: &egui::Context) {
         }
     };
     app.assistant.chat.connection_ok = true;
+    agents::remember_model(app);
     if pending.probe {
+        app.set_status(tl!("Connection successful"));
         return;
     }
     let preview = if let Some(plan) = &answer.plan {
@@ -258,6 +263,7 @@ fn send(app: &mut SlideApp, ctx: &egui::Context, probe: bool, override_key: Opti
 }
 
 pub(super) fn show(app: &mut SlideApp, ui: &mut egui::Ui) {
+    let mut quick_send = false;
     if !app.assistant.chat.drawer_initialized {
         app.ui.pane_width = 320.0;
         app.assistant.chat.drawer_initialized = true;
@@ -290,10 +296,7 @@ pub(super) fn show(app: &mut SlideApp, ui: &mut egui::Ui) {
                         let (dot, _) = ui.allocate_exact_size(egui::vec2(5.0, 5.0), egui::Sense::hover());
                         ui.painter().circle_filled(dot.center(), 2.5, egui::Color32::from_rgb(35, 172, 94));
                     }
-                    ui.add(
-                        egui::Label::new(RichText::new(format!("{} · {}", app.ui.ai.provider, app.ui.ai.model)).size(9.0).color(t.text_dim))
-                            .truncate(),
-                    );
+                    ui.add(egui::Label::new(RichText::new(agents::display_name(&app.ui.ai)).size(9.0).color(t.text_dim)).truncate());
                 });
             });
             ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
@@ -385,7 +388,8 @@ pub(super) fn show(app: &mut SlideApp, ui: &mut egui::Ui) {
             || app.ui.ai.endpoint.starts_with("http://127.0.0.1:")
             || app.ui.ai.endpoint.starts_with("http://localhost:")
             || app.ui.ai.endpoint.starts_with("http://[::1]:");
-        if !is_local {
+        // A signed-in command-line agent was chosen in setup; it needs no per-request permission switch.
+        if !is_local && !agents::is_agent(&app.ui.ai) {
             ui.add_space(4.0);
             ui.horizontal(|ui| {
                 let (lock, _) = ui.allocate_exact_size(egui::vec2(11.0, 11.0), egui::Sense::hover());
@@ -580,63 +584,37 @@ pub(super) fn show(app: &mut SlideApp, ui: &mut egui::Ui) {
                     );
                 });
                 ui.add_space(14.0);
+                // The design flow is the headline feature; offer it directly instead of only behind Options.
+                let design = ui.add_sized(
+                    [ui.available_width(), 38.0],
+                    egui::Button::new(RichText::new(tl!("Redesign this slide with AI")).strong().color(t.accent_text))
+                        .fill(t.accent)
+                        .corner_radius(8),
+                );
+                if design.clicked() {
+                    app.assistant.chat.design.enabled = true;
+                    // Signed-in agents are not billed per call, so allow one repair of a rejected plan.
+                    if agents::is_agent(&app.ui.ai) && app.assistant.chat.design.repairs == 0 {
+                        app.assistant.chat.design.repairs = 1;
+                    }
+                    app.assistant.chat.input = tl!("Redesign this slide with a cleaner, more attractive layout").into();
+                    quick_send = true;
+                }
+                ui.add_space(6.0);
                 for label in [tl!("Summarize this slide"), tl!("Write speaker notes"), tl!("Suggest a clearer layout")] {
                     if ui
                         .add_sized([ui.available_width(), 34.0], egui::Button::new(label).corner_radius(8))
                         .clicked()
                     {
                         app.assistant.chat.input = label.into();
+                        // Notes can only be written when they are in the approved scope.
+                        if label == tl!("Write speaker notes") {
+                            app.assistant.chat.notes = true;
+                        }
                     }
                 }
                 ui.add_space(12.0);
-                egui::Frame::new()
-                    .fill(t.card)
-                    .stroke(egui::Stroke::new(1.0, t.card_border))
-                    .corner_radius(8)
-                    .inner_margin(egui::Margin::symmetric(10, 9))
-                    .show(ui, |ui| {
-                        ui.set_width(ui.available_width());
-                        ui.label(RichText::new("Hướng dẫn kết nối & Sử dụng AI").font(crate::studio::bold(10.5)).color(t.text));
-                        ui.add_space(2.0);
-                        ui.add(
-                            egui::Label::new(
-                                RichText::new(
-                                    "1. Chọn nguồn AI: Gemini miễn phí, Ollama offline hoặc nối AI Agent (Antigravity / Claude / Codex).\n\
-                                     2. Mở \"Hướng dẫn chi tiết\" để xem từng bước, lấy link / lệnh / Prompt 1 chạm và mẹo xử lý lỗi.\n\
-                                     3. Chú thích: Khóa API lưu an toàn trên máy (không lưu vào .pptx). Mọi sửa đổi đều Xem trước & Ctrl+Z được.",
-                                )
-                                .size(9.0)
-                                .color(t.text_dim),
-                            )
-                            .wrap(),
-                        );
-                        ui.add_space(6.0);
-                        ui.horizontal(|ui| {
-                            if ui
-                                .add(
-                                    egui::Button::new(RichText::new("Hướng dẫn chi tiết").size(9.5).color(t.accent_text))
-                                        .fill(t.accent)
-                                        .corner_radius(6),
-                                )
-                                .clicked()
-                            {
-                                app.assistant.chat.guide_open = true;
-                                app.assistant.chat.guide_notice = None;
-                            }
-                            if ui
-                                .add(
-                                    egui::Button::new(RichText::new(tl!("Set up connection")).size(9.5).color(t.text))
-                                        .fill(t.card)
-                                        .stroke(egui::Stroke::new(1.0, t.card_border))
-                                        .corner_radius(6),
-                                )
-                                .clicked()
-                            {
-                                app.assistant.chat.settings_original = Some(app.ui.ai.clone());
-                                app.assistant.chat.settings = true;
-                            }
-                        });
-                    });
+                agents::setup_card(app, ui, &t);
             });
         }
         design::review(app, ui);
@@ -666,7 +644,7 @@ pub(super) fn show(app: &mut SlideApp, ui: &mut egui::Ui) {
         }
     });
     app.assistant.chat.diff_open = diff_open;
-    let mut send_request = false;
+    let mut send_request = quick_send;
     let busy = app.assistant.chat.pending.is_some() || design::busy(app);
     let has_proposal = uid.and_then(|id| app.assistant.chat.conversations.get(&id)).is_some_and(|c| c.proposal.is_some())
         || app.assistant.chat.design.review.is_some();
@@ -888,106 +866,120 @@ fn settings(app: &mut SlideApp, ctx: &egui::Context) {
             ui.add_space(4.0);
             ui.separator();
             ui.add_space(6.0);
-            ui.label(RichText::new(tl!("AI service")).font(crate::studio::bold(11.0)));
-            let previous = app.ui.ai.provider.clone();
-            ui.columns(3, |columns| {
-                for (ui, (id, label)) in
-                    columns.iter_mut().zip([("gemini", "Google Gemini"), ("openai", "OpenAI-compatible API"), ("ollama", "Ollama")])
-                {
-                    let selected = app.ui.ai.provider == id;
-                    let (rect, _) = ui.allocate_exact_size(egui::vec2(ui.available_width(), 88.0), egui::Sense::hover());
-                    let button = ui.put(
-                        rect,
-                        egui::Button::new("")
-                            .selected(selected)
-                            .fill(if selected { t.selected } else { t.card })
-                            .stroke(egui::Stroke::new(if selected { 1.5 } else { 1.0 }, if selected { t.accent } else { t.card_border }))
-                            .corner_radius(10),
-                    );
-                    button.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, ui.is_enabled(), label));
-                    crate::studio::icon(
-                        ui,
-                        if id == "gemini" { crate::icons::Icon::Sparkle } else { crate::icons::Icon::Settings },
-                        egui::Rect::from_min_size(rect.min + egui::vec2(11.0, 11.0), egui::vec2(15.0, 15.0)),
-                        if selected { t.accent } else { t.text_dim },
-                    );
-                    if selected {
-                        crate::studio::icon(
-                            ui,
-                            crate::icons::Icon::Check,
-                            egui::Rect::from_min_size(rect.right_top() + egui::vec2(-23.0, 11.0), egui::vec2(13.0, 13.0)),
-                            t.accent,
-                        );
+            agents::section(app, ui, &t);
+            ui.add_space(4.0);
+            egui::CollapsingHeader::new(tl!("Other options: API key, Ollama, Antigravity bridge")).default_open(!agents::is_agent(&app.ui.ai)).show(
+                ui,
+                |ui| {
+                    if ui.link(tl!("Detailed guide (Gemini, Ollama, Antigravity bridge)")).clicked() {
+                        app.assistant.chat.guide_open = true;
+                        app.assistant.chat.guide_notice = None;
                     }
-                    crate::studio::caption_bold(
-                        ui,
-                        egui::Rect::from_min_size(rect.min + egui::vec2(11.0, 33.0), egui::vec2(rect.width() - 22.0, 16.0)),
-                        if id == "openai" { "OpenAI" } else { label },
-                        11.0,
-                        t.text,
-                    );
-                    let subtitle = match id {
-                        "gemini" => tl!("Fast and multilingual"),
-                        "openai" => tl!("Compatible API endpoint"),
-                        _ => tl!("Offline or local network"),
-                    };
-                    crate::studio::caption(
-                        ui,
-                        egui::Rect::from_min_size(rect.min + egui::vec2(11.0, 52.0), egui::vec2(rect.width() - 22.0, 30.0)),
-                        subtitle,
-                        9.0,
-                        t.text_dim,
-                    );
-                    if button.clicked() {
-                        app.ui.ai.provider = id.into();
+                    ui.label(RichText::new(tl!("AI service")).font(crate::studio::bold(11.0)));
+                    let previous = app.ui.ai.provider.clone();
+                    ui.columns(3, |columns| {
+                        for (ui, (id, label)) in
+                            columns.iter_mut().zip([("gemini", "Google Gemini"), ("openai", "OpenAI-compatible API"), ("ollama", "Ollama")])
+                        {
+                            let selected = app.ui.ai.provider == id;
+                            let (rect, _) = ui.allocate_exact_size(egui::vec2(ui.available_width(), 88.0), egui::Sense::hover());
+                            let button = ui.put(
+                                rect,
+                                egui::Button::new("")
+                                    .selected(selected)
+                                    .fill(if selected { t.selected } else { t.card })
+                                    .stroke(egui::Stroke::new(if selected { 1.5 } else { 1.0 }, if selected { t.accent } else { t.card_border }))
+                                    .corner_radius(10),
+                            );
+                            button.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, ui.is_enabled(), label));
+                            crate::studio::icon(
+                                ui,
+                                if id == "gemini" { crate::icons::Icon::Sparkle } else { crate::icons::Icon::Settings },
+                                egui::Rect::from_min_size(rect.min + egui::vec2(11.0, 11.0), egui::vec2(15.0, 15.0)),
+                                if selected { t.accent } else { t.text_dim },
+                            );
+                            if selected {
+                                crate::studio::icon(
+                                    ui,
+                                    crate::icons::Icon::Check,
+                                    egui::Rect::from_min_size(rect.right_top() + egui::vec2(-23.0, 11.0), egui::vec2(13.0, 13.0)),
+                                    t.accent,
+                                );
+                            }
+                            crate::studio::caption_bold(
+                                ui,
+                                egui::Rect::from_min_size(rect.min + egui::vec2(11.0, 33.0), egui::vec2(rect.width() - 22.0, 16.0)),
+                                if id == "openai" { "OpenAI" } else { label },
+                                11.0,
+                                t.text,
+                            );
+                            let subtitle = match id {
+                                "gemini" => tl!("Fast and multilingual"),
+                                "openai" => tl!("Compatible API endpoint"),
+                                _ => tl!("Offline or local network"),
+                            };
+                            crate::studio::caption(
+                                ui,
+                                egui::Rect::from_min_size(rect.min + egui::vec2(11.0, 52.0), egui::vec2(rect.width() - 22.0, 30.0)),
+                                subtitle,
+                                9.0,
+                                t.text_dim,
+                            );
+                            if button.clicked() {
+                                app.ui.ai.provider = id.into();
+                            }
+                        }
+                    });
+                    if previous != app.ui.ai.provider {
+                        app.assistant.chat.key_input.clear();
+                        app.assistant.chat.allow = false;
+                        app.ui.ai = match app.ui.ai.provider.as_str() {
+                            "gemini" => Config::gemini(),
+                            "openai" => Config {
+                                provider: "openai".into(),
+                                endpoint: "https://api.openai.com/v1".into(),
+                                model: String::new(),
+                                key_env: "OPENAI_API_KEY".into(),
+                            },
+                            _ => Config::default(),
+                        };
                     }
-                }
-            });
-            if previous != app.ui.ai.provider {
-                app.assistant.chat.key_input.clear();
-                app.assistant.chat.allow = false;
-                app.ui.ai = match app.ui.ai.provider.as_str() {
-                    "gemini" => Config::gemini(),
-                    "openai" => Config {
-                        provider: "openai".into(),
-                        endpoint: "https://api.openai.com/v1".into(),
-                        model: String::new(),
-                        key_env: "OPENAI_API_KEY".into(),
-                    },
-                    _ => Config::default(),
-                };
-            }
-            ui.add_space(8.0);
-            let model_label = ui.label(tl!("Model"));
-            ui.add(TextEdit::singleline(&mut app.ui.ai.model).desired_width(f32::INFINITY).margin(egui::Margin::symmetric(9, 7)).char_limit(120))
-                .labelled_by(model_label.id);
-            if app.ui.ai.provider != "ollama" {
-                let key_label = ui.label(tl!("API key"));
-                key_label.clone().on_hover_text(tl!("Keys are saved in the operating system credential store, never in your slides."));
-                ui.horizontal(|ui| {
+                    ui.add_space(8.0);
+                    let model_label = ui.label(tl!("Model"));
                     ui.add(
-                        TextEdit::singleline(&mut app.assistant.chat.key_input)
-                            .desired_width((ui.available_width() - 35.0).max(120.0))
-                            .margin(egui::Margin::symmetric(9, 7))
-                            .password(!app.assistant.chat.reveal)
-                            .char_limit(8192)
-                            .hint_text(tl!("Paste a new key; blank keeps the saved key")),
+                        TextEdit::singleline(&mut app.ui.ai.model).desired_width(f32::INFINITY).margin(egui::Margin::symmetric(9, 7)).char_limit(120),
                     )
-                    .labelled_by(key_label.id);
-                    if crate::studio::tool(ui, crate::icons::Icon::Eye, tl!("Show new key"), &t).clicked() {
-                        app.assistant.chat.reveal = !app.assistant.chat.reveal;
+                    .labelled_by(model_label.id);
+                    if app.ui.ai.provider != "ollama" && !agents::is_agent(&app.ui.ai) {
+                        let key_label = ui.label(tl!("API key"));
+                        key_label.clone().on_hover_text(tl!("Keys are saved in the operating system credential store, never in your slides."));
+                        ui.horizontal(|ui| {
+                            ui.add(
+                                TextEdit::singleline(&mut app.assistant.chat.key_input)
+                                    .desired_width((ui.available_width() - 35.0).max(120.0))
+                                    .margin(egui::Margin::symmetric(9, 7))
+                                    .password(!app.assistant.chat.reveal)
+                                    .char_limit(8192)
+                                    .hint_text(tl!("Paste a new key; blank keeps the saved key")),
+                            )
+                            .labelled_by(key_label.id);
+                            if crate::studio::tool(ui, crate::icons::Icon::Eye, tl!("Show new key"), &t).clicked() {
+                                app.assistant.chat.reveal = !app.assistant.chat.reveal;
+                            }
+                        });
                     }
-                });
-            }
-            ui.collapsing(tl!("Advanced connection settings"), |ui| {
-                ui.checkbox(&mut app.assistant.chat.allow, tl!("Allow sending this content to the configured external API"));
-                let endpoint_label = ui.label(tl!("Provider URL"));
-                ui.add(TextEdit::singleline(&mut app.ui.ai.endpoint).desired_width(f32::INFINITY).char_limit(500)).labelled_by(endpoint_label.id);
-                if app.ui.ai.provider != "ollama" {
-                    let env_label = ui.label(tl!("API key environment variable"));
-                    ui.text_edit_singleline(&mut app.ui.ai.key_env).labelled_by(env_label.id);
-                }
-            });
+                    ui.collapsing(tl!("Advanced connection settings"), |ui| {
+                        ui.checkbox(&mut app.assistant.chat.allow, tl!("Allow sending this content to the configured external API"));
+                        let endpoint_label = ui.label(tl!("Provider URL"));
+                        ui.add(TextEdit::singleline(&mut app.ui.ai.endpoint).desired_width(f32::INFINITY).char_limit(500))
+                            .labelled_by(endpoint_label.id);
+                        if app.ui.ai.provider != "ollama" {
+                            let env_label = ui.label(tl!("API key environment variable"));
+                            ui.text_edit_singleline(&mut app.ui.ai.key_env).labelled_by(env_label.id);
+                        }
+                    });
+                },
+            );
 
             let fp = consent_for(app);
             if fp != app.assistant.chat.consent {

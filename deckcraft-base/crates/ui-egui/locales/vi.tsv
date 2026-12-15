@@ -1026,3 +1026,34 @@
 	Field Notes	Ghi chép thực địa
 	Quarterly	Báo cáo quý
 	Evening Talk	Buổi nói chuyện
+	Looking for signed-in AI tools…	Đang tìm công cụ AI đã đăng nhập…
+	AI tools checked	Đã kiểm tra công cụ AI
+	No signed-in AI tool found. Sign in to Codex, Claude Code or Gemini CLI.	Chưa thấy công cụ AI nào đã đăng nhập. Hãy đăng nhập Codex, Claude Code hoặc Gemini CLI.
+	Connected to {name}. Checking the connection…	Đã chọn {name}. Đang kiểm tra kết nối…
+	AI is connected	AI đã kết nối
+	Connect AI in one click	Kết nối AI một chạm
+	Answers come from your {name} account.	Câu trả lời đến từ tài khoản {name} của bạn.
+	Uses the Codex, Claude Code or Gemini CLI account already signed in on this computer. No API key needed.	Dùng tài khoản Codex, Claude Code hoặc Gemini CLI đã đăng nhập trên máy này. Không cần API key.
+	Connecting…	Đang kết nối…
+	Connect again	Kết nối lại
+	Set up automatically	Thiết lập tự động
+	Other options	Tùy chọn khác
+	Your AI accounts	Tài khoản AI của bạn
+	Check again	Kiểm tra lại
+	Your slides are sent to the account you choose. Nothing is changed until you apply a proposal.	Nội dung trang chiếu được gửi tới tài khoản bạn chọn. Không có gì thay đổi cho tới khi bạn bấm Áp dụng.
+	Not installed	Chưa cài
+	Signed in	Đã đăng nhập
+	Not signed in	Chưa đăng nhập
+	Installed	Đã cài
+	In use	Đang dùng
+	How to install	Cách cài
+	Copied the install command: {command}	Đã chép lệnh cài: {command}
+	Use	Dùng
+	Sign in	Đăng nhập
+	Finish signing in in the window that opened, then press Check again.	Hoàn tất đăng nhập trong cửa sổ vừa mở, rồi bấm Kiểm tra lại.
+	Other options: API key, Ollama, Antigravity bridge	Tùy chọn khác: API key, Ollama, bridge Antigravity
+	Detailed guide (Gemini, Ollama, Antigravity bridge)	Hướng dẫn chi tiết (Gemini, Ollama, bridge Antigravity)
+	The AI tool took too long to answer	Công cụ AI trả lời quá lâu, hãy thử lại.
+	The AI tool stopped unexpectedly	Công cụ AI dừng bất ngờ.
+	Redesign this slide with AI	Thiết kế lại slide này bằng AI
+	Redesign this slide with a cleaner, more attractive layout	Thiết kế lại slide này với bố cục gọn và đẹp hơn

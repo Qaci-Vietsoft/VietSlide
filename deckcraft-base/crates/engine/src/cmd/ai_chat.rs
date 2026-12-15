@@ -5,6 +5,7 @@ use deckcraft_model::{ShapeId, SlideId};
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 
+pub mod cli;
 #[cfg(test)]
 mod tests;
 pub mod transport;
