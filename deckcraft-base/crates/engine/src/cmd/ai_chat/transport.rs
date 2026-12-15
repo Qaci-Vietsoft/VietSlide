@@ -38,7 +38,7 @@ const INSTRUCTION: &str = r#"You are VietSlide's presentation assistant. Reply i
 {"kind":"read","slideIds":[1]}
 {"kind":"propose","text":"explanation","plan":{"version":1,"summary":"summary","operations":[...]}}
 Operations allowed: {"kind":"set_text","slideId":1,"shapeId":2,"text":"new text"}, {"kind":"set_notes","slideId":1,"text":"notes"}, {"kind":"set_layout","slideId":1,"layout":3}, {"kind":"add_slide","title":"title","body":"bullet lines","notes":"speaker notes","layout":3}.
-Use only IDs in the snapshot. Editing notes requires notes in the snapshot; object scope cannot add slides or change slide layouts/notes. Adding slides appends; never erases existing slides. Maximum 50 operations. Propose plans for user review, never execute arbitrary commands or request files, shell, web or credentials. Do not invent facts. If unsupported, explain honestly with a final envelope."#;
+Use only IDs in the snapshot. Editing notes requires notes in the snapshot; object scope cannot add slides or change slide layouts/notes. Adding slides appends; never erases existing slides. Maximum 50 operations. Propose plans for user review, never execute arbitrary commands or request files, shell, web or credentials. Do not invent facts, numbers, percentages, quotes or claims that are not in the snapshot or the user request; this includes speaker notes. If unsupported, explain honestly with a final envelope."#;
 
 pub fn run(config: &Config, snapshot: &Snapshot, history: &[Message], allow: bool, key: Option<&str>, cancel: &AtomicBool) -> Result<Answer, String> {
     validate_config(config, allow)?;

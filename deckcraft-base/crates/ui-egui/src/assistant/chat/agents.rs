@@ -80,7 +80,12 @@ pub(super) fn poll(app: &mut SlideApp, ctx: &egui::Context) {
         app.set_status(tl!("AI tools checked"));
         return;
     }
-    match found.iter().find(|status| status.installed && status.signed_in == Some(true)) {
+    // A tool known to be signed in first; otherwise one whose sign-in can only be learned by asking.
+    let pick = found
+        .iter()
+        .find(|status| status.installed && status.signed_in == Some(true))
+        .or_else(|| found.iter().find(|status| status.installed && status.signed_in.is_none()));
+    match pick {
         Some(status) => use_agent(app, ctx, status),
         None => {
             // Nothing to use yet: the settings list says what to install or sign in to.

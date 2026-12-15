@@ -128,9 +128,11 @@ fn signed_in(agent: Agent, path: &Path) -> Option<bool> {
             let text = format!("{}{}", out.stdout, out.stderr).to_lowercase();
             Some(out.success && text.contains("logged in") && !text.contains("not logged in"))
         }
+        // Newer releases keep the Google sign-in in the system credential store and have no status
+        // command, so without a key or credentials file the answer is unknown, not "signed out".
         Agent::Gemini => {
             let home = home_dir()?;
-            Some(home.join(".gemini").join("oauth_creds.json").is_file() || std::env::var_os("GEMINI_API_KEY").is_some())
+            (home.join(".gemini").join("oauth_creds.json").is_file() || std::env::var_os("GEMINI_API_KEY").is_some()).then_some(true)
         }
     }
 }
@@ -232,7 +234,9 @@ fn ask_once(agent: Agent, model: &str, prompt: &str, images: &[Vec<u8>], cancel:
         // No tools and no saved session: the reply is text only.
         Agent::Claude => vec!["-p", "--output-format", "json", "--tools", "", "--no-session-persistence"],
         Agent::Codex => vec!["exec"],
-        Agent::Gemini => vec![],
+        // Headless with the prompt on stdin; plan mode is read-only, so no tool runs.
+        // It runs in an empty temporary folder, so trusting that folder exposes nothing.
+        Agent::Gemini => vec!["-p", "Answer the request above.", "-o", "json", "--approval-mode", "plan", "--skip-trust"],
     };
     if agent == Agent::Codex {
         // Images first: the next flag ends their value list, so "-" below stays the prompt.
@@ -263,8 +267,19 @@ fn ask_once(agent: Agent, model: &str, prompt: &str, images: &[Vec<u8>], cancel:
             value["result"].as_str().filter(|text| !text.trim().is_empty()).map(str::to_owned).ok_or_else(|| failure(agent, &out))
         }
         Agent::Codex => reply.filter(|text| !text.trim().is_empty()).ok_or_else(|| failure(agent, &out)),
-        Agent::Gemini if out.success && !out.stdout.trim().is_empty() => Ok(out.stdout),
-        Agent::Gemini => Err(failure(agent, &out)),
+        Agent::Gemini => {
+            // JSON output: {"response": text} on success, {"error": {"message": ...}} on failure.
+            let value: Option<serde_json::Value> = out.stdout.find('{').and_then(|start| serde_json::from_str(out.stdout[start..].trim()).ok());
+            if let Some(message) = value.as_ref().and_then(|v| v["error"]["message"].as_str()) {
+                return Err(format!("{}: {message}", agent.name()));
+            }
+            value
+                .as_ref()
+                .and_then(|v| v["response"].as_str())
+                .filter(|text| !text.trim().is_empty())
+                .map(str::to_owned)
+                .ok_or_else(|| failure(agent, &out))
+        }
     }
 }
 
