@@ -4,7 +4,7 @@ use super::Scope;
 use super::{Message, consent_for, credentials};
 use crate::SlideApp;
 use deckcraft_engine::slide_design::{RECIPES, THEMES};
-use egui::{RichText, TextureHandle};
+use egui::TextureHandle;
 use serde_json::{Value, json};
 #[cfg(not(target_arch = "wasm32"))]
 use std::sync::{
@@ -48,7 +48,7 @@ struct Pending {
 pub(super) struct State {
     pub enabled: bool,
     tokens: u32,
-    pub(super) repairs: u8,
+    repairs: u8,
     theme: usize,
     preferred_recipe: Option<usize>,
     #[cfg(not(target_arch = "wasm32"))]
@@ -111,55 +111,43 @@ pub(super) fn prefer(app: &mut SlideApp, recipe: &str, theme: &str) {
     }
     app.set_status(tl!("Layout selected for AI. Review the request and press Send."));
 }
-pub(super) fn options_inline(app: &mut SlideApp, ui: &mut egui::Ui) {
-    let state = &mut app.assistant.chat.design;
-    ui.horizontal_wrapped(|ui| {
-        ui.label(tl!("Style"));
-        for (index, theme) in THEMES.iter().enumerate() {
-            ui.selectable_value(&mut state.theme, index, theme.name);
-        }
-    });
-    ui.horizontal_wrapped(|ui| {
-        ui.label(tl!("Output tokens"));
-        for tokens in [2048, 4096] {
-            ui.selectable_value(&mut state.tokens, tokens, tokens.to_string());
-        }
-    });
-    ui.horizontal_wrapped(|ui| {
-        ui.label(tl!("Repair calls"));
-        for repairs in 0..=2 {
-            ui.selectable_value(&mut state.repairs, repairs, repairs.to_string());
-        }
-    });
-    if let Some(recipe) = state.preferred_recipe.and_then(|index| RECIPES.get(index)) {
-        ui.label(format!("{}: {}", tl!("Preferred layout"), recipe.name));
-    }
-    ui.label(RichText::new(tl!("Text and geometry only. No images are sent to the model.")).size(9.0));
+/// Requests about look, layout or new pages go to the design agent; the rest stay in chat.
+pub(super) fn wants_design(prompt: &str) -> bool {
+    let text = prompt.to_lowercase();
+    [
+        "thiết kế",
+        "thiet ke",
+        "design",
+        "bố cục",
+        "bo cuc",
+        "layout",
+        "đẹp",
+        "trình bày lại",
+        "giao diện",
+        "phong cách",
+        "màu sắc",
+        "theme",
+        "redesign",
+        "tạo slide",
+        "tạo trang",
+        "tạo các trang",
+        "thêm slide",
+        "thêm trang",
+        "làm slide",
+        "slide mới",
+        "trang mới",
+        "chia thành",
+        "tách thành",
+        "sắp xếp lại",
+        "trang bìa",
+    ]
+    .iter()
+    .any(|word| text.contains(word))
 }
 
-pub(super) fn status_line(app: &SlideApp, ui: &mut egui::Ui, t: &crate::theme::Tokens) {
-    let state = &app.assistant.chat.design;
-    ui.label(
-        RichText::new(format!(
-            "{} token · ≤{} {} · {}: {}",
-            state.tokens,
-            1 + state.repairs,
-            tl!("calls/request"),
-            tl!("Calls used"),
-            state.calls_used
-        ))
-        .size(9.)
-        .color(t.text_dim),
-    )
-    .on_hover_text(format!(
-        "{}: {} · {}: {}",
-        tl!("Maximum calls per job"),
-        1 + state.repairs,
-        tl!("Calls used this session"),
-        state.calls_used
-    ));
-    #[cfg(target_arch = "wasm32")]
-    ui.label(tl!("Agent connections are not supported in the browser yet"));
+pub(super) fn mentions_notes(prompt: &str) -> bool {
+    let text = prompt.to_lowercase();
+    ["ghi chú", "ghi chu", "diễn giả", "speaker notes", "lời thoại", "kịch bản nói"].iter().any(|word| text.contains(word))
 }
 
 pub(super) fn send(app: &mut SlideApp, ctx: &egui::Context) {
@@ -201,19 +189,22 @@ pub(super) fn send(app: &mut SlideApp, ctx: &egui::Context) {
         discard(app);
         let prompt = std::mem::take(&mut app.assistant.chat.input);
         let state = &app.assistant.chat.design;
-        let request = format!(
-            "{prompt}\nPreferred catalog theme: {}. Use recipes/slots before micro-adjusting. Do not assume previous chat proposals were applied.",
-            THEMES[state.theme].id
-        );
         let request = if let Some(recipe) = state.preferred_recipe.and_then(|i| RECIPES.get(i)) {
             format!(
-                "{request}\nPreferred recipe: {} (version {}). Use when suitable; explain if content needs another layout or more pages.",
-                recipe.id, recipe.version
+                "{prompt}\nPreferred catalog theme: {}. Preferred recipe: {} (version {}). Use when suitable; explain if content needs another layout or more pages. Do not assume previous chat proposals were applied.",
+                THEMES[state.theme].id, recipe.id, recipe.version
             )
         } else {
-            request
+            format!(
+                "{prompt}\nChoose the recipe and catalog theme that best fit the content and audience. Do not assume previous chat proposals were applied."
+            )
         };
-        let options = deckcraft_engine::cmd::ai_design::agent::Options { output_tokens: state.tokens, max_repairs: state.repairs };
+        // Signed-in agents are not billed per call: give them room for a multi-page plan and one repair.
+        let agent = super::agents::is_agent(&config);
+        let options = deckcraft_engine::cmd::ai_design::agent::Options {
+            output_tokens: if agent { 4096 } else { state.tokens },
+            max_repairs: if agent { state.repairs.max(1) } else { state.repairs },
+        };
         let reserved_calls = 1 + options.max_repairs;
         let flag = Arc::new(AtomicBool::new(false));
         let cancel = flag.clone();

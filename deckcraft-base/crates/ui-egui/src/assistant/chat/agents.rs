@@ -96,10 +96,6 @@ fn use_agent(app: &mut SlideApp, ctx: &egui::Context, status: &Status) {
     app.ui.ai = Config { provider: status.provider.into(), endpoint: String::new(), model: String::new(), key_env: String::new() };
     app.assistant.chat.settings_original = None;
     app.assistant.chat.error = None;
-    // Signed-in agents are not billed per call, so allow one repair of a rejected design plan.
-    if app.assistant.chat.design.repairs == 0 {
-        app.assistant.chat.design.repairs = 1;
-    }
     app.set_status(crate::i18n::fmt(tl!("Connected to {name}. Checking the connection…"), &[("name", status.name)]));
     super::send(app, ctx, true, None);
 }

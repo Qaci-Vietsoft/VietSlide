@@ -187,7 +187,11 @@ fn send(app: &mut SlideApp, ctx: &egui::Context, probe: bool, override_key: Opti
             format!("{user_text}\n\n[Tài liệu đính kèm: {name}]\n{trimmed}")
         };
     }
-    if !probe && app.assistant.chat.design.enabled {
+    // Speaker notes join the scope when the request asks for them.
+    if !probe && design::mentions_notes(&app.assistant.chat.input) {
+        app.assistant.chat.notes = true;
+    }
+    if !probe && (app.assistant.chat.design.enabled || design::wants_design(&app.assistant.chat.input)) {
         design::send(app, ctx);
         return;
     }
@@ -356,13 +360,6 @@ pub(super) fn show(app: &mut SlideApp, ui: &mut egui::Ui) {
                     }
                     ui.separator();
                     ui.checkbox(&mut app.assistant.chat.notes, tl!("Include speaker notes"));
-                    ui.add_enabled_ui(controls_enabled, |ui| {
-                        ui.checkbox(&mut app.assistant.chat.design.enabled, tl!("Design slides"));
-                    });
-                    if app.assistant.chat.design.enabled {
-                        ui.separator();
-                        design::options_inline(app, ui);
-                    }
                 });
                 if crate::studio::tool(ui, crate::icons::Icon::Eye, tl!("View context"), &t).clicked() {
                     app.assistant.chat.context_open = !app.assistant.chat.context_open;
@@ -375,10 +372,6 @@ pub(super) fn show(app: &mut SlideApp, ui: &mut egui::Ui) {
                 });
             });
         });
-        if app.assistant.chat.design.enabled {
-            ui.add_space(4.0);
-            design::status_line(app, ui, &t);
-        }
         let fp = consent_for(app);
         if fp != app.assistant.chat.consent {
             app.assistant.chat.allow = false;
@@ -593,10 +586,6 @@ pub(super) fn show(app: &mut SlideApp, ui: &mut egui::Ui) {
                 );
                 if design.clicked() {
                     app.assistant.chat.design.enabled = true;
-                    // Signed-in agents are not billed per call, so allow one repair of a rejected plan.
-                    if agents::is_agent(&app.ui.ai) && app.assistant.chat.design.repairs == 0 {
-                        app.assistant.chat.design.repairs = 1;
-                    }
                     app.assistant.chat.input = tl!("Redesign this slide with a cleaner, more attractive layout").into();
                     quick_send = true;
                 }

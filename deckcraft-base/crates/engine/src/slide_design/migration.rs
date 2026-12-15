@@ -12,12 +12,17 @@ pub(super) fn map(input: &Composition, recipe: &Recipe, old: &[Shape]) -> Result
     }
     let mut resolved = input.clone();
     let mut extra = Vec::new();
+    let carried: std::collections::HashSet<String> =
+        input.slot_values.values().filter_map(|v| if let SlotValue::Text(t) = v { Some(words(t)) } else { None }).flatten().collect();
     for shape in old {
         if super::empty_placeholder(shape) {
             continue;
         }
         if !owned(shape) {
-            extra.push(shape.clone());
+            // Plain text the new layout already carries word for word would only overlap its copy.
+            if !carried_over(shape, &carried) {
+                extra.push(shape.clone());
+            }
             continue;
         }
         let generated =
@@ -46,4 +51,19 @@ pub(super) fn map(input: &Composition, recipe: &Recipe, old: &[Shape]) -> Result
         }
     }
     Ok((resolved, extra))
+}
+
+fn words(text: &str) -> Vec<String> {
+    text.split(|c: char| !c.is_alphanumeric()).filter(|word| !word.is_empty()).map(str::to_lowercase).collect()
+}
+
+/// A plain unlocked text object whose every word appears in the composed slot text. Words, not
+/// whole lines, because a "label: detail" line is often split into an item title and its body.
+fn carried_over(shape: &Shape, carried: &std::collections::HashSet<String>) -> bool {
+    let Some(body) = shape.text.as_ref().filter(|body| !body.is_empty()) else { return false };
+    if !matches!(shape.kind, ShapeKind::Shape) || shape.locked || carried.is_empty() {
+        return false;
+    }
+    let old = words(&body.text());
+    !old.is_empty() && old.iter().all(|word| carried.contains(word))
 }

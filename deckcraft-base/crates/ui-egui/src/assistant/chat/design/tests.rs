@@ -256,8 +256,9 @@ fn fake_http_provider_routes_design_to_v2_and_ordinary_chat_to_v1_without_edits(
         let original = h.state().session.doc()?.doc.clone();
         let listener = std::net::TcpListener::bind("127.0.0.1:0")?;
         h.state_mut().ui.ai.endpoint = format!("http://{}", listener.local_addr()?);
-        h.state_mut().assistant.chat.design.enabled = design_mode;
-        h.state_mut().assistant.chat.input = "Đề xuất cho trang hiện tại".into();
+        // The prompt alone picks the design agent; no switch is needed.
+        h.state_mut().assistant.chat.input =
+            if design_mode { "Thiết kế lại trang hiện tại cho đẹp hơn" } else { "Đề xuất cho trang hiện tại" }.into();
         let worker = std::thread::spawn(move || -> Result<Value, String> {
             let (mut stream, _) = listener.accept().map_err(|e| e.to_string())?;
             stream.set_read_timeout(Some(std::time::Duration::from_secs(5))).map_err(|e| e.to_string())?;

@@ -243,3 +243,26 @@ fn imported_content_and_nested_locks_are_protected_during_recipe_changes() -> Re
     assert!(Arc::ptr_eq(&before, &s.doc()?.doc));
     Ok(())
 }
+
+#[test]
+fn plain_text_carried_into_slots_is_not_duplicated_but_other_text_stays() -> Result<()> {
+    let mut s = Session::with_new();
+    let (carried, kept) = s.edit(|doc, _| {
+        let mut make = |text: &str, y: f64| -> Result<Shape> {
+            let id = ShapeId(doc.alloc_id().ok_or_else(|| fail("No ID"))?);
+            Ok(Shape { id, text: Some(TextBody::from_text(text)), xfrm: Some(Xfrm::new(60., y, 600., 60.)), ..Default::default() })
+        };
+        let carried = make("Kế hoạch: ra mắt", 40.)?;
+        let kept = make("Ghi chú riêng không có trong bố cục", 300.)?;
+        let page = Arc::make_mut(&mut doc.slides[0]);
+        page.shapes.push(carried.clone());
+        page.shapes.push(kept.clone());
+        Ok((carried, kept))
+    })?;
+    let p = json!({"recipeId":"vs.cover","recipeVersion":1,"themeId":"vs.clean","slotValues":{"title":"Kế hoạch","subtitle":"Ra mắt"}});
+    s.execute("design.applyRecipe", &p)?;
+    let page = &s.doc()?.doc.slides[0];
+    assert!(page.shapes.iter().all(|o| o.id != carried.id), "carried text should not stay under its new copy");
+    assert!(page.shapes.iter().any(|o| o.id == kept.id), "text the layout does not carry must stay");
+    Ok(())
+}
