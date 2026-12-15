@@ -196,6 +196,7 @@ fn one_escape_closes_the_icons_library_over_a_typed_query() {
         egui_kittest::Harness::builder().with_size(egui::vec2(1440.0, 900.0)),
         |_| {},
     );
+    crate::test_harness::expand_ribbon(&mut h);
     h.state_mut().ui.tab = "Insert".into();
     h.run_steps(3);
     h.get_by_role_and_label(Role::Button, "Icons").click();
@@ -277,10 +278,10 @@ fn change_picture_replaces_the_selected_picture() {
     }
 }
 
-/// The title bar's Home button shows on while Home (the File view) is open over a presentation, and off once it is
-/// left.
+/// The reference File landing page replaces the editor title bar. Returning to
+/// the document restores its Home action without creating or closing a document.
 #[test]
-fn the_title_bars_home_button_is_on_while_home_is_open() {
+fn file_home_replaces_the_title_bar_and_back_restores_it() {
     use egui::accesskit::Toggled;
     use egui_kittest::kittest::{NodeT, Queryable};
     let mut h = crate::test_harness::harness(Session::with_new(), Services::default());
@@ -296,7 +297,16 @@ fn the_title_bars_home_button_is_on_while_home_is_open() {
     h.state_mut().run("app.home", json!({})).unwrap();
     h.run_steps(2);
     assert!(h.state().backstage_open());
-    assert!(home_on(&h), "Home is on while the File view is open");
+    assert!(
+        h.query_all_by(|node| node.label().is_some_and(|label| label.starts_with("Home"))).find(in_title_bar).is_none(),
+        "File landing must not keep a second editor title bar"
+    );
+    let uid = h.state().session.active().unwrap().uid;
+    h.get_by_role_and_label(egui::accesskit::Role::Button, "Back").click();
+    h.run_steps(3);
+    assert!(!h.state().backstage_open());
+    assert_eq!(h.state().session.active().unwrap().uid, uid);
+    assert!(!home_on(&h), "editor Home action is restored after Back");
 }
 
 /// #17: Home created a new blank presentation instead of going to the start screen.
@@ -785,14 +795,18 @@ fn copy_and_cut_commands_reach_the_system_clipboard() {
     harness.run_steps(1);
     assert_eq!(copied(&harness), None);
 
-    harness.get_by_role_and_label(egui::accesskit::Role::Button, "Copy").click();
+    harness.get_by_role_and_label(egui::accesskit::Role::Button, "Dán").click();
+    harness.run_steps(2);
+    harness.get_by_role_and_label(egui::accesskit::Role::Button, "Sao chép").click();
     harness.run_steps(1);
     assert_eq!(copied(&harness).as_deref(), Some("Aurora"), "Copy puts the text on the clipboard");
     assert_eq!(clipboard.offer(&[ClipItem::Text("clipboard sentinel".into())]).unwrap(), Written::Written);
     harness.run_steps(1);
     assert_eq!(copied(&harness).as_deref(), Some("clipboard sentinel"), "copy is published once");
 
-    harness.get_by_role_and_label(egui::accesskit::Role::Button, "Cut").click();
+    harness.get_by_role_and_label(egui::accesskit::Role::Button, "Dán").click();
+    harness.run_steps(2);
+    harness.get_by_role_and_label(egui::accesskit::Role::Button, "Cắt").click();
     harness.run_steps(1);
     assert_eq!(copied(&harness).as_deref(), Some("Aurora"), "Cut does too");
     assert!(harness.state().session.active().unwrap().doc.slides[0].shapes.iter().all(|s| s.id.0 != title), "and removes the shape");
@@ -864,6 +878,8 @@ fn missing_recent_is_marked_and_its_error_shows() {
     let mut harness = harness();
     let missing = "/deckcraft-tests/172/missing.deckcraft";
     harness.state_mut().ui.recent = vec![missing.to_string()];
+    // Recent files moved from the reference landing page to File > Open.
+    harness.get_by_role_and_label(egui::accesskit::Role::Button, "Open").click();
     harness.run_steps(2);
     // The row is labelled with the file's name. Clicking it raises the open error, and the
     // drawn message is a second node that mentions the name (the OS text after it varies).
@@ -1447,6 +1463,7 @@ fn input_target_changes_retract_a_queued_click() {
             egui_kittest::Harness::builder().with_size(egui::vec2(if case == "scroll" { 600.0 } else { 1440.0 }, 900.0)),
             |_| {},
         );
+        crate::test_harness::expand_ribbon(&mut h);
         h.state_mut().run("shape.insert", json!({"preset": "rect", "rect": [100, 100, 200, 100]})).unwrap();
         h.run_steps(3);
         let ctx = h.ctx.clone();

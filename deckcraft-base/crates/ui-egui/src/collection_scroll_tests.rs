@@ -33,6 +33,7 @@ fn harness() -> (Harness<'static, SlideApp>, Vec<ShapeId>) {
     // The desktop size the app is looked at: a smaller window gives a menu less room, so its body scrolls sooner.
     let builder = Harness::builder().with_size(egui::vec2(1440.0, 900.0)).with_step_dt(1.0 / 60.0);
     let mut h = crate::test_harness::harness_with(s, Services::default(), builder, |_| {});
+    crate::test_harness::expand_ribbon(&mut h);
     // The trial is about layout; a build without the craft-fonts input lacks some symbols' faces, and font coverage
     // has its own tests.
     h.ctx.set_missing_glyph_policy(egui::MissingGlyphPolicy::Tofu);

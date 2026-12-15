@@ -651,20 +651,21 @@ impl Show {
         if self.state.trigger_playing() {
             consider(now + 1.0 / 60.0);
         }
-        if !self.state.playing && self.trans.is_none() {
+        if !self.state.playing {
             let idle_from = self.step_end.max(self.slide_start);
             if !self.clock_navigation_held() {
-                if self.autoplay && self.state.step < timeline.steps() {
+                if self.trans.is_none() && self.autoplay && self.state.step < timeline.steps() {
                     consider(idle_from + AUTOPLAY_DELAY);
                 }
                 if !self.rehearse
                     && !self.ended
                     && let Some(after) = self.state.advance_after(doc)
                 {
-                    consider(idle_from + after);
+                    let min_after = self.trans.as_ref().map_or(0.0, |t| t.dur + 0.02);
+                    consider((idle_from + after.max(min_after)).max(now + 0.01));
                 }
             }
-            if self.preview_only && self.state.step >= timeline.steps() {
+            if self.trans.is_none() && self.preview_only && self.state.step >= timeline.steps() {
                 consider(idle_from + PREVIEW_DELAY);
             }
         }
@@ -749,4 +750,36 @@ pub(crate) struct ShowZoomInputs<'a> {
     pub pixels_per_point: f32,
     /// The scope's edge-to-edge fitted zoom scheme.
     pub scheme: &'a craft::behavior::ZoomScheme,
+}
+
+/// Applies a remote-control action (such as phone control) directly to the active slide show.
+pub(crate) fn run_remote(app: &mut SlideApp, ctx: &egui::Context, command: &str) {
+    let Some(doc) = app.session.active().map(|d| d.doc.clone()) else { return };
+    let Some(mut show) = app.show.take() else { return };
+    let cmd = match command {
+        "show.next" => commands::ShowCommands::Next,
+        "show.previous" => commands::ShowCommands::Previous,
+        "show.black" => commands::ShowCommands::Black,
+        _ => {
+            app.show = Some(show);
+            return;
+        }
+    };
+    let now = show.clock(craft::ui::runtime::frame::clock(ctx));
+    let scheme = craft::behavior::ZoomScheme::PHOTOSHOP;
+    let zoom = ShowZoomInputs {
+        size: Size::new(doc.slide_size.width.max(1.0), doc.slide_size.height.max(1.0)),
+        pixels_per_point: ctx.pixels_per_point(),
+        scheme: &scheme,
+    };
+    let keep = commands::run_command(&mut show, &doc, now, cmd, commands::ShowWindow::Audience, &zoom);
+    if keep {
+        app.show = Some(show);
+    } else {
+        if let Some(host) = app.services.presenter.as_mut() {
+            host.close();
+        }
+        app.media.stop_owned(crate::media::Owner::Show);
+    }
+    ctx.request_repaint();
 }

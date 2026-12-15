@@ -62,7 +62,7 @@ pub(crate) fn open(app: &crate::SlideApp, ctx: &egui::Context, _params: &serde_j
     // The rows are built on each pass, so their translated labels follow a language switch.
     HostedParamDialog::new(ctx, "slideSize", fields, move |fields| {
         let mut options: Vec<_> = SLIDE_SIZES.iter().map(|(label, _, _)| ((*label).to_owned(), Word::plain(label).into())).collect();
-        options.push(("custom".into(), Word::plain("Custom").into()));
+        options.push(("custom".into(), Word::plain(tl!("Custom")).into()));
         let rows = vec![
             Param::new("preset", Word::plain(tl!("Slides sized for:")), ParamKind::choice(options, Some("custom".into()))).on_change(apply_preset),
             Param::number("w", Word::plain(crate::i18n::t(width)), size.width, 0.01, 2)
@@ -77,7 +77,7 @@ pub(crate) fn open(app: &crate::SlideApp, ctx: &egui::Context, _params: &serde_j
                 "orient",
                 Word::plain(tl!("Orientation:")),
                 ParamKind::radio(
-                    vec![("portrait".into(), Word::plain("Portrait").into()), ("landscape".into(), Word::plain("Landscape").into())],
+                    vec![("portrait".into(), Word::plain(tl!("Portrait")).into()), ("landscape".into(), Word::plain(tl!("Landscape")).into())],
                     None,
                 ),
             )

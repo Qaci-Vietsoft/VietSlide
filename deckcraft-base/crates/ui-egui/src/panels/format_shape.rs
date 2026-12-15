@@ -250,9 +250,18 @@ fn checkbox(ui: &mut Ui, label: &'static str, value: bool) -> Option<bool> {
 
 /// Renders the shape-format pane's fill, effects, size, text and picture controls.
 pub(super) fn format_shape(app: &mut SlideApp, ui: &mut Ui) {
+    let t = crate::theme::Tokens::get(ui);
+    crate::theme::studio(ui, &t);
     let Some(st) = app.session.active() else { return };
     let Some(sh) = st.selected_shapes().first().map(|s| (*s).clone()) else {
-        Text::new(Word::plain(tl!("Select a shape to format it."))).shade(Shade::Muted).show(ui);
+        ui.add_space(36.0);
+        ui.vertical_centered(|ui| {
+            let (icon_rect, _) = ui.allocate_exact_size(egui::vec2(36.0, 36.0), egui::Sense::hover());
+            ui.painter().rect_filled(icon_rect, egui::CornerRadius::same(10), t.accent.gamma_multiply(0.10));
+            crate::studio::icon(ui, crate::icons::Icon::Shapes, icon_rect.shrink(9.0), t.accent);
+            ui.add_space(10.0);
+            Text::new(Word::plain(tl!("Select a shape to format it."))).shade(Shade::Muted).show(ui);
+        });
         return;
     };
     let uid = st.uid;
@@ -265,8 +274,15 @@ pub(super) fn format_shape(app: &mut SlideApp, ui: &mut Ui) {
             "text" => text_tab(app, ui, &sh),
             "picture" => picture_tab(app, ui, &sh),
             _ => {
-                Section::fixed(Word::plain(tl!("Fill"))).id_salt("shape-fill").show(ui, |ui, _| fill_options(app, ui, &sh));
-                Section::fixed(Word::plain(tl!("Line"))).id_salt("shape-line").show(ui, |ui, _| line_options(app, ui, &sh));
+                crate::theme::studio_card(&t).show(ui, |ui| {
+                    ui.set_width(ui.available_width());
+                    Section::fixed(Word::plain(tl!("Fill"))).id_salt("shape-fill").show(ui, |ui, _| fill_options(app, ui, &sh));
+                });
+                ui.add_space(8.0);
+                crate::theme::studio_card(&t).show(ui, |ui| {
+                    ui.set_width(ui.available_width());
+                    Section::fixed(Word::plain(tl!("Line"))).id_salt("shape-line").show(ui, |ui, _| line_options(app, ui, &sh));
+                });
             }
         }
     });

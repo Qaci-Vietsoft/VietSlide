@@ -2,7 +2,7 @@
 
 use deckcraft_engine::Session;
 use egui::accesskit::Role;
-use egui_kittest::kittest::Queryable;
+use egui_kittest::kittest::{By, Queryable};
 use serde_json::json;
 
 use super::*;
@@ -143,19 +143,20 @@ fn app_language_reports_and_changes_the_setting() {
 }
 
 /// Switching the language redraws the ribbon and accessible names in German, while the tab ids the
-/// control channel and `view.tab` use stay English. The status bar (slide counter, Notes) draws
-/// craft-ui `words!` in the host's language, which a fixture language leaves English
-/// (`host_lang`), so it is checked here only in English.
+/// control channel and `view.tab` use stay English. The slide counter follows the same catalog.
 #[test]
 fn switching_to_german_translates_the_interface_and_back() {
     use_fixture("de", DE_RIBBON);
     let mut h = harness(Session::with_new(), Services::default());
+    // This trial checks the detailed split controls, now reached through the compact menu.
+    crate::test_harness::expand_ribbon(&mut h);
     h.run_steps(3);
     h.get_by_role_and_label(Role::Tab, "Insert");
-    h.get_by_value("Slide 1 of 1");
+    h.get(By::new().role(Role::Label).value("Slide 1 of 1"));
 
     h.state_mut().run("app.language", json!({"language": "de"})).unwrap();
     h.run_steps(3);
+    h.get(By::new().role(Role::Label).value("Folie 1 von 1"));
     assert!(h.query_by_role_and_label(Role::Tab, "Insert").is_none(), "the English tab name is gone");
     h.get_by_role_and_label(Role::Tab, "Einfügen").click();
     h.run_steps(3);
@@ -172,7 +173,7 @@ fn switching_to_german_translates_the_interface_and_back() {
     h.state_mut().run("app.language", json!({"language": "en"})).unwrap();
     h.run_steps(3);
     h.get_by_role_and_label(Role::Tab, "Insert");
-    h.get_by_value("Slide 1 of 1");
+    h.get(By::new().role(Role::Label).value("Slide 1 of 1"));
 }
 
 /// Cancel in Preferences puts the language back, like the other settings there.

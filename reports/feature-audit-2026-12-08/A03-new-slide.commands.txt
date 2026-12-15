@@ -1,3 +1,0 @@
-slide.new={"layout": "titleAndContent", "title": "Trang hai", "body": "Nội dung"}
-file.info
-slide.inspect

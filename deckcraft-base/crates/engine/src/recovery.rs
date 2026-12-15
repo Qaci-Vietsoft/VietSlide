@@ -26,12 +26,12 @@ use crate::{DocState, EngineError, Result, Session};
 pub fn default_dir() -> Option<PathBuf> {
     let home = std::env::var_os("HOME").map(PathBuf::from);
     if cfg!(target_os = "macos") {
-        return home.map(|h| h.join("Library/Application Support/DeckCraft/Recovery"));
+        return home.map(|h| h.join("Library/Application Support/VietSlide/Recovery"));
     }
     if cfg!(target_os = "windows") {
-        return std::env::var_os("APPDATA").map(|a| PathBuf::from(a).join("DeckCraft").join("Recovery"));
+        return std::env::var_os("APPDATA").map(|a| PathBuf::from(a).join("VietSlide").join("Recovery"));
     }
-    std::env::var_os("XDG_DATA_HOME").map(PathBuf::from).or_else(|| home.map(|h| h.join(".local/share"))).map(|d| d.join("deckcraft/recovery"))
+    std::env::var_os("XDG_DATA_HOME").map(PathBuf::from).or_else(|| home.map(|h| h.join(".local/share"))).map(|d| d.join("vietslide/recovery"))
 }
 
 /// Uids and instance ids stay below 2^53 so they survive JSON numbers read as `f64`.
@@ -227,7 +227,11 @@ pub fn open(s: &mut Session, dir: &Path) -> Result<Vec<usize>> {
         if let Err(e) = write_atomic(&meta_path, meta.to_string().as_bytes()) {
             log::warn!("recovery: {e}");
         }
-        let mut st = DocState::new(d, path, format!("{title} (Recovered)"));
+        let mut base_title = title.as_str().trim();
+        while let Some(stripped) = base_title.strip_suffix(" (Recovered)") {
+            base_title = stripped.trim_end();
+        }
+        let mut st = DocState::new(d, path, format!("{base_title} (Recovered)"));
         st.uid = uid;
         // Unsaved: the copy on disk (if any) is older than what was recovered.
         st.saved_doc = std::sync::Arc::new((*st.doc).clone());

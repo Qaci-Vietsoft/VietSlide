@@ -1,3 +1,0 @@
-slide.reuse={"path": "D:\\VietSlide\\docs\\poc\\artifacts\\deckbase\\smoke.deckcraft", "slides": [1]}
-file.info
-slide.inspect

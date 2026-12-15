@@ -39,6 +39,7 @@ fn draw_a_table_split_it_and_erase_the_border() {
         Harness::builder().with_size(egui::vec2(1400.0, 900.0)).with_step_dt(1.0 / 60.0),
         |_| {},
     );
+    crate::test_harness::expand_ribbon(&mut h);
     h.state_mut().ui.tab = "Insert".into();
     h.run_steps(3);
     h.get_by_label("Table").click();

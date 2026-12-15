@@ -135,6 +135,13 @@ fn finish(stream: &mut TcpStream) {
 }
 
 fn respond(mut stream: TcpStream, token: &str, notes: &Arc<Mutex<Snapshot>>, sender: &mpsc::SyncSender<(u64, &'static str)>) {
+    // Winsock accepts inherit the listener's nonblocking mode. The bounded HTTP
+    // reader needs to wait for delayed browser bytes, not interpret WouldBlock as
+    // a timeout or silently lose part of the response.
+    if let Err(error) = stream.set_nonblocking(false) {
+        log::warn!("Cannot configure phone-control connection: {error}");
+        return;
+    }
     let _ = stream.set_read_timeout(Some(Duration::from_secs(2)));
     let _ = stream.set_write_timeout(Some(Duration::from_secs(2)));
     let (method, path) = match request(&mut stream) {
@@ -242,8 +249,34 @@ pub(crate) fn configure(app: &mut SlideApp, p: &Value) -> Result<Value, String> 
 }
 
 pub(crate) fn poll(app: &mut SlideApp, ctx: &egui::Context) {
-    let Some(server) = &app.phone.server else { return };
-    if let Ok(mut notes) = server.notes.lock() {
+    let (url, pending) = {
+        let Some(server) = &app.phone.server else { return };
+        if let Ok(mut notes) = server.notes.lock() {
+            notes.instance = app.show.as_ref().map(|show| show.instance);
+            notes.text = app
+                .session
+                .active()
+                .and_then(|st| {
+                    let index = app.show.as_ref().map(|show| show.state.slide).unwrap_or(st.selection.slide);
+                    st.doc.slides.get(index).map(|slide| format!("Slide {}\n{}\n\n{}", index + 1, slide.title(), slide.notes_text()))
+                })
+                .unwrap_or_else(|| "Không có bài trình chiếu".into());
+        }
+        let mut pending = Vec::new();
+        for _ in 0..8 {
+            let Ok((instance, command)) = server.actions.try_recv() else { break };
+            pending.push((instance, command));
+        }
+        (server.url.clone(), pending)
+    };
+    for (instance, command) in pending {
+        if app.show.as_ref().is_some_and(|show| show.instance == instance) {
+            crate::show::run_remote(app, ctx, command);
+        }
+    }
+    if let Some(server) = &app.phone.server
+        && let Ok(mut notes) = server.notes.lock()
+    {
         notes.instance = app.show.as_ref().map(|show| show.instance);
         notes.text = app
             .session
@@ -254,18 +287,10 @@ pub(crate) fn poll(app: &mut SlideApp, ctx: &egui::Context) {
             })
             .unwrap_or_else(|| "Không có bài trình chiếu".into());
     }
-    for _ in 0..8 {
-        let Ok((instance, command)) = server.actions.try_recv() else { break };
-        if app.show.as_ref().is_some_and(|show| show.instance == instance) {
-            let _ =
-                craft::ui::runtime::commands::fire(ctx, craft::keymap::CommandRef::new(command), craft::ui::runtime::commands::FireSource::Pointer);
-        }
-    }
     ctx.request_repaint_after(Duration::from_millis(100));
     if !app.phone.panel {
         return;
     }
-    let url = server.url.clone();
     if app.phone.texture.is_none()
         && let Ok(code) = qrcode::QrCode::new(url.as_bytes())
     {
@@ -302,6 +327,38 @@ pub(crate) fn poll(app: &mut SlideApp, ctx: &egui::Context) {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn accepted_nonblocking_connections_wait_for_delayed_request_bytes() {
+        let listener = TcpListener::bind("127.0.0.1:0").unwrap();
+        let address = listener.local_addr().unwrap();
+        listener.set_nonblocking(true).unwrap();
+        let (ready, accepted) = mpsc::channel();
+        let worker = std::thread::spawn(move || {
+            let (sender, _) = mpsc::sync_channel(1);
+            let stream = loop {
+                match listener.accept() {
+                    Ok((stream, _)) => break stream,
+                    Err(error) if error.kind() == std::io::ErrorKind::WouldBlock => std::thread::sleep(Duration::from_millis(1)),
+                    Err(error) => panic!("accept: {error}"),
+                }
+            };
+            ready.send(()).unwrap();
+            let notes = Arc::new(Mutex::new(Snapshot { text: "Delayed browser request".into(), instance: None }));
+            respond(stream, "test-token", &notes, &sender);
+        });
+        let mut client = TcpStream::connect(address).unwrap();
+        client.set_read_timeout(Some(Duration::from_secs(4))).unwrap();
+        accepted.recv_timeout(Duration::from_secs(3)).unwrap();
+        std::thread::sleep(Duration::from_millis(75));
+        client.write_all(b"GET /test-token HTTP/1.1\r\nHost: localhost\r\nConnection: close\r\n\r\n").unwrap();
+        client.shutdown(std::net::Shutdown::Write).unwrap();
+        let mut response = String::new();
+        client.read_to_string(&mut response).unwrap();
+        worker.join().unwrap();
+        assert!(response.starts_with("HTTP/1.1 200"));
+        assert!(response.contains("Delayed browser request"));
+    }
+
     fn exchange(headers: &str, body: &[u8], active: bool) -> (String, bool) {
         let listener = TcpListener::bind("127.0.0.1:0").unwrap();
         let address = listener.local_addr().unwrap();

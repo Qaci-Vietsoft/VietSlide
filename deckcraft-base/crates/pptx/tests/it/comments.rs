@@ -276,3 +276,67 @@ fn every_written_xml_part_binds_its_prefixes() {
     }
     assert!(modern > 0, "the deck should write a modern comments part");
 }
+
+fn anchored_deck(grouped: bool, id: u32) -> Presentation {
+    use deckcraft_model::{Shape, ShapeId, ShapeKind, Xfrm};
+    let mut p = deck();
+    let slide = Arc::make_mut(&mut p.slides[0]);
+    let shape = Shape { id: ShapeId(id), name: "Anchored object".into(), ..Default::default() };
+    slide.shapes.push(if grouped {
+        Shape {
+            id: ShapeId(900),
+            name: "Parent group".into(),
+            kind: ShapeKind::Group { children: vec![shape], child: Xfrm::new(0.0, 0.0, 200.0, 100.0) },
+            ..Default::default()
+        }
+    } else {
+        shape
+    });
+    slide.comments[0].shape = Some(ShapeId(id));
+    p
+}
+
+#[test]
+fn object_comment_anchor_survives_pptx_roundtrip() {
+    let bytes = deckcraft_pptx::export(&anchored_deck(false, 777)).expect("export");
+    let modern = part(&bytes, "ppt/comments/modernComment1.xml");
+    assert!(modern.contains("<ac:deMkLst>"));
+    assert!(modern.contains(r#"<pc:sldMk sIdId="256""#));
+    assert!(modern.contains(r#"<ac:spMk id="777""#));
+    let q = deckcraft_pptx::import(&bytes).expect("import");
+    assert_eq!(q.slides[0].comments[0].shape, Some(deckcraft_model::ShapeId(777)));
+    assert!(q.slides[0].comments[0].resolved);
+    assert_eq!(q.slides[0].comments[0].replies.len(), 2);
+}
+
+#[test]
+fn grouped_object_comment_references_the_part_local_target() {
+    let bytes = deckcraft_pptx::export(&anchored_deck(true, 777)).expect("export");
+    let modern = part(&bytes, "ppt/comments/modernComment1.xml");
+    assert!(!modern.contains(r#"<ac:grpSpMk id="900""#));
+    assert!(modern.contains(r#"<ac:spMk id="777""#));
+    let q = deckcraft_pptx::import(&bytes).expect("import");
+    assert_eq!(q.slides[0].comments[0].shape, Some(deckcraft_model::ShapeId(777)));
+}
+
+#[test]
+fn reassigned_object_id_keeps_comment_on_the_actual_object() {
+    let bytes = deckcraft_pptx::export(&anchored_deck(false, 0)).expect("export");
+    let q = deckcraft_pptx::import(&bytes).expect("import");
+    let shape = q.slides[0].shapes.iter().find(|shape| shape.name == "Anchored object").expect("object");
+    assert_ne!(shape.id.0, 0);
+    assert_eq!(q.slides[0].comments[0].shape, Some(shape.id));
+}
+
+#[test]
+fn missing_target_falls_back_to_slide_comment_without_a_dangling_id() {
+    let mut p = deck();
+    Arc::make_mut(&mut p.slides[0]).comments[0].shape = Some(deckcraft_model::ShapeId(777));
+    let bytes = deckcraft_pptx::export(&p).expect("export");
+    let modern = part(&bytes, "ppt/comments/modernComment1.xml");
+    assert!(!modern.contains("ac:deMkLst"));
+    assert!(modern.contains("pc:sldMkLst"));
+    let q = deckcraft_pptx::import(&bytes).expect("import");
+    assert_eq!(q.slides[0].comments[0].shape, None);
+    assert_eq!(q.slides[0].comments[0].text, p.slides[0].comments[0].text);
+}

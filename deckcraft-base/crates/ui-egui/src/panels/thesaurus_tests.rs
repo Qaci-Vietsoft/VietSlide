@@ -19,6 +19,7 @@ fn thesaurus_pane_swaps_the_word_at_the_caret() {
     s.execute("text.edit", &json!({"id": id, "at": [0, 6]})).unwrap();
     let mut h = crate::test_harness::harness(s, Services::default());
     h.state_mut().ui.tab = "Review".into();
+    crate::test_harness::expand_ribbon(&mut h);
     h.run_steps(3);
     h.get_by_label("Thesaurus").click();
     h.run_steps(3);

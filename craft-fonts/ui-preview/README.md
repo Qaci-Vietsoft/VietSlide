@@ -1,0 +1,1 @@
+Optional local craft-fonts build input for VietSlide reference UI. Two unmodified Be Vietnam Pro faces from official Google Fonts. Exact URLs and SHA-256 hashes are in sources.json; OFL.txt is retained. This is not a checkout or replacement manifest for the full craft-fonts repository.

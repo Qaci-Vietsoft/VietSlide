@@ -541,6 +541,7 @@ mod vietslide_tests {
         let mut session = Session::with_new();
         session.execute("section.add", &json!({"name": "Original", "at": 0})).unwrap();
         let mut h = harness(session, Services::default());
+        crate::test_harness::expand_ribbon(&mut h);
         h.get_by_role_and_label(Role::Button, "Section").click();
         h.run_steps(3);
         h.get_by_label("Rename Section").click();

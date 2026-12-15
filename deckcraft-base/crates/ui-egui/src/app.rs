@@ -86,6 +86,7 @@ pub(crate) fn ui_fonts() -> craft::ui::fonts::UiFonts<'static> {
         .craft_faces(&faces)
         .emoji(emoji)
         .egui_face("Hack", &[craft::ui::fonts::FontRef::proportional()]);
+    let fonts = crate::theme::studio_fonts(fonts);
     #[cfg(target_os = "windows")]
     {
         // Use installed Windows fonts, without copying or distributing Microsoft's font files.
@@ -383,11 +384,26 @@ impl SlideApp {
             let commands = CommandInput::new()
                 .catalog(self.catalog.clone())
                 .states(&states)
-                .gate(CommandGate::new(self.session.active().is_some(), |has_doc, command| {
-                    *has_doc
-                        || *command == craft::ui::runtime::commands::CommandRef::from(craft::menu::ribbon::BackstageCommands::Back)
-                        || catalog::START_SCREEN.contains(&command.id.as_str())
-                }))
+                .gate(CommandGate::new(
+                    (self.session.active().is_some(), super::assistant::editing_chat_message(self, ctx)),
+                    |(has_doc, chat_text), command| {
+                        !(*chat_text
+                            && matches!(
+                                command.id.as_str(),
+                                "edit.select_all"
+                                    | "edit.selectAll"
+                                    | "edit.cut"
+                                    | "edit.copy"
+                                    | "edit.paste"
+                                    | "edit.delete"
+                                    | "edit.undo"
+                                    | "edit.redo"
+                            ))
+                            && (*has_doc
+                                || *command == craft::ui::runtime::commands::CommandRef::from(craft::menu::ribbon::BackstageCommands::Back)
+                                || catalog::START_SCREEN.contains(&command.id.as_str()))
+                    },
+                ))
                 .paste_reads_clipboard(true);
             // PLAN: plan error: InterfaceScale::apply is absent; runtime::frame::set_input applies this root Scale.
             let mut root = self.root.clone().scale(Scale::new(self.ui.ui_scale));
@@ -474,8 +490,9 @@ impl SlideApp {
         };
         let page_scope = if show_page { show::SHOW_SCOPE } else { craft::menu::ribbon::BackstageCommands::SCOPE };
         let editor = !show_page && self.backstage.is_none() && self.session.active().is_some();
+        let in_backstage = self.backstage.is_some();
         AppShell::new(WindowKey::main())
-            .title_bar(|_| None, |ui, cx, app| ribbon::title_bar(app, ui, cx))
+            .title_bar_if(!in_backstage, |_| None, |ui, cx, app| ribbon::title_bar(app, ui, cx))
             .top(Slot::new("ribbon").label("Ribbon").visible(editor).size(SlotSize::Content), |_| None, |ui, _, app| ribbon::show(app, ui))
             .status(editor, |_| None, |ui, _, app| status::status_bar(app, ui))
             .page(

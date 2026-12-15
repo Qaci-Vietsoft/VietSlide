@@ -2,6 +2,7 @@
 
 use egui::{Color32, CornerRadius, FontData, FontDefinitions, FontFamily, Stroke, Visuals};
 use serde::{Deserialize, Serialize};
+include!(concat!(env!("OUT_DIR"), "/studio_fonts.rs"));
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -56,64 +57,64 @@ impl Tokens {
     pub fn light() -> Self {
         Tokens {
             dark: false,
-            chrome: Color32::from_rgb(0xF5, 0xF5, 0xF5),
+            chrome: Color32::from_rgb(0xF7, 0xF8, 0xFC),
             card: Color32::WHITE,
-            card_border: Color32::from_rgb(0xE3, 0xE3, 0xE3),
-            text_field: Color32::from_rgb(0xEB, 0xEB, 0xEB),
-            canvas: Color32::from_rgb(0xF0, 0xF0, 0xF0),
-            text: Color32::from_rgb(0x24, 0x24, 0x24),
-            text_dim: Color32::from_rgb(0x5C, 0x5C, 0x5C),
-            text_faint: Color32::from_rgb(0x99, 0x99, 0x99),
-            border: Color32::from_rgb(0xD6, 0xD6, 0xD6),
-            separator: Color32::from_rgb(0xE1, 0xE1, 0xE1),
-            hover: Color32::from_rgb(0xEB, 0xEB, 0xEB),
-            pressed: Color32::from_rgb(0xDE, 0xDE, 0xDE),
-            selected: Color32::from_rgb(0xE6, 0xE6, 0xE6),
-            accent: Color32::from_rgb(0xD9, 0x5A, 0x1A),
+            card_border: Color32::from_rgb(0xD7, 0xDC, 0xE9),
+            text_field: Color32::WHITE,
+            canvas: Color32::from_rgb(0xED, 0xED, 0xED),
+            text: Color32::from_rgb(0x1E, 0x29, 0x3B),
+            text_dim: Color32::from_rgb(0x47, 0x55, 0x69),
+            text_faint: Color32::from_rgb(0x47, 0x55, 0x69),
+            border: Color32::from_rgb(0xCB, 0xD5, 0xE1),
+            separator: Color32::from_rgb(0xD4, 0xD4, 0xD4),
+            hover: Color32::from_rgb(0xEC, 0xEC, 0xEC),
+            pressed: Color32::from_rgb(0xE2, 0xE8, 0xF0),
+            selected: Color32::from_rgb(0xEF, 0xF6, 0xFF),
+            accent: Color32::from_rgb(0x25, 0x63, 0xEB),
             accent_text: Color32::WHITE,
-            contextual: Color32::from_rgb(0xC2, 0x4E, 0x14),
-            selection: Color32::from_rgb(0x7A, 0x7A, 0x7A),
+            contextual: Color32::from_rgb(0x0F, 0x76, 0x6E),
+            selection: Color32::from_rgb(0x25, 0x63, 0xEB),
             handle_fill: Color32::WHITE,
-            handle_stroke: Color32::from_rgb(0x6E, 0x6E, 0x6E),
-            guide: Color32::from_rgb(0xE8, 0x5D, 0x2A),
-            caret: Color32::BLACK,
-            text_selection: Color32::from_rgba_unmultiplied(0x5A, 0x8F, 0xE0, 90),
+            handle_stroke: Color32::from_rgb(0x25, 0x63, 0xEB),
+            guide: Color32::from_rgb(0x25, 0x63, 0xEB),
+            caret: Color32::from_rgb(0x0F, 0x17, 0x2A),
+            text_selection: Color32::from_rgba_unmultiplied(0x25, 0x63, 0xEB, 68),
             field_bg: Color32::WHITE,
-            control: Color32::from_rgb(0xD6, 0xD6, 0xD6),
-            control_hover: Color32::from_rgb(0xC8, 0xC8, 0xC8),
-            control_pressed: Color32::from_rgb(0xBC, 0xBC, 0xBC),
-            shadow: Color32::from_black_alpha(28),
+            control: Color32::from_rgb(0x78, 0x88, 0x9C),
+            control_hover: Color32::from_rgb(0x6B, 0x7C, 0x92),
+            control_pressed: Color32::from_rgb(0x64, 0x74, 0x8B),
+            shadow: Color32::from_black_alpha(20),
         }
     }
     pub fn dark() -> Self {
         Tokens {
             dark: true,
-            chrome: Color32::from_rgb(0x26, 0x26, 0x26),
-            card: Color32::from_rgb(0x33, 0x33, 0x33),
-            card_border: Color32::from_rgb(0x44, 0x44, 0x44),
-            text_field: Color32::from_rgb(0x2A, 0x2A, 0x2A),
-            canvas: Color32::from_rgb(0x1E, 0x1E, 0x1E),
-            text: Color32::from_rgb(0xEE, 0xEE, 0xEE),
-            text_dim: Color32::from_rgb(0xBB, 0xBB, 0xBB),
-            text_faint: Color32::from_rgb(0x88, 0x88, 0x88),
-            border: Color32::from_rgb(0xD6, 0xD6, 0xD6),
-            separator: Color32::from_rgb(0x48, 0x48, 0x48),
-            hover: Color32::from_rgb(0x40, 0x40, 0x40),
-            pressed: Color32::from_rgb(0x4C, 0x4C, 0x4C),
-            selected: Color32::from_rgb(0x47, 0x47, 0x47),
-            accent: Color32::from_rgb(0xF2, 0x6B, 0x1D),
-            accent_text: Color32::WHITE,
-            contextual: Color32::from_rgb(0xF5, 0x8A, 0x4B),
-            selection: Color32::from_rgb(0xF2, 0x6B, 0x1D),
+            chrome: Color32::from_rgb(0x1E, 0x20, 0x25),
+            card: Color32::from_rgb(0x25, 0x28, 0x30),
+            card_border: Color32::from_rgb(0x33, 0x38, 0x42),
+            text_field: Color32::from_rgb(0x1A, 0x1D, 0x23),
+            canvas: Color32::from_rgb(0x14, 0x16, 0x1A),
+            text: Color32::from_rgb(0xF1, 0xF5, 0xF9),
+            text_dim: Color32::from_rgb(0x94, 0xA3, 0xB8),
+            text_faint: Color32::from_rgb(0x94, 0xA3, 0xB8),
+            border: Color32::from_rgb(0x47, 0x55, 0x69),
+            separator: Color32::from_rgb(0x33, 0x38, 0x42),
+            hover: Color32::from_rgb(0x2D, 0x32, 0x3C),
+            pressed: Color32::from_rgb(0x38, 0x3E, 0x4A),
+            selected: Color32::from_rgb(0x1E, 0x3A, 0x8A),
+            accent: Color32::from_rgb(0x93, 0xC5, 0xFD),
+            accent_text: Color32::from_rgb(0x11, 0x18, 0x27),
+            contextual: Color32::from_rgb(0x2D, 0xD4, 0xBF),
+            selection: Color32::from_rgb(0x60, 0xA5, 0xFA),
             handle_fill: Color32::WHITE,
-            handle_stroke: Color32::from_rgb(0x6E, 0x6E, 0x6E),
-            guide: Color32::from_rgb(0xF2, 0x8A, 0x4B),
-            caret: Color32::BLACK,
-            text_selection: Color32::from_rgba_unmultiplied(0x5A, 0x8F, 0xE0, 90),
-            field_bg: Color32::from_rgb(0x2A, 0x2A, 0x2A),
-            control: Color32::from_rgb(0x2A, 0x2A, 0x2A),
-            control_hover: Color32::from_rgb(0x40, 0x40, 0x40),
-            control_pressed: Color32::from_rgb(0x4C, 0x4C, 0x4C),
+            handle_stroke: Color32::from_rgb(0x60, 0xA5, 0xFA),
+            guide: Color32::from_rgb(0x60, 0xA5, 0xFA),
+            caret: Color32::WHITE,
+            text_selection: Color32::from_rgba_unmultiplied(0x3B, 0x82, 0xF6, 90),
+            field_bg: Color32::from_rgb(0x1A, 0x1D, 0x23),
+            control: Color32::from_rgb(0x33, 0x38, 0x42),
+            control_hover: Color32::from_rgb(0x47, 0x55, 0x69),
+            control_pressed: Color32::from_rgb(0x64, 0x74, 0x8B),
             shadow: Color32::from_black_alpha(90),
         }
     }
@@ -123,13 +124,15 @@ impl Tokens {
             Brightness::Dark => Self::dark(),
         }
     }
-    pub fn get(ctx: &egui::Context) -> Self {
-        if ctx.global_style().visuals.dark_mode { Self::dark() } else { Self::light() }
+    pub fn get(ui: &egui::Ui) -> Self {
+        // Craft resolves appearance in its own environment. Even the Ui's egui
+        // visuals can stay light while Craft controls are already dark.
+        if craft::ui::runtime::env::Env::of(ui).view().mode() == craft::theme::Mode::Dark { Self::dark() } else { Self::light() }
     }
 }
 
-/// Apply tokens to egui's style.
-pub fn apply(ctx: &egui::Context, t: &Tokens) {
+/// Low-level egui visuals matching the resolved theme, also for scoped pane UIs.
+pub fn visuals(t: &Tokens) -> Visuals {
     let mut v = if t.dark { Visuals::dark() } else { Visuals::light() };
     v.panel_fill = t.chrome;
     v.window_fill = t.card;
@@ -158,7 +161,12 @@ pub fn apply(ctx: &egui::Context, t: &Tokens) {
     v.widgets.open.weak_bg_fill = t.pressed;
     v.window_shadow = egui::epaint::Shadow { offset: [0, 4], blur: 18, spread: 0, color: t.shadow };
     v.popup_shadow = egui::epaint::Shadow { offset: [0, 3], blur: 12, spread: 0, color: t.shadow };
-    ctx.set_visuals(v);
+    v
+}
+
+/// Apply tokens to egui's style.
+pub fn apply(ctx: &egui::Context, t: &Tokens) {
+    ctx.set_visuals(visuals(t));
     ctx.global_style_mut(|s| {
         s.spacing.item_spacing = egui::vec2(6.0, 4.0);
         s.spacing.button_padding = egui::vec2(6.0, 3.0);
@@ -168,6 +176,40 @@ pub fn apply(ctx: &egui::Context, t: &Tokens) {
         s.text_styles.insert(egui::TextStyle::Small, egui::FontId::proportional(11.0));
         s.text_styles.insert(egui::TextStyle::Heading, egui::FontId::proportional(18.0));
     });
+}
+
+/// Shared styling for the user-approved VietSlide studio panels.
+pub(crate) fn studio(ui: &mut egui::Ui, t: &Tokens) {
+    let visible = ui.max_rect().intersect(ui.clip_rect()).intersect(ui.ctx().content_rect());
+    ui.painter().rect_filled(visible, 0.0, t.chrome);
+    let mut v = visuals(t);
+    v.widgets.inactive.weak_bg_fill = t.card;
+    v.widgets.inactive.bg_stroke = Stroke::new(1.0, t.card_border);
+    v.widgets.hovered.bg_stroke = Stroke::new(1.0, t.accent);
+    v.widgets.noninteractive.bg_stroke = Stroke::new(1.0, t.card_border);
+    *ui.visuals_mut() = v;
+    ui.spacing_mut().item_spacing = egui::vec2(8.0, 8.0);
+    ui.spacing_mut().button_padding = egui::vec2(10.0, 6.0);
+    ui.spacing_mut().interact_size.y = 28.0;
+}
+
+pub(crate) fn studio_card(t: &Tokens) -> egui::Frame {
+    egui::Frame::new().fill(t.card).stroke(Stroke::new(1.0, t.card_border)).corner_radius(10).inner_margin(12)
+}
+
+pub(crate) fn primary(ui: &mut egui::Ui, text: &str, t: &Tokens) -> egui::Response {
+    ui.add(egui::Button::new(egui::RichText::new(text).color(t.accent_text)).fill(t.accent).corner_radius(6))
+}
+
+/// Register the optional reference UI faces with the runtime's initial font stack,
+/// as well as the on-demand fallback stack below. Neither changes document fonts.
+pub(crate) fn studio_fonts(mut fonts: craft::ui::fonts::UiFonts<'static>) -> craft::ui::fonts::UiFonts<'static> {
+    for (family, name, bytes) in [("studio", "Be Vietnam Pro Regular", STUDIO_REGULAR), ("studio-bold", "Be Vietnam Pro SemiBold", STUDIO_SEMIBOLD)] {
+        if let Some(bytes) = bytes {
+            fonts = fonts.app_face(name, FontData::from_static(bytes), &[craft::ui::fonts::FontRef::named(family)]);
+        }
+    }
+    fonts
 }
 
 /// UI fonts: Inter (from craft-fonts) when embedded, a Japanese UI face for CJK, then egui's.
@@ -234,6 +276,15 @@ pub fn font_definitions(extra: &[std::sync::Arc<deckcraft_fonts::FontFace>]) -> 
             *d = std::sync::Arc::new(data);
         }
     }
+    let fallback = defs.families.get(&FontFamily::Proportional).cloned().unwrap_or_default();
+    for (family, name, bytes) in [("studio", "Be Vietnam Pro Regular", STUDIO_REGULAR), ("studio-bold", "Be Vietnam Pro SemiBold", STUDIO_SEMIBOLD)] {
+        let mut chain = fallback.clone();
+        if let Some(bytes) = bytes {
+            defs.font_data.insert(name.into(), std::sync::Arc::new(FontData::from_static(bytes)));
+            chain.insert(0, name.into());
+        }
+        defs.families.insert(FontFamily::Name(family.into()), chain);
+    }
     defs
 }
 
@@ -289,6 +340,51 @@ pub fn root_env() -> craft::ui::runtime::env::RootEnv {
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn custom_chrome_text_pairs_meet_normal_text_contrast() {
+        fn luminance(color: egui::Color32) -> f64 {
+            let linear = |value: u8| {
+                let value = f64::from(value) / 255.0;
+                if value <= 0.04045 { value / 12.92 } else { ((value + 0.055) / 1.055).powf(2.4) }
+            };
+            0.2126 * linear(color.r()) + 0.7152 * linear(color.g()) + 0.0722 * linear(color.b())
+        }
+        for tokens in [super::Tokens::light(), super::Tokens::dark()] {
+            for (foreground, background) in [
+                (tokens.accent_text, tokens.accent),
+                (tokens.accent, tokens.selected),
+                (tokens.text_faint, tokens.card),
+                (tokens.text_faint, tokens.hover),
+                (tokens.text_dim, tokens.chrome),
+            ] {
+                let a = luminance(foreground);
+                let b = luminance(background);
+                let ratio = (a.max(b) + 0.05) / (a.min(b) + 0.05);
+                assert!(ratio >= 4.5, "contrast {ratio:.2}:1, dark={}", tokens.dark);
+            }
+        }
+    }
+
+    #[test]
+    fn custom_tokens_follow_craft_appearance_instead_of_egui_visuals() {
+        use craft::ui::contract::ShowContainer as _;
+        use craft::ui::layout_components::Stack;
+        use craft::ui::runtime::env::ThemeScope;
+        let mut h = crate::test_harness::harness_framed(
+            deckcraft_engine::Session::with_new(),
+            crate::Services::default(),
+            egui_kittest::Harness::builder(),
+            |_, ui| {
+                Stack::new().theme(ThemeScope::new().mode(craft::theme::Mode::Dark)).show(ui, |ui, _| {
+                    ui.visuals_mut().dark_mode = false;
+                    assert!(super::Tokens::get(ui).dark);
+                    assert_eq!(super::Tokens::get(ui).chrome, super::Tokens::dark().chrome);
+                });
+            },
+        );
+        h.run_steps(2);
+    }
+
     use super::*;
 
     /// Each character of `text` laid out in the interface fonts at interface sizes, and whether it
@@ -510,5 +606,26 @@ mod tests {
     fn the_apps_sizes_file_is_accepted() {
         let sizes = craft::theme::AppSizes::parse(include_bytes!("sizes.json")).expect("sizes.json is valid");
         assert!(!sizes.is_empty());
+    }
+}
+
+#[cfg(test)]
+mod reference_font_tests {
+    #[test]
+    fn initial_runtime_and_fallback_use_the_same_reference_faces() {
+        let runtime = crate::app::ui_fonts().stack();
+        let fallback = super::font_definitions(&[]);
+        for (family, name, bytes) in
+            [("studio", "Be Vietnam Pro Regular", super::STUDIO_REGULAR), ("studio-bold", "Be Vietnam Pro SemiBold", super::STUDIO_SEMIBOLD)]
+        {
+            if bytes.is_some() {
+                assert_eq!(runtime.chain(&craft::ui::fonts::FontRef::named(family)).first().map(String::as_str), Some(name));
+                assert_eq!(fallback.families[&egui::FontFamily::Name(family.into())].first().map(String::as_str), Some(name));
+            }
+        }
+        assert!(
+            !fallback.families[&egui::FontFamily::Proportional].iter().any(|name| name.starts_with("Be Vietnam Pro")),
+            "panel fonts must not replace the rest of the editor"
+        );
     }
 }

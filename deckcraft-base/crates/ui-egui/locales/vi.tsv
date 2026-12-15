@@ -140,7 +140,6 @@
 	Duration	Thời lượng
 	Sound	Âm thanh
 	On Mouse Click	Khi bấm chuột
-	After	Sau
 	Preview	Xem trước
 	Animation Pane	Ngăn hoạt ảnh
 	Add Animation	Thêm hoạt ảnh
@@ -711,3 +710,258 @@
 	Choose local TTF or OTF files	Chọn file TTF hoặc OTF trên máy
 	Only the first 128 font files were processed	Chỉ xử lý 128 file phông chữ đầu tiên
 	Font already available; saved for future sessions	Phông chữ đã có sẵn; đã lưu để dùng lần sau
+	Start Automatically	Tự động phát
+	Play Across Slides	Phát xuyên suốt các trang chiếu
+	Loop until Stopped	Lặp đến khi dừng
+	Hide During Show	Ẩn khi không phát
+	Rewind after Playing	Tua về đầu sau khi phát
+	Play Full Screen	Phát toàn màn hình
+	Low	Thấp
+	Medium	Vừa
+	High	Cao
+	Mute	Tắt tiếng
+	Shape Format	Định dạng hình dạng
+	Picture Format	Định dạng ảnh
+	Table Design	Thiết kế bảng
+	Chart Design	Thiết kế biểu đồ
+	Diagram Design	Thiết kế sơ đồ
+	SmartArt Design	Thiết kế sơ đồ
+	AI draft ready for review	Bản nháp AI đã sẵn sàng để duyệt
+	Choose a Diagram Graphic	Chọn kiểu sơ đồ
+	Basic List	Danh sách cơ bản
+	Basic Process	Quy trình cơ bản
+	Click to add notes	Nhấp để thêm ghi chú
+	Resume	Tiếp tục
+	Black	Màn hình đen
+	White	Màn hình trắng
+	Current slide	Trang chiếu hiện tại
+	Next slide	Trang chiếu kế tiếp
+	Slide {n} of {N}	Trang {n} / {N}
+	AI Chat	Trò chuyện AI
+	Context scope	Phạm vi đọc
+	Message	Tin nhắn
+	AI Settings	Cấu hình AI
+	New conversation	Cuộc trò chuyện mới
+	Selected objects	Đối tượng đang chọn
+	Entire presentation	Toàn bộ bài
+	Include speaker notes	Kèm ghi chú diễn giả
+	View context before sending	Xem nội dung sẽ gửi
+	You	Bạn
+	Review proposed changes	Xem trước thay đổi
+	Before	Trước
+	After	Sau
+	Discard	Hủy đề xuất
+	Ask about your slides or describe changes. Nothing changes until you apply a proposal.	Hỏi về bài hoặc mô tả thay đổi. Bài chỉ thay đổi khi bạn bấm Áp dụng.
+	Ask VietSlide AI…	Nhập yêu cầu cho AI VietSlide…
+	Send	Gửi
+	Stop	Dừng
+	Quick tasks	Tác vụ nhanh
+	Back to chat	Quay lại trò chuyện
+	API key	Khóa API
+	Paste a new key; blank keeps the saved key	Dán khóa mới; để trống để giữ khóa đã lưu
+	Show new key	Hiện khóa vừa nhập
+	Keys are saved in the operating system credential store, never in your slides.	Khóa lưu trong kho bảo mật của hệ điều hành, không nằm trong slide.
+	Test connection	Kiểm tra kết nối
+	Connection successful	Kết nối thành công
+	Older messages were omitted from the model context	Một số tin cũ đã được lược khỏi ngữ cảnh gửi model
+	AI response ready	AI đã phản hồi
+	Wait for the previous AI connection to close	Đang chờ kết nối AI trước kết thúc
+	Could not start the AI worker	Không thể khởi động tác vụ AI
+	AI changes applied	Đã áp dụng thay đổi AI
+	Stopped. Waiting for the previous connection to close.	Đã dừng. Chờ kết nối trước kết thúc.
+	Agent connections are not supported in the browser yet	Kết nối Agent trên trình duyệt chưa được hỗ trợ
+	Changes only happen after you apply	Bài chỉ thay đổi khi bạn bấm Áp dụng
+	Request could not be completed	Không thể hoàn tất yêu cầu
+	Ready to help with your slides	Sẵn sàng hỗ trợ trang chiếu
+	Summarize this slide	Rút gọn trang chiếu hiện tại
+	Write speaker notes	Viết ghi chú diễn giả
+	Suggest a clearer layout	Gợi ý bố cục rõ ràng hơn
+	Preparing a response…	Đang chuẩn bị phản hồi…
+	Choose a provider, model and API credentials	Chọn nhà cung cấp, mô hình và xác thực khóa API
+	Advanced connection settings	Thiết lập kết nối nâng cao
+	Testing connection…	Đang kiểm tra kết nối…
+	Connection not verified	Chưa kiểm tra kết nối
+	Export & Fonts	Xuất & Nhúng phông chữ
+	Fonts are embedded only when permitted	Chỉ nhúng phông chữ khi giấy phép cho phép
+	Manage fonts	Quản lý phông chữ
+	Unresolved	Chưa xử lý
+	Resolved	Đã giải quyết
+	Reopen	Mở lại
+	Slide {n}	Trang {n}
+	Allow external API	Cho phép gửi nội dung tới API ngoài
+	All	Tất cả
+	Add a reply	Trả lời bình luận
+	Format Shape	Định dạng đối tượng
+	No fill	Không nền
+	Slide background fill	Dùng nền trang chiếu
+	No line	Không viền
+	Solid line	Viền đơn sắc
+	Create a new presentation	Tạo bài thuyết trình mới
+	See all templates	Xem tất cả mẫu
+	Saved	Đã lưu
+	Editable format	Định dạng chỉnh sửa
+	Fixed document	Tài liệu cố định
+	Static image	Ảnh tĩnh
+	Not supported	Chưa hỗ trợ
+	VietSlide AI Assistant	Trợ lý AI VietSlide
+	Close AI chat	Đóng khung AI
+	Pending apply	Chờ áp dụng
+	Before / After	Trước / Sau
+	Write notes	Viết ghi chú
+	English	Dịch tiếng Anh
+	Translate this slide into English	Dịch trang chiếu này sang tiếng Anh
+	Check spelling on this slide	Kiểm tra chính tả trang chiếu này
+	Create slides from a document	Tạo trang chiếu từ tài liệu
+	Version history	Lịch sử phiên bản
+	Full version history is not available yet; recovery remains under Open.	Chưa có lịch sử đầy đủ; có thể khôi phục bản tự lưu trong mục Mở.
+	Proposal for slide {n}	Đề xuất cho Trang {n}
+	Back	Quay lại
+	New presentation	Mới
+	Save a copy	Lưu bản sao
+	Embed fonts	Nhúng font
+	PDF / ODP / Images	PDF / ODP / Ảnh
+	Slides / Notes / Handouts	Trang chiếu / Ghi chú / Phát tay
+	Slide notes	Ghi chú
+	Mixed text formatting may be simplified	Thay chữ có thể đơn giản hóa định dạng.
+	Licensed font embedding	Nhúng font bản quyền
+	View context	Xem
+	Fix spelling	Sửa chính tả
+	With speaker notes	Kèm ghi chú diễn giả
+	Configure AI Assistant	Cấu hình Trợ lý AI
+	AI service	Dịch vụ AI
+	Fast and multilingual	Nhanh & đa ngôn ngữ
+	Compatible API endpoint	API tương thích
+	Offline or local network	Chạy offline hoặc mạng nội bộ
+	Save AI configuration	Lưu cấu hình
+	Layout gallery	Kho bố cục
+	Preview worker stopped	Tiến trình tạo xem trước đã dừng
+	Editable sample slides. Your existing slides remain intact.	Trang mẫu chỉnh sửa được. Các trang đang có vẫn được giữ nguyên.
+	Style	Phong cách
+	Offline	Ngoại tuyến
+	The presentation changed. Close and reopen the gallery.	Bài trình chiếu đã đổi. Hãy đóng và mở lại kho bố cục.
+	These layouts require 16:9. The presentation will not be stretched.	Các bố cục này cần tỷ lệ 16:9. Ứng dụng không tự kéo giãn bài.
+	Preparing preview…	Đang tạo xem trước…
+	Insert sample slide	Chèn trang mẫu
+	Editable sample slide inserted	Đã chèn trang mẫu có thể chỉnh sửa
+	Close layout gallery	Đóng kho bố cục
+	Design slides	Thiết kế slide
+	Output tokens	Token đầu ra
+	Repair calls	Lượt sửa
+	Maximum calls per job	Tối đa mỗi yêu cầu
+	Calls used this session	Lượt đã dùng trong phiên
+	Text and geometry only. No images are sent to the model.	Chỉ gửi chữ và hình học. Không gửi ảnh cho mô hình.
+	Preparing a design draft	Đang tạo bản nháp thiết kế
+	Design stopped or became stale. Generate a fresh proposal.	Thiết kế đã dừng hoặc hết hạn. Hãy tạo đề xuất mới.
+	Design proposal ready for review	Bản nháp thiết kế đã sẵn sàng để duyệt
+	Design draft — not applied	Bản nháp thiết kế — chưa áp dụng
+	Previous slide preview	Trang trước
+	Next slide preview	Trang sau
+	Selected objects only: no full-slide image is shown or sent.	Chỉ đối tượng đã chọn: không hiển thị hoặc gửi ảnh toàn trang.
+	New slide: no previous image	Trang mới: chưa có ảnh trước thay đổi
+	Layout check and locations	Kiểm tra bố cục và vị trí
+	Overlaps are review candidates; backgrounds and labels may overlap intentionally.	Vùng chồng lấp cần được xem lại; nền và nhãn có thể chồng có chủ đích.
+	Slide ID	ID trang
+	Text overflow	Tràn chữ
+	Missing glyphs	Thiếu ký tự
+	Object	Đối tượng
+	Bounds	Vùng bao
+	Outside slide	Ngoài trang
+	Overlap candidates	Vùng có thể chồng lấp
+	Try a wider layout or split the content into more slides. Original text and numbers are not automatically shortened.	Thử bố cục rộng hơn hoặc tách nội dung thành nhiều trang. Ứng dụng không tự rút chữ hay đổi số liệu.
+	Fix overflow, missing glyphs or objects outside the slide before applying.	Cần sửa tràn chữ, thiếu ký tự hoặc đối tượng ngoài trang trước khi áp dụng.
+	Unmapped content was retained. Review its placement before applying.	Nội dung chưa ánh xạ được đã được giữ lại. Kiểm tra vị trí trước khi áp dụng.
+	Apply design proposal	Áp dụng thiết kế
+	Discard design draft	Bỏ bản nháp thiết kế
+	Invalid preview image	Ảnh xem trước không hợp lệ
+	I checked the retained content placement	Tôi đã kiểm tra vị trí nội dung được giữ lại
+	AI worker stopped; the reserved call budget was counted conservatively.	Tác vụ AI đã dừng; số lượt dự trù đã được tính để tránh vượt ngân sách.
+	After (proposal)	Sau (đề xuất)
+	Design options	Tùy chọn thiết kế
+	Enlarge preview	Xem lớn
+	Design preview	Xem trước thiết kế
+	Close design preview	Đóng xem trước thiết kế
+	Preferred layout	Bố cục ưu tiên
+	Design this slide using the selected layout	Thiết kế trang hiện tại bằng bố cục đã chọn
+	Layout selected for AI. Review the request and press Send.	Đã chọn bố cục cho AI. Kiểm tra yêu cầu rồi bấm Gửi.
+	Use layout for AI	Dùng bố cục cho AI
+	calls/request	lượt/yêu cầu
+	Calls used	Đã dùng
+
+	Slide title	Tiêu đề trang chiếu
+	Slide text	Nội dung trang chiếu
+	Check for Issues	Kiểm tra lỗi
+	Inspect Presentation	Kiểm tra bài trình chiếu
+	Before you share it, check the presentation for things people with disabilities might find hard to read.	Trước khi chia sẻ, hãy kiểm tra bài trình chiếu để đảm bảo nội dung dễ đọc với mọi người.
+	Manage Presentation	Quản lý bài trình chiếu
+	Revert	Khôi phục
+	There are no unsaved changes.	Không có thay đổi chưa lưu.
+	This presentation has unsaved changes. Revert goes back to the saved file.	Bài trình chiếu có thay đổi chưa lưu. Khôi phục sẽ quay về bản đã lưu.
+	This presentation has never been saved.	Bài trình chiếu này chưa từng được lưu.
+	Hidden slides	Trang chiếu ẩn
+	Title	Tiêu đề
+	Subject	Chủ đề
+	Tags	Thẻ
+	Categories	Danh mục
+	Company	Tổ chức
+	Author	Tác giả
+	Location	Vị trí
+	Add a title	Thêm tiêu đề
+	Specify the subject	Nhập chủ đề
+	Add a tag	Thêm thẻ
+	Add a category	Thêm danh mục
+	Specify the company	Nhập tên tổ chức
+	Add comments	Thêm ghi chú
+	Add an author	Thêm tên tác giả
+	Opens in PowerPoint and other presentation apps	Mở được trong PowerPoint và các ứng dụng trình chiếu khác
+	Create PDF	Tạo PDF
+	Print All Slides	In tất cả trang chiếu
+	Print Current Slide	In trang chiếu hiện tại
+	Custom Range	Phạm vi tùy chỉnh
+	Notes Pages	Trang ghi chú
+	Handouts (1 slide per page)	Phát tay (1 trang/tờ)
+	Handouts (2 slides per page)	Phát tay (2 trang/tờ)
+	Handouts (3 slides per page)	Phát tay (3 trang/tờ)
+	Handouts (4 slides per page)	Phát tay (4 trang/tờ)
+	Handouts (6 slides per page)	Phát tay (6 trang/tờ)
+	Handouts (9 slides per page)	Phát tay (9 trang/tờ)
+	slides per page	trang mỗi tờ
+	Portrait Orientation	Khổ dọc
+	Landscape Orientation	Khổ ngang
+	Edit Header & Footer	Chỉnh đầu trang & chân trang
+	VietSlide prints through a PDF: it opens in your PDF viewer, where you choose the printer.	VietSlide in thông qua tệp PDF: tệp sẽ mở trong trình đọc PDF để bạn chọn máy in.
+	VietSlide prints through a PDF: it downloads, ready to print from your browser or PDF viewer.	VietSlide in thông qua tệp PDF: tệp sẽ tải xuống để bạn in từ trình duyệt hoặc trình đọc PDF.
+	Credits	Ghi công
+	Open-source contributors and acknowledgements.	Các đóng góp mã nguồn mở và ghi nhận bản quyền.
+	Light	Sáng
+	Dark	Tối
+	Download	Tải xuống
+	Save to the page	Lưu vào trang hiện tại
+	Download the file	Tải tệp xuống
+	Choose where to save	Chọn nơi lưu tệp
+	No comments yet	Chưa có bình luận nào
+	Click "+ New comment" below to add feedback on this slide.	Nhấn "+ Bình luận mới" bên dưới để góp ý cho trang chiếu này.
+	■ Stop	■ Dừng
+	▶ Play From	▶ Phát từ đây
+	▶ Play All	▶ Phát tất cả
+	Follow the layout	Theo bố cục gốc
+	Width (in):	Chiều rộng (in):
+	Height (in):	Chiều cao (in):
+	Width (cm):	Chiều rộng (cm):
+	Height (cm):	Chiều cao (cm):
+	Width (pt):	Chiều rộng (pt):
+	Height (pt):	Chiều cao (pt):
+	Width (px):	Chiều rộng (px):
+	Height (px):	Chiều cao (px):
+	Portrait	Dọc
+	Landscape	Ngang
+	Custom	Tùy chỉnh
+	PDF document (.pdf)	Tài liệu PDF (.pdf)
+	PowerPoint Presentation (.pptx)	Bài thuyết trình PowerPoint (.pptx)
+	PNG images (current slide)	Ảnh PNG (trang hiện tại)
+	PNG images (all slides)	Ảnh PNG (tất cả trang)
+	JPEG image (current slide)	Ảnh JPEG (trang hiện tại)
+	JPEG images (all slides)	Ảnh JPEG (tất cả trang)
+	Outline (.txt)	Dàn ý văn bản (.txt)
+	Animated GIF (.gif)	Ảnh động GIF (.gif)
+	Click to add first slide	Nhấn để thêm trang chiếu đầu tiên
+	See all	Xem tất cả

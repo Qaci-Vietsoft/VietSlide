@@ -31,6 +31,11 @@ pub(crate) fn slide_show(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
             .label(tl!("Presenter View"))
             .arrangement(Arrangement::Stacked)
             .show(ui);
+        Button::command(CommandRef::with_params("show.start", json!({"presenter": true})))
+            .icon(Icon::PresenterView.id())
+            .label(crate::i18n::t_flat("Mở dạng diễn giả"))
+            .arrangement(Arrangement::Stacked)
+            .show(ui);
         Button::command(CommandRef::with_params("app.dialog", json!({"id": "customShow"})))
             .icon(Icon::CustomShow.id())
             .label(crate::i18n::t_flat("Custom Show"))
@@ -51,12 +56,16 @@ pub(crate) fn slide_show(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
             .label(crate::i18n::t_flat("Rehearse Timings"))
             .arrangement(Arrangement::Stacked)
             .show(ui);
-        Button::new(tl!("Record"))
+        if Button::new(crate::i18n::t_flat("Xuất Video MP4"))
+            .enabled(false)
             .icon(Icon::Record.id())
             .arrangement(Arrangement::Stacked)
-            .enabled(false)
-            .tooltip(TooltipSpec::new(tl!("Record")).disabled_text(tl!("Recording narration needs audio capture (coming soon)")))
-            .show(ui);
+            .tooltip(TooltipSpec::new("Xuất MP4").disabled_text("Chưa có bộ xuất MP4 không dùng FFmpeg. Có thể xuất PDF hoặc ảnh slide."))
+            .show(ui)
+            .clicked()
+        {
+            export_video_quick(app);
+        }
     });
     row.group(RibbonGroup::new("slideShow.options", tl!("Show Options"), Icon::SetUpShow.id().into()), |ui| {
         Stack::new().show(ui, |ui, _| {
@@ -99,10 +108,17 @@ pub(crate) fn record(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
             .label(crate::i18n::t_flat("From Current Slide"))
             .arrangement(Arrangement::Stacked)
             .show(ui);
+        if Button::new(crate::i18n::t_flat("Xuất Video MP4")).icon(Icon::Record.id()).arrangement(Arrangement::Stacked).show(ui).clicked() {
+            export_video_quick(app);
+        }
     });
     row.group(RibbonGroup::new("record.help", tl!("Learn More"), Icon::Help.id().into()), |ui| {
         if Button::new(crate::i18n::t_flat("Learn More")).icon(Icon::Help.id()).arrangement(Arrangement::Stacked).show(ui).clicked() {
             app.set_status(tl!("Recording currently supports rehearsal timings. Audio and camera recording are not available yet."));
         }
     });
+}
+
+fn export_video_quick(app: &mut SlideApp) {
+    app.set_status("Xuất MP4 chưa được hỗ trợ trong bản này. Bạn có thể xuất PDF hoặc ảnh slide; ứng dụng không gọi FFmpeg.");
 }

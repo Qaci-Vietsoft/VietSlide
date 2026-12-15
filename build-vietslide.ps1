@@ -22,6 +22,14 @@ try {
             if (Test-Path -LiteralPath $file) { Copy-Item -LiteralPath $file -Destination $outputDir }
         }
         Copy-Item -LiteralPath (Join-Path $sourceDir 'licenses') -Destination $outputDir -Recurse -Force
+        $dictsDir = Join-Path $sourceDir 'assets\dictionaries'
+        if (Test-Path -LiteralPath $dictsDir) {
+            Copy-Item -LiteralPath $dictsDir -Destination $outputDir -Recurse -Force
+        }
+        $aiGuide = Join-Path $PSScriptRoot 'docs\CONNECT_ANY_AI_AGENT.md'
+        if (Test-Path -LiteralPath $aiGuide) {
+            Copy-Item -LiteralPath $aiGuide -Destination (Join-Path $outputDir 'HUONG_DAN_KET_NOI_AI.md') -Force
+        }
         Write-Host "Built: $outputDir/VietSlide.exe"
     }
 } finally {

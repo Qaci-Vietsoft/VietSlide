@@ -147,7 +147,7 @@ pub fn notes_placeholder(kind: PhType, size: Size, id: ShapeId) -> Shape {
         },
         PhType::Body => {
             let mut text = TextBody::default();
-            text.paragraphs = vec![deckcraft_model::text::Paragraph::new("Click to edit Master text styles")];
+            text.paragraphs = vec![deckcraft_model::text::Paragraph::new("Nhấn để sửa kiểu văn bản trang cái")];
             Shape {
                 id,
                 name: "Notes Placeholder 4".into(),

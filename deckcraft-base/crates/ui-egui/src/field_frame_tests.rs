@@ -147,6 +147,7 @@ fn light_text_fields_show_in_dialogs_panes_and_the_ribbon() {
 
     let mut h = harness();
     h.state_mut().ui.tab = "Transitions".into();
+    crate::test_harness::expand_ribbon(&mut h);
     h.run_steps(3);
     let tokens = craft::ui::runtime::env::Env::of_root(&h.ctx).tokens.clone();
     assert_visible(&h, "Transitions ribbon", fields_on(&h, Some("Ribbon"), &[]), color(tokens.color.surface.chrome));

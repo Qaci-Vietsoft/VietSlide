@@ -620,7 +620,7 @@ pub(crate) fn paint(frames: &ShowFrames, media: &MediaHost, doc: &Presentation, 
                 continue;
             }
             let color = if layer.source == Source::White || picture.is_some() { Color32::WHITE } else { Color32::BLACK };
-            cx.painter.add(egui::Shape::mesh(quad_mesh(picture.map(|texture| texture.id), rect, layer, color)));
+            cx.painter.add(egui::Shape::mesh(quad_mesh(picture.map(|texture| (texture.id, texture.uv())), rect, layer, color)));
         }
     }
 }

@@ -5,7 +5,7 @@ use craft::ui::buttons::Button;
 use craft::ui::choice::{Checkbox, Radio, RadioGroup};
 use craft::ui::contract::{Bind, Entry, Props as _, Show as _, ShowContainer as _};
 use craft::ui::form::{Field, SliderField};
-use craft::ui::layout_components::{Row, Stack};
+use craft::ui::layout_components::Stack;
 use craft::ui::pickers::Select;
 use craft::ui::runtime::env::UnitKind;
 use craft::ui::sections::Section;
@@ -42,7 +42,7 @@ pub(super) fn background(app: &mut SlideApp, ui: &mut Ui) {
                     ("Pattern fill", "pattern"),
                     ("Follow the layout", "auto"),
                 ] {
-                    Radio::new(value).label(Word::plain(label)).show(ui);
+                    Radio::new(value).label(Word::plain(tl!(label))).show(ui);
                 }
             });
         });
@@ -110,12 +110,16 @@ pub(super) fn background(app: &mut SlideApp, ui: &mut Ui) {
         _ => None,
     };
     let picture = matches!(fill, Some(Fill::Picture(_)));
-    let mut buttons = Row::new().wrap(true).show(ui, |ui, _| {
-        let apply = Button::new(Word::plain(tl!("Apply to All"))).enabled(current.is_some() || picture).show(ui).clicked();
-        let reset = Button::new(Word::plain(tl!("Reset Background"))).show(ui).clicked();
-        (apply, reset)
+    let mut apply = false;
+    let mut reset = false;
+    ui.horizontal(|ui| {
+        if ui.add_enabled(current.is_some() || picture, egui::Button::new(tl!("Apply to All"))).clicked() {
+            apply = true;
+        }
+        if ui.button(tl!("Reset Background")).clicked() {
+            reset = true;
+        }
     });
-    let (apply, reset) = buttons.settle(|_, value| *value).unwrap_or_default();
     if apply {
         if let Some(Value::Object(mut params)) = current {
             params.insert("all".into(), json!(true));

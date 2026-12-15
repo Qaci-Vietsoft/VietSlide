@@ -62,6 +62,22 @@ impl SlideApp {
             Ok(_) => {}
             Err(e) => self.set_status(e.clone()),
         }
+        if r.is_ok() {
+            match id {
+                "view.slideMaster" | "view.handoutMaster" | "view.notesMaster" => {
+                    self.ui.view = crate::state::ViewMode::Normal;
+                    self.ui.tab = match self.session.active().map(|d| d.selection.target) {
+                        Some(deckcraft_engine::Target::Handout) => "Handout Master",
+                        Some(deckcraft_engine::Target::NotesMaster) => "Notes Master",
+                        Some(deckcraft_engine::Target::Slides) | None => "View",
+                        _ => "Slide Master",
+                    }
+                    .into();
+                }
+                "view.closeMaster" => self.ui.tab = "View".into(),
+                _ => {}
+            }
+        }
         self.drain_requests();
         if let Some(d) = self.session.active()
             && before != Some(current(d))
@@ -83,6 +99,11 @@ impl SlideApp {
     }
 
     fn run_ui(&mut self, id: &str, p: &Value) -> Result<Value, String> {
+        if matches!(id, "view.normal" | "view.outline" | "view.sorter" | "view.notesPage")
+            && self.session.active().is_some_and(|d| d.selection.target != deckcraft_engine::Target::Slides)
+        {
+            self.session.execute("view.closeMaster", &json!({})).map_err(|e| e.to_string())?;
+        }
         match id {
             "app.phoneControl" => {
                 #[cfg(not(target_arch = "wasm32"))]
@@ -216,11 +237,18 @@ impl SlideApp {
             "view.grayscale" => self.ui.grayscale = self.flag(p, self.ui.grayscale),
             "view.newWindow" => return doc_window::command(self, p),
             "show.start" => {
+                let force_presenter = p.get("presenter").and_then(Value::as_bool) == Some(true);
                 if let Some(name) = p.get("custom").and_then(Value::as_str).filter(|s| !s.is_empty()) {
                     self.start_custom_show(name, false);
                 } else {
                     let from = self.show_from(p)?.unwrap_or_else(|| self.show_start_index());
-                    self.start_show(from, false);
+                    if force_presenter {
+                        // Start audience show in windowed Reading mode so the floating Presenter View
+                        // popup stays visible on top even on a single-monitor setup.
+                        self.start_show_with(from, true, super::show::PresenterStart::Forced);
+                    } else {
+                        self.start_show(from, false);
+                    }
                 }
                 if let Some(show) = self.show.as_mut() {
                     show.rehearse = p.get("rehearse").and_then(Value::as_bool).unwrap_or(false);
@@ -426,6 +454,29 @@ impl SlideApp {
                     self.offer_clipboard(ctx, &reply);
                 }
             }
+        }
+    }
+}
+
+#[cfg(test)]
+mod master_navigation_tests {
+    use deckcraft_engine::{Session, Target};
+    use serde_json::json;
+
+    #[test]
+    fn master_commands_expose_tools_and_normal_views_return_to_slides() {
+        let mut h = crate::test_harness::harness(Session::with_new(), crate::Services::default());
+        for (command, tab) in [("view.slideMaster", "Slide Master"), ("view.handoutMaster", "Handout Master"), ("view.notesMaster", "Notes Master")] {
+            for view in ["view.normal", "view.outline", "view.sorter", "view.notesPage"] {
+                h.state_mut().run(command, json!({})).unwrap();
+                assert_eq!(h.state().ui.tab, tab);
+                assert_ne!(h.state().session.active().unwrap().selection.target, Target::Slides);
+                h.state_mut().run(view, json!({})).unwrap();
+                assert_eq!(h.state().session.active().unwrap().selection.target, Target::Slides);
+            }
+            h.state_mut().run(command, json!({})).unwrap();
+            h.state_mut().run("view.closeMaster", json!({})).unwrap();
+            assert_eq!(h.state().ui.tab, "View");
         }
     }
 }

@@ -47,6 +47,7 @@ craft::ui::words! {
         smartart: plain = "Text Pane";
         thesaurus: plain = "Thesaurus";
         revisions: plain = "Revisions";
+        assistant: plain = "Trợ lý AI VietSlide";
         pane: plain = "Pane";
         slides: plain = "Slides";
         outline: plain = "Outline";
@@ -90,6 +91,7 @@ impl Content<'_, '_> {
                 "smartart" => &words.smartart,
                 "thesaurus" => &words.thesaurus,
                 "revisions" => &words.revisions,
+                "assistant" => &words.assistant,
                 _ => &words.pane,
             },
         }
@@ -122,9 +124,10 @@ impl PaneContent<Pane> for Content<'_, '_> {
         let mut spec = PaneSpec::new(self.title(pane), PaneState::docked(edge, size), vec2(size, size));
         spec.movable = false;
         spec.closable = matches!(pane, Pane::Task(_));
-        spec.title_bar = spec.closable;
+        let assistant = matches!(pane, Pane::Task(id) if id == "assistant");
+        spec.title_bar = spec.closable && !assistant;
         spec.menu = false;
-        spec.collection_body = matches!(pane, Pane::Thumbs | Pane::Outline);
+        spec.collection_body = matches!(pane, Pane::Thumbs | Pane::Outline) || assistant;
         if matches!(pane, Pane::Task(_)) {
             spec.edges = PaneEdges::SIDES;
         }
@@ -163,6 +166,7 @@ impl PaneContent<Pane> for Content<'_, '_> {
                 "smartart" => smartart(&mut app, ui),
                 "thesaurus" => thesaurus(&mut app, ui),
                 "revisions" => revisions(&mut app, ui),
+                "assistant" => crate::assistant::show_pane(&mut app, ui),
                 _ => {}
             },
         }

@@ -13,6 +13,7 @@ fn harness() -> Harness<'static, SlideApp> {
     s.execute("shape.insert", &json!({"preset": "rect", "rect": [80.0, 80.0, 320.0, 80.0], "text": "Hello"})).unwrap();
     let _ = s.execute("text.exit", &json!({}));
     let mut h = crate::test_harness::harness(s, Services::default());
+    crate::test_harness::expand_ribbon(&mut h);
     h.run_steps(4);
     h
 }

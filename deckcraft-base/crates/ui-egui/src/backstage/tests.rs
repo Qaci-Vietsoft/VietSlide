@@ -109,7 +109,7 @@ fn wait_for_open(h: &mut Harness<'_, SlideApp>) {
 fn every_page_renders() {
     let mut h = new_app();
     let checks = [
-        (Page::Home, "Recent"),
+        (Page::Home, "Export & Fonts"),
         (Page::New, "Search for themes and templates"),
         (Page::Open, "Browse"),
         (Page::Info, "Hidden slides"),
@@ -124,7 +124,7 @@ fn every_page_renders() {
         assert_eq!(page(&h), Some(shown));
         let view = h.get_by_role_and_label(Role::Group, "File view");
         assert!(view.query_all_by_label_contains(marker).any(|node| !in_navigation(&node)), "{} has its own content", shown.label());
-        navigation(&h).get_by_role_and_label(Role::Button, shown.label());
+        navigation(&h).get_by_role_and_label(Role::Button, if shown == Page::Home { "New presentation" } else { shown.label() });
     }
 }
 
@@ -143,21 +143,24 @@ fn the_new_pages_templates_have_no_fold() {
     page_choice(&h, "Briefing");
 }
 
-/// Home heads its new presentations and starter templates with plain page headings, as the New page does: neither
-/// folds away, and each keeps its link to the New page.
+/// The approved Home combines starter templates with New, followed by Export & Fonts.
+/// Both page headings stay unfolded; both links to the full New page stay accessible.
 #[test]
 fn the_home_pages_headings_have_no_fold() {
     let mut h = new_app();
     h.state_mut().run("app.backstage", json!({"page": Page::Home.id()})).unwrap();
     h.run_steps(3);
     let view = h.get_by_role_and_label(Role::Group, "File view");
-    for heading in ["New", "Templates"] {
+    for heading in ["Create a new presentation", "Export & Fonts"] {
         let mut nodes = view.query_all_by_label(heading).filter(|node| !in_navigation(node)).peekable();
         assert!(nodes.peek().is_some(), "Home has its {heading} heading");
         assert!(nodes.all(|node| node.accesskit_node().data().is_expanded().is_none()), "the {heading} heading opens and closes nothing");
     }
-    page_choice(&h, "More themes");
-    page_choice(&h, "More templates");
+    page_choice(&h, "See all templates").click();
+    h.run_steps(3);
+    assert_eq!(page(&h), Some(Page::New));
+    page_choice(&h, "Blank presentation");
+    page_choice(&h, "Starter templates");
 }
 
 #[test]
@@ -524,7 +527,7 @@ fn the_start_screen_is_file_home() {
     assert!(h.state_mut().run("app.backstage", json!({"page": "print"})).is_err());
     h.state_mut().run("app.backstage", json!({"keyboard": true})).unwrap();
     h.run_steps(3);
-    assert!(navigation(&h).get_by_role_and_label(Role::Button, Page::Home.label()).is_focused());
+    assert!(navigation(&h).get_by_role_and_label(Role::Button, "New presentation").is_focused());
     page_choice(&h, "Blank Presentation").click();
     h.run_steps(3);
     assert_eq!(h.state().session.documents().len(), 1);
@@ -546,7 +549,7 @@ fn start_screen_ignores_text_paste_and_ime_while_file_keys_navigate() {
     h.run_steps(2);
     assert!(h.state().session.documents().is_empty());
     assert!(h.state().status.is_none());
-    assert_eq!(page(&h), Some(Page::New));
+    assert_eq!(page(&h), Some(Page::Open));
     assert!(h.output().platform_output.ime.is_none());
 }
 
@@ -568,7 +571,7 @@ fn start_screen_ignores_document_shortcuts() {
             "app.openDialog" => assert!(files.requests().iter().any(|request| request.kind == PickKind::Open)),
             "app.palette" => assert!(h.state().palette_open),
             "app.preferences" => assert!(crate::dialogs::open_keys(&h.ctx).iter().any(|key| key == "preferences")),
-            "app.backstage" => assert!(navigation(&h).get_by_role_and_label(Role::Button, Page::Home.label()).is_focused()),
+            "app.backstage" => assert!(navigation(&h).get_by_role_and_label(Role::Button, "New presentation").is_focused()),
             _ => {
                 assert!(files.requests().is_empty());
                 assert!(crate::dialogs::open_keys(&h.ctx).is_empty());
@@ -698,4 +701,33 @@ fn print_slides_follow_the_settings() {
     assert!((w - 841.89).abs() < 0.01 && (h - 595.28).abs() < 0.01);
     bs.print_layout = "slides";
     assert_eq!(print_page_size(&bs, &doc), (doc.slide_size.width as f32, doc.slide_size.height as f32), "slides print slide-shaped");
+}
+
+/// Preserve the compact reference layout at the two supported editor sizes.
+#[test]
+fn reference_home_cards_keep_their_rows_and_fit_the_viewport() {
+    for size in [egui::vec2(1280.0, 720.0), egui::vec2(1920.0, 1080.0)] {
+        let mut h = crate::test_harness::harness_with(Session::with_new(), Services::default(), Harness::builder().with_size(size), |_| {});
+        h.state_mut().run("app.home", json!({})).unwrap();
+        h.run_steps(3);
+        let nav = navigation(&h).rect();
+        let starters: Vec<_> = ["Blank Presentation", "Bảo vệ đồ án", "Thuyết trình môn học", "Báo cáo tuần"]
+            .into_iter()
+            .map(|label| page_button(&h, label).rect())
+            .collect();
+        for pair in starters.windows(2) {
+            assert!(pair[0].right() < pair[1].left());
+            assert!((pair[0].top() - pair[1].top()).abs() < 1.0);
+        }
+        assert!(starters[0].left() > nav.right());
+        assert!(nav.width() < size.x / 5.0);
+        let exports: Vec<_> = ["PPTX", "PDF", "ODP", "PNG / JPEG"].into_iter().map(|label| page_button(&h, label).rect()).collect();
+        for pair in exports.windows(2) {
+            assert!(pair[0].right() < pair[1].left());
+            assert!((pair[0].top() - pair[1].top()).abs() < 1.0);
+        }
+        let fonts = page_button(&h, "Embed Editable Fonts").rect();
+        assert!(fonts.top() > starters[0].bottom());
+        assert!(fonts.right() <= size.x && fonts.bottom() <= size.y);
+    }
 }

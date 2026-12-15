@@ -86,6 +86,7 @@ fn the_format_pane_keeps_inches_by_default() {
 #[test]
 fn the_ribbon_size_boxes_show_and_take_centimetres() {
     let mut h = app_with_shape(Unit::Centimeters);
+    crate::test_harness::expand_ribbon(&mut h);
     h.state_mut().ui.tab = "Shape Format".into();
     h.run_steps(3);
     for (name, value) in [("Height", 3.81), ("Width", 5.08)] {

@@ -654,5 +654,5 @@ fn a_deck_with_no_slides_shows_each_pane_once() {
             _ => None,
         })
         .collect();
-    assert!(clashes.is_empty(), "egui reported id clashes: {clashes:?}");
+    assert!(clashes.is_empty(), "egui reported id clashes: {clashes:?}\n{:#?}", h.root());
 }

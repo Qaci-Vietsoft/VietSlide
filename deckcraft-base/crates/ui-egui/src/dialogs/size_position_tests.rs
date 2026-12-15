@@ -13,6 +13,7 @@ fn harness() -> Harness<'static, SlideApp> {
         Harness::builder().with_size(egui::vec2(1600.0, 900.0)).with_step_dt(1.0 / 60.0),
         |_| {},
     );
+    crate::test_harness::expand_ribbon(&mut h);
     h.run_steps(2);
     h
 }

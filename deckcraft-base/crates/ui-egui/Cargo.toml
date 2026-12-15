@@ -32,10 +32,13 @@ web-time = { workspace = true }
 [target.'cfg(not(target_arch = "wasm32"))'.dependencies]
 # Agents in the open window (`src/agents.rs`): the ArtCraft Launcher's switch, the link host with its control
 # server and the Agents page of Preferences (`automation-agents`), and the default agent folder (`control-agents`).
-craft = { workspace = true, features = ["update", "automation-agents", "control-agents"] }
+craft = { workspace = true, features = ["update", "automation-agents", "control-agents", "ui-system_fonts"] }
 craft-update = { workspace = true }
 getrandom = "0.3"
 qrcode = { version = "0.14", default-features = false }
+
+[target.'cfg(any(target_os = "windows", target_os = "macos"))'.dependencies]
+keyring = { version = "=3.6.3", default-features = false, features = ["windows-native", "apple-native"] }
 
 [dev-dependencies]
 craft = { workspace = true, features = ["screen-testing"] }

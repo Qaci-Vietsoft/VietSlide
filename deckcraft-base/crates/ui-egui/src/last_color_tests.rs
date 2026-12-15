@@ -26,6 +26,7 @@ fn harness(tab: &str) -> (Harness<'static, SlideApp>, [ShapeId; 2]) {
     s.execute("selection.select", &json!({"ids": [ids[0].0]})).unwrap();
     let mut h = crate::test_harness::harness_with(s, Services::default(), Harness::builder().with_size(egui::vec2(1800.0, 900.0)), |_| {});
     h.state_mut().ui.tab = tab.into();
+    crate::test_harness::expand_ribbon(&mut h);
     h.run_steps(3);
     (h, ids)
 }

@@ -15,6 +15,7 @@ fn harness() -> Harness<'static, SlideApp> {
     s.execute("text.exit", &json!({})).unwrap();
     let builder = Harness::builder().with_size(egui::vec2(1440.0, 900.0)).with_step_dt(1.0 / 60.0);
     let mut h = crate::test_harness::harness_with(s, Services::default(), builder, |_| {});
+    crate::test_harness::expand_ribbon(&mut h);
     h.run_steps(4);
     h
 }

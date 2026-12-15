@@ -2,23 +2,21 @@
 use std::borrow::Cow;
 
 use craft::behavior::{Selection, keyed};
-use craft::ui::buttons::{Button, ControlPlace, Link};
+use craft::ui::buttons::ControlPlace;
 use craft::ui::contract::{
     ActivateOn, Bind, BodyCx, CollectionEvent, LeastWidth, Props as _, SelectMode, Show as _, ShowCollection as _, ShowContainer as _, Sizing,
-    clicked,
 };
-use craft::ui::display::{Divider, Picture, PictureSize, Shade, Text};
+use craft::ui::display::{Divider, Shade, Text};
 use craft::ui::layout_components::{Row, Stack};
-use craft::ui::list::{List, ListRow, ThumbAspect, ThumbSize};
+use craft::ui::list::{List, ListRow, ThumbAspect};
 use craft::ui::runtime::env::with_env;
 
-use craft::ui::sections::{HeaderStrength, Section};
 use craft::ui::shell::{RecentFile, RecentList, RecentRemove, StartAction};
 use craft::ui::style::TypeRole;
 use craft::ui::text::TextField;
 use craft::ui::tile_grid::{CaptionPlace, CaptionType, GridZoom, Tile, TileGrid};
 
-use super::{Backstage, Icon, Outcome, Page, SlideApp, Ui, Value, json};
+use super::{Backstage, Icon, SlideApp, Ui, Value, json};
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash)]
 enum NewChoice {
@@ -113,14 +111,18 @@ fn show_tiles(app: &mut SlideApp, ui: &mut Ui, label: &'static str, tiles: &[New
             return Tile::new("");
         };
         let theme = tile.theme.as_ref();
-        let face = Tile::new(tile.label.clone()).thumb(ThumbAspect::new(16, 9), move |cx, rect| match theme {
-            Some(theme) => crate::ribbon::paint_theme_tile(cx, rect, theme),
-            None => {
-                // The thumbnail depicts document paper, independently of the interface theme.
-                cx.data_shapes([
-                    egui::Shape::rect_filled(rect, 0.0, egui::Color32::WHITE),
-                    egui::Shape::rect_stroke(rect, 0.0, egui::Stroke::new(1.0, egui::Color32::from_gray(200)), egui::StrokeKind::Inside),
-                ]);
+        let face = Tile::new(tile.label.clone()).thumb(ThumbAspect::new(16, 9), {
+            let key = tile.key.clone();
+            move |cx, rect| match (&key, theme) {
+                (NewChoice::Template(name), Some(theme)) => paint_template_tile(cx, rect, name, theme),
+                (_, Some(theme)) => crate::ribbon::paint_theme_tile(cx, rect, theme),
+                (_, None) => {
+                    // The thumbnail depicts document paper, independently of the interface theme.
+                    cx.data_shapes([
+                        egui::Shape::rect_filled(rect, 0.0, egui::Color32::WHITE),
+                        egui::Shape::rect_stroke(rect, 0.0, egui::Stroke::new(1.0, egui::Color32::from_gray(200)), egui::StrokeKind::Inside),
+                    ]);
+                }
             }
         });
         if matches!(&tile.key, NewChoice::Template(_)) { face.tooltip(tile.detail.clone()) } else { face }
@@ -195,45 +197,108 @@ fn recent_actions(app: &mut SlideApp, actions: Vec<StartAction>) {
     }
 }
 
-/// Home is also the start screen when no presentation is open.
-pub(super) fn home(app: &mut SlideApp, ui: &mut Ui, _cx: &mut BodyCx<'_>, bs: &mut Backstage, out: &mut Outcome) {
-    Row::new().show(ui, |ui, _| {
-        // PLAN: assumed assets/app-icon/deckcraft-mark.svg (dialogs-w18)
-        let _ = Picture::svg(tl!("VietSlide"), include_bytes!("../../../../assets/app-icon/vietslide-mark.svg"))
-            .extent(PictureSize::Thumb(ThumbSize::Medium))
-            .show(ui);
-        let _ = Text::new(tl!("VietSlide")).role(TypeRole::Display).show(ui);
-    });
-    // Plain page headings, as the New page's, with the link to the rest at their end.
-    let heading = |title: &'static str| Section::fixed(tl!(title)).strength(HeaderStrength::Heading).quiet_header();
-    heading("New")
-        .controls(|ui, _| {
-            if clicked(&Link::new(tl!("More themes")).show(ui)) {
-                out.page = Some(Page::New);
+/// Builds crisp vector shapes for a bespoke miniature slide layout preview of a starter template.
+pub(super) fn template_preview_shapes(r: egui::Rect, name: &str, th: &deckcraft_model::Theme) -> Vec<egui::Shape> {
+    let bg = crate::theme::to_color32(th.colors.get(deckcraft_color::SchemeSlot::Lt1));
+    let ink = crate::theme::to_color32(th.colors.get(deckcraft_color::SchemeSlot::Dk1));
+    let acc1 = crate::theme::to_color32(th.colors.get(deckcraft_color::SchemeSlot::Accent1));
+    let acc2 = crate::theme::to_color32(th.colors.get(deckcraft_color::SchemeSlot::Accent2));
+    let acc3 = crate::theme::to_color32(th.colors.get(deckcraft_color::SchemeSlot::Accent3));
+    let muted = ink.gamma_multiply(0.24);
+    let soft = ink.gamma_multiply(0.08);
+    let card_fill = if bg.r() < 60 { egui::Color32::from_rgba_unmultiplied(255, 255, 255, 22) } else { soft };
+
+    let w = r.width();
+    let h = r.height();
+    let at = |x: f32, y: f32, bw: f32, bh: f32| {
+        egui::Rect::from_min_size(egui::pos2(r.left() + x * w, r.top() + y * h), egui::vec2(bw * w, bh * h))
+    };
+    let mut shapes = vec![egui::Shape::rect_filled(r, 4.0, bg)];
+
+    match name {
+        "Bảo vệ đồ án" => {
+            shapes.push(egui::Shape::rect_filled(at(0.0, 0.0, 1.0, 0.07), 0.0, acc1));
+            shapes.push(egui::Shape::rect_filled(at(0.07, 0.16, 0.24, 0.08), 3.0, acc1.gamma_multiply(0.22)));
+            shapes.push(egui::Shape::rect_filled(at(0.07, 0.30, 0.56, 0.10), 2.0, ink.gamma_multiply(0.85)));
+            shapes.push(egui::Shape::rect_filled(at(0.07, 0.44, 0.38, 0.05), 1.5, muted));
+            shapes.push(egui::Shape::rect_filled(at(0.07, 0.58, 0.41, 0.30), 4.0, card_fill));
+            shapes.push(egui::Shape::rect_filled(at(0.52, 0.58, 0.41, 0.30), 4.0, card_fill));
+            shapes.push(egui::Shape::rect_filled(at(0.10, 0.64, 0.16, 0.04), 1.5, acc1));
+            shapes.push(egui::Shape::rect_filled(at(0.55, 0.64, 0.16, 0.04), 1.5, acc2));
+        }
+        "Thuyết trình môn học" | "Lesson" => {
+            shapes.push(egui::Shape::rect_filled(at(0.0, 0.0, 1.0, 0.24), 0.0, acc1.gamma_multiply(0.14)));
+            shapes.push(egui::Shape::rect_filled(at(0.07, 0.09, 0.48, 0.08), 2.0, ink.gamma_multiply(0.85)));
+            shapes.push(egui::Shape::rect_filled(at(0.07, 0.33, 0.86, 0.07), 2.0, acc1));
+            shapes.push(egui::Shape::rect_filled(at(0.07, 0.46, 0.72, 0.05), 1.5, muted));
+            shapes.push(egui::Shape::rect_filled(at(0.07, 0.56, 0.64, 0.05), 1.5, muted));
+            shapes.push(egui::Shape::rect_filled(at(0.07, 0.66, 0.54, 0.05), 1.5, muted));
+            shapes.push(egui::Shape::rect_filled(at(0.74, 0.82, 0.19, 0.08), 3.0, acc2.gamma_multiply(0.85)));
+        }
+        "Báo cáo tuần" | "Briefing" => {
+            shapes.push(egui::Shape::rect_filled(at(0.07, 0.10, 0.36, 0.08), 2.0, ink.gamma_multiply(0.85)));
+            shapes.push(egui::Shape::rect_filled(at(0.76, 0.10, 0.17, 0.07), 3.0, acc1.gamma_multiply(0.25)));
+            for idx in 0..3 {
+                let x = 0.07 + idx as f32 * 0.30;
+                let accent = [acc1, acc2, acc3][idx];
+                shapes.push(egui::Shape::rect_filled(at(x, 0.28, 0.26, 0.56), 4.0, card_fill));
+                shapes.push(egui::Shape::rect_filled(at(x, 0.28, 0.26, 0.07), 2.0, accent));
+                shapes.push(egui::Shape::rect_filled(at(x + 0.03, 0.44, 0.16, 0.05), 1.5, muted));
+                shapes.push(egui::Shape::rect_filled(at(x + 0.03, 0.55, 0.19, 0.05), 1.5, muted));
             }
-        })
-        .show(ui, |ui, _| show_tiles(app, ui, "New presentations", &theme_tiles("", 5, true), THEME_ZOOM));
-    heading("Templates")
-        .controls(|ui, _| {
-            if clicked(&Link::new(tl!("More templates")).show(ui)) {
-                out.page = Some(Page::New);
+        }
+        "Pitch" => {
+            shapes.push(egui::Shape::rect_filled(at(0.07, 0.14, 0.025, 0.34), 1.5, acc1));
+            shapes.push(egui::Shape::rect_filled(at(0.12, 0.16, 0.52, 0.11), 2.0, ink.gamma_multiply(0.9)));
+            shapes.push(egui::Shape::rect_filled(at(0.12, 0.33, 0.40, 0.06), 1.5, muted));
+            for idx in 0..3 {
+                let x = 0.07 + idx as f32 * 0.30;
+                shapes.push(egui::Shape::rect_filled(at(x, 0.58, 0.26, 0.30), 4.0, card_fill));
+                shapes.push(egui::Shape::rect_filled(at(x + 0.04, 0.65, 0.12, 0.08), 2.0, [acc1, acc2, acc3][idx]));
+                shapes.push(egui::Shape::rect_filled(at(x + 0.04, 0.78, 0.18, 0.04), 1.0, muted));
             }
-        })
-        .show(ui, |ui, _| show_tiles(app, ui, "Starter templates", &template_tiles("", 3), THEME_ZOOM));
-    let files = recent_files(app, &bs.query);
-    let empty = recent_empty(&bs.query);
-    let shown = RecentList::new(&files)
-        .remove(RecentRemove::Always)
-        .max_recent(8)
-        .empty(empty)
-        .controls(|ui, _| {
-            let _ = TextField::search(tl!("Search for a file"), Bind::bound(&mut bs.query)).placeholder(tl!("Search for a file")).show(ui);
-        })
-        .show(ui);
-    recent_actions(app, shown.actions);
-    if app.ui.recent.len() > 8 && clicked(&Link::new(tl!("More presentations")).show(ui)) {
-        out.page = Some(Page::Open);
+        }
+        "Field Notes" => {
+            shapes.push(egui::Shape::rect_filled(at(0.07, 0.12, 0.44, 0.76), 5.0, acc1.gamma_multiply(0.24)));
+            shapes.push(egui::Shape::circle_filled(egui::pos2(r.left() + 0.29 * w, r.top() + 0.44 * h), h * 0.14, acc2.gamma_multiply(0.7)));
+            shapes.push(egui::Shape::rect_filled(at(0.56, 0.16, 0.35, 0.09), 2.0, ink.gamma_multiply(0.85)));
+            shapes.push(egui::Shape::rect_filled(at(0.56, 0.32, 0.32, 0.05), 1.5, muted));
+            shapes.push(egui::Shape::rect_filled(at(0.56, 0.43, 0.35, 0.05), 1.5, muted));
+            shapes.push(egui::Shape::rect_filled(at(0.56, 0.54, 0.26, 0.05), 1.5, muted));
+            shapes.push(egui::Shape::rect_filled(at(0.56, 0.72, 0.20, 0.07), 3.0, acc1));
+        }
+        "Quarterly" => {
+            shapes.push(egui::Shape::rect_filled(at(0.07, 0.10, 0.42, 0.08), 2.0, ink.gamma_multiply(0.85)));
+            shapes.push(egui::Shape::rect_filled(at(0.07, 0.26, 0.50, 0.62), 4.0, card_fill));
+            for (idx, bh) in [0.22_f32, 0.34, 0.28, 0.44].into_iter().enumerate() {
+                let x = 0.12 + idx as f32 * 0.105;
+                shapes.push(egui::Shape::rect_filled(at(x, 0.80 - bh, 0.065, bh), 2.0, if idx == 3 { acc1 } else { acc2.gamma_multiply(0.8) }));
+            }
+            shapes.push(egui::Shape::rect_filled(at(0.62, 0.26, 0.31, 0.28), 4.0, card_fill));
+            shapes.push(egui::Shape::rect_filled(at(0.62, 0.60, 0.31, 0.28), 4.0, card_fill));
+            shapes.push(egui::Shape::rect_filled(at(0.66, 0.34, 0.14, 0.08), 2.0, acc1));
+            shapes.push(egui::Shape::rect_filled(at(0.66, 0.68, 0.14, 0.08), 2.0, acc3));
+        }
+        "Evening Talk" => {
+            shapes.push(egui::Shape::rect_filled(at(0.40, 0.22, 0.20, 0.045), 2.0, acc1));
+            shapes.push(egui::Shape::rect_filled(at(0.16, 0.35, 0.68, 0.12), 2.0, ink.gamma_multiply(0.92)));
+            shapes.push(egui::Shape::rect_filled(at(0.28, 0.54, 0.44, 0.06), 1.5, muted));
+            shapes.push(egui::Shape::rect_filled(at(0.36, 0.70, 0.28, 0.11), 5.0, acc2));
+        }
+        _ => {
+            shapes.push(egui::Shape::rect_filled(at(0.07, 0.14, 0.50, 0.10), 2.0, ink.gamma_multiply(0.85)));
+            shapes.push(egui::Shape::rect_filled(at(0.07, 0.32, 0.86, 0.50), 4.0, card_fill));
+            shapes.push(egui::Shape::rect_filled(at(0.07, 0.88, 0.32, 0.04), 1.5, acc1));
+        }
     }
+
+    shapes.push(egui::Shape::rect_stroke(r, 4.0, egui::Stroke::new(1.0, ink.gamma_multiply(0.18)), egui::StrokeKind::Inside));
+    shapes
+}
+
+/// Paints a crisp bespoke miniature slide layout preview for each starter template.
+fn paint_template_tile(cx: &craft::ui::primitives::ContentPainterCx<'_>, r: egui::Rect, name: &str, th: &deckcraft_model::Theme) {
+    cx.data_shapes(template_preview_shapes(r, name, th));
 }
 
 /// A blank presentation, every matching theme and the starter templates.
@@ -297,7 +362,15 @@ pub(super) fn open_page(app: &mut SlideApp, ui: &mut Ui, _cx: &mut BodyCx<'_>, b
                     let _ = app.run("app.openDialog", json!({}));
                 }
             }
-            if app.session.recovery_dir.is_some() && clicked(&Button::new(tl!("Recover Unsaved Presentations")).show(ui)) {
+            if app.session.recovery_dir.is_some()
+                && ui
+                    .add(
+                        egui::Button::new(tl!("Recover Unsaved Presentations"))
+                            .corner_radius(egui::CornerRadius::same(7))
+                            .min_size(egui::vec2(246.0, 32.0)),
+                    )
+                    .clicked()
+            {
                 match app.run("file.recovery.open", json!({})) {
                     Ok(value) if value.get("opened").and_then(Value::as_array).is_some_and(|opened| opened.is_empty()) => {
                         app.set_status(tl!("There are no unsaved presentations to recover"));

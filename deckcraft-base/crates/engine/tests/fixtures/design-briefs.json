@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "provenance": "Original synthetic fixtures authored for VietSlide; no external logos, photographs or personal data.",
+  "briefs": [
+    {
+      "id": "defense",
+      "title": "Thư viện xanh",
+      "purpose": "Báo cáo đồ án quản lý mượn sách, nội dung giả lập để kiểm tra thiết kế.",
+      "short": "Giảm thao tác ghi chép khi mượn sách.",
+      "long": "Ứng dụng thử nghiệm hỗ trợ tra cứu đầu sách, ghi nhận lượt mượn và nhắc lịch trả. Nhóm đánh giá khả năng sử dụng bằng các tình huống mô phỏng; không dùng dữ liệu độc giả thật. Mục tiêu của bài trình bày là làm rõ vấn đề, phạm vi và phương án triển khai trước khi trình diễn kết quả.",
+      "verbatim": "Giữ nguyên văn: “Người đọc được quyền kiểm tra thông tin lượt mượn của mình; mọi thay đổi cần được ghi nhận rõ ràng.”",
+      "left": "Ghi phiếu thủ công\nTra cứu ở nhiều sổ\nKhó kiểm tra hạn trả",
+      "right": "Một nơi quản lý lượt mượn\nTìm sách theo từ khóa\nHiển thị ngày cần trả",
+      "labels": [
+        "Vấn đề",
+        "Giải pháp",
+        "Thử nghiệm"
+      ]
+    },
+    {
+      "id": "report",
+      "title": "Báo cáo vận hành quý",
+      "purpose": "Báo cáo số liệu minh họa; tất cả giá trị là dữ liệu giả lập, không phải kết quả kinh doanh thật.",
+      "short": "Xác định điểm nghẽn trước khi tăng công suất.",
+      "long": "Trong bộ số liệu giả lập, thời gian xử lý giảm từ 42 phút xuống 31 phút sau khi sắp xếp lại công việc. Giá trị này chỉ dùng kiểm tra đơn vị, nhãn biểu đồ và mức độ đầy đủ của nội dung; không phải bằng chứng cho hiệu quả thực tế của một sản phẩm. Kế hoạch tiếp theo là đo lại trên cùng bộ tình huống trước khi đưa ra kết luận.",
+      "verbatim": "Dữ liệu giả lập: 42 phút → 31 phút. Không đổi số liệu hoặc diễn giải thành cam kết hiệu suất.",
+      "left": "Trước thử nghiệm\n42 phút / tình huống\nNhiều bước bàn giao",
+      "right": "Sau thử nghiệm\n31 phút / tình huống\nCần đo lại với mẫu lớn hơn",
+      "labels": [
+        "Đo lường",
+        "Đối chiếu",
+        "Hành động"
+      ]
+    },
+    {
+      "id": "product",
+      "title": "Góc học tập",
+      "purpose": "Giới thiệu ý tưởng sản phẩm giả định cho nhóm sinh viên; chưa phải sản phẩm đã phát hành.",
+      "short": "Gom kế hoạch học tập vào một không gian dễ theo dõi.",
+      "long": "Ý tưởng Góc học tập tập trung vào ba nhu cầu: sắp xếp nhiệm vụ theo tuần, giữ tài liệu theo môn và xem tiến độ cá nhân. Bản minh họa không tuyên bố có đồng bộ trực tuyến hoặc kết nối dịch vụ bên ngoài. Mục tiêu là trao đổi về thứ tự ưu tiên và chọn một luồng đơn giản để thử trước.",
+      "verbatim": "Nguyên văn để kiểm tra Unicode: tiếng Việt, tổ hợp ấ, ký hiệu ≤, ≥ và số 1.250.000 ₫.",
+      "left": "Nhiều ghi chú rời rạc\nLịch học ở nhiều nơi\nKhó xác định việc tiếp theo",
+      "right": "Một danh sách theo tuần\nNhóm tài liệu theo môn\nƯu tiên việc có hạn gần nhất",
+      "labels": [
+        "Tập trung",
+        "Sắp xếp",
+        "Theo dõi"
+      ]
+    }
+  ],
+  "edgeCases": [
+    "empty-optional-image",
+    "missing-required-title",
+    "long-vietnamese",
+    "verbatim-text",
+    "combining-diacritics",
+    "locked-target",
+    "rotated-group",
+    "wrong-aspect",
+    "unknown-recipe",
+    "unknown-asset"
+  ]
+}

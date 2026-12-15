@@ -87,7 +87,7 @@ pub(crate) fn ui(app: &mut SlideApp, ui: &mut Ui, bcx: &mut BodyCx<'_>) {
     let pass = PagePass { doc: &doc, doc_uid, now, room, zoom: ShowZoomInputs { size, pixels_per_point, scheme: &scheme } };
     let media_wake =
         if show.grid { grid_pass(app, ui, bcx, &mut show, &pass, &mut out) } else { canvas_pass(app, ui, bcx, &mut show, &pass, &mut out) };
-    if out.keep && show.presenter && !show.reading {
+    if out.keep && show.presenter && (!show.reading || show.presenter_start == PresenterStart::Forced) {
         out.keep &= presenter_pass(ui, app, &mut show, &doc, now);
     }
     // A plain Enter or Escape is the window's, never a shortcut: the page reads the ones nothing else took, last in its
@@ -528,10 +528,12 @@ fn finish(app: &mut SlideApp, mut show: Show, now: f64, keep: bool) {
         app.media.stop_owned(crate::media::Owner::Show);
         if show.rehearse {
             show.timings.push((show.state.slide, now - show.slide_start));
+            let total: f64 = show.timings.iter().map(|(_, s)| *s).sum();
+            let count = show.timings.len();
             for (i, secs) in show.timings.clone() {
                 let _ = app.run("transition.timing", json!({"index": i, "after": (secs * 1000.0).round() as u64}));
             }
-            app.set_status("Slide timings recorded.");
+            app.set_status(format!("Đã lưu thời gian tập cho {count} trang chiếu (tổng {total:.1}s)."));
         }
         let last = show.state.slide;
         let _ = app.run("slide.go", json!({"index": last}));

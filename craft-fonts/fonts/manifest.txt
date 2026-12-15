@@ -1,0 +1,2 @@
+# Optional local presentation font input; not the full craft-fonts distribution.
+Inter | Variable | presentation/Inter-variable.ttf | Latn,Cyrl,Grek

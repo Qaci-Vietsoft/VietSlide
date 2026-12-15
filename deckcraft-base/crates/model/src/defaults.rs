@@ -222,8 +222,8 @@ pub fn build_master(size: Size, theme: Theme, first_id: u32) -> (Master, u32) {
             && t.paragraphs.is_empty()
         {
             let prompt = match kind {
-                Some(PhType::Title) => "Click to edit Master title style",
-                Some(PhType::Body) => "Click to edit Master text styles",
+                Some(PhType::Title) => "Nhấn để sửa kiểu tiêu đề trang cái",
+                Some(PhType::Body) => "Nhấn để sửa kiểu văn bản trang cái",
                 _ => "",
             };
             if !prompt.is_empty() {

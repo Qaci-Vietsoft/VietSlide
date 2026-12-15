@@ -1,3 +1,0 @@
-slide.go={"index": 1}
-slide.inspect={}
-design.ideas={}

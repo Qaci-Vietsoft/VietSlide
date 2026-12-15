@@ -1145,9 +1145,9 @@ mod tests {
         assert_eq!(reply["ok"], true, "{reply}");
         harness.run_steps(3);
         let page = harness.state().backstage.as_ref().map(|backstage| backstage.page);
-        assert_eq!(page, Some(crate::backstage::Page::New), "Down moves on from Home");
-        let new = harness.get_by_role_and_label(egui::accesskit::Role::Button, crate::backstage::Page::New.label());
-        assert!(new.is_focused(), "the page Down reached has the focus");
+        assert_eq!(page, Some(crate::backstage::Page::Open), "Down moves from the reference New landing item to Open");
+        let open = harness.get_by_role_and_label(egui::accesskit::Role::Button, crate::backstage::Page::Open.label());
+        assert!(open.is_focused(), "the page Down reached has the focus");
         Ok(())
     }
 
@@ -1220,6 +1220,7 @@ mod tests {
             egui_kittest::Harness::builder().with_size(egui::vec2(1440.0, 900.0)).with_step_dt(1.0 / 60.0),
             |platform| platform.control = Some(ControlChannel::new(receiver)),
         );
+        crate::test_harness::expand_ribbon(&mut harness);
         harness.run_steps(3);
         let input = |harness: &mut egui_kittest::Harness<'static, SlideApp>, method: &str, params: Value| -> Result<Value, Box<dyn Error>> {
             let (request, reply) = ControlRequest::new(method, params);

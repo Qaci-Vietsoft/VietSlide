@@ -9,6 +9,12 @@
 
 # Build binaries, QA temp & caches
 /dist/
+/release/
+/reports/
+/output/
+/generated-assets/
+/.venv*/
+tools/.qa-phone-http/
 *.exe
 *.pdb
 *.token

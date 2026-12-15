@@ -83,6 +83,9 @@ pub fn restore() -> Vec<String> {
 mod tests {
     #[test]
     fn imported_font_survives_a_fresh_database_and_reimport_is_idempotent() {
+        if crate::tests::isolated_font_process() {
+            return;
+        }
         let dir = std::env::temp_dir().join(format!("vietslide-font-import-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
         // Existing generated fixture: its provenance belongs to the fonts crate.

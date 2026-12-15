@@ -106,11 +106,21 @@ impl SlideApp {
                     // Adoption belongs to the command path so it remains journaled and guarded.
                     let token = self.session.stage_loaded(f);
                     match self.session.execute("file.adopt", &serde_json::json!({"path": o.path, "token": token})) {
-                        Ok(_) => self.note_recent(&o.path),
-                        Err(e) => self.notify(e.to_string()),
+                        Ok(_) => {
+                            self.status = None;
+                            self.note_recent(&o.path);
+                        }
+                        Err(e) => {
+                            let msg = e.to_string();
+                            self.set_status(msg.clone());
+                            self.notify(msg);
+                        }
                     }
                 }
-                Err(e) => self.notify(e),
+                Err(e) => {
+                    self.set_status(e.clone());
+                    self.notify(e);
+                }
             }
         }
     }

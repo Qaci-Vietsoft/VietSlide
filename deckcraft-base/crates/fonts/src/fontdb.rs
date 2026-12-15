@@ -359,6 +359,7 @@ impl FontFace {
 
 /// Process-wide font database.
 pub struct FontDb {
+    user_revision: AtomicU32,
     faces: RwLock<Vec<Arc<FontFace>>>,
     outlines: Mutex<OutlineCache>,
     catalog: Arc<Catalog>,
@@ -875,6 +876,7 @@ impl FontDb {
             }
         }
         Self {
+            user_revision: AtomicU32::new(0),
             faces: RwLock::new(faces),
             outlines: Mutex::new(OutlineCache::default()),
             catalog,
@@ -954,6 +956,7 @@ impl FontDb {
         let added = self.add_fonts(vec![bytes.clone()]);
         if added > 0 {
             let _ = self.catalog.add_bytes(bytes, Source::User, &Limits::default());
+            self.user_revision.fetch_add(1, Ordering::Relaxed);
         }
         added
     }
@@ -1010,6 +1013,7 @@ impl FontDb {
 
     /// Invalidates derived family lookups and coverage misses after catalogue changes.
     pub fn invalidate_catalog(&self) {
+        self.user_revision.fetch_add(1, Ordering::Relaxed);
         *self.loaded_families.lock().unwrap_or_else(std::sync::PoisonError::into_inner) =
             (self.catalog.generation(), std::collections::HashSet::new());
         #[cfg(not(target_arch = "wasm32"))]
@@ -1018,6 +1022,12 @@ impl FontDb {
             coverage.files.clear();
             self.refresh_misses(true);
         }
+    }
+
+    /// Explicit imports/cache refreshes, not ordinary lazy face resolution.
+    /// Design previews use this epoch to refuse a changed font environment.
+    pub fn user_revision(&self) -> u64 {
+        u64::from(self.user_revision.load(Ordering::Relaxed))
     }
 
     /// Load the files of the installed `family` (faces already loaded are kept). Returns whether
@@ -1589,8 +1599,11 @@ mod font_dir_tests {
         let catalog = Arc::new(Catalog::new(FontEnv { os: Os::None, ..FontEnv::default() }).with_font_service(false));
         let db = FontDb::with_catalog(catalog.clone(), CatalogScope::Isolated);
         let bytes = include_bytes!("../tests/fixtures/legacy-semibold.ttf");
+        let initial_revision = db.user_revision();
         assert!(catalog.family("DeckCraft Legacy Semibold").is_none());
         assert!(db.add_font(bytes.to_vec()) > 0);
+        assert!(db.user_revision() > initial_revision);
+        let registered_revision = db.user_revision();
         let (info, _) = catalog.resolve("DeckCraft Legacy Semibold", "Regular").unwrap();
         let face = db.face("DeckCraft Legacy Semibold", "Regular");
         assert_eq!(face.family, info.family);
@@ -1599,6 +1612,9 @@ mod font_dir_tests {
         assert_eq!(db.add_font(bytes.to_vec()), 0);
         assert_eq!(catalog.faces().len(), before);
         assert_eq!(db.face(&info.family, &info.style).id(), face.id());
+        assert_eq!(db.user_revision(), registered_revision, "lazy loading and duplicate imports keep pending renders valid");
+        db.invalidate_catalog();
+        assert!(db.user_revision() > registered_revision, "explicit refresh invalidates pending render environments");
     }
 
     #[test]

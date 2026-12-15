@@ -38,6 +38,22 @@ pub(crate) fn chart_design(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
             .label(tl!("Edit Data"))
             .arrangement(Arrangement::Stacked)
             .show(ui);
+        if Button::new(crate::i18n::t_flat("Dán từ Excel")).icon(Icon::Paste.id()).arrangement(Arrangement::Stacked).show(ui).clicked() {
+            match craft::ui::runtime::commands::ClipboardHandle::of(ui.ctx()).read_text() {
+                Ok(Some(tsv)) if !tsv.trim().is_empty() => {
+                    let mut params = json!({"tsv": tsv});
+                    if let Some(id) = app.session.active().and_then(|d| d.selection.shapes.first().copied()) {
+                        params["id"] = json!(id.0);
+                    }
+                    match app.run("chart.pasteTsv", params) {
+                        Ok(_) => app.set_status("Đã dán dữ liệu bảng từ Excel/VietCell vào biểu đồ."),
+                        Err(e) => app.set_status(format!("Lỗi dán dữ liệu biểu đồ: {e}")),
+                    }
+                }
+                Ok(_) => app.set_status("Clipboard trống — hãy copy vùng ô từ Excel/VietCell trước."),
+                Err(e) => app.set_status(format!("Không đọc được clipboard: {e}")),
+            }
+        }
     });
     arrange_group(app, row);
 }

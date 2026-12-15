@@ -20,6 +20,7 @@ pub(super) fn picture_format(width: f32) -> Harness<'static, SlideApp> {
     let id = s.execute("insert.picture", &json!({"data": data, "name": "a.png", "rect": [200, 100, 400, 250]})).unwrap()["id"].clone();
     s.execute("edit.select", &json!({"ids": [id]})).unwrap();
     let mut h = crate::test_harness::harness_with(s, Services::default(), Harness::builder().with_size(egui::vec2(width, 900.0)), |_| {});
+    crate::test_harness::expand_ribbon(&mut h);
     h.state_mut().ui.tab = "Picture Format".into();
     h.run_steps(4);
     h

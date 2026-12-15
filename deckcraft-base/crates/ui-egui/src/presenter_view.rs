@@ -3,10 +3,11 @@
 use crate::presenter::Command;
 use crate::show::commands::ShowCommands;
 use crate::show::{Blank, GridSource};
+use craft::behavior::Proposal;
 use craft::i18n::{DateStyle, DateTime, TimeZone, Word, WordTemplate};
 use craft::theme::Mode;
 use craft::ui::buttons::{Button, ToggleButton};
-use craft::ui::contract::{BodyCx, Gap, Pad, Props as _, Scroll, Show as _, ShowContainer as _, ThemeScope};
+use craft::ui::contract::{BodyCx, Gap, Pad, Props, Scroll, Show, ShowContainer as _, ThemeScope};
 use craft::ui::display::{Picture, PictureSize, Shade, Text};
 use craft::ui::layout::{CellAlign, RowAlign};
 use craft::ui::layout_components::{Grid, Row, Stack};
@@ -76,6 +77,14 @@ pub struct PresenterModel<'a> {
     pub slides: GridSource<'a>,
 }
 
+/// Preserve a presenter's short control captions when a row measures at its
+/// minimum width. The ideal measure follows the current language and UI scale.
+fn fit_control<C: Show>(ui: &mut egui::Ui, mut control: C) {
+    let size = control.measure_in(ui, Proposal::Ideal).ceil();
+    let (rect, _) = ui.allocate_exact_size(size, egui::Sense::hover());
+    control.show_at(ui, rect);
+}
+
 /// Shows presenter pictures, notes and controls.
 pub fn presenter_body(ui: &mut egui::Ui, _cx: &mut BodyCx<'_>, model: &PresenterModel<'_>, out: &mut Vec<Command>) {
     Stack::new()
@@ -112,16 +121,16 @@ pub fn presenter_body(ui: &mut egui::Ui, _cx: &mut BodyCx<'_>, model: &Presenter
                     Text::new(position).shade(Shade::Muted).show(ui);
                 });
                 Row::new().gap(Gap::Item).show(ui, |ui, _| {
-                    Button::command(ShowCommands::Previous).label(Word::plain("◀ Previous")).show(ui);
-                    Button::command(ShowCommands::Next).label(Word::plain("Next ▶")).show(ui);
-                    Button::command(ShowCommands::End).label(Word::plain(tl!("End Show"))).show(ui);
+                    fit_control(ui, Button::command(ShowCommands::Previous).label(Word::plain(tl!("Previous"))));
+                    fit_control(ui, Button::command(ShowCommands::Next).label(Word::plain(tl!("Next"))));
+                    fit_control(ui, Button::command(ShowCommands::End).label(Word::plain(tl!("End Show"))));
                 });
             });
             Row::new().fill_width().wrap(true).gap(Gap::Item).show(ui, |ui, _| {
-                ToggleButton::command(ShowCommands::Timer).show(ui);
-                Button::command(ShowCommands::TimerReset).label(Word::plain("Reset")).show(ui);
+                fit_control(ui, ToggleButton::command(ShowCommands::Timer));
+                fit_control(ui, Button::command(ShowCommands::TimerReset).label(Word::plain(tl!("Reset"))));
                 for command in [ShowCommands::Black, ShowCommands::White, ShowCommands::Grid, ShowCommands::Zoom] {
-                    ToggleButton::command(command).show(ui);
+                    fit_control(ui, ToggleButton::command(command));
                 }
             });
             let aspect = slide_aspect(model.aspect);
@@ -153,7 +162,7 @@ pub(crate) fn slide_aspect(aspect: f32) -> f32 {
 }
 
 fn pictures_and_notes(ui: &mut egui::Ui, model: &PresenterModel<'_>, aspect: f32, out: &mut Vec<Command>) {
-    const COLUMNS: &[craft::behavior::ColumnWidth] = &[craft::behavior::ColumnWidth::fill(62.0), craft::behavior::ColumnWidth::fill(38.0)];
+    const COLUMNS: &[craft::behavior::ColumnWidth] = &[craft::behavior::ColumnWidth::fill(67.0), craft::behavior::ColumnWidth::fill(33.0)];
     Grid::new(COLUMNS).fill().gap(Gap::Section).cells(CellAlign::Top).show(ui, |ui, _| {
         Stack::new().fill().show(ui, |ui, cx| {
             let room = ui.available_size();
@@ -210,7 +219,7 @@ fn pictures_and_notes(ui: &mut egui::Ui, model: &PresenterModel<'_>, aspect: f32
             let room = ui.available_size();
             let end = cx.env.resolve(&Word::plain(tl!("End of slide show")).into());
             // Production's cap (next preview: at most 60% of the column); see the ruling above.
-            Stack::new().fill_width().room_height(room.y * 0.6).show(ui, |ui, _| {
+            Stack::new().fill_width().room_height(room.y * 0.28).show(ui, |ui, _| {
                 Picture::painter(Word::plain("Next slide"), ThumbAspect::from_ratio(aspect), |cx, rect| match model.next {
                     NextPic::Shown(texture) => cx.picture(texture.id, rect, texture.uv(), 0.0),
                     NextPic::Pending | NextPic::End => {
@@ -227,9 +236,9 @@ fn pictures_and_notes(ui: &mut egui::Ui, model: &PresenterModel<'_>, aspect: f32
             });
             Row::new().gap(Gap::Item).show(ui, |ui, _| {
                 Text::new(Word::plain(tl!("Notes"))).role(TypeRole::Caption).shade(Shade::Muted).show(ui);
-                Button::command(ShowCommands::NotesSmaller).label(Word::plain(tl!("A-"))).show(ui);
+                fit_control(ui, Button::command(ShowCommands::NotesSmaller).label(Word::plain(tl!("A-"))));
                 Text::new(format!("{:.0}", model.notes_px)).shade(Shade::Muted).show(ui);
-                Button::command(ShowCommands::NotesLarger).label(Word::plain(tl!("A+"))).show(ui);
+                fit_control(ui, Button::command(ShowCommands::NotesLarger).label(Word::plain(tl!("A+"))));
             });
             let mut notes = crate::notes::to_notes(model.notes);
             Stack::new().fill().scroll(Scroll::vertical()).show(ui, |ui, _| {

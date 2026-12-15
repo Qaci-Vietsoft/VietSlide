@@ -1,0 +1,2525 @@
+{
+  "engine_count": 339,
+  "ui_catalog_count": 59,
+  "ribbon_refs_count": 129,
+  "engine": {
+    "ai.apply": {
+      "id": "ai.apply",
+      "label": "Apply AI Draft",
+      "params": "{task, draft, shape?, language?} → undoable application of a reviewed draft",
+      "source": "crates/engine/src/cmd/assistant.rs:41"
+    },
+    "ai.context": {
+      "id": "ai.context",
+      "label": "AI Context",
+      "params": "{task: deck|notes|translate|proofread|layout|altText, input?, language?, includeImage?: bool} → context to review before sending",
+      "source": "crates/engine/src/cmd/assistant.rs:39"
+    },
+    "ai.generate": {
+      "id": "ai.generate",
+      "label": "Generate AI Draft",
+      "params": "{task, confirm: true, input?, language?, config?, allowExternal?: bool, includeImage?: bool} → draft (does not edit)",
+      "source": "crates/engine/src/cmd/assistant.rs:40"
+    },
+    "ai.reportText": {
+      "id": "ai.reportText",
+      "label": "Read Report Text",
+      "params": "{path: docx|txt|md} → {text, notice}; text extraction only, no external content",
+      "source": "crates/engine/src/cmd/assistant.rs:42"
+    },
+    "animation.add": {
+      "id": "animation.add",
+      "label": "Add Animation",
+      "params": "{effect, class?, option?, path?: [[x,y],…] or OOXML string, closed?: bool, start?: onClick|withPrevious|afterPrevious, duration?: ms, delay?: ms, smoothStart?: number (0–1), smoothEnd?: number (0–1), bounceEnd?: number (0–1), ids?} → {count, path?}",
+      "source": "crates/engine/src/cmd/animation.rs:24"
+    },
+    "animation.clear": {
+      "id": "animation.clear",
+      "label": "Remove All Animations",
+      "params": "{index?: slide}",
+      "source": "crates/engine/src/cmd/animation.rs:53"
+    },
+    "animation.get": {
+      "id": "animation.get",
+      "label": "Animations on Slide",
+      "params": "{slide?} → [animation]",
+      "source": "crates/engine/src/cmd/animation.rs:65"
+    },
+    "animation.list": {
+      "id": "animation.list",
+      "label": "Animation Gallery",
+      "params": "{} → [{id, label, class, options}]",
+      "source": "crates/engine/src/cmd/animation.rs:64"
+    },
+    "animation.move": {
+      "id": "animation.move",
+      "label": "Reorder Animation",
+      "params": "{index, to}",
+      "source": "crates/engine/src/cmd/animation.rs:34"
+    },
+    "animation.options": {
+      "id": "animation.options",
+      "label": "Effect Options",
+      "params": "{option?, textBuild?: asOne|byParagraph|byWord|byLetter, path?: [[x,y],…] or OOXML string, closed?: bool, index?}",
+      "source": "crates/engine/src/cmd/animation.rs:44"
+    },
+    "animation.painter": {
+      "id": "animation.painter",
+      "label": "Animation Painter",
+      "params": "{sticky?: bool, on?: bool, id?}",
+      "source": "crates/engine/src/cmd/animation.rs:54"
+    },
+    "animation.painterApply": {
+      "id": "animation.painterApply",
+      "label": "Apply Animation",
+      "params": "{ids?}",
+      "source": "crates/engine/src/cmd/animation.rs:63"
+    },
+    "animation.remove": {
+      "id": "animation.remove",
+      "label": "Remove Animation",
+      "params": "{index} | {ids? (all of the shapes' animations)}",
+      "source": "crates/engine/src/cmd/animation.rs:33"
+    },
+    "animation.set": {
+      "id": "animation.set",
+      "label": "Animation Styles",
+      "params": "{effect: fade|fly|zoom|wipe|appear|spin|pulse|fadeOut|lines|… (animation.list), class?: entrance|emphasis|exit|path, option?, path?: [[x,y],…] or OOXML string, closed?: bool, ids?} — replaces the shapes' animations. path (motion paths): points in slide points, as offsets from where the shape sits, or the OOXML path string (slide fractions) animation.get answers",
+      "source": "crates/engine/src/cmd/animation.rs:15"
+    },
+    "animation.timing": {
+      "id": "animation.timing",
+      "label": "Timing",
+      "params": "{index? (else selected shapes), start?: onClick|withPrevious|afterPrevious, duration?: ms, delay?: ms, repeat?: n, rewind?: bool, trigger?: shape id | null, smoothStart?: number (0–1), smoothEnd?: number (0–1), bounceEnd?: number (0–1)}",
+      "source": "crates/engine/src/cmd/animation.rs:35"
+    },
+    "arrange.align": {
+      "id": "arrange.align",
+      "label": "Align",
+      "params": "{edge: left|center|right|top|middle|bottom, to?: slide|selection (default: slide for one object), ids?}",
+      "source": "crates/engine/src/cmd/arrange.rs:44"
+    },
+    "arrange.bringForward": {
+      "id": "arrange.bringForward",
+      "label": "Bring Forward",
+      "params": "{ids?}",
+      "source": "crates/engine/src/cmd/arrange.rs:29"
+    },
+    "arrange.bringToFront": {
+      "id": "arrange.bringToFront",
+      "label": "Bring to Front",
+      "params": "{ids?}",
+      "source": "crates/engine/src/cmd/arrange.rs:28"
+    },
+    "arrange.distribute": {
+      "id": "arrange.distribute",
+      "label": "Distribute",
+      "params": "{dir: horizontal|vertical, to?: slide|selection, ids?}",
+      "source": "crates/engine/src/cmd/arrange.rs:53"
+    },
+    "arrange.flipHorizontal": {
+      "id": "arrange.flipHorizontal",
+      "label": "Flip Horizontal",
+      "params": "{ids?}",
+      "source": "crates/engine/src/cmd/arrange.rs:66"
+    },
+    "arrange.flipVertical": {
+      "id": "arrange.flipVertical",
+      "label": "Flip Vertical",
+      "params": "{ids?}",
+      "source": "crates/engine/src/cmd/arrange.rs:68"
+    },
+    "arrange.group": {
+      "id": "arrange.group",
+      "label": "Group",
+      "params": "{ids?}",
+      "source": "crates/engine/src/cmd/arrange.rs:41"
+    },
+    "arrange.nudge": {
+      "id": "arrange.nudge",
+      "label": "Nudge",
+      "params": "{dx, dy, ids?} (arrow keys: 6 pt, with Alt 1 pt)",
+      "source": "crates/engine/src/cmd/arrange.rs:70"
+    },
+    "arrange.regroup": {
+      "id": "arrange.regroup",
+      "label": "Regroup",
+      "params": "{}",
+      "source": "crates/engine/src/cmd/arrange.rs:43"
+    },
+    "arrange.reorder": {
+      "id": "arrange.reorder",
+      "label": "Reorder Objects",
+      "params": "{id, index: position among its siblings (0 = back; a group's child stays in its group)} → {index}",
+      "source": "crates/engine/src/cmd/arrange.rs:32"
+    },
+    "arrange.rotateLeft": {
+      "id": "arrange.rotateLeft",
+      "label": "Rotate Left 90°",
+      "params": "{ids?}",
+      "source": "crates/engine/src/cmd/arrange.rs:62"
+    },
+    "arrange.rotateRight": {
+      "id": "arrange.rotateRight",
+      "label": "Rotate Right 90°",
+      "params": "{ids?}",
+      "source": "crates/engine/src/cmd/arrange.rs:64"
+    },
+    "arrange.sendBackward": {
+      "id": "arrange.sendBackward",
+      "label": "Send Backward",
+      "params": "{ids?}",
+      "source": "crates/engine/src/cmd/arrange.rs:30"
+    },
+    "arrange.sendToBack": {
+      "id": "arrange.sendToBack",
+      "label": "Send to Back",
+      "params": "{ids?}",
+      "source": "crates/engine/src/cmd/arrange.rs:31"
+    },
+    "arrange.ungroup": {
+      "id": "arrange.ungroup",
+      "label": "Ungroup",
+      "params": "{ids?}",
+      "source": "crates/engine/src/cmd/arrange.rs:42"
+    },
+    "chart.data": {
+      "id": "chart.data",
+      "label": "Edit Data",
+      "params": "{categories?: [..], levels?: [[..]] (outer category levels, innermost first), series?: [{name, values}], id?}",
+      "source": "crates/engine/src/cmd/insert.rs:129"
+    },
+    "chart.options": {
+      "id": "chart.options",
+      "label": "Chart Elements",
+      "params": "{title?: string|null, legend?: b|t|l|r|null, dataLabels?: bool, gridlines?: bool, palette?, binCount?: n|null, binSize?: n|null, subtotals?: [point index], quartiles?: exclusive|inclusive, upDownBars?: bool, textColor?: #RRGGBB|accent1..6|tx1…|null (title, axes, legend and labels; null for PowerPoint's default: the theme's text colour at 65 % plus 35 %, 595959 on a light theme), id?}",
+      "source": "crates/engine/src/cmd/insert.rs:138"
+    },
+    "chart.pasteTsv": {
+      "id": "chart.pasteTsv",
+      "label": "Paste Spreadsheet Data as Chart",
+      "params": "{tsv: string, type?: bar|column|line|pie, title?: string} → insert/update editable chart from spreadsheet TSV",
+      "source": "crates/engine/src/cmd/assistant.rs:43"
+    },
+    "chart.type": {
+      "id": "chart.type",
+      "label": "Change Chart Type",
+      "params": "{type, id?}",
+      "source": "crates/engine/src/cmd/insert.rs:128"
+    },
+    "commands.list": {
+      "id": "commands.list",
+      "label": "List Commands",
+      "params": "{filter?: substring} → [{id, label, params, enabled}]",
+      "source": "crates/engine/src/cmd/inspect.rs:17"
+    },
+    "comment.add": {
+      "id": "comment.add",
+      "label": "New Comment",
+      "params": "{text, x?, y?, id?: shape}",
+      "source": "crates/engine/src/cmd/review.rs:15"
+    },
+    "comment.delete": {
+      "id": "comment.delete",
+      "label": "Delete Comment",
+      "params": "{index? | all?: bool}",
+      "source": "crates/engine/src/cmd/review.rs:17"
+    },
+    "comment.list": {
+      "id": "comment.list",
+      "label": "Comments",
+      "params": "{slide?} → comments",
+      "source": "crates/engine/src/cmd/review.rs:19"
+    },
+    "comment.next": {
+      "id": "comment.next",
+      "label": "Next Comment",
+      "params": "{slide?, index?} → {slide, index, text}",
+      "source": "crates/engine/src/cmd/review.rs:20"
+    },
+    "comment.prev": {
+      "id": "comment.prev",
+      "label": "Previous Comment",
+      "params": "{slide?, index?} → {slide, index, text}",
+      "source": "crates/engine/src/cmd/review.rs:29"
+    },
+    "comment.reply": {
+      "id": "comment.reply",
+      "label": "Reply",
+      "params": "{index, text}",
+      "source": "crates/engine/src/cmd/review.rs:16"
+    },
+    "comment.resolve": {
+      "id": "comment.resolve",
+      "label": "Resolve Thread",
+      "params": "{index, resolved?: bool}",
+      "source": "crates/engine/src/cmd/review.rs:18"
+    },
+    "design.applyIdea": {
+      "id": "design.applyIdea",
+      "label": "Apply Design Idea",
+      "params": "{id, slide?}",
+      "source": "crates/engine/src/cmd/ideas.rs:17"
+    },
+    "design.background": {
+      "id": "design.background",
+      "label": "Format Background",
+      "params": "{color? | gradient? | picture?: base64 | pattern? | style?: 1..12 | reset?, all?: bool, index?, transparency?: 0..1, pictureProps?: {tile?, offsetX?, offsetY?: pt, scaleX?, scaleY?: 0.01..10, align?, mirror?, stretch?: [l,t,r,b], rotateWithShape?}, copy?: bool}",
+      "source": "crates/engine/src/cmd/design.rs:61"
+    },
+    "design.browseTheme": {
+      "id": "design.browseTheme",
+      "label": "Browse for Themes…",
+      "params": "{path} | {name, data: base64} — apply a .pptx or .potx's slide master and layouts (slides move to the matching layouts), or a .thmx's theme",
+      "source": "crates/engine/src/cmd/design.rs:38"
+    },
+    "design.colors": {
+      "id": "design.colors",
+      "label": "Colors",
+      "params": "{} opens Create New Theme Colors | {name} | {colors: {dk1|lt1|dk2|lt2|accent1..6|hlink|folHlink: #RRGGBB}}",
+      "source": "crates/engine/src/cmd/design.rs:48"
+    },
+    "design.effects": {
+      "id": "design.effects",
+      "label": "Effects",
+      "params": "{name} (see design.themes)",
+      "source": "crates/engine/src/cmd/design.rs:60"
+    },
+    "design.fonts": {
+      "id": "design.fonts",
+      "label": "Fonts",
+      "params": "{} opens Create New Theme Fonts | {name} | {major, minor}",
+      "source": "crates/engine/src/cmd/design.rs:59"
+    },
+    "design.headerFooter": {
+      "id": "design.headerFooter",
+      "label": "Header and Footer…",
+      "params": "{date?: bool, dateText?: fixed text, slideNumber?: bool, footer?: bool, footerText?, hideOnTitle?: bool, all?: bool (default true)}",
+      "source": "crates/engine/src/cmd/design.rs:80"
+    },
+    "design.hideBackgroundGraphics": {
+      "id": "design.hideBackgroundGraphics",
+      "label": "Hide Background Graphics",
+      "params": "{hide?: bool}",
+      "source": "crates/engine/src/cmd/design.rs:70"
+    },
+    "design.ideas": {
+      "id": "design.ideas",
+      "label": "Design Ideas",
+      "params": "{slide?} → [{id, label}] ideas for the slide",
+      "source": "crates/engine/src/cmd/ideas.rs:16"
+    },
+    "design.slideSize": {
+      "id": "design.slideSize",
+      "label": "Slide Size",
+      "params": "{preset: widescreen|standard|…, orientation?: portrait|landscape, scale?: maximize|ensureFit|none} | {w: pt, h: pt, orientation?: portrait|landscape, scale?: maximize|ensureFit|none}",
+      "source": "crates/engine/src/cmd/design.rs:71"
+    },
+    "design.theme": {
+      "id": "design.theme",
+      "label": "Themes",
+      "params": "{name} (see design.themes)",
+      "source": "crates/engine/src/cmd/design.rs:37"
+    },
+    "design.themes": {
+      "id": "design.themes",
+      "label": "Theme Gallery",
+      "params": "{} → themes, colour schemes, font schemes and effect schemes",
+      "source": "crates/engine/src/cmd/design.rs:47"
+    },
+    "design.variant": {
+      "id": "design.variant",
+      "label": "Variants",
+      "params": "{index: 0..3} (see design.variants)",
+      "source": "crates/engine/src/cmd/design.rs:57"
+    },
+    "design.variants": {
+      "id": "design.variants",
+      "label": "Variant Gallery",
+      "params": "{} → the current theme's four colour variants and which is applied",
+      "source": "crates/engine/src/cmd/design.rs:58"
+    },
+    "document.inspect": {
+      "id": "document.inspect",
+      "label": "Inspect Presentation",
+      "params": "{} → slides with titles, layouts, shape counts; selection; size; theme",
+      "source": "crates/engine/src/cmd/inspect.rs:13"
+    },
+    "draw.inkToShape": {
+      "id": "draw.inkToShape",
+      "label": "Ink to Shape",
+      "params": "{} → {shapes: [ids], kept: n} turns recognisable ink strokes on the slide into lines, rectangles, ellipses and triangles",
+      "source": "crates/engine/src/cmd/shape.rs:50"
+    },
+    "edit.copy": {
+      "id": "edit.copy",
+      "label": "Copy",
+      "params": "{scope?: slides} → {text, html?}",
+      "source": "crates/engine/src/cmd/edit.rs:21"
+    },
+    "edit.cut": {
+      "id": "edit.cut",
+      "label": "Cut",
+      "params": "{scope?: slides} → {text, html?}",
+      "source": "crates/engine/src/cmd/edit.rs:20"
+    },
+    "edit.delete": {
+      "id": "edit.delete",
+      "label": "Delete",
+      "params": "{ids?, scope?: slides}",
+      "source": "crates/engine/src/cmd/edit.rs:42"
+    },
+    "edit.deselect": {
+      "id": "edit.deselect",
+      "label": "Deselect",
+      "params": "{}",
+      "source": "crates/engine/src/cmd/edit.rs:44"
+    },
+    "edit.duplicate": {
+      "id": "edit.duplicate",
+      "label": "Duplicate",
+      "params": "{ids?}",
+      "source": "crates/engine/src/cmd/edit.rs:41"
+    },
+    "edit.paste": {
+      "id": "edit.paste",
+      "label": "Paste",
+      "params": "{text?: plain text to paste, html?: rich text from another app, scope?: slides}",
+      "source": "crates/engine/src/cmd/edit.rs:22"
+    },
+    "edit.pasteSpecial": {
+      "id": "edit.pasteSpecial",
+      "label": "Paste Special",
+      "params": "{as: destinationTheme|keepSource|picture|text} — Use Destination Theme, Keep Source Formatting, Picture (PNG), Keep Text Only",
+      "source": "crates/engine/src/cmd/edit.rs:31"
+    },
+    "edit.pasteText": {
+      "id": "edit.pasteText",
+      "label": "Paste and Match Formatting",
+      "params": "{text?}",
+      "source": "crates/engine/src/cmd/edit.rs:40"
+    },
+    "edit.redo": {
+      "id": "edit.redo",
+      "label": "Redo",
+      "params": "{}",
+      "source": "crates/engine/src/cmd/edit.rs:19"
+    },
+    "edit.select": {
+      "id": "edit.select",
+      "label": "Select Objects",
+      "params": "{ids: [id], add?: bool, toggle?: bool}",
+      "source": "crates/engine/src/cmd/edit.rs:45"
+    },
+    "edit.selectAll": {
+      "id": "edit.selectAll",
+      "label": "Select All",
+      "params": "{scope?: slides}",
+      "source": "crates/engine/src/cmd/edit.rs:43"
+    },
+    "edit.undo": {
+      "id": "edit.undo",
+      "label": "Undo",
+      "params": "{}",
+      "source": "crates/engine/src/cmd/edit.rs:18"
+    },
+    "file.adopt": {
+      "id": "file.adopt",
+      "label": "Open",
+      "params": "{path, token?} (a presentation the host read in the background and staged with Session::stage_loaded; without one, reads path like file.open)",
+      "source": "crates/engine/src/cmd/file.rs:26"
+    },
+    "file.close": {
+      "id": "file.close",
+      "label": "Close",
+      "params": "{}",
+      "source": "crates/engine/src/cmd/file.rs:60"
+    },
+    "file.export": {
+      "id": "file.export",
+      "label": "Export…",
+      "params": "{path, format?: png|jpeg|pptx|deckcraft|outline|txt|rtf|pdf|gif (else by path), slide?: index, all?: bool, scale?: px per pt, layout?: slides|notes|handouts (pdf), perPage?: 1|2|3|4|6|9, paper?: letter|a4|legal|a3 (pdf), orientation?: portrait|landscape (pdf), dpi?, slides?: [index]|range (\\",
+      "source": "crates/engine/src/cmd/file.rs:40"
+    },
+    "file.exportVideo": {
+      "id": "file.exportVideo",
+      "label": "Export Video (MP4)",
+      "params": "{path: string, width?: px, secondsPerSlide?: s, audio?: path} → export slides as H.264 MP4 video using slide timings and optional narration audio",
+      "source": "crates/engine/src/cmd/assistant.rs:61"
+    },
+    "file.fptTemplate": {
+      "id": "file.fptTemplate",
+      "label": "FPT Presentation Template",
+      "params": "{kind: thesis|course|weekly} → create a themed Vietnamese FPT template deck",
+      "source": "crates/engine/src/cmd/assistant.rs:52"
+    },
+    "file.info": {
+      "id": "file.info",
+      "label": "Info",
+      "params": "{} → {title, path, format, dirty, slides, hiddenSlides, sections, bytes?, properties}",
+      "source": "crates/engine/src/cmd/file.rs:41"
+    },
+    "file.new": {
+      "id": "file.new",
+      "label": "New Presentation",
+      "params": "{theme?: name, template?: starter name, size?: [w,h] pt, blank?: bool}",
+      "source": "crates/engine/src/cmd/file.rs:15"
+    },
+    "file.open": {
+      "id": "file.open",
+      "label": "Open…",
+      "params": "{path}",
+      "source": "crates/engine/src/cmd/file.rs:25"
+    },
+    "file.openBytes": {
+      "id": "file.openBytes",
+      "label": "Open Data",
+      "params": "{name, data: base64}",
+      "source": "crates/engine/src/cmd/file.rs:35"
+    },
+    "file.properties": {
+      "id": "file.properties",
+      "label": "Properties",
+      "params": "{title?, subject?, author?, keywords?, comments?, category?, company?} → properties",
+      "source": "crates/engine/src/cmd/file.rs:61"
+    },
+    "file.recovery.discard": {
+      "id": "file.recovery.discard",
+      "label": "Discard Recovered Presentations",
+      "params": "{uid?: one entry (else all)}",
+      "source": "crates/engine/src/cmd/file.rs:73"
+    },
+    "file.recovery.list": {
+      "id": "file.recovery.list",
+      "label": "Recovered Presentations",
+      "params": "{} → [{uid, path, title, saved}]",
+      "source": "crates/engine/src/cmd/file.rs:71"
+    },
+    "file.recovery.open": {
+      "id": "file.recovery.open",
+      "label": "Open Recovered Presentations",
+      "params": "{} → {opened: [document index]}",
+      "source": "crates/engine/src/cmd/file.rs:72"
+    },
+    "file.recovery.save": {
+      "id": "file.recovery.save",
+      "label": "Save AutoRecover Information",
+      "params": "{} → {written}",
+      "source": "crates/engine/src/cmd/file.rs:70"
+    },
+    "file.render": {
+      "id": "file.render",
+      "label": "Render Slide",
+      "params": "{slide?: index, scale?, edit?: bool, transparentBackground?: bool} → {png: base64, width, height}",
+      "source": "crates/engine/src/cmd/file.rs:50"
+    },
+    "file.revert": {
+      "id": "file.revert",
+      "label": "Revert",
+      "params": "{}",
+      "source": "crates/engine/src/cmd/file.rs:74"
+    },
+    "file.save": {
+      "id": "file.save",
+      "label": "Save",
+      "params": "{path?, format?: deckcraft|pptx|odp (basic)}",
+      "source": "crates/engine/src/cmd/file.rs:36"
+    },
+    "file.saveAs": {
+      "id": "file.saveAs",
+      "label": "Save As…",
+      "params": "{path, format?}",
+      "source": "crates/engine/src/cmd/file.rs:37"
+    },
+    "file.saveBytes": {
+      "id": "file.saveBytes",
+      "label": "Save to Data",
+      "params": "{format?: deckcraft|pptx|odp (basic)} → {data: base64}",
+      "source": "crates/engine/src/cmd/file.rs:39"
+    },
+    "file.saveTemplate": {
+      "id": "file.saveTemplate",
+      "label": "Save as Template…",
+      "params": "{path}",
+      "source": "crates/engine/src/cmd/file.rs:38"
+    },
+    "file.templates": {
+      "id": "file.templates",
+      "label": "Starter Templates",
+      "params": "{} → [{name, summary, theme, slides}]",
+      "source": "crates/engine/src/cmd/file.rs:24"
+    },
+    "font.add": {
+      "id": "font.add",
+      "label": "Add Font",
+      "params": "{data: base64 TTF/OTF/TTC} → {faces} added for this session",
+      "source": "crates/engine/src/cmd/format.rs:44"
+    },
+    "font.embed": {
+      "id": "font.embed",
+      "label": "Embed Editable Fonts",
+      "params": "{} → {embedded, skipped: [{family, style, reason}]} (full SFNT faces; only installable/editable embedding rights)",
+      "source": "crates/engine/src/cmd/font_embedding.rs:18"
+    },
+    "font.import": {
+      "id": "font.import",
+      "label": "Add Fonts",
+      "params": "{path: TTF/OTF} → {family, addedFaces, path, persistent}; stores an application font",
+      "source": "crates/engine/src/cmd/font_embedding.rs:9"
+    },
+    "font.replace": {
+      "id": "font.replace",
+      "label": "Replace Fonts",
+      "params": "{from, to} — every explicit use of family `from`, theme fonts included → {replaced}",
+      "source": "crates/engine/src/cmd/text.rs:43"
+    },
+    "font.rescan": {
+      "id": "font.rescan",
+      "label": "Rescan Installed Fonts",
+      "params": "{} → {faces, families} (fonts installed since start-up)",
+      "source": "crates/engine/src/cmd/format.rs:45"
+    },
+    "font.used": {
+      "id": "font.used",
+      "label": "Fonts in Presentation",
+      "params": "{} → [family] (theme fonts resolved)",
+      "source": "crates/engine/src/cmd/text.rs:42"
+    },
+    "format.align": {
+      "id": "format.align",
+      "label": "Align",
+      "params": "{align: left|center|right|justify|justifyLow|distributed}",
+      "source": "crates/engine/src/cmd/format.rs:157"
+    },
+    "format.alignCenter": {
+      "id": "format.alignCenter",
+      "label": "Center",
+      "params": "{}",
+      "source": "crates/engine/src/cmd/format.rs:176"
+    },
+    "format.alignLeft": {
+      "id": "format.alignLeft",
+      "label": "Align Left",
+      "params": "{}",
+      "source": "crates/engine/src/cmd/format.rs:175"
+    },
+    "format.alignRight": {
+      "id": "format.alignRight",
+      "label": "Align Right",
+      "params": "{}",
+      "source": "crates/engine/src/cmd/format.rs:177"
+    },
+    "format.anchor": {
+      "id": "format.anchor",
+      "label": "Align Text",
+      "params": "{anchor: top|middle|bottom}",
+      "source": "crates/engine/src/cmd/format.rs:236"
+    },
+    "format.autofit": {
+      "id": "format.autofit",
+      "label": "Autofit",
+      "params": "{mode: none|shrink|resize}",
+      "source": "crates/engine/src/cmd/format.rs:255"
+    },
+    "format.bold": {
+      "id": "format.bold",
+      "label": "Bold",
+      "params": "{on?: bool}",
+      "source": "crates/engine/src/cmd/format.rs:46"
+    },
+    "format.bullets": {
+      "id": "format.bullets",
+      "label": "Bullets",
+      "params": "{on?: bool, char?: •|○|■|□|◆|➢|✓|–, color?, size?: % of text}",
+      "source": "crates/engine/src/cmd/format.rs:179"
+    },
+    "format.caps": {
+      "id": "format.caps",
+      "label": "Caps",
+      "params": "{caps: none|small|all}",
+      "source": "crates/engine/src/cmd/format.rs:118"
+    },
+    "format.case": {
+      "id": "format.case",
+      "label": "Change Case",
+      "params": "{mode?: cycle|sentence|lower|upper|title|toggle} — cycle (Shift+F3, the default) goes lowercase → Capitalize Each Word → UPPERCASE; a caret in a word changes that word",
+      "source": "crates/engine/src/cmd/format.rs:109"
+    },
+    "format.clear": {
+      "id": "format.clear",
+      "label": "Clear All Formatting",
+      "params": "{}",
+      "source": "crates/engine/src/cmd/format.rs:128"
+    },
+    "format.color": {
+      "id": "format.color",
+      "label": "Font Color",
+      "params": "{color: #RRGGBB|accent1..6|tx1…|{scheme, lumMod…}}",
+      "source": "crates/engine/src/cmd/format.rs:80"
+    },
+    "format.columns": {
+      "id": "format.columns",
+      "label": "Columns",
+      "params": "{count?: 1-16, spacing?: pt between columns}; a key left out keeps the shape's value, and with neither the Columns dialog opens",
+      "source": "crates/engine/src/cmd/format.rs:246"
+    },
+    "format.direction": {
+      "id": "format.direction",
+      "label": "Text Direction",
+      "params": "{dir: horizontal|rotate90|rotate270|stacked}",
+      "source": "crates/engine/src/cmd/format.rs:237"
+    },
+    "format.font": {
+      "id": "format.font",
+      "label": "Font",
+      "params": "{family, eastAsia?: family, complexScript?: family} — `family` is the Latin typeface (`a:latin`); the other two set the East Asian (`a:ea`) and complex-script (`a:cs`) typefaces, which are left alone when not given",
+      "source": "crates/engine/src/cmd/format.rs:68"
+    },
+    "format.fontDialog": {
+      "id": "format.fontDialog",
+      "label": "Font…",
+      "params": "{family?, size?: pt, bold?: bool, italic?: bool, underline?: none|sng|dbl|heavy|dotted|dash|wavy, color?, strike?: none|sng|dbl, baseline?: none|super|sub|<fraction>, caps?: none|small|all, spacing?: pt} — with none of these, opens the Font dialog",
+      "source": "crates/engine/src/cmd/format.rs:129"
+    },
+    "format.grow": {
+      "id": "format.grow",
+      "label": "Increase Font Size",
+      "params": "{}",
+      "source": "crates/engine/src/cmd/format.rs:78"
+    },
+    "format.highlight": {
+      "id": "format.highlight",
+      "label": "Text Highlight Color",
+      "params": "{color? (absent = none)}",
+      "source": "crates/engine/src/cmd/format.rs:108"
+    },
+    "format.indent": {
+      "id": "format.indent",
+      "label": "Increase List Level",
+      "params": "{}",
+      "source": "crates/engine/src/cmd/format.rs:197"
+    },
+    "format.italic": {
+      "id": "format.italic",
+      "label": "Italic",
+      "params": "{on?: bool}",
+      "source": "crates/engine/src/cmd/format.rs:47"
+    },
+    "format.justify": {
+      "id": "format.justify",
+      "label": "Justify",
+      "params": "{}",
+      "source": "crates/engine/src/cmd/format.rs:178"
+    },
+    "format.language": {
+      "id": "format.language",
+      "label": "Language",
+      "params": "{lang?, noProof?: bool} (proofing language of the selected text, and Do Not Check Spelling)",
+      "source": "crates/engine/src/cmd/format.rs:90"
+    },
+    "format.languageAll": {
+      "id": "format.languageAll",
+      "label": "Language for All Text",
+      "params": "{lang?, noProof?: bool} (proofing language of every text in the presentation: slides, tables, notes, masters and layouts, and the default for new text; one undo step)",
+      "source": "crates/engine/src/cmd/format.rs:99"
+    },
+    "format.lineSpacing": {
+      "id": "format.lineSpacing",
+      "label": "Line Spacing",
+      "params": "{lines?: 1.0|1.5|2.0…, pt?: exactly}",
+      "source": "crates/engine/src/cmd/format.rs:199"
+    },
+    "format.margins": {
+      "id": "format.margins",
+      "label": "Text Box Margins",
+      "params": "{left?: pt, top?: pt, right?: pt, bottom?: pt} (at least one key)",
+      "source": "crates/engine/src/cmd/format.rs:257"
+    },
+    "format.numbering": {
+      "id": "format.numbering",
+      "label": "Numbering",
+      "params": "{on?: bool, scheme?: arabicPeriod|arabicParenR|romanUcPeriod|romanLcPeriod|alphaUcPeriod|alphaLcParenR|alphaLcPeriod, start?: n (a numbered paragraph whose start differs from that of the last numbered paragraph at its level begins a new run of numbers at n, as PowerPoint's Start at does), color?, size?: % of text}",
+      "source": "crates/engine/src/cmd/format.rs:188"
+    },
+    "format.outdent": {
+      "id": "format.outdent",
+      "label": "Decrease List Level",
+      "params": "{}",
+      "source": "crates/engine/src/cmd/format.rs:198"
+    },
+    "format.painter": {
+      "id": "format.painter",
+      "label": "Format Painter",
+      "params": "{sticky?: bool, on?: bool}",
+      "source": "crates/engine/src/cmd/format.rs:266"
+    },
+    "format.painterApply": {
+      "id": "format.painterApply",
+      "label": "Paste Formatting",
+      "params": "{ids?}",
+      "source": "crates/engine/src/cmd/format.rs:267"
+    },
+    "format.paragraph": {
+      "id": "format.paragraph",
+      "label": "Paragraph…",
+      "params": "{align?, indentLeft?: pt, indentFirst?: pt (negative = hanging), spaceBefore?: pt, spaceAfter?: pt, lineSpacing?: lines, lineSpacingPt?: pt} (at least one key)",
+      "source": "crates/engine/src/cmd/format.rs:208"
+    },
+    "format.paragraphDialog": {
+      "id": "format.paragraphDialog",
+      "label": "Paragraph…",
+      "params": "{align?: left|center|right|justify|justLow|distributed, indentLeft?: pt, indentRight?: pt, special?: none|first|hanging, specialBy?: pt, indentFirst?: pt, spaceBefore?: pt, spaceAfter?: pt, spaceBeforeKind?: pts|pct, spaceAfterKind?: pts|pct, lineSpacing?: lines, lineSpacingPt?: pt} — with none of these, opens the Paragraph dialog",
+      "source": "crates/engine/src/cmd/format.rs:218"
+    },
+    "format.rtl": {
+      "id": "format.rtl",
+      "label": "Right-to-Left Text Direction",
+      "params": "{on?: bool} (off = left-to-right; switching mirrors left/right alignment)",
+      "source": "crates/engine/src/cmd/format.rs:166"
+    },
+    "format.ruler": {
+      "id": "format.ruler",
+      "label": "Ruler",
+      "params": "{} → {x, y, width, rotated, marginLeft, indent, tabs: [{pos, align}], defaultTab} for the paragraph with the caret (x, y: the text area's top-left in slide pt)",
+      "source": "crates/engine/src/cmd/format.rs:217"
+    },
+    "format.shrink": {
+      "id": "format.shrink",
+      "label": "Decrease Font Size",
+      "params": "{}",
+      "source": "crates/engine/src/cmd/format.rs:79"
+    },
+    "format.size": {
+      "id": "format.size",
+      "label": "Font Size",
+      "params": "{size: pt}",
+      "source": "crates/engine/src/cmd/format.rs:77"
+    },
+    "format.spacing": {
+      "id": "format.spacing",
+      "label": "Character Spacing",
+      "params": "{pt} (veryTight -3, tight -1.5, normal 0, loose 3, veryLoose 6)",
+      "source": "crates/engine/src/cmd/format.rs:119"
+    },
+    "format.state": {
+      "id": "format.state",
+      "label": "Formatting State",
+      "params": "{} → the effective formatting at the selection (font, size, bold, …)",
+      "source": "crates/engine/src/cmd/format.rs:268"
+    },
+    "format.strikethrough": {
+      "id": "format.strikethrough",
+      "label": "Strikethrough",
+      "params": "{on?: bool, double?: bool}",
+      "source": "crates/engine/src/cmd/format.rs:57"
+    },
+    "format.subscript": {
+      "id": "format.subscript",
+      "label": "Subscript",
+      "params": "{on?: bool}",
+      "source": "crates/engine/src/cmd/format.rs:67"
+    },
+    "format.superscript": {
+      "id": "format.superscript",
+      "label": "Superscript",
+      "params": "{on?: bool}",
+      "source": "crates/engine/src/cmd/format.rs:66"
+    },
+    "format.tabs": {
+      "id": "format.tabs",
+      "label": "Tabs…",
+      "params": "{set?: [{pos, align?}] (replaces all), add?: {pos, align?: l|ctr|r|dec}, move?: {from, to}, remove?: pos, clear?: bool, defaultTab?: pt} on the selected paragraphs; with none of them, opens the Tabs dialog (pos in pt from the text area's left)",
+      "source": "crates/engine/src/cmd/format.rs:227"
+    },
+    "format.textOutline": {
+      "id": "format.textOutline",
+      "label": "Text Outline",
+      "params": "{color?, width?: pt} (no color = none)",
+      "source": "crates/engine/src/cmd/format.rs:139"
+    },
+    "format.textShadow": {
+      "id": "format.textShadow",
+      "label": "Text Shadow",
+      "params": "{on?: bool}",
+      "source": "crates/engine/src/cmd/format.rs:138"
+    },
+    "format.textTransparency": {
+      "id": "format.textTransparency",
+      "label": "Text Transparency",
+      "params": "{value: 0..1} — 0 opaque, 1 invisible; keeps the text's colour (inherited colours included)",
+      "source": "crates/engine/src/cmd/format.rs:81"
+    },
+    "format.textWarp": {
+      "id": "format.textWarp",
+      "label": "Text Transform",
+      "params": "{preset: a prstTxWarp name or none, adj?: [finite raw guide values, at most 8]} — none clears the transform; omitted adj uses the preset's defaults",
+      "source": "crates/engine/src/cmd/format.rs:148"
+    },
+    "format.underline": {
+      "id": "format.underline",
+      "label": "Underline",
+      "params": "{on?: bool, style?: sng|dbl|heavy|dotted|dash|wavy}",
+      "source": "crates/engine/src/cmd/format.rs:48"
+    },
+    "format.wrap": {
+      "id": "format.wrap",
+      "label": "Wrap Text in Shape",
+      "params": "{on: bool}",
+      "source": "crates/engine/src/cmd/format.rs:256"
+    },
+    "guide.add": {
+      "id": "guide.add",
+      "label": "Add Guide",
+      "params": "{vertical: bool, pos?: pt (default: the slide's centre)} → {index}. `defaults: true` adds the two centre guides when there are none",
+      "source": "crates/engine/src/cmd/arrange.rs:15"
+    },
+    "guide.delete": {
+      "id": "guide.delete",
+      "label": "Delete Guide",
+      "params": "{index}",
+      "source": "crates/engine/src/cmd/arrange.rs:25"
+    },
+    "guide.list": {
+      "id": "guide.list",
+      "label": "Guides",
+      "params": "{} → [{vertical, pos}]",
+      "source": "crates/engine/src/cmd/arrange.rs:27"
+    },
+    "guide.move": {
+      "id": "guide.move",
+      "label": "Move Guide",
+      "params": "{index, pos: pt}",
+      "source": "crates/engine/src/cmd/arrange.rs:24"
+    },
+    "guide.set": {
+      "id": "guide.set",
+      "label": "Set Guides",
+      "params": "{guides: [{vertical: bool, pos: pt}]} replaces all guides in one undo step",
+      "source": "crates/engine/src/cmd/arrange.rs:26"
+    },
+    "handout.placeholders": {
+      "id": "handout.placeholders",
+      "label": "Handout Placeholders",
+      "params": "{header?: bool, date?: bool, footer?: bool, pageNumber?: bool} (show or hide each)",
+      "source": "crates/engine/src/cmd/design.rs:99"
+    },
+    "insert.actionButton": {
+      "id": "insert.actionButton",
+      "label": "Action Buttons",
+      "params": "{kind: back|forward|beginning|end|home|information|return|movie|document|sound|help|custom, rect?}",
+      "source": "crates/engine/src/cmd/insert.rs:156"
+    },
+    "insert.audio": {
+      "id": "insert.audio",
+      "label": "Audio from File…",
+      "params": "{path? | data: base64, name?, rect?}",
+      "source": "crates/engine/src/cmd/insert.rs:96"
+    },
+    "insert.chart": {
+      "id": "insert.chart",
+      "label": "Chart…",
+      "params": "{type?: column|bar|line|pie|doughnut|area|scatter|stackedColumn|…, rect?, categories?: [..], series?: [{name, values}]}",
+      "source": "crates/engine/src/cmd/insert.rs:87"
+    },
+    "insert.dateTime": {
+      "id": "insert.dateTime",
+      "label": "Date & Time",
+      "params": "{format?: datetime1..datetime13, update?: bool, language?: en-US|en-GB|fr-FR|ja-JP|sv-SE} — no keys opens the dialog; in the Handout or Notes Master view it fills the selected date placeholder (else the master's own) and answers where: \\",
+      "source": "crates/engine/src/cmd/insert.rs:100"
+    },
+    "insert.hyperlink": {
+      "id": "insert.hyperlink",
+      "label": "Link",
+      "params": "{url? | slide?: index, tooltip?, text?: shown when nothing is selected, highlightClick?, ids?}",
+      "source": "crates/engine/src/cmd/insert.rs:119"
+    },
+    "insert.icon": {
+      "id": "insert.icon",
+      "label": "Icons",
+      "params": "{name: star|arrow-right|… (see insert.icons), rect?: [x,y,w,h]}",
+      "source": "crates/engine/src/cmd/insert.rs:47"
+    },
+    "insert.icons": {
+      "id": "insert.icons",
+      "label": "Icon Gallery",
+      "params": "{} → [{name, label, category}]",
+      "source": "crates/engine/src/cmd/insert.rs:56"
+    },
+    "insert.photoAlbum": {
+      "id": "insert.photoAlbum",
+      "label": "Photo Album…",
+      "params": "{pictures?: [{path?|data: base64, name?, rot?: deg, brightness?: -1..1, contrast?: -1..1} | {text}], layout?: fit|1|2|4|1title|2title|4title, frame?: none|rect|rounded|simple, captions?: bool, grayscale?: bool, theme?: name} — omit pictures to open the dialog",
+      "source": "crates/engine/src/cmd/insert.rs:68"
+    },
+    "insert.photoAlbumEdit": {
+      "id": "insert.photoAlbumEdit",
+      "label": "Edit Photo Album…",
+      "params": "{album?: id, pictures?: same as insert.photoAlbum, layout?, frame?, captions?, grayscale?, theme?} — omit pictures to reopen the dialog on the current album",
+      "source": "crates/engine/src/cmd/insert.rs:77"
+    },
+    "insert.picture": {
+      "id": "insert.picture",
+      "label": "Picture from File…",
+      "params": "{path? | data: base64, name?, rect?: [x,y,w,h]}",
+      "source": "crates/engine/src/cmd/insert.rs:59"
+    },
+    "insert.slideNumber": {
+      "id": "insert.slideNumber",
+      "label": "Slide Number",
+      "params": "{}",
+      "source": "crates/engine/src/cmd/insert.rs:99"
+    },
+    "insert.smartArt": {
+      "id": "insert.smartArt",
+      "label": "Diagram",
+      "params": "{kind: list|process|cycle|hierarchy|pyramid|matrix, items?: [text] (leading tabs = sub-points), nodes?: [{text, level}]} → {id}",
+      "source": "crates/engine/src/cmd/insert.rs:147"
+    },
+    "insert.symbol": {
+      "id": "insert.symbol",
+      "label": "Symbol",
+      "params": "{text: character(s)}",
+      "source": "crates/engine/src/cmd/insert.rs:109"
+    },
+    "insert.table": {
+      "id": "insert.table",
+      "label": "Table…",
+      "params": "{rows, cols, rect?}",
+      "source": "crates/engine/src/cmd/insert.rs:86"
+    },
+    "insert.textBox": {
+      "id": "insert.textBox",
+      "label": "Text Box",
+      "params": "{rect?: [x,y,w,h], text?: string}",
+      "source": "crates/engine/src/cmd/insert.rs:58"
+    },
+    "insert.video": {
+      "id": "insert.video",
+      "label": "Video from File…",
+      "params": "{path? | data: base64, name?, rect?}",
+      "source": "crates/engine/src/cmd/insert.rs:97"
+    },
+    "insert.wordArt": {
+      "id": "insert.wordArt",
+      "label": "Decorative Text",
+      "params": "{text?, style?: 0..}",
+      "source": "crates/engine/src/cmd/insert.rs:98"
+    },
+    "insert.zoom": {
+      "id": "insert.zoom",
+      "label": "Zoom",
+      "params": "{kind?: slide|section|summary (default slide); slides?: [index] (slide and summary zooms); sections?: [index] (section zoom); returnToZoom?: bool (default: on for section and summary, off for slide)}",
+      "source": "crates/engine/src/cmd/zoom.rs:20"
+    },
+    "master.deleteLayout": {
+      "id": "master.deleteLayout",
+      "label": "Delete Layout",
+      "params": "{master?, layout?}",
+      "source": "crates/engine/src/cmd/design.rs:129"
+    },
+    "master.insertLayout": {
+      "id": "master.insertLayout",
+      "label": "Insert Layout",
+      "params": "{name?}",
+      "source": "crates/engine/src/cmd/design.rs:127"
+    },
+    "master.insertPlaceholder": {
+      "id": "master.insertPlaceholder",
+      "label": "Insert Placeholder",
+      "params": "{kind: content|text|picture|chart|table|media, rect?: [x,y,w,h]}",
+      "source": "crates/engine/src/cmd/design.rs:130"
+    },
+    "master.placeholders": {
+      "id": "master.placeholders",
+      "label": "Layout Placeholders",
+      "params": "{title?: bool, footers?: bool}",
+      "source": "crates/engine/src/cmd/design.rs:140"
+    },
+    "master.preserve": {
+      "id": "master.preserve",
+      "label": "Preserve",
+      "params": "{preserve?: bool}",
+      "source": "crates/engine/src/cmd/design.rs:139"
+    },
+    "master.renameLayout": {
+      "id": "master.renameLayout",
+      "label": "Rename Layout",
+      "params": "{name, master?, layout?}",
+      "source": "crates/engine/src/cmd/design.rs:128"
+    },
+    "media.gifPlay": {
+      "id": "media.gifPlay",
+      "label": "Play/Pause GIF",
+      "params": "{id?, play?: bool (default: toggle)} → {id, playing}",
+      "source": "crates/engine/src/cmd/media.rs:36"
+    },
+    "media.info": {
+      "id": "media.info",
+      "label": "Media Info",
+      "params": "{id?} → {id, name, contentType, bytes, durationMs, video, width, height, probe: {container, audio?, video?}, options, status?}",
+      "source": "crates/engine/src/cmd/media.rs:18"
+    },
+    "media.options": {
+      "id": "media.options",
+      "label": "Playback",
+      "params": "{autoplay?, loop?, rewind?, acrossSlides?, hide?, fullScreen?, volume?: 0..1, trimStart?: ms, trimEnd?: ms, fadeIn?: ms, fadeOut?: ms, ids?}",
+      "source": "crates/engine/src/cmd/shape.rs:194"
+    },
+    "media.pause": {
+      "id": "media.pause",
+      "label": "Pause",
+      "params": "{id?}",
+      "source": "crates/engine/src/cmd/media.rs:14"
+    },
+    "media.play": {
+      "id": "media.play",
+      "label": "Play",
+      "params": "{id?, from?: ms}",
+      "source": "crates/engine/src/cmd/media.rs:13"
+    },
+    "media.posterFrame": {
+      "id": "media.posterFrame",
+      "label": "Poster Frame",
+      "params": "{id?, ms?: frame time (default: current position)}",
+      "source": "crates/engine/src/cmd/media.rs:27"
+    },
+    "media.seek": {
+      "id": "media.seek",
+      "label": "Seek",
+      "params": "{id?, ms}",
+      "source": "crates/engine/src/cmd/media.rs:17"
+    },
+    "media.stop": {
+      "id": "media.stop",
+      "label": "Stop",
+      "params": "{id?}",
+      "source": "crates/engine/src/cmd/media.rs:16"
+    },
+    "media.toggle": {
+      "id": "media.toggle",
+      "label": "Play/Pause",
+      "params": "{id?}",
+      "source": "crates/engine/src/cmd/media.rs:15"
+    },
+    "notes.placeholders": {
+      "id": "notes.placeholders",
+      "label": "Notes Placeholders",
+      "params": "{header?, date?, slideImage?, body?, footer?, pageNumber?: bool} (show or hide each)",
+      "source": "crates/engine/src/cmd/design.rs:117"
+    },
+    "picture.adjust": {
+      "id": "picture.adjust",
+      "label": "Corrections",
+      "params": "{brightness?: -1..1, contrast?: -1..1, saturation?: 0..4, grayscale?: bool, transparency?: 0..1, reset?: bool, ids?} (at least one key)",
+      "source": "crates/engine/src/cmd/shape.rs:167"
+    },
+    "picture.artisticEffect": {
+      "id": "picture.artisticEffect",
+      "label": "Artistic Effects",
+      "params": "{effect: none|artisticBlur|artisticPencilGrayscale|artisticLineDrawing|artisticFilmGrain|artisticCutout|artisticGlowEdges|artisticPhotocopy, ids?}",
+      "source": "crates/engine/src/cmd/artistic.rs:27"
+    },
+    "picture.change": {
+      "id": "picture.change",
+      "label": "Change Picture",
+      "params": "{path? | data: base64, name?, ids?}",
+      "source": "crates/engine/src/cmd/shape.rs:185"
+    },
+    "picture.compress": {
+      "id": "picture.compress",
+      "label": "Compress Pictures",
+      "params": "{ppi?: 330|220|150|96 (default 220), deleteCropped?: bool (default true), all?: bool (every picture in the presentation; default the selected pictures), ids?} → {pictures, before, after}",
+      "source": "crates/engine/src/cmd/compress.rs:15"
+    },
+    "picture.crop": {
+      "id": "picture.crop",
+      "label": "Crop",
+      "params": "{left?: fraction 0..1, top?: fraction 0..1, right?: fraction 0..1, bottom?: fraction 0..1, ids?}",
+      "source": "crates/engine/src/cmd/shape.rs:158"
+    },
+    "picture.recolor": {
+      "id": "picture.recolor",
+      "label": "Recolor",
+      "params": "{preset: none|grayscale|sepia|washout|bw25|bw50|bw75|accent1Dark…accent6Dark|accent1Light…accent6Light|tx2Dark|tx2Light (see picture.recolors), ids?}",
+      "source": "crates/engine/src/cmd/recolor.rs:14"
+    },
+    "picture.recolors": {
+      "id": "picture.recolors",
+      "label": "Recolor Gallery",
+      "params": "{} → [{id, label}]",
+      "source": "crates/engine/src/cmd/recolor.rs:23"
+    },
+    "picture.removeBackground": {
+      "id": "picture.removeBackground",
+      "label": "Remove Background",
+      "params": "{tolerance?: 0..100 (how different a colour may be from the edge's, default 20), ids?}",
+      "source": "crates/engine/src/cmd/background.rs:18"
+    },
+    "picture.reset": {
+      "id": "picture.reset",
+      "label": "Reset Picture",
+      "params": "{ids?} (discards the picture's formatting: adjustments, artistic effect, crop, transparency, picture-style effects and outline; the frame shape from Change Shape or Crop to Shape, the size and the position stay)",
+      "source": "crates/engine/src/cmd/shape.rs:176"
+    },
+    "picture.style": {
+      "id": "picture.style",
+      "label": "Picture Styles",
+      "params": "{style: simpleFrameWhite|dropShadowRectangle|softEdgeOval|… | none (see picture.styles), ids?}",
+      "source": "crates/engine/src/cmd/picture_style.rs:14"
+    },
+    "picture.styles": {
+      "id": "picture.styles",
+      "label": "Picture Style Gallery",
+      "params": "{} → [{id, label}]",
+      "source": "crates/engine/src/cmd/picture_style.rs:23"
+    },
+    "picture.transparentColor": {
+      "id": "picture.transparentColor",
+      "label": "Set Transparent Color",
+      "params": "{color: #RRGGBB | at: [x, y] | none: true, ids?} (pixels of that colour become transparent; `at` takes the colour of the picture's own pixel under that slide point, as a click does in PowerPoint)",
+      "source": "crates/engine/src/cmd/recolor.rs:26"
+    },
+    "review.accept": {
+      "id": "review.accept",
+      "label": "Accept Revision",
+      "params": "{index} | {all: true} — accept the compared file's side of a change (or all): what is only in the file is added, what is only in the open deck is deleted (all: true leaves the deck's last remaining slide in place), a changed slide becomes the file's",
+      "source": "crates/engine/src/cmd/review.rs:63"
+    },
+    "review.accessibility": {
+      "id": "review.accessibility",
+      "label": "Check Accessibility",
+      "params": "{} → [{slide, shape, issue}]",
+      "source": "crates/engine/src/cmd/review.rs:38"
+    },
+    "review.addToDictionary": {
+      "id": "review.addToDictionary",
+      "label": "Add to Dictionary",
+      "params": "{word} → {word, file} (append to the user dictionary file; not an undo step)",
+      "source": "crates/engine/src/cmd/review.rs:49"
+    },
+    "review.compare": {
+      "id": "review.compare",
+      "label": "Compare",
+      "params": "{path} | {name, data: base64} — compare the open deck with another file → {name, changes: [{kind, slide, number, onlyIn?, revised, details}]}; each change is described from the open deck: `onlyIn: \\",
+      "source": "crates/engine/src/cmd/review.rs:61"
+    },
+    "review.dictionary": {
+      "id": "review.dictionary",
+      "label": "Spelling Dictionary",
+      "params": "{lang?} → {lang, available, found, folders} (whether review.spelling has a dictionary, and which file)",
+      "source": "crates/engine/src/cmd/review.rs:50"
+    },
+    "review.endCompare": {
+      "id": "review.endCompare",
+      "label": "End Review",
+      "params": "{}",
+      "source": "crates/engine/src/cmd/review.rs:81"
+    },
+    "review.reject": {
+      "id": "review.reject",
+      "label": "Reject Revision",
+      "params": "{index} | {all: true} → {rejected} (drop revisions without applying them: the open deck stays as it is; not an undo step)",
+      "source": "crates/engine/src/cmd/review.rs:72"
+    },
+    "review.replaceWord": {
+      "id": "review.replaceWord",
+      "label": "Insert Synonym",
+      "params": "{with}: replace the selected word (or the word at the caret) while editing text",
+      "source": "crates/engine/src/cmd/review.rs:52"
+    },
+    "review.revisions": {
+      "id": "review.revisions",
+      "label": "Revisions",
+      "params": "{} → {name, changes: [{kind: inserted|deleted|changed, slide (0-based), number (editor's), onlyIn?: deck|file, revised, details}]}; `onlyIn: deck` = only in the open deck, `file` = only in the compared file; accepting takes the file's side",
+      "source": "crates/engine/src/cmd/review.rs:62"
+    },
+    "review.spelling": {
+      "id": "review.spelling",
+      "label": "Spelling",
+      "params": "{lang?, ignore?:[word]} → [{slide, shape?, row?, col?, notes?, para, start, end, word, lang, suggestions}] (shapes, table cells and notes; repeated words as {repeated, deleteFrom}; runs marked noProof skipped; each run in its own language, lang? for runs without one; Hunspell dictionaries installed on the system, else a built-in list of common misspellings)",
+      "source": "crates/engine/src/cmd/review.rs:39"
+    },
+    "review.spellingChange": {
+      "id": "review.spellingChange",
+      "label": "Change Spelling",
+      "params": "{shape, word, to, all?, para?, start?, row?, col?} → {changed} (replace the whole word in that shape's text, the one at para/start, or in every shape with all)",
+      "source": "crates/engine/src/cmd/review.rs:40"
+    },
+    "review.thesaurus": {
+      "id": "review.thesaurus",
+      "label": "Thesaurus",
+      "params": "{word? (default: the selected word, or the word at the caret)} → {word, senses: [{word, synonyms}]}",
+      "source": "crates/engine/src/cmd/review.rs:51"
+    },
+    "section.add": {
+      "id": "section.add",
+      "label": "Add Section",
+      "params": "{name?, at?: slide index}",
+      "source": "crates/engine/src/cmd/slide.rs:55"
+    },
+    "section.move": {
+      "id": "section.move",
+      "label": "Move Section",
+      "params": "{index, to}",
+      "source": "crates/engine/src/cmd/slide.rs:67"
+    },
+    "section.remove": {
+      "id": "section.remove",
+      "label": "Remove Section",
+      "params": "{index, slides?: bool (also delete its slides)}",
+      "source": "crates/engine/src/cmd/slide.rs:57"
+    },
+    "section.removeAll": {
+      "id": "section.removeAll",
+      "label": "Remove All Sections",
+      "params": "{}",
+      "source": "crates/engine/src/cmd/slide.rs:66"
+    },
+    "section.rename": {
+      "id": "section.rename",
+      "label": "Rename Section",
+      "params": "{index, name}",
+      "source": "crates/engine/src/cmd/slide.rs:56"
+    },
+    "selection.hideAll": {
+      "id": "selection.hideAll",
+      "label": "Hide All",
+      "params": "{} hides every top-level object on the slide",
+      "source": "crates/engine/src/cmd/selection.rs:23"
+    },
+    "selection.select": {
+      "id": "selection.select",
+      "label": "Select",
+      "params": "{ids | id, toggle?: bool (Ctrl+click), add?: bool} → {selected}: objects in groups too; a hidden object picked from the list is shown",
+      "source": "crates/engine/src/cmd/selection.rs:13"
+    },
+    "selection.showAll": {
+      "id": "selection.showAll",
+      "label": "Show All",
+      "params": "{} shows every object on the slide, inside groups too",
+      "source": "crates/engine/src/cmd/selection.rs:22"
+    },
+    "shape.action": {
+      "id": "shape.action",
+      "label": "Action Settings",
+      "params": "{on?: click|hover, action: none|next|previous|first|last|lastViewed|endShow|playMedia|slide|url|customShow|program, slide?: index, url?, show?: custom show name, path?, highlight?: bool, tooltip?, ids?}",
+      "source": "crates/engine/src/cmd/insert.rs:110"
+    },
+    "shape.addPoint": {
+      "id": "shape.addPoint",
+      "label": "Add Point",
+      "params": "{path?: 0, segment: index of the vertex ending it, t?: 0..1 (0.5), id?}",
+      "source": "crates/engine/src/cmd/points.rs:29"
+    },
+    "shape.adjust": {
+      "id": "shape.adjust",
+      "label": "Adjust Shape",
+      "params": "{index, value (file units), ids?}",
+      "source": "crates/engine/src/cmd/shape.rs:90"
+    },
+    "shape.altText": {
+      "id": "shape.altText",
+      "label": "Alt Text",
+      "params": "{text?: string, decorative?: bool, ids?}",
+      "source": "crates/engine/src/cmd/shape.rs:138"
+    },
+    "shape.change": {
+      "id": "shape.change",
+      "label": "Change Shape",
+      "params": "{preset, ids?}",
+      "source": "crates/engine/src/cmd/shape.rs:91"
+    },
+    "shape.closePath": {
+      "id": "shape.closePath",
+      "label": "Close Path",
+      "params": "{path?: 0, index: any point of the open outline, id?} — join its ends with a straight segment (one point when they meet)",
+      "source": "crates/engine/src/cmd/points.rs:84"
+    },
+    "shape.connect": {
+      "id": "shape.connect",
+      "label": "Connect Shapes",
+      "params": "{from: shape id, to: shape id, fromSite?, toSite?: site index (default: with neither given, the sites facing each other along the dominant direction between the shapes, a tie to the lower index; with one given, the closest site of the other shape; a box has 0 top, 1 left, 2 bottom, 3 right; shape.sites lists them), id?: existing line to glue (else a new connector), preset?: straightConnector1|bentConnector3|curvedConnector3} → {id}",
+      "source": "crates/engine/src/cmd/shape.rs:32"
+    },
+    "shape.deletePoint": {
+      "id": "shape.deletePoint",
+      "label": "Delete Point",
+      "params": "{path?: 0, index, id?}",
+      "source": "crates/engine/src/cmd/points.rs:56"
+    },
+    "shape.deleteSegment": {
+      "id": "shape.deleteSegment",
+      "label": "Delete Segment",
+      "params": "{path?: 0, segment: index of the vertex ending it, id?}: removes a segment of a closed outline, which opens there; it starts at the segment's end and ends at its start",
+      "source": "crates/engine/src/cmd/points.rs:57"
+    },
+    "shape.editPoints": {
+      "id": "shape.editPoints",
+      "label": "Edit Points",
+      "params": "{on?: bool (default: toggle), id?} — enter or leave Edit Points for one selected shape; entering turns a preset into a freeform",
+      "source": "crates/engine/src/cmd/points.rs:18"
+    },
+    "shape.effects": {
+      "id": "shape.effects",
+      "label": "Shape Effects",
+      "params": "{shadow?: none|outer|inner|perspective|{color, blur, dist, dir}, glow?: none|{color, radius}, softEdges?: pt, reflection?: none|tight|half|full, bevel?: none|circle|…, threeD?: {camera?: preset, rotX?, rotY?, rotZ?: deg, z?: pt, bevelTop?, bevelBottom?: none|circle|…, bevelTopW?, bevelTopH?, bevelBottomW?, bevelBottomH?, depth?, contour?: pt, material?, lighting?, reset?: true}, shadowProps?: {color?, transparency?: 0..1, size?: 0.01..2 (1 = 100%), blur?: pt, dist?: pt, dir?: deg}, glowProps?: {color?, transparency?, radius?: pt}, reflectionProps?: {transparency?, size?: 0..1, dist?: pt, blur?: pt}, reset?, ids?} (at least one key) (the *Props keys adjust the current effect, adding a default one when there is none)",
+      "source": "crates/engine/src/cmd/shape.rs:119"
+    },
+    "shape.fill": {
+      "id": "shape.fill",
+      "label": "Shape Fill",
+      "params": "{color? | none?: true | background?: true (the slide background shows through; shapes and text boxes only) | gradient?: {stops: [[pos 0..1, color]], kind?: linear|radial|rectangular|path, angle?: deg (linear), focus?: [l, t, r, b] fractions (radial, rectangular and path: where the first stop sits), rotateWithShape?: bool (false keeps linear and radial gradients upright on the slide; rectangular and path gradients turn with the shape when drawn)} | picture?: base64 | pattern?: {preset, fg, bg} | transparency?: 0..1 | reset?: true, ids?}; pictureProps?: {tile?: bool, offsetX?, offsetY?: pt, scaleX?, scaleY?: 0..10, align?: tl|t|tr|l|ctr|r|bl|b|br, mirror?: none|x|y|xy, stretch?: [l, t, r, b] fractions, rotateWithShape?: bool} adjusts a picture fill; a group also formats its members",
+      "source": "crates/engine/src/cmd/shape.rs:101"
+    },
+    "shape.flip": {
+      "id": "shape.flip",
+      "label": "Flip",
+      "params": "{axis: horizontal|vertical, ids?}",
+      "source": "crates/engine/src/cmd/shape.rs:89"
+    },
+    "shape.freeform": {
+      "id": "shape.freeform",
+      "label": "Freeform",
+      "params": "{points: [[x, y], …] slide pt (≥ 2), closed?: bool (filled shape), smooth?: bool (curve through the points)} → {id}",
+      "source": "crates/engine/src/cmd/shape.rs:41"
+    },
+    "shape.insert": {
+      "id": "shape.insert",
+      "label": "Shapes",
+      "params": "{preset: rect|roundRect|ellipse|triangle|rightArrow|star5|… (see shape.presets), rect: [x,y,w,h] pt, text?: string}",
+      "source": "crates/engine/src/cmd/insert.rs:38"
+    },
+    "shape.inspect": {
+      "id": "shape.inspect",
+      "label": "Inspect Shape",
+      "params": "{id} → full shape JSON plus its effective box",
+      "source": "crates/engine/src/cmd/inspect.rs:16"
+    },
+    "shape.line": {
+      "id": "shape.line",
+      "label": "Shape Outline",
+      "params": "{color?, none?, width?: pt, dash?: solid|dot|dash|lgDash|dashDot|sysDot|sysDash, cap?: flat|round|square, join?: round|bevel|miter, compound?: single|double|thickThin|thinThick|triple, head?: none|triangle|stealth|diamond|oval|arrow, tail?, headSize?: sm|med|lg, tailSize?, reset?, ids?} (at least one key); a group also formats its members",
+      "source": "crates/engine/src/cmd/shape.rs:110"
+    },
+    "shape.lock": {
+      "id": "shape.lock",
+      "label": "Lock",
+      "params": "{locked?: bool (default: toggle), ids?} (a group locks or unlocks with everything in it)",
+      "source": "crates/engine/src/cmd/shape.rs:148"
+    },
+    "shape.merge": {
+      "id": "shape.merge",
+      "label": "Merge Shapes",
+      "params": "{op: union|combine|fragment|intersect|subtract, ids?: shapes in selection order (the first one's formatting is kept)} → {ids} (a shape inside a group is refused; ungroup it first)",
+      "source": "crates/engine/src/cmd/merge.rs:22"
+    },
+    "shape.move": {
+      "id": "shape.move",
+      "label": "Move",
+      "params": "{dx?: pt (relative), dy?: pt (relative), ids?} | {x?: pt (absolute), y?: pt (absolute), ids?}",
+      "source": "crates/engine/src/cmd/shape.rs:60"
+    },
+    "shape.moveHandle": {
+      "id": "shape.moveHandle",
+      "label": "Move Handle",
+      "params": "{path?: 0, index, side: in|out, x, y: slide pt, type?: smooth|straight|corner (default: read from the handles), id?}",
+      "source": "crates/engine/src/cmd/points.rs:47"
+    },
+    "shape.movePoint": {
+      "id": "shape.movePoint",
+      "label": "Move Point",
+      "params": "{path?: 0, index, x, y: slide pt, id?}",
+      "source": "crates/engine/src/cmd/points.rs:28"
+    },
+    "shape.openPath": {
+      "id": "shape.openPath",
+      "label": "Open Path",
+      "params": "{path?: 0, index, id?} — break a closed outline at a point, which becomes its two ends",
+      "source": "crates/engine/src/cmd/points.rs:75"
+    },
+    "shape.pointType": {
+      "id": "shape.pointType",
+      "label": "Point Type",
+      "params": "{path?: 0, index, type: smooth|straight|corner, id?} — smooth: handles in line and equal; straight: in line; corner: independent",
+      "source": "crates/engine/src/cmd/points.rs:38"
+    },
+    "shape.points": {
+      "id": "shape.points",
+      "label": "Points",
+      "params": "{id?} → {id, paths: [[[x, y] slide pt]], types: [[smooth|straight|corner]], segments: [[straight|curved|null]]} vertices of a freeform and the segment ending at each",
+      "source": "crates/engine/src/cmd/points.rs:27"
+    },
+    "shape.presets": {
+      "id": "shape.presets",
+      "label": "Shape Gallery",
+      "params": "{} → [{name, label, category}]",
+      "source": "crates/engine/src/cmd/insert.rs:57"
+    },
+    "shape.quickStyle": {
+      "id": "shape.quickStyle",
+      "label": "Quick Styles",
+      "params": "{index: 0..41 (theme style row×accent), ids?}",
+      "source": "crates/engine/src/cmd/shape.rs:128"
+    },
+    "shape.rename": {
+      "id": "shape.rename",
+      "label": "Rename",
+      "params": "{name, id?}",
+      "source": "crates/engine/src/cmd/shape.rs:137"
+    },
+    "shape.resize": {
+      "id": "shape.resize",
+      "label": "Size",
+      "params": "{w?: pt, h?: pt, lockAspect?: bool, ids?}",
+      "source": "crates/engine/src/cmd/shape.rs:69"
+    },
+    "shape.rotate": {
+      "id": "shape.rotate",
+      "label": "Rotation",
+      "params": "{deg?: absolute, by?: relative, ids?, gesture?: move|end}",
+      "source": "crates/engine/src/cmd/shape.rs:71"
+    },
+    "shape.segmentType": {
+      "id": "shape.segmentType",
+      "label": "Segment Type",
+      "params": "{path?: 0, segment: index of the vertex ending it, type: straight|curved, id?} — straight drops the segment's handles; curved gives it handles at its thirds",
+      "source": "crates/engine/src/cmd/points.rs:66"
+    },
+    "shape.setBounds": {
+      "id": "shape.setBounds",
+      "label": "Position and Size",
+      "params": "{x, y, w, h, ids?}",
+      "source": "crates/engine/src/cmd/shape.rs:70"
+    },
+    "shape.setDefault": {
+      "id": "shape.setDefault",
+      "label": "Set as Default Shape",
+      "params": "{}",
+      "source": "crates/engine/src/cmd/shape.rs:157"
+    },
+    "shape.sites": {
+      "id": "shape.sites",
+      "label": "Connection Sites",
+      "params": "{id} → [[x, y]] connection sites in slide points",
+      "source": "crates/engine/src/cmd/shape.rs:59"
+    },
+    "shape.sizePosition": {
+      "id": "shape.sizePosition",
+      "label": "Size and Position…",
+      "params": "{x?, y?: pt, w?, h?: pt, rot?: deg, scaleW?, scaleH?: percent of the current size (100 = unchanged), lockAspect?: bool, ids?} — with none of those keys, opens the dialog",
+      "source": "crates/engine/src/cmd/shape.rs:80"
+    },
+    "shape.smoothCorners": {
+      "id": "shape.smoothCorners",
+      "label": "Smooth Corners",
+      "params": "{smoothing: 0..100 (%), radius?: pt (default: the rounded rectangle's own), ids?} → rectangle outline with smoothed (squircle) corners",
+      "source": "crates/engine/src/cmd/shape.rs:92"
+    },
+    "shape.visible": {
+      "id": "shape.visible",
+      "label": "Show/Hide",
+      "params": "{visible?: bool, ids?}",
+      "source": "crates/engine/src/cmd/shape.rs:147"
+    },
+    "show.customShow": {
+      "id": "show.customShow",
+      "label": "Custom Slide Show",
+      "params": "{name, slides: [index]} | {name, delete: true}",
+      "source": "crates/engine/src/cmd/review.rs:96"
+    },
+    "show.fromCurrent": {
+      "id": "show.fromCurrent",
+      "label": "Play from Current Slide",
+      "params": "{}",
+      "source": "crates/engine/src/cmd/review.rs:83"
+    },
+    "show.fromStart": {
+      "id": "show.fromStart",
+      "label": "Play from Start",
+      "params": "{}",
+      "source": "crates/engine/src/cmd/review.rs:82"
+    },
+    "show.setup": {
+      "id": "show.setup",
+      "label": "Set Up Slide Show…",
+      "params": "{type?: speaker|browsed|kiosk, loop?: bool, noNarration?, noAnimation?, useTimings?, showMediaControls?, from?, to?, custom?: name}",
+      "source": "crates/engine/src/cmd/review.rs:87"
+    },
+    "slide.actions": {
+      "id": "slide.actions",
+      "label": "Inspect Slide Actions",
+      "params": "{index?} → {index, slideId, actions: [{owner, event, type, target, hyperlink}]}; lists shape click/hover actions and text-run links/hover actions (including table cells) without executing them",
+      "source": "crates/engine/src/cmd/inspect.rs:15"
+    },
+    "slide.colorAt": {
+      "id": "slide.colorAt",
+      "label": "Color At",
+      "params": "{slide?: index, x, y (slide units), scale?: px per unit (2)} → {color: \\",
+      "source": "crates/engine/src/cmd/file.rs:51"
+    },
+    "slide.delete": {
+      "id": "slide.delete",
+      "label": "Delete Slide",
+      "params": "{index?, ids?: [slide id]}",
+      "source": "crates/engine/src/cmd/slide.rs:25"
+    },
+    "slide.duplicate": {
+      "id": "slide.duplicate",
+      "label": "Duplicate Slide",
+      "params": "{index?}",
+      "source": "crates/engine/src/cmd/slide.rs:24"
+    },
+    "slide.first": {
+      "id": "slide.first",
+      "label": "First Slide",
+      "params": "{}",
+      "source": "crates/engine/src/cmd/slide.rs:38"
+    },
+    "slide.fromOutline": {
+      "id": "slide.fromOutline",
+      "label": "Slides from Outline…",
+      "params": "{text, markdown?: bool (headings are slides, list items bullets)}",
+      "source": "crates/engine/src/cmd/slide.rs:68"
+    },
+    "slide.go": {
+      "id": "slide.go",
+      "label": "Go to Slide",
+      "params": "{index} | {id}",
+      "source": "crates/engine/src/cmd/slide.rs:35"
+    },
+    "slide.hide": {
+      "id": "slide.hide",
+      "label": "Hide Slide",
+      "params": "{index?, hidden?: bool}",
+      "source": "crates/engine/src/cmd/slide.rs:42"
+    },
+    "slide.inspect": {
+      "id": "slide.inspect",
+      "label": "Inspect Slide",
+      "params": "{index?} → the slide's shapes with ids, kinds, boxes, text, fills, animations, transition, notes (text, and notesBody with its formatting)",
+      "source": "crates/engine/src/cmd/inspect.rs:14"
+    },
+    "slide.last": {
+      "id": "slide.last",
+      "label": "Last Slide",
+      "params": "{}",
+      "source": "crates/engine/src/cmd/slide.rs:39"
+    },
+    "slide.layout": {
+      "id": "slide.layout",
+      "label": "Layout",
+      "params": "{layout: name or kind, index?}",
+      "source": "crates/engine/src/cmd/slide.rs:43"
+    },
+    "slide.move": {
+      "id": "slide.move",
+      "label": "Move Slide",
+      "params": "{from?: index, ids?: [slide id], to: index (counted without the moved slides)}",
+      "source": "crates/engine/src/cmd/slide.rs:26"
+    },
+    "slide.new": {
+      "id": "slide.new",
+      "label": "New Slide",
+      "params": "{layout?: layout name or kind (title, titleAndContent, sectionHeader, twoContent, comparison, titleOnly, blank, contentWithCaption, pictureWithCaption), at?: index, title?: text, body?: text}",
+      "source": "crates/engine/src/cmd/slide.rs:15"
+    },
+    "slide.next": {
+      "id": "slide.next",
+      "label": "Next Slide",
+      "params": "{}",
+      "source": "crates/engine/src/cmd/slide.rs:36"
+    },
+    "slide.notes": {
+      "id": "slide.notes",
+      "label": "Notes",
+      "params": "{text | body: formatted notes (as in slide.inspect's notesBody), index?, coalesce?: bool (default false)} (text keeps untouched formatting; coalesce joins consecutive editor changes on one slide)",
+      "source": "crates/engine/src/cmd/slide.rs:45"
+    },
+    "slide.previous": {
+      "id": "slide.previous",
+      "label": "Previous Slide",
+      "params": "{}",
+      "source": "crates/engine/src/cmd/slide.rs:37"
+    },
+    "slide.rename": {
+      "id": "slide.rename",
+      "label": "Rename Slide",
+      "params": "{name, index?}",
+      "source": "crates/engine/src/cmd/slide.rs:54"
+    },
+    "slide.reset": {
+      "id": "slide.reset",
+      "label": "Reset",
+      "params": "{index?}",
+      "source": "crates/engine/src/cmd/slide.rs:44"
+    },
+    "slide.reuse": {
+      "id": "slide.reuse",
+      "label": "Reuse Slides…",
+      "params": "{path? | data: base64, name?, slides?: [index] (0-based, default all), keepFormatting?: bool (default false: use the destination theme), at?: index (default after the current slide)}",
+      "source": "crates/engine/src/cmd/reuse.rs:169"
+    },
+    "slide.reuseList": {
+      "id": "slide.reuseList",
+      "label": "List Slides to Reuse",
+      "params": "{path | data: base64, name?} → {name, slides: [{index, title, hidden}]}: the slides of another presentation, for choosing which ones `slide.reuse` brings in",
+      "source": "crates/engine/src/cmd/reuse.rs:160"
+    },
+    "slide.selectRange": {
+      "id": "slide.selectRange",
+      "label": "Select Slide Range",
+      "params": "{to: index, from?: index (default the current slide), add?: bool (keep the slides already selected)}",
+      "source": "crates/engine/src/cmd/slide.rs:40"
+    },
+    "slide.selectSlides": {
+      "id": "slide.selectSlides",
+      "label": "Select Slides",
+      "params": "{ids?: [slide id], indices?: [index], add?: bool, anchor?: slide id (the range anchor of a grid selection)}",
+      "source": "crates/engine/src/cmd/slide.rs:41"
+    },
+    "smartArt.addNode": {
+      "id": "smartArt.addNode",
+      "label": "Add Shape",
+      "params": "{id?, index?, position?: after|before|below|above|assistant, text?} → {index} (default: after the last node)",
+      "source": "crates/engine/src/cmd/smartart.rs:212"
+    },
+    "smartArt.colors": {
+      "id": "smartArt.colors",
+      "label": "Change Colors",
+      "params": "{id?, colors: colorful|range23|range34|range45|range56|accent1|…|accent6|accent1Grad|…|accent6Grad} → {id, ids: the regenerated shapes}",
+      "source": "crates/engine/src/cmd/smartart.rs:286"
+    },
+    "smartArt.demote": {
+      "id": "smartArt.demote",
+      "label": "Demote",
+      "params": "{id?, index}",
+      "source": "crates/engine/src/cmd/smartart.rs:231"
+    },
+    "smartArt.fromText": {
+      "id": "smartArt.fromText",
+      "label": "Convert to Diagram",
+      "params": "{id?, kind?} → {id} (a text box or placeholder becomes a Diagram graphic in its place: one node per paragraph, indent levels kept)",
+      "source": "crates/engine/src/cmd/smartart.rs:241"
+    },
+    "smartArt.layout": {
+      "id": "smartArt.layout",
+      "label": "Change Layout",
+      "params": "{id?, kind: list|blockList|hBulletList|process|chevron|verticalProcess|stepUp|cycle|blockCycle|radial|hierarchy|pyramid|invertedPyramid|matrix|titledMatrix|pictureList|pictureCaption|pictureProcess|pictureHList|timeline|venn|target|textCycle|continuousCycle|horizontalHierarchy|gridMatrix|gear|funnel|segmentedCycle|multidirectionalCycle|orgChart|halfCircleOrgChart|cycleMatrix|segmentedPyramid|pie|nameTitleOrgChart|verticalBoxList|trapezoidList|tableList|accentProcess|continuousBlockProcess|bendingProcess|linearVenn|stackedVenn|nestedTarget} → {id, ids: the regenerated shapes}",
+      "source": "crates/engine/src/cmd/smartart.rs:232"
+    },
+    "smartArt.nodes": {
+      "id": "smartArt.nodes",
+      "label": "Text Pane",
+      "params": "{id?} → {id, kind, nodes: [{text, level}]} (id: the Diagram group or one of its shapes; default the selection)",
+      "source": "crates/engine/src/cmd/smartart.rs:194"
+    },
+    "smartArt.picture": {
+      "id": "smartArt.picture",
+      "label": "Insert Picture in Diagram",
+      "params": "{id?, index, data?: base64 | path?: string | reset?: bool} (the node's picture placeholder in picture layouts)",
+      "source": "crates/engine/src/cmd/smartart.rs:268"
+    },
+    "smartArt.promote": {
+      "id": "smartArt.promote",
+      "label": "Promote",
+      "params": "{id?, index}",
+      "source": "crates/engine/src/cmd/smartart.rs:230"
+    },
+    "smartArt.removeNode": {
+      "id": "smartArt.removeNode",
+      "label": "Remove Shape",
+      "params": "{id?, index} (its sub-points move up one level)",
+      "source": "crates/engine/src/cmd/smartart.rs:221"
+    },
+    "smartArt.setNodes": {
+      "id": "smartArt.setNodes",
+      "label": "Edit Diagram Text",
+      "params": "{id?, nodes?: [{text, level}], lines?: [string] (leading tabs set the level), index?, text?, title?} (index + text edits one node; title: its Name and Title box)",
+      "source": "crates/engine/src/cmd/smartart.rs:203"
+    },
+    "smartArt.style": {
+      "id": "smartArt.style",
+      "label": "Diagram Styles",
+      "params": "{id?, style: flat|subtle|intense|outline|polished|inset|cartoon|powder|brick} → {id, ids: the regenerated shapes}",
+      "source": "crates/engine/src/cmd/smartart.rs:277"
+    },
+    "smartArt.toShapes": {
+      "id": "smartArt.toShapes",
+      "label": "Convert to Shapes",
+      "params": "{id?} (the graphic becomes a plain group of its shapes; the outline is dropped)",
+      "source": "crates/engine/src/cmd/smartart.rs:259"
+    },
+    "smartArt.toText": {
+      "id": "smartArt.toText",
+      "label": "Convert to Text",
+      "params": "{id?} → {id} (the graphic becomes a text box of its outline, bulleted by level)",
+      "source": "crates/engine/src/cmd/smartart.rs:250"
+    },
+    "table.borders": {
+      "id": "table.borders",
+      "label": "Borders",
+      "params": "{which: all|outside|inside|insideH|insideV|top|bottom|left|right|diagDown|diagUp|none, color?, width?: pt, dash?: solid|dash|dot…, cells?: [[r,c],…] (default: selected cells or all), id?}",
+      "source": "crates/engine/src/cmd/table.rs:94"
+    },
+    "table.cellAlign": {
+      "id": "table.cellAlign",
+      "label": "Align Cell Text",
+      "params": "{anchor?: top|middle|bottom (vertical; top when neither anchor nor align is given), align?: left|center|right|justify (horizontal, applied to every paragraph of the cells), cells?, id?}",
+      "source": "crates/engine/src/cmd/table.rs:112"
+    },
+    "table.cellFill": {
+      "id": "table.cellFill",
+      "label": "Shading",
+      "params": "{color? | none?, cells?: [[r,c],…] (default: selected cells or all), id?}",
+      "source": "crates/engine/src/cmd/table.rs:85"
+    },
+    "table.cellMargins": {
+      "id": "table.cellMargins",
+      "label": "Cell Margins",
+      "params": "{preset?: normal|none|narrow|wide, left?, right?, top?, bottom?: pt, cells?, id?}",
+      "source": "crates/engine/src/cmd/table.rs:103"
+    },
+    "table.columnWidth": {
+      "id": "table.columnWidth",
+      "label": "Width",
+      "params": "{col, width: pt, keepTotal?: bool (the next column absorbs the change), id?}",
+      "source": "crates/engine/src/cmd/table.rs:125"
+    },
+    "table.deleteColumn": {
+      "id": "table.deleteColumn",
+      "label": "Delete Columns",
+      "params": "{col?, id?}",
+      "source": "crates/engine/src/cmd/table.rs:51"
+    },
+    "table.deleteRow": {
+      "id": "table.deleteRow",
+      "label": "Delete Rows",
+      "params": "{row?, id?}",
+      "source": "crates/engine/src/cmd/table.rs:45"
+    },
+    "table.distributeColumns": {
+      "id": "table.distributeColumns",
+      "label": "Distribute Columns",
+      "params": "{id?}",
+      "source": "crates/engine/src/cmd/table.rs:122"
+    },
+    "table.distributeRows": {
+      "id": "table.distributeRows",
+      "label": "Distribute Rows",
+      "params": "{id?}",
+      "source": "crates/engine/src/cmd/table.rs:121"
+    },
+    "table.drawLine": {
+      "id": "table.drawLine",
+      "label": "Draw Table",
+      "params": "{from: [x, y], to: [x, y] slide pt, id?: table (default: the one under `from`)} splits the cells the line crosses",
+      "source": "crates/engine/src/cmd/table.rs:135"
+    },
+    "table.eraseLine": {
+      "id": "table.eraseLine",
+      "label": "Table Eraser",
+      "params": "{at: [x, y] slide pt, id?, tol?: pt (default 6)} merges the two cells on either side of the nearest border",
+      "source": "crates/engine/src/cmd/table.rs:144"
+    },
+    "table.insertColumnLeft": {
+      "id": "table.insertColumnLeft",
+      "label": "Insert Left",
+      "params": "{col?, keepWidth?: bool (default false, as in PowerPoint: the table grows by the new column and the other widths stay; true: the other columns shrink in proportion so the table keeps its width), id?} the new column takes the width and cell formatting (fill, margins, anchor, text properties) of the column it is inserted beside",
+      "source": "crates/engine/src/cmd/table.rs:27"
+    },
+    "table.insertColumnRight": {
+      "id": "table.insertColumnRight",
+      "label": "Insert Right",
+      "params": "{col?, keepWidth?: bool (default false, as in PowerPoint: the table grows by the new column and the other widths stay; true: the other columns shrink in proportion so the table keeps its width), id?} the new column takes the width and cell formatting (fill, margins, anchor, text properties) of the column it is inserted beside",
+      "source": "crates/engine/src/cmd/table.rs:36"
+    },
+    "table.insertRowAbove": {
+      "id": "table.insertRowAbove",
+      "label": "Insert Above",
+      "params": "{row?, id?}",
+      "source": "crates/engine/src/cmd/table.rs:15"
+    },
+    "table.insertRowBelow": {
+      "id": "table.insertRowBelow",
+      "label": "Insert Below",
+      "params": "{row?, id?}",
+      "source": "crates/engine/src/cmd/table.rs:21"
+    },
+    "table.merge": {
+      "id": "table.merge",
+      "label": "Merge Cells",
+      "params": "{from: [r, c], to: [r, c], id?}",
+      "source": "crates/engine/src/cmd/table.rs:57"
+    },
+    "table.options": {
+      "id": "table.options",
+      "label": "Table Style Options",
+      "params": "{headerRow?: bool, totalRow?: bool, bandedRows?: bool, firstColumn?: bool, lastColumn?: bool, bandedColumns?: bool, id?}",
+      "source": "crates/engine/src/cmd/table.rs:76"
+    },
+    "table.rowHeight": {
+      "id": "table.rowHeight",
+      "label": "Height",
+      "params": "{row, height: pt, id?}",
+      "source": "crates/engine/src/cmd/table.rs:134"
+    },
+    "table.selectCells": {
+      "id": "table.selectCells",
+      "label": "Select Cells",
+      "params": "{from: [r,c], to: [r,c], id?}",
+      "source": "crates/engine/src/cmd/table.rs:153"
+    },
+    "table.split": {
+      "id": "table.split",
+      "label": "Split Cells",
+      "params": "{cell?: [r, c] (else the edited cell), id?} | {row?: index, col?: index, id?}",
+      "source": "crates/engine/src/cmd/table.rs:58"
+    },
+    "table.style": {
+      "id": "table.style",
+      "label": "Table Styles",
+      "params": "{style: medium2-accent1|light1-accent2|dark1-tx1|grid|none…, id?}",
+      "source": "crates/engine/src/cmd/table.rs:67"
+    },
+    "text.autocorrect": {
+      "id": "text.autocorrect",
+      "label": "AutoCorrect Options",
+      "params": "{on?, twoInitials?, sentenceCaps?, days?, capsLock?, fractions?, ordinals?, lists?: bool, add?: [from, to], remove?: from} → the options and the replacement list",
+      "source": "crates/engine/src/cmd/text.rs:54"
+    },
+    "text.commit": {
+      "id": "text.commit",
+      "label": "Commit Composition",
+      "params": "{text} — the input method's result replaces its composition, as one undo step",
+      "source": "crates/engine/src/cmd/text.rs:76"
+    },
+    "text.delete": {
+      "id": "text.delete",
+      "label": "Delete Text",
+      "params": "{dir?: backward|forward|wordBackward|wordForward} — the word directions are Ctrl+Backspace/Delete: they work from the start of a selection without deleting it",
+      "source": "crates/engine/src/cmd/text.rs:85"
+    },
+    "text.edit": {
+      "id": "text.edit",
+      "label": "Edit Text",
+      "params": "{id?, at?: [paragraph, char], end?: bool, cell?: [row, col], notes?: bool}",
+      "source": "crates/engine/src/cmd/text.rs:52"
+    },
+    "text.exit": {
+      "id": "text.exit",
+      "label": "Stop Editing Text",
+      "params": "{}",
+      "source": "crates/engine/src/cmd/text.rs:53"
+    },
+    "text.find": {
+      "id": "text.find",
+      "label": "Find",
+      "params": "{text, matchCase?: bool, wholeWords?: bool} → [{slide, shape (null = notes), cell?: [row, col], para, start, end}] (char offsets in the paragraph)",
+      "source": "crates/engine/src/cmd/find.rs:14"
+    },
+    "text.get": {
+      "id": "text.get",
+      "label": "Get Text",
+      "params": "{id?} → {text, paragraphs}",
+      "source": "crates/engine/src/cmd/text.rs:132"
+    },
+    "text.insert": {
+      "id": "text.insert",
+      "label": "Type Text",
+      "params": "{text} (\\\\n = new paragraph, \\\\u000b = line break)",
+      "source": "crates/engine/src/cmd/text.rs:63"
+    },
+    "text.move": {
+      "id": "text.move",
+      "label": "Move Insertion Point",
+      "params": "{to: left|right|up|down|wordLeft|wordRight|lineStart|lineEnd|paraStart|paraEnd|paraUp|paraDown|start|end, extend?: bool} — left/right are on screen: in a right-to-left paragraph left goes forward",
+      "source": "crates/engine/src/cmd/text.rs:118"
+    },
+    "text.replace": {
+      "id": "text.replace",
+      "label": "Replace",
+      "params": "{text, with, matchCase?, wholeWords?, at?: a text.find match (replace just that one; default: replace all)} → {replaced}",
+      "source": "crates/engine/src/cmd/find.rs:23"
+    },
+    "text.select": {
+      "id": "text.select",
+      "label": "Select Text",
+      "params": "{anchor: [p, c], caret: [p, c]}",
+      "source": "crates/engine/src/cmd/text.rs:119"
+    },
+    "text.selectAll": {
+      "id": "text.selectAll",
+      "label": "Select All Text",
+      "params": "{}",
+      "source": "crates/engine/src/cmd/text.rs:120"
+    },
+    "text.selectParagraph": {
+      "id": "text.selectParagraph",
+      "label": "Select Paragraph",
+      "params": "{at?: [p, c]}",
+      "source": "crates/engine/src/cmd/text.rs:122"
+    },
+    "text.selectWord": {
+      "id": "text.selectWord",
+      "label": "Select Word",
+      "params": "{at?: [p, c]}",
+      "source": "crates/engine/src/cmd/text.rs:121"
+    },
+    "text.set": {
+      "id": "text.set",
+      "label": "Set Text",
+      "params": "{id?, text, cell?: [r, c]} — replaces the whole text, keeping the first run's formatting",
+      "source": "crates/engine/src/cmd/text.rs:123"
+    },
+    "transition.applyAll": {
+      "id": "transition.applyAll",
+      "label": "Apply To All",
+      "params": "{}",
+      "source": "crates/engine/src/cmd/transition.rs:42"
+    },
+    "transition.list": {
+      "id": "transition.list",
+      "label": "Transition Gallery",
+      "params": "{} → [{id, label, category, duration, options}]",
+      "source": "crates/engine/src/cmd/transition.rs:43"
+    },
+    "transition.options": {
+      "id": "transition.options",
+      "label": "Effect Options",
+      "params": "{option, index?}",
+      "source": "crates/engine/src/cmd/transition.rs:23"
+    },
+    "transition.set": {
+      "id": "transition.set",
+      "label": "Transition",
+      "params": "{kind: none|morph|fade|push|wipe|split|reveal|cut|randomBar|shape|uncover|cover|flash|… (transition.list), option?, duration?: ms, index?}",
+      "source": "crates/engine/src/cmd/transition.rs:14"
+    },
+    "transition.sound": {
+      "id": "transition.sound",
+      "label": "Sound",
+      "params": "{builtin?: chime|click|camera|whoosh|drumRoll|laser | path? | data: base64, name?, none?: true (No Sound), stopPrevious?: true, loop?: bool (Loop Until Next Sound), index?} — the sound plays as the slide comes in",
+      "source": "crates/engine/src/cmd/transition.rs:33"
+    },
+    "transition.timing": {
+      "id": "transition.timing",
+      "label": "Timing",
+      "params": "{duration?: ms, onClick?: bool, after?: ms | null, index?}",
+      "source": "crates/engine/src/cmd/transition.rs:24"
+    },
+    "view.closeMaster": {
+      "id": "view.closeMaster",
+      "label": "Close Master View",
+      "params": "{}",
+      "source": "crates/engine/src/cmd/design.rs:126"
+    },
+    "view.handoutMaster": {
+      "id": "view.handoutMaster",
+      "label": "Handout Master",
+      "params": "{toggle?: bool} (creates the handout master with header, date, footer and page number if the deck has none)",
+      "source": "crates/engine/src/cmd/design.rs:90"
+    },
+    "view.notesMaster": {
+      "id": "view.notesMaster",
+      "label": "Notes Master",
+      "params": "{toggle?: bool} (creates the notes master with header, date, slide image, notes body, footer and page number if the deck has none)",
+      "source": "crates/engine/src/cmd/design.rs:108"
+    },
+    "view.slideMaster": {
+      "id": "view.slideMaster",
+      "label": "Slide Master",
+      "params": "{master?: index, layout?: index, toggle?: bool}",
+      "source": "crates/engine/src/cmd/design.rs:89"
+    },
+    "window.next": {
+      "id": "window.next",
+      "label": "Next Window",
+      "params": "{index?}",
+      "source": "crates/engine/src/cmd/file.rs:75"
+    }
+  },
+  "ui_catalog": {
+    "animation.preview": "crates/ui-egui/src/app/catalog.rs:59",
+    "app.about": "crates/ui-egui/src/app/catalog.rs:68",
+    "app.backstage": "crates/ui-egui/src/app/catalog.rs:118",
+    "app.browseThemeDialog": "crates/ui-egui/src/app/catalog.rs:83",
+    "app.changePictureDialog": "crates/ui-egui/src/app/catalog.rs:77",
+    "app.checkUpdates": "crates/ui-egui/src/app/catalog.rs:69",
+    "app.closePresentation": "crates/ui-egui/src/app/catalog.rs:119",
+    "app.compareDialog": "crates/ui-egui/src/app/catalog.rs:84",
+    "app.dialog": "crates/ui-egui/src/app/catalog.rs:130",
+    "app.exportDialog": "crates/ui-egui/src/app/catalog.rs:82",
+    "app.find": "crates/ui-egui/src/app/catalog.rs:131",
+    "app.forgetRecent": "crates/ui-egui/src/app/catalog.rs:74",
+    "app.home": "crates/ui-egui/src/app/catalog.rs:60",
+    "app.insertAudioDialog": "crates/ui-egui/src/app/catalog.rs:78",
+    "app.insertPictureDialog": "crates/ui-egui/src/app/catalog.rs:75",
+    "app.insertVideoDialog": "crates/ui-egui/src/app/catalog.rs:80",
+    "app.language": "crates/ui-egui/src/app/catalog.rs:72",
+    "app.links": "crates/ui-egui/src/app/catalog.rs:94",
+    "app.openDialog": "crates/ui-egui/src/app/catalog.rs:120",
+    "app.palette": "crates/ui-egui/src/app/catalog.rs:122",
+    "app.pasteSpecial": "crates/ui-egui/src/app/catalog.rs:121",
+    "app.phoneControl": "crates/ui-egui/src/app/catalog.rs:21",
+    "app.preferences": "crates/ui-egui/src/app/catalog.rs:123",
+    "app.print": "crates/ui-egui/src/app/catalog.rs:64",
+    "app.qat": "crates/ui-egui/src/app/catalog.rs:88",
+    "app.replace": "crates/ui-egui/src/app/catalog.rs:132",
+    "app.reuseSlidesDialog": "crates/ui-egui/src/app/catalog.rs:79",
+    "app.saveAsDialog": "crates/ui-egui/src/app/catalog.rs:116",
+    "app.smartArtPictureDialog": "crates/ui-egui/src/app/catalog.rs:76",
+    "file.save": "crates/ui-egui/src/app/catalog.rs:115",
+    "review.thesaurusPane": "crates/ui-egui/src/app/catalog.rs:133",
+    "show.end": "crates/ui-egui/src/app/catalog.rs:58",
+    "show.fromCurrent": "crates/ui-egui/src/app/catalog.rs:114",
+    "show.keepCursor": "crates/ui-egui/src/app/catalog.rs:57",
+    "show.presenter": "crates/ui-egui/src/app/catalog.rs:53",
+    "show.start": "crates/ui-egui/src/app/catalog.rs:113",
+    "tool.set": "crates/ui-egui/src/app/catalog.rs:95",
+    "view.collapseRibbon": "crates/ui-egui/src/app/catalog.rs:127",
+    "view.dark": "crates/ui-egui/src/app/catalog.rs:48",
+    "view.fit": "crates/ui-egui/src/app/catalog.rs:126",
+    "view.grayscale": "crates/ui-egui/src/app/catalog.rs:49",
+    "view.gridOptions": "crates/ui-egui/src/app/catalog.rs:35",
+    "view.gridlines": "crates/ui-egui/src/app/catalog.rs:128",
+    "view.guides": "crates/ui-egui/src/app/catalog.rs:129",
+    "view.handoutPerPage": "crates/ui-egui/src/app/catalog.rs:96",
+    "view.newWindow": "crates/ui-egui/src/app/catalog.rs:50",
+    "view.normal": "crates/ui-egui/src/app/catalog.rs:25",
+    "view.notes": "crates/ui-egui/src/app/catalog.rs:30",
+    "view.notesPage": "crates/ui-egui/src/app/catalog.rs:28",
+    "view.outline": "crates/ui-egui/src/app/catalog.rs:26",
+    "view.pane": "crates/ui-egui/src/app/catalog.rs:44",
+    "view.reading": "crates/ui-egui/src/app/catalog.rs:29",
+    "view.ruler": "crates/ui-egui/src/app/catalog.rs:31",
+    "view.sorter": "crates/ui-egui/src/app/catalog.rs:27",
+    "view.tab": "crates/ui-egui/src/app/catalog.rs:46",
+    "view.zoom": "crates/ui-egui/src/app/catalog.rs:41",
+    "view.zoomDialog": "crates/ui-egui/src/app/catalog.rs:42",
+    "view.zoomIn": "crates/ui-egui/src/app/catalog.rs:124",
+    "view.zoomOut": "crates/ui-egui/src/app/catalog.rs:125"
+  },
+  "ribbon_refs": {
+    "animation.add": [
+      "animations.rs"
+    ],
+    "animation.options": [
+      "animations.rs"
+    ],
+    "animation.preview": [
+      "animations.rs"
+    ],
+    "animation.set": [
+      "animations.rs"
+    ],
+    "animation.timing": [
+      "animations.rs"
+    ],
+    "app.browseThemeDialog": [
+      "design.rs",
+      "masters.rs"
+    ],
+    "app.changePictureDialog": [
+      "picture_format.rs"
+    ],
+    "app.compareDialog": [
+      "review.rs"
+    ],
+    "app.dialog": [
+      "chart.rs",
+      "home.rs",
+      "insert.rs",
+      "masters.rs",
+      "picture_format.rs",
+      "playback.rs",
+      "review.rs",
+      "shape_format.rs",
+      "slide_show.rs"
+    ],
+    "app.find": [
+      "home.rs"
+    ],
+    "app.insertAudioDialog": [
+      "insert.rs"
+    ],
+    "app.insertPictureDialog": [
+      "home.rs",
+      "insert.rs"
+    ],
+    "app.insertVideoDialog": [
+      "insert.rs"
+    ],
+    "app.phoneControl": [
+      "slide_show.rs"
+    ],
+    "app.replace": [
+      "home.rs"
+    ],
+    "app.reuseSlidesDialog": [
+      "home.rs"
+    ],
+    "app.smartArtPictureDialog": [
+      "smartart.rs"
+    ],
+    "arrange.align": [
+      "arrange.rs"
+    ],
+    "arrange.distribute": [
+      "arrange.rs"
+    ],
+    "chart.pasteTsv": [
+      "chart.rs"
+    ],
+    "chart.type": [
+      "chart.rs"
+    ],
+    "comment.delete": [
+      "review.rs"
+    ],
+    "comment.next": [
+      "review.rs"
+    ],
+    "comment.prev": [
+      "review.rs"
+    ],
+    "design.background": [
+      "design.rs"
+    ],
+    "design.colors": [
+      "design.rs"
+    ],
+    "design.effects": [
+      "design.rs"
+    ],
+    "design.fonts": [
+      "design.rs"
+    ],
+    "design.slideSize": [
+      "design.rs"
+    ],
+    "design.theme": [
+      "design.rs",
+      "masters.rs"
+    ],
+    "design.variant": [
+      "design.rs"
+    ],
+    "draw.inkToShape": [
+      "draw.rs"
+    ],
+    "edit.copy": [
+      "home.rs"
+    ],
+    "edit.cut": [
+      "home.rs"
+    ],
+    "edit.paste": [
+      "home.rs"
+    ],
+    "file.fptTemplate": [
+      "insert.rs"
+    ],
+    "font.rescan": [
+      "home.rs"
+    ],
+    "format.anchor": [
+      "home.rs"
+    ],
+    "format.case": [
+      "home.rs"
+    ],
+    "format.columns": [
+      "home.rs"
+    ],
+    "format.direction": [
+      "home.rs"
+    ],
+    "format.font": [
+      "home.rs"
+    ],
+    "format.fontDialog": [
+      "home.rs"
+    ],
+    "format.lineSpacing": [
+      "home.rs"
+    ],
+    "format.paragraphDialog": [
+      "home.rs"
+    ],
+    "format.size": [
+      "home.rs"
+    ],
+    "format.spacing": [
+      "home.rs"
+    ],
+    "format.textShadow": [
+      "shape_format.rs"
+    ],
+    "format.textWarp": [
+      "shape_format.rs"
+    ],
+    "handout.placeholders": [
+      "masters.rs"
+    ],
+    "insert.actionButton": [
+      "insert.rs"
+    ],
+    "insert.chart": [
+      "insert.rs"
+    ],
+    "insert.dateTime": [
+      "insert.rs"
+    ],
+    "insert.icon": [
+      "insert.rs"
+    ],
+    "insert.photoAlbum": [
+      "insert.rs"
+    ],
+    "insert.slideNumber": [
+      "insert.rs"
+    ],
+    "insert.table": [
+      "insert.rs"
+    ],
+    "insert.textBox": [
+      "home.rs",
+      "insert.rs",
+      "shape_format.rs"
+    ],
+    "insert.wordArt": [
+      "insert.rs"
+    ],
+    "insert.zoom": [
+      "view.rs"
+    ],
+    "master.deleteLayout": [
+      "masters.rs"
+    ],
+    "master.insertLayout": [
+      "masters.rs"
+    ],
+    "master.insertPlaceholder": [
+      "masters.rs"
+    ],
+    "media.options": [
+      "playback.rs"
+    ],
+    "media.toggle": [
+      "playback.rs"
+    ],
+    "notes.placeholders": [
+      "masters.rs"
+    ],
+    "picture.adjust": [
+      "picture_format.rs"
+    ],
+    "picture.artisticEffect": [
+      "picture_format.rs"
+    ],
+    "picture.compress": [
+      "picture_format.rs"
+    ],
+    "picture.crop": [
+      "picture_format.rs"
+    ],
+    "picture.recolor": [
+      "picture_format.rs"
+    ],
+    "picture.removeBackground": [
+      "picture_format.rs"
+    ],
+    "picture.reset": [
+      "picture_format.rs"
+    ],
+    "picture.style": [
+      "picture_format.rs"
+    ],
+    "review.accept": [
+      "review.rs"
+    ],
+    "review.endCompare": [
+      "review.rs"
+    ],
+    "review.thesaurusPane": [
+      "review.rs"
+    ],
+    "section.add": [
+      "home.rs"
+    ],
+    "section.removeAll": [
+      "home.rs"
+    ],
+    "shape.change": [
+      "picture_format.rs",
+      "shape_format.rs"
+    ],
+    "shape.editPoints": [
+      "shape_format.rs"
+    ],
+    "shape.effects": [
+      "galleries.rs"
+    ],
+    "shape.fill": [
+      "galleries.rs",
+      "home.rs",
+      "shape_format.rs"
+    ],
+    "shape.line": [
+      "galleries.rs",
+      "home.rs",
+      "picture_format.rs",
+      "shape_format.rs"
+    ],
+    "shape.merge": [
+      "shape_format.rs"
+    ],
+    "shape.quickStyle": [
+      "galleries.rs"
+    ],
+    "shape.resize": [
+      "arrange.rs"
+    ],
+    "shape.sizePosition": [
+      "arrange.rs"
+    ],
+    "shape.smoothCorners": [
+      "shape_format.rs"
+    ],
+    "show.fromCurrent": [
+      "slide_show.rs"
+    ],
+    "show.presenter": [
+      "slide_show.rs"
+    ],
+    "show.setup": [
+      "slide_show.rs"
+    ],
+    "show.start": [
+      "slide_show.rs"
+    ],
+    "slide.duplicate": [
+      "home.rs"
+    ],
+    "slide.hide": [
+      "slide_show.rs"
+    ],
+    "slide.new": [
+      "home.rs",
+      "insert.rs"
+    ],
+    "slide.reset": [
+      "home.rs"
+    ],
+    "smartArt.addNode": [
+      "smartart.rs"
+    ],
+    "smartArt.colors": [
+      "smartart.rs"
+    ],
+    "smartArt.style": [
+      "smartart.rs"
+    ],
+    "table.borders": [
+      "table.rs"
+    ],
+    "table.cellAlign": [
+      "table.rs"
+    ],
+    "table.cellFill": [
+      "table.rs"
+    ],
+    "table.cellMargins": [
+      "table.rs"
+    ],
+    "table.distributeColumns": [
+      "table.rs"
+    ],
+    "table.distributeRows": [
+      "table.rs"
+    ],
+    "table.options": [
+      "table.rs"
+    ],
+    "table.style": [
+      "table.rs"
+    ],
+    "tool.set": [
+      "home.rs",
+      "shape_format.rs",
+      "states.rs"
+    ],
+    "transition.applyAll": [
+      "transitions.rs"
+    ],
+    "transition.options": [
+      "transitions.rs"
+    ],
+    "transition.set": [
+      "transitions.rs"
+    ],
+    "transition.sound": [
+      "transitions.rs"
+    ],
+    "transition.timing": [
+      "transitions.rs"
+    ],
+    "view.closeMaster": [
+      "masters.rs"
+    ],
+    "view.dark": [
+      "title_bar.rs",
+      "view.rs"
+    ],
+    "view.fit": [
+      "view.rs"
+    ],
+    "view.grayscale": [
+      "view.rs"
+    ],
+    "view.gridOptions": [
+      "view.rs"
+    ],
+    "view.gridlines": [
+      "view.rs"
+    ],
+    "view.guides": [
+      "view.rs"
+    ],
+    "view.handoutPerPage": [
+      "masters.rs",
+      "states.rs"
+    ],
+    "view.newWindow": [
+      "view.rs"
+    ],
+    "view.notes": [
+      "view.rs"
+    ],
+    "view.pane": [
+      "animations.rs",
+      "arrange.rs",
+      "design.rs",
+      "galleries.rs",
+      "home.rs",
+      "masters.rs",
+      "review.rs",
+      "shape_format.rs",
+      "smartart.rs",
+      "states.rs",
+      "title_bar.rs"
+    ],
+    "view.reading": [
+      "view.rs"
+    ],
+    "view.ruler": [
+      "view.rs"
+    ],
+    "view.zoom": [
+      "view.rs"
+    ],
+    "view.zoomDialog": [
+      "view.rs"
+    ]
+  }
+}

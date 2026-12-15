@@ -115,6 +115,7 @@ mod tests {
     #[test]
     fn a_toggle_shows_checked_while_the_state_it_changes_holds() -> deckcraft_engine::Result<()> {
         let mut h = harness(Session::with_new(), Services::default());
+        crate::test_harness::expand_ribbon(&mut h);
         h.ctx.on_end_pass(
             "ribbon checked states across passes",
             Arc::new(|ui| {
@@ -128,6 +129,10 @@ mod tests {
         let off = h.get_by_role_and_label(Role::Button, "Slide Master").accesskit_node().toggled();
         assert_eq!(off, Some(Toggled::False));
         h.get_by_role_and_label(Role::Button, "Slide Master").click();
+        h.run_steps(3);
+        // Opening a master now exposes its dedicated tools. Reopen View to inspect the
+        // toggle without changing the active master target.
+        h.get_by_role_and_label(Role::Tab, "View").click();
         h.run_steps(3);
         assert_eq!(h.get_by_role_and_label(Role::Button, "Slide Master").accesskit_node().toggled(), Some(Toggled::True));
         assert_ne!(h.state().session.doc()?.selection.target, Target::Slides);

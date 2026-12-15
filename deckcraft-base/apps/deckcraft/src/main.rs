@@ -491,7 +491,7 @@ fn main() -> eframe::Result {
                 if let Ok(v) = app.session.execute("file.recovery.open", &serde_json::json!({}))
                     && let Some(n) = v.get("opened").and_then(|o| o.as_array()).map(Vec::len).filter(|n| *n > 0)
                 {
-                    app.set_status(format!("Recovered {n} unsaved presentation{} from the last session", if n == 1 { "" } else { "s" }));
+                    app.set_status(format!("Đã khôi phục {n} bài trình chiếu chưa lưu từ phiên trước"));
                 }
             }
             if let Some(dictionary) = app_dirs::user_dictionary() {

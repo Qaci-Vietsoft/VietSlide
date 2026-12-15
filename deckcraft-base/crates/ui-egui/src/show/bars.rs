@@ -55,11 +55,11 @@ pub(crate) fn show(ui: &mut Ui, show: &Show, doc: &Presentation, room: Rect, now
                 IconButton::command(IconId::new("chevron_right"), ShowCommands::Next).show(ui);
                 ToggleButton::command(ShowCommands::Pen).icon(IconId::new("pencil")).icon_only().show(ui);
                 ToggleButton::command(ShowCommands::Laser).icon(IconId::new("target")).icon_only().show(ui);
-                ToggleButton::command(ShowCommands::Black).label(Word::plain("Black")).show(ui);
-                ToggleButton::command(ShowCommands::White).label(Word::plain("White")).show(ui);
-                ToggleButton::command(ShowCommands::Grid).label(Word::plain("All")).show(ui);
-                ToggleButton::command(ShowCommands::Zoom).show(ui);
-                Button::command(ShowCommands::End).label(Word::plain("End")).show(ui);
+                ToggleButton::command(ShowCommands::Black).icon(IconId::new("moon")).icon_only().show(ui);
+                ToggleButton::command(ShowCommands::White).icon(IconId::new("sun")).icon_only().show(ui);
+                ToggleButton::command(ShowCommands::Grid).icon(IconId::new("grid")).icon_only().show(ui);
+                ToggleButton::command(ShowCommands::Zoom).icon(IconId::new("zoom_in")).icon_only().show(ui);
+                IconButton::command(IconId::new("x"), ShowCommands::End).show(ui);
             },
         );
     }

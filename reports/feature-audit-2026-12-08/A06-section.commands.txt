@@ -1,2 +1,0 @@
-section.add={"name": "Phần 1"}
-file.info

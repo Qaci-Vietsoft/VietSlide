@@ -152,8 +152,8 @@ fn toolbar(ui: &mut Ui, has_selection: bool, commands: &mut Vec<Command>) {
             }
         })
         .show(ui, |ui, _| {
-            for (label, command) in [("Show All", "selection.showAll"), ("Hide All", "selection.hideAll")] {
-                if Button::new(tl!(label)).show(ui).clicked() {
+            for (label, command) in [("Hiện", "selection.showAll"), ("Ẩn", "selection.hideAll")] {
+                if Button::new(label).show(ui).clicked() {
                     commands.push((command, json!({})));
                 }
             }

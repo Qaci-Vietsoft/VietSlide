@@ -115,7 +115,13 @@ pub(super) fn state(s: &mut Session, _p: &Value) -> Result<Value> {
     let pp = current_para(s);
     let st = s.doc()?;
     let family = crate::cmd::text::ctx_for(&st.doc, &st.selection).map(|c| resolve::font_family(&c, &r)).unwrap_or_default();
+    let color = crate::cmd::text::ctx_for(&st.doc, &st.selection).and_then(|ctx| match &r.fill {
+        Some(Fill::Solid { color }) => Some(ctx.color(color, None).hex()),
+        None => Some(ctx.color(&deckcraft_model::ColorRef::scheme(deckcraft_color::SchemeSlot::Tx1), None).hex()),
+        _ => None,
+    });
     Ok(json!({
+        "color": color,
         "font": family,
         "fontRef": r.font,
         "size": r.size,

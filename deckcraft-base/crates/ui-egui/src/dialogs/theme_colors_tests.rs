@@ -18,6 +18,7 @@ fn undo_len(h: &Harness<'_, SlideApp>) -> usize {
 }
 
 fn open_dialog(h: &mut Harness<'_, SlideApp>) {
+    crate::test_harness::expand_ribbon(h);
     h.get_by_label("Colors").click();
     h.run_steps(2);
     h.get_by_label("Customize Colors…").click();

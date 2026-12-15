@@ -85,7 +85,7 @@ pub(super) fn presenter_pass(ui: &mut Ui, app: &mut crate::SlideApp, show: &mut 
         return true;
     }
     // PLAN: assumed Show::presenter_viewport: Option<egui::ViewportId> (show-w4)
-    if !show.presenter || show.reading {
+    if !show.presenter || (show.reading && show.presenter_start != super::PresenterStart::Forced) {
         show.presenter_viewport = None;
         return true;
     }

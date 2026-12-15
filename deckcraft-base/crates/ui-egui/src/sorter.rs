@@ -5,7 +5,6 @@ use std::collections::HashSet;
 use craft::behavior::{Selection, SelectionModel as _, keyed};
 use craft::text::ui::notes::NotesEditor;
 use craft::theme::ControlSize;
-use craft::ui::buttons::Button;
 use craft::ui::contract::{
     Bind, BodyCx, CollectionEvent, Lazy, Pad, Props as _, ReorderRule, Scroll, Show as _, ShowCollection as _, ShowContainer as _, Sizing,
     WordSetCx as _,
@@ -130,7 +129,15 @@ pub fn show(app: &mut SlideApp, ui: &mut Ui) {
             }
         }
         // The button stands off the window's edge, as production's 24 pt inset row.
-        let add = Stack::new().pad(Pad::Roomy).show(ui, |ui, _| Button::new(words.add_section.clone()).show(ui).clicked());
+        let add = Stack::new().pad(Pad::Roomy).show(ui, |ui, _| {
+            ui.allocate_ui_with_layout(
+                egui::vec2(128.0, 32.0),
+                egui::Layout::centered_and_justified(egui::Direction::LeftToRight),
+                |ui| ui.add(egui::Button::new(words.add_section.as_str()).corner_radius(egui::CornerRadius::same(7))),
+            )
+            .inner
+            .clicked()
+        });
         if add.inner == Some(true) {
             let _ = app.run("section.add", json!({"at": cur}));
         }

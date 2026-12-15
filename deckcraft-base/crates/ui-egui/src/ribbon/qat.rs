@@ -166,7 +166,10 @@ pub(crate) fn bar(app: &mut SlideApp, ui: &mut egui::Ui) {
                 .icon(Icon::from_name(&q.icon).unwrap_or(Icon::More).id())
         })
         .collect();
-    let output = BarItems::new(items).show(ui);
+    let room = (ui.available_width() - 36.0).max(24.0);
+    let output = ui
+        .allocate_ui_with_layout(egui::vec2(room, 26.0), egui::Layout::left_to_right(egui::Align::Center), |ui| BarItems::new(items).show(ui))
+        .inner;
     if let Some(request) = &output.menu
         && let Some(q) = saved.iter().find(|q| q.same(&request.key.id, &request.key.params))
     {

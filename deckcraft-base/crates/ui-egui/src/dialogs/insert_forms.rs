@@ -45,11 +45,12 @@ pub(crate) mod table {
 /// The comment composition form.
 pub(crate) mod comment {
     use super::FieldValue;
-    use super::{Context, DialogFields, DialogHost, HostedParamDialog, Param, ParamKind, ParamResult, SlideApp, Value, form, json};
+    use super::{Context, DialogFields, DialogHost, HostedParamDialog, Param, ParamResult, SlideApp, Value, json};
 
     /// Opens a multiline comment editor.
     pub(crate) fn open(app: &SlideApp, ctx: &Context, _: &Value) -> HostedParamDialog {
         let mut fields = DialogFields::new();
+        fields.set("text", "");
         if let Some(doc) = app.session.active() {
             fields.set(
                 "anchor",
@@ -60,14 +61,30 @@ pub(crate) mod comment {
                 })),
             );
         }
-        form(
-            ctx,
-            "comment",
-            "New Comment",
-            fields,
-            vec![Param::new("text", tl!("Comment"), ParamKind::text("")).multiline(4).hint(tl!("Comment")).full_width()],
-            "Post",
-        )
+        HostedParamDialog::new(ctx, "comment", fields, move |fields| {
+            let editor = Param::custom("text", "", |ui, fields, _| {
+                let mut text = fields.text("text").unwrap_or_default().to_owned();
+                let resp = ui.add_sized(
+                    egui::vec2(400.0, 108.0),
+                    egui::TextEdit::multiline(&mut text)
+                        .desired_rows(4)
+                        .desired_width(400.0)
+                        .margin(egui::Margin::same(10))
+                        .hint_text(crate::i18n::t("Comment")),
+                );
+                ui.ctx().accesskit_node_builder(resp.id, |node| node.set_label(crate::i18n::t("Comment")));
+                if resp.changed() {
+                    fields.set("text", text);
+                }
+                resp
+            })
+            .full_width();
+            super::ParamDialog::new("comment", crate::i18n::t("New Comment"), vec![editor])
+                .values(super::Bind::bound(fields))
+                .layout(super::ParamLayout::Document)
+                .caption_column(false)
+                .ok_label(crate::i18n::t("Post").to_owned().into())
+        })
     }
 
     /// Posts nonblank text and shows its comment pane.

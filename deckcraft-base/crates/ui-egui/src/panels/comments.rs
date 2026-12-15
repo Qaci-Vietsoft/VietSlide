@@ -1,33 +1,127 @@
 use super::{SlideApp, Ui, json, run};
 // PLAN: assumed chrono = { workspace = true } in normal dependencies (shell-w11)
 use chrono::DateTime;
-use craft::i18n::Word;
+use craft::review::ui::CommentEdit;
+#[cfg(test)]
 use craft::review::ui::comments::CommentsForm;
-use craft::review::ui::{CommentEdit, CommentsHeader, CommentsPanel};
+#[cfg(test)]
+use craft::review::ui::{CommentsHeader, CommentsPanel};
 use craft::review::{CommentAnchor, CommentMessage, CommentThread, ThreadId};
-use craft::ui::buttons::Button;
-use craft::ui::contract::{Outcome as _, Show as _};
-use craft::ui::display::Divider;
+#[cfg(test)]
 use craft::ui::primitives::SubmitKey;
 use deckcraft_model::{Comment, Presentation};
 
 /// Shows slide comments with the presentation's reply-only editing commands.
 pub(super) fn comments(app: &mut SlideApp, ui: &mut Ui) {
-    if Button::new(Word::plain(tl!("+ New Comment"))).show(ui).response().clicked() {
+    let t = crate::theme::Tokens::get(ui);
+    crate::theme::studio(ui, &t);
+    let Some(st) = app.session.active() else { return };
+    let uid = st.uid;
+    let id = egui::Id::unique(("studio-comments", uid));
+    let mut filter = ui.data_mut(|data| data.get_temp::<u8>(id)).unwrap_or(0);
+    let threads = threads(&st.doc);
+    let focus_id = id.with("focus");
+    let previous = ui.data_mut(|data| data.get_temp::<Option<(usize, usize)>>(focus_id)).flatten();
+    let reveal = app.ui.comment_focus != previous;
+    if reveal {
+        if filter != 0
+            && let Some((slide, index)) = app.ui.comment_focus
+            && let Some(comment) = app.session.active().and_then(|st| st.doc.slides.get(slide)).and_then(|page| page.comments.get(index))
+        {
+            filter = if comment.resolved { 2 } else { 1 };
+        }
+        ui.data_mut(|data| data.insert_temp(focus_id, app.ui.comment_focus));
+    }
+    ui.horizontal_wrapped(|ui| {
+        ui.selectable_value(&mut filter, 0, tl!("All"));
+        ui.selectable_value(&mut filter, 1, format!("{} ({})", tl!("Unresolved"), threads.iter().filter(|t| !t.resolved).count()));
+        ui.selectable_value(&mut filter, 2, format!("{} ({})", tl!("Resolved"), threads.iter().filter(|t| t.resolved).count()));
+    });
+    ui.data_mut(|data| data.insert_temp(id, filter));
+    ui.separator();
+    let bottom = ui.clip_rect().bottom().min(ui.ctx().content_rect().bottom());
+    let height = (bottom - ui.next_widget_position().y - 62.0).max(60.0);
+    let mut edits = Vec::new();
+    let mut delete = None;
+    egui::ScrollArea::vertical().id_salt("studio-comment-list").max_height(height).auto_shrink([false, false]).show(ui, |ui| {
+        let mut shown_any = false;
+        for thread in threads.iter().filter(|thread| filter == 0 || thread.resolved == (filter == 2)) {
+            shown_any = true;
+            let resolved = thread.resolved;
+            let card = crate::theme::studio_card(&t).show(ui, |ui| {
+                ui.set_width(ui.available_width());
+                if let Some(message) = thread.messages.first() {
+                    ui.horizontal_wrapped(|ui| {
+                        if ui.button(egui::RichText::new(&message.author).strong().color(t.accent)).clicked() {
+                            edits.push(CommentEdit::Select(vec![thread.id]));
+                        }
+                        if ui.small_button(if resolved { tl!("Reopen") } else { tl!("Resolve") }).clicked()
+                            && let Some((slide, index)) = location(app, thread.id)
+                        {
+                            focus_comment(app, slide, index);
+                            run(app, "comment.resolve", json!({"index":index,"resolved":!resolved}));
+                        }
+                    });
+                    let slide = location(app, thread.id).map_or(0, |(slide, _)| slide);
+                    ui.label(egui::RichText::new(crate::i18n::fmt(tl!("Slide {n}"), &[("n", &(slide + 1).to_string())])).small().color(t.text_dim));
+                    for (index, message) in thread.messages.iter().enumerate() {
+                        ui.add(egui::Label::new(&message.text).wrap());
+                        if index > 0 {
+                            ui.label(egui::RichText::new(&message.author).small().color(t.text_dim));
+                        }
+                    }
+                }
+                let draft_id = id.with((thread.id.0, thread.messages.first().map(|message| (&message.text, message.created))));
+                let mut draft = ui.data_mut(|data| data.get_temp::<String>(draft_id)).unwrap_or_default();
+                let reply_label = ui.label(tl!("Add a reply"));
+                let reply = ui.add(egui::TextEdit::singleline(&mut draft).desired_width(f32::INFINITY)).labelled_by(reply_label.id);
+                let submit = reply.lost_focus() && ui.input(|input| input.key_pressed(egui::Key::Enter));
+                ui.horizontal(|ui| {
+                    if (ui.add_enabled(!draft.trim().is_empty(), egui::Button::new(tl!("Post"))).clicked() || submit && !draft.trim().is_empty())
+                        && let Some((slide, index)) = location(app, thread.id)
+                    {
+                        focus_comment(app, slide, index);
+                        run(app, "comment.reply", json!({"index":index,"text":draft}));
+                        draft.clear();
+                    }
+                    if ui.small_button(tl!("Delete")).clicked() {
+                        delete = Some(thread.id);
+                    }
+                });
+                ui.data_mut(|data| data.insert_temp(draft_id, draft));
+            });
+            if reveal && location(app, thread.id) == app.ui.comment_focus {
+                card.response.scroll_to_me(Some(egui::Align::Center));
+            }
+            ui.add_space(8.0);
+        }
+        if !shown_any {
+            ui.add_space(36.0);
+            ui.vertical_centered(|ui| {
+                let (icon_rect, _) = ui.allocate_exact_size(egui::vec2(36.0, 36.0), egui::Sense::hover());
+                ui.painter().rect_filled(icon_rect, egui::CornerRadius::same(10), t.accent.gamma_multiply(0.10));
+                crate::studio::icon(ui, crate::icons::Icon::CommentsBubble, icon_rect.shrink(9.0), t.accent);
+                ui.add_space(10.0);
+                ui.label(egui::RichText::new(tl!("No comments yet")).strong().color(t.text));
+                ui.add_space(4.0);
+                ui.add(
+                    egui::Label::new(
+                        egui::RichText::new(tl!("Click \"+ New comment\" below to add feedback on this slide.")).small().color(t.text_dim),
+                    )
+                    .wrap(),
+                );
+            });
+        }
+    });
+    ui.separator();
+    if crate::theme::primary(ui, tl!("+ New Comment"), &t).clicked() {
         app.open_dialog("comment", json!({}));
     }
-    Divider::horizontal().show(ui);
-    let threads = app.session.active().map(|st| threads(&st.doc)).unwrap_or_default();
-    // The replies form writes each comment's date and time, so it needs no clock.
-    let out = CommentsPanel::new(Word::plain("Comments"), &threads, &mut app.comments_pane)
-        .header(CommentsHeader::Hosted)
-        .form(CommentsForm::Replies)
-        .page_label(|slide| slide.saturating_add(1).to_string())
-        .reply_submit(SubmitKey::Enter)
-        .show(ui);
-    // Each pass applies only the edits its panel reports; a rerun has no replay queue.
-    for edit in out.edits {
+    for edit in edits {
         apply(app, edit);
+    }
+    if let Some(thread) = delete {
+        delete_thread(app, thread);
     }
 }
 
@@ -117,22 +211,7 @@ fn apply(app: &mut SlideApp, edit: CommentEdit) {
                 run(app, "comment.resolve", json!({"index": index, "resolved": resolved}));
             }
         }
-        CommentEdit::Delete { thread, index: 0, .. } => {
-            let Some((slide, index)) = location(app, thread) else { return };
-            if app.run("slide.go", json!({"index": slide})).is_err() || app.run("comment.delete", json!({"index": index})).is_err() {
-                return;
-            }
-            match app.ui.comment_focus {
-                Some((fs, fi)) if fs == slide && fi == index => app.ui.comment_focus = None,
-                Some((fs, fi)) if fs == slide && fi > index => app.ui.comment_focus = Some((fs, fi - 1)),
-                _ => {}
-            }
-            if let Some(thread) = app.ui.comment_focus.and_then(|(slide, index)| thread_id(slide, index)) {
-                app.comments_pane.reveal(thread);
-            } else {
-                app.comments_pane.selected = Default::default();
-            }
-        }
+        CommentEdit::Delete { thread, index: 0, .. } => delete_thread(app, thread),
         // Replies exposes no add, inline edit, reply deletion, status, clipboard or reaction actions.
         CommentEdit::Add { .. }
         | CommentEdit::Edit { .. }
@@ -144,6 +223,23 @@ fn apply(app: &mut SlideApp, edit: CommentEdit) {
         | CommentEdit::CopyLink { .. }
         | CommentEdit::MarkUnread { .. } => {}
         _ => {}
+    }
+}
+
+fn delete_thread(app: &mut SlideApp, thread: ThreadId) {
+    let Some((slide, index)) = location(app, thread) else { return };
+    if app.run("slide.go", json!({"index": slide})).is_err() || app.run("comment.delete", json!({"index": index})).is_err() {
+        return;
+    }
+    match app.ui.comment_focus {
+        Some((fs, fi)) if fs == slide && fi == index => app.ui.comment_focus = None,
+        Some((fs, fi)) if fs == slide && fi > index => app.ui.comment_focus = Some((fs, fi - 1)),
+        _ => {}
+    }
+    if let Some(thread) = app.ui.comment_focus.and_then(|(slide, index)| thread_id(slide, index)) {
+        app.comments_pane.reveal(thread);
+    } else {
+        app.comments_pane.selected = Default::default();
     }
 }
 

@@ -1,42 +1,80 @@
-// VietSlide fork: application identity and upstream-service isolation. Original licenses retained.
-//! The window title, Quick Access Toolbar and presentation actions.
+// VietSlide custom header bar (replaces DeckCraft craft-libs TitleBar).
+//! Clean VietWord/PowerPoint Web-inspired top header bar.
 
-use craft::keymap::CommandRef;
-use craft::theme::Variant;
-use craft::ui::buttons::{Button, IconButton, ToggleButton};
-use craft::ui::contract::{BodyCx, Props as _, Show as _};
-use craft::ui::shell::{Title, TitleBar, UnsavedMark};
+use craft::ui::contract::BodyCx;
+use egui::{Color32, CornerRadius, Margin, RichText, Stroke, Vec2};
 use serde_json::json;
 
 use crate::SlideApp;
-use crate::icons::Icon;
 
-/// Shows the document title and command bars using the host's window frame.
+/// Draws the custom VietSlide top header bar (38px, pure white chrome, zero QAT clutter).
 pub fn title_bar(app: &mut SlideApp, ui: &mut egui::Ui, _cx: &mut BodyCx<'_>) {
-    let text = app.session.active().map(|doc| doc.title().to_string()).unwrap_or_else(|| "VietSlide".into());
-    let dirty = app.session.active().is_some_and(|doc| doc.is_dirty());
-    let title = if dirty { Title::unsaved(text).mark(UnsavedMark::Edited) } else { Title::new(text) };
-    let dark = app.ui.brightness == crate::state::Brightness::Dark;
-    let mut switch_appearance = false;
-    // The bar under the OS frame still carries the document's title, centred.
-    TitleBar::new().title_when_native().show_titled(
-        ui,
-        title,
-        |ui, _| super::qat::bar(app, ui),
-        |ui, _| {
-            // The icon names the appearance, so the button rests flat in both, as the old title bar's did: no on plate.
-            switch_appearance =
-                IconButton::new(if dark { Icon::Sparkle } else { Icon::Palette }.id()).label(tl!("Light/Dark appearance")).show(ui).clicked();
-            ToggleButton::command(CommandRef::with_params("view.pane", json!({"pane": "comments", "toggle": true})))
-                .label(tl!("Comments"))
-                .icon(Icon::CommentsBubble.id())
-                .icon_only()
-                .show(ui);
-            Button::command(CommandRef::new("show.fromCurrent")).label(tl!("  Present  ").trim()).variant(Variant::PRIMARY).show(ui);
-            IconButton::command(Icon::Search.id(), "app.palette").label(tl!("Search commands")).show(ui);
-        },
-    );
-    if switch_appearance {
-        let _ = app.run("view.dark", json!({}));
+    if app.backstage.is_some() {
+        return;
     }
+    let t = crate::theme::Tokens::get(ui);
+    let doc_title = app
+        .session
+        .active()
+        .map(|doc| {
+            let mut s = doc.title().trim().to_string();
+            let mut rec = false;
+            while let Some(stripped) = s.strip_suffix(" (Recovered)") {
+                rec = true;
+                s = stripped.trim_end().to_string();
+            }
+            if rec { format!("{s} (Recovered)") } else { s }
+        })
+        .unwrap_or_else(|| "Bản trình bày mới".into());
+    let dirty = app.session.active().is_some_and(|doc| doc.is_dirty());
+    let full_w = ui.available_width();
+
+    egui::Frame::new().fill(t.chrome).stroke(Stroke::new(0.0, Color32::TRANSPARENT)).inner_margin(Margin::symmetric(14, 3)).show(ui, |ui| {
+        ui.set_min_width((full_w - 28.0).max(0.0));
+        ui.set_height(26.0);
+        ui.spacing_mut().interact_size.y = 26.0;
+        ui.horizontal_centered(|ui| {
+            ui.spacing_mut().item_spacing.x = 8.0;
+
+            // Left: VietSlide blue brand badge + app name + document title
+            let (icon_rect, icon_resp) = ui.allocate_exact_size(Vec2::splat(20.0), egui::Sense::click());
+            let p = ui.painter();
+            p.rect_filled(icon_rect, CornerRadius::same(5), t.accent);
+            // Minimalist slide lines inside logo
+            let c = icon_rect.center();
+            p.rect_filled(egui::Rect::from_center_size(egui::pos2(c.x, c.y - 3.0), Vec2::new(10.0, 2.5)), CornerRadius::same(1), Color32::WHITE);
+            p.rect_filled(
+                egui::Rect::from_center_size(egui::pos2(c.x - 1.5, c.y + 1.5), Vec2::new(7.0, 2.0)),
+                CornerRadius::same(1),
+                Color32::from_white_alpha(210),
+            );
+            p.rect_filled(
+                egui::Rect::from_center_size(egui::pos2(c.x, c.y + 5.0), Vec2::new(10.0, 1.5)),
+                CornerRadius::same(1),
+                Color32::from_white_alpha(160),
+            );
+            if icon_resp.clicked() {
+                let _ = app.run("app.backstage", json!({"open": true}));
+            }
+
+            ui.label(RichText::new("VietSlide").size(13.5).strong().color(t.text));
+            ui.label(RichText::new("•").size(12.0).color(t.text_faint));
+            let qat_width = (full_w - 630.0).clamp(60.0, 210.0);
+            ui.allocate_ui_with_layout(Vec2::new(qat_width, 26.0), egui::Layout::left_to_right(egui::Align::Center), |ui| {
+                super::qat::bar(app, ui);
+            });
+            let title_width = (full_w - 560.0).clamp(40.0, 640.0);
+            ui.add_sized([title_width, 24.0], egui::Label::new(RichText::new(&doc_title).size(12.5).color(t.text_dim)).truncate())
+                .on_hover_text(&doc_title);
+
+            // The document strip stays quiet; Save lives in QAT on the left, presentation/AI actions live beside tabs.
+            ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                ui.label(RichText::new(if dirty { "Chưa lưu" } else { "Đã lưu" }).size(11.5).color(t.text_dim));
+                ui.add_space(6.0);
+                if ui.add(egui::Button::new(RichText::new("Tìm lệnh").size(12.0).color(t.text)).frame(false)).clicked() {
+                    let _ = app.run("app.palette", json!({}));
+                }
+            });
+        });
+    });
 }

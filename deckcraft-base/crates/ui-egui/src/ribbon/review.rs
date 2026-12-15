@@ -75,7 +75,15 @@ pub(crate) fn review(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
             Button::command(CommandRef::with_params("comment.prev", params.clone())).icon(Icon::PrevComment.id()).label(tl!("Previous")).show(ui);
             Button::command(CommandRef::with_params("comment.next", params)).icon(Icon::NextComment.id()).label(tl!("Next")).show(ui);
         });
-        Button::command("comment.delete").icon(Icon::DeleteComment.id()).label(tl!("Delete")).arrangement(Arrangement::Stacked).show(ui);
+        let focused = app.ui.comment_focus.filter(|(slide, index)| {
+            app.session.active().is_some_and(|d| d.selection.slide == *slide && d.current_slide().is_some_and(|s| *index < s.comments.len()))
+        });
+        Button::command(CommandRef::with_params("comment.delete", json!({"index":focused.map(|(_,index)|index)})))
+            .enabled(focused.is_some())
+            .icon(Icon::DeleteComment.id())
+            .label(tl!("Delete"))
+            .arrangement(Arrangement::Stacked)
+            .show(ui);
         ToggleButton::command(CommandRef::with_params("view.pane", json!({"pane": "comments", "toggle": true})))
             .icon(Icon::ShowComments.id())
             .label(crate::i18n::t_flat("Show Comments"))

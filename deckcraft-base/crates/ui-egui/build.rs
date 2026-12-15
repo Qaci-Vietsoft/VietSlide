@@ -64,6 +64,26 @@ fn main() {
     if let Err(e) = std::fs::write(&out, craft_i18n()) {
         println!("cargo::error=writing {}: {e}", out.display());
     }
+    if let Err(e) = std::fs::write(out.with_file_name("studio_fonts.rs"), studio_fonts()) {
+        println!("cargo::error=writing studio font table: {e}");
+    }
+}
+
+/// Optional local craft-fonts input; standalone builds keep the normal fallbacks.
+fn studio_fonts() -> String {
+    println!("cargo::rerun-if-env-changed=CRAFT_FONTS_DIR");
+    let mut source = String::new();
+    for (constant, name) in [("STUDIO_REGULAR", "BeVietnamPro-Regular.ttf"), ("STUDIO_SEMIBOLD", "BeVietnamPro-SemiBold.ttf")] {
+        let path = std::env::var_os("CRAFT_FONTS_DIR").map(std::path::PathBuf::from).map(|dir| dir.join("ui-preview").join(name));
+        let value = if let Some(path) = path.filter(|path| path.is_file()) {
+            println!("cargo::rerun-if-changed={}", path.display());
+            format!("Some(include_bytes!({:?}) as &'static [u8])", path)
+        } else {
+            "None".into()
+        };
+        let _ = writeln!(source, "const {constant}: Option<&'static [u8]> = {value};");
+    }
+    source
 }
 
 /// The catalog this app reads in each locale: `locales/<locale>/deckcraft.tsv`.

@@ -46,6 +46,7 @@ impl FontInput {
 /// Read font-input environment and target architecture, write `craft_fonts.rs`, report font-input
 /// failures as warnings unless required, and always fail when the generated file cannot be written.
 fn main() {
+    println!("cargo::rerun-if-changed=build.rs");
     println!("cargo::rerun-if-env-changed=CRAFT_FONTS_DIR");
     println!("cargo::rerun-if-env-changed=CRAFT_FONTS_REQUIRED");
     let mut src = String::from("pub static CRAFT_FONTS: &[CraftFont] = &[\n");
@@ -81,12 +82,15 @@ fn load_fonts(dir: Option<&std::path::Path>, wasm: bool, required: bool) -> Resu
 /// Load optional Latin input, required main input, and native-only Chinese input, then validate
 /// the promised required faces after filtering.
 fn craft_fonts(dir: &std::path::Path, wasm: bool, required: bool) -> Result<FontInput, String> {
+    // Track additions/removals when the optional checkout exists, but don't register missing
+    // paths: Cargo considers them dirty forever and rebuilds every dependent on each command.
+    watch_existing(&dir.join("fonts"));
     let mut input = FontInput::default();
     // The Latin presentation fonts are optional within craft-fonts (older checkouts lack them).
     // A malformed or incomplete optional manifest is skipped as a unit: the main Japanese/symbol/RTL
     // faces and the native Chinese addition stay usable, and required builds still fail validation.
     let latin = dir.join("fonts/latin-manifest.txt");
-    println!("cargo::rerun-if-changed={}", latin.display());
+    watch_existing(&latin);
     let latin_exists = match latin.try_exists() {
         Ok(exists) => exists,
         Err(e) if required => return Err(format!("{}: {e}", latin.display())),
@@ -107,7 +111,7 @@ fn craft_fonts(dir: &std::path::Path, wasm: bool, required: bool) -> Result<Font
     // An invalid optional addition must never discard the main Japanese/symbol/RTL faces.
     if !wasm {
         let chinese = dir.join("fonts/simplified-chinese-manifest.txt");
-        println!("cargo::rerun-if-changed={}", chinese.display());
+        watch_existing(&chinese);
         let exists = match chinese.try_exists() {
             Ok(exists) => exists,
             Err(e) if required => return Err(format!("{}: {e}", chinese.display())),
@@ -134,10 +138,18 @@ fn craft_fonts(dir: &std::path::Path, wasm: bool, required: bool) -> Result<Font
     Ok(input)
 }
 
+/// Optional input is watched once present. After adding an entirely missing checkout, set
+/// CRAFT_FONTS_DIR (or CRAFT_FONTS_REQUIRED for a required build) to configure that new input.
+fn watch_existing(path: &std::path::Path) {
+    if path.exists() {
+        println!("cargo::rerun-if-changed={}", path.display());
+    }
+}
+
 /// Parse one manifest, reject malformed rows, exclude banned families, apply the wasm filter,
 /// canonicalise assets, and emit initialisers.
 fn manifest(dir: &std::path::Path, manifest: &std::path::Path, wasm: bool) -> Result<FontInput, String> {
-    println!("cargo::rerun-if-changed={}", manifest.display());
+    watch_existing(manifest);
     let text = std::fs::read_to_string(manifest).map_err(|e| format!("{}: {e}", manifest.display()))?;
     let mut input = FontInput::default();
     for line in text.lines().map(str::trim).filter(|l| !l.is_empty() && !l.starts_with('#')) {

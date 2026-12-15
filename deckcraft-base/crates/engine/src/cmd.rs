@@ -1,5 +1,7 @@
 //! The command registry. Ids follow PowerPoint's ribbon and menu structure.
 
+pub mod ai_chat;
+pub mod ai_design;
 pub mod animation;
 pub mod arrange;
 pub mod artistic;
@@ -26,6 +28,7 @@ mod richclip;
 pub mod selection;
 pub mod shape;
 pub mod slide;
+pub mod slide_recipes;
 pub mod smartart;
 pub mod table;
 pub mod text;
@@ -166,6 +169,9 @@ pub fn command_specs() -> &'static [CommandSpec] {
         let mut v = Vec::new();
         v.extend(file::specs());
         v.extend(assistant::specs());
+        v.extend(ai_chat::specs());
+        v.extend(ai_design::specs());
+        v.extend(slide_recipes::specs());
         v.extend(font_embedding::specs());
         v.extend(edit::specs());
         v.extend(slide::specs());

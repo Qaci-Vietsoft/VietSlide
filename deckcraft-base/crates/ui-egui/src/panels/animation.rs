@@ -1,7 +1,6 @@
 use std::cell::RefCell;
 
 use craft::behavior::{ColumnKey, ColumnWidth, DisplayOrder, ItemSource, Mixed, Selection, SelectionChange};
-use craft::ui::buttons::Button;
 use craft::ui::contract::{Bind, CollectionEvent, Props as _, SelectMode, Show as _, ShowCollection as _, ShowContainer as _};
 use craft::ui::display::{Divider, Icon as DisplayIcon, Shade, Text};
 use craft::ui::list::{List, ListRow};
@@ -92,13 +91,22 @@ pub(super) fn animation(app: &mut SlideApp, ui: &mut Ui) {
         })
         .collect();
     let source = Rows { names, clicks };
+    let t = crate::theme::Tokens::get(ui);
     let playing = app.anim_preview_active();
     let label = match (playing, from) {
-        (true, _) => "■ Stop",
-        (false, Some(_)) => "▶ Play From",
-        (false, None) => "▶ Play All",
+        (true, _) => tl!("■ Stop"),
+        (false, Some(_)) => tl!("▶ Play From"),
+        (false, None) => tl!("▶ Play All"),
     };
-    if Button::new(label).show(ui).clicked() {
+    let play_clicked = ui
+        .allocate_ui_with_layout(
+            egui::vec2(126.0, 30.0),
+            egui::Layout::centered_and_justified(egui::Direction::LeftToRight),
+            |ui| ui.add_enabled(!anims.is_empty() || playing, egui::Button::new(label).corner_radius(egui::CornerRadius::same(7))),
+        )
+        .inner
+        .clicked();
+    if play_clicked {
         let params = match (playing, from) {
             (false, Some(i)) => json!({"on": true, "from": i}),
             _ => json!({"on": !playing}),
@@ -107,7 +115,14 @@ pub(super) fn animation(app: &mut SlideApp, ui: &mut Ui) {
     }
     Divider::horizontal().show(ui);
     if anims.is_empty() {
-        Text::new(tl!("Select an object on the slide and add an animation from the Animations tab.")).shade(Shade::Muted).show(ui);
+        ui.add_space(36.0);
+        ui.vertical_centered(|ui| {
+            let (icon_rect, _) = ui.allocate_exact_size(egui::vec2(36.0, 36.0), egui::Sense::hover());
+            ui.painter().rect_filled(icon_rect, egui::CornerRadius::same(10), t.accent.gamma_multiply(0.10));
+            crate::studio::icon(ui, Icon::AnimEntrance, icon_rect.shrink(9.0), t.accent);
+            ui.add_space(10.0);
+            Text::new(tl!("Select an object on the slide and add an animation from the Animations tab.")).shade(Shade::Muted).show(ui);
+        });
         return;
     }
     let seconds = animtimeline::ruler_seconds(&bars);

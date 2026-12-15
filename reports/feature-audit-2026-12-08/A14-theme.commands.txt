@@ -1,2 +1,0 @@
-design.theme={"name": "Harbor"}
-file.info

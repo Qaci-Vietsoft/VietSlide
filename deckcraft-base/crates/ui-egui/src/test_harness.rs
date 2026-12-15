@@ -7,6 +7,17 @@ pub(crate) fn harness(session: Session, services: Services) -> egui_kittest::Har
     harness_with(session, services, egui_kittest::Harness::builder().with_size(egui::vec2(1440.0, 900.0)).with_step_dt(1.0 / 60.0), |_| {})
 }
 
+/// Reach the detailed controls through the production compact menu. Tests of those controls
+/// keep their assertions and selection; they must not assume the old ribbon is the default.
+pub(crate) fn expand_ribbon(h: &mut egui_kittest::Harness<'_, SlideApp>) {
+    use egui_kittest::kittest::Queryable as _;
+    h.run_steps(3);
+    h.get_by_role_and_label(egui::accesskit::Role::Button, "Công cụ khác").click();
+    h.run_steps(3);
+    h.get_by_role_and_label(egui::accesskit::Role::Button, "Mở toàn bộ công cụ nâng cao (Ribbon 2 tầng)").click();
+    h.run_steps(3);
+}
+
 /// The production window with the trial's own frame body, for trials that wrap the window's pass
 /// (inspection records, a discarded first pass). Derefs to the window.
 pub(crate) struct Framed {

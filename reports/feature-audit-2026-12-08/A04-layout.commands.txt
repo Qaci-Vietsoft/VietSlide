@@ -1,3 +1,0 @@
-slide.new={"title": "Giữ chữ", "body": "Giữ nội dung"}
-slide.layout={"layout": "titleOnly"}
-slide.inspect

@@ -16,7 +16,7 @@ macro_rules! tl {
 #[cfg(not(target_arch = "wasm32"))]
 pub const UPDATE_APP: craft::update::app::App = craft::update::app::App {
     icon_png: Some(include_bytes!("../../../assets/app-icon/hicolor/128x128/apps/ai.storyteller.deckcraft.png")),
-    accent: Some([0xf0, 0x7a, 0x1e]),
+    accent: Some([0x25, 0x63, 0xeb]),
     ..craft::update::suite::DECKCRAFT
 };
 
@@ -48,6 +48,7 @@ pub mod settings;
 pub mod show;
 pub mod sorter;
 pub mod status;
+mod studio;
 pub mod textures;
 pub mod theme;
 /// Document thumbnail sources shared by the editor and show views.

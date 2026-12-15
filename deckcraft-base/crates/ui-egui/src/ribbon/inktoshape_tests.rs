@@ -20,6 +20,7 @@ fn pen_a_rectangle_then_ink_to_shape() {
         Harness::builder().with_size(egui::vec2(1400.0, 900.0)).with_step_dt(1.0 / 60.0),
         |_| {},
     );
+    crate::test_harness::expand_ribbon(&mut h);
     h.state_mut().ui.tab = "Draw".into();
     h.run_steps(3);
     h.get_by_label("Black Pen").click();

@@ -61,6 +61,7 @@ pub(super) fn shadow_preset_id(fx: &Effects) -> &'static str {
 /// A row of shadow preset tiles; returns the id of the one clicked.
 pub(super) fn shadow_row(ui: &mut Ui, current: &str) -> Option<&'static str> {
     let words = Env::of(ui).words::<PresetWords>();
+    let t = Tokens::get(ui);
     let presets: Vec<_> = SHADOWS.iter().map(|&(id, label)| (id, Word::plain(label).into())).collect();
     preset_grid(
         ui,
@@ -68,13 +69,14 @@ pub(super) fn shadow_row(ui: &mut Ui, current: &str) -> Option<&'static str> {
         &presets,
         SHADOWS.iter().find(|(id, _)| *id == current).map(|(id, _)| *id),
         ThumbAspect::new(TILE.x as u16, TILE.y as u16),
-        |cx, rect, id| paint_shadow(&cx.painter, rect, id),
+        |cx, rect, id| paint_shadow(&cx.painter, rect, id, t),
     )
 }
 
 /// A row of glow tiles (the first clears it); returns the radius clicked, 0 for none.
 pub(super) fn glow_row(ui: &mut Ui, current: f64) -> Option<f64> {
     let words = Env::of(ui).words::<PresetWords>();
+    let t = Tokens::get(ui);
     let radii: Vec<_> = std::iter::once(0.0).chain(GLOWS).collect();
     let presets: Vec<_> = radii
         .iter()
@@ -90,7 +92,7 @@ pub(super) fn glow_row(ui: &mut Ui, current: f64) -> Option<f64> {
         &presets,
         radii.iter().position(|&r| r == current),
         ThumbAspect::new(TILE.x as u16, TILE.y as u16),
-        |cx, rect, &at| paint_glow(&cx.painter, rect, radii[at]),
+        |cx, rect, &at| paint_glow(&cx.painter, rect, radii[at], t),
     )
     .map(|at| radii[at])
 }
@@ -98,6 +100,7 @@ pub(super) fn glow_row(ui: &mut Ui, current: f64) -> Option<f64> {
 /// A row of soft-edge tiles (the first clears it); returns the radius clicked, 0 for none.
 pub(super) fn soft_edge_row(ui: &mut Ui, current: f64) -> Option<f64> {
     let words = Env::of(ui).words::<PresetWords>();
+    let t = Tokens::get(ui);
     let presets: Vec<_> = SOFT_EDGES
         .iter()
         .enumerate()
@@ -112,7 +115,7 @@ pub(super) fn soft_edge_row(ui: &mut Ui, current: f64) -> Option<f64> {
         &presets,
         SOFT_EDGES.iter().position(|&r| r == current),
         ThumbAspect::new(TILE.x as u16, TILE.y as u16),
-        |cx, rect, &at| paint_soft(&cx.painter, rect, SOFT_EDGES[at]),
+        |cx, rect, &at| paint_soft(&cx.painter, rect, SOFT_EDGES[at], t),
     )
     .map(|at| SOFT_EDGES[at])
 }
@@ -122,8 +125,8 @@ fn card(tile: Rect) -> Rect {
     Rect::from_center_size(tile.center(), vec2(22.0, 16.0))
 }
 
-fn card_fill(p: &Painter, r: Rect) {
-    p.rect_filled(r, CornerRadius::same(2), Tokens::get(p.ctx()).accent);
+fn card_fill(p: &Painter, r: Rect, t: Tokens) {
+    p.rect_filled(r, CornerRadius::same(2), t.accent);
 }
 
 /// `layers` rounded rects growing from `r` by up to `spread`, each faint, so the edge falls off.
@@ -139,7 +142,7 @@ fn halo(p: &Painter, r: Rect, spread: f32, color: Color32, layers: u32) {
     }
 }
 
-fn paint_shadow(p: &Painter, tile: Rect, id: &str) {
+fn paint_shadow(p: &Painter, tile: Rect, id: &str, t: Tokens) {
     let r = card(tile);
     let ink = Color32::from_rgba_unmultiplied(0, 0, 0, 120);
     match id {
@@ -153,7 +156,7 @@ fn paint_shadow(p: &Painter, tile: Rect, id: &str) {
         }
         _ => {}
     }
-    card_fill(p, r);
+    card_fill(p, r, t);
     if id == "inner" {
         for i in 0..4 {
             let a = 110 - i * 25;
@@ -166,26 +169,25 @@ fn paint_shadow(p: &Painter, tile: Rect, id: &str) {
         }
     }
     if id == "none" {
-        p.line_segment([tile.left_bottom() + vec2(6.0, -6.0), tile.right_top() + vec2(-6.0, 6.0)], Stroke::new(1.5, Tokens::get(p.ctx()).text_faint));
+        p.line_segment([tile.left_bottom() + vec2(6.0, -6.0), tile.right_top() + vec2(-6.0, 6.0)], Stroke::new(1.5, t.text_faint));
     }
 }
 
-fn paint_glow(p: &Painter, tile: Rect, radius: f64) {
+fn paint_glow(p: &Painter, tile: Rect, radius: f64, t: Tokens) {
     let r = card(tile);
     if radius > 0.0 {
         // 18 pt fills the tile's margin; smaller radii scale down.
-        halo(p, r, (radius as f32 / 18.0 * 9.0).max(2.0), Tokens::get(p.ctx()).accent.gamma_multiply(0.9), 6);
+        halo(p, r, (radius as f32 / 18.0 * 9.0).max(2.0), t.accent.gamma_multiply(0.9), 6);
     }
-    card_fill(p, r);
+    card_fill(p, r, t);
     if radius == 0.0 {
-        p.line_segment([tile.left_bottom() + vec2(6.0, -6.0), tile.right_top() + vec2(-6.0, 6.0)], Stroke::new(1.5, Tokens::get(p.ctx()).text_faint));
+        p.line_segment([tile.left_bottom() + vec2(6.0, -6.0), tile.right_top() + vec2(-6.0, 6.0)], Stroke::new(1.5, t.text_faint));
     }
 }
 
-fn paint_soft(p: &Painter, tile: Rect, radius: f64) {
-    let t = Tokens::get(p.ctx());
+fn paint_soft(p: &Painter, tile: Rect, radius: f64, t: Tokens) {
     let r = card(tile).expand(2.0);
-    card_fill(p, r);
+    card_fill(p, r, t);
     // Rings of the tile's own background, opaque at the edge and clear inward, feather the rim.
     let depth = (radius as f32 / 25.0 * 7.0).round().max(if radius > 0.0 { 1.0 } else { 0.0 }) as u32;
     let bg = t.field_bg;

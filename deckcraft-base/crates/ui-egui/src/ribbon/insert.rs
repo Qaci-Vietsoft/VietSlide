@@ -122,6 +122,16 @@ pub(crate) fn insert(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
         if let Some(kind) = Menu::new("Chart types").opened_by(&chart.response, Trigger::Click).pick(ui, &entries).picked {
             let _ = app.run("insert.chart", json!({"type": kind}));
         }
+        Button::command(CommandRef::with_params("file.fptTemplate", json!({"kind": "thesis"})))
+            .label(crate::i18n::t_flat("Mẫu FPT Đồ án"))
+            .icon(Icon::NewSlide.id())
+            .arrangement(Arrangement::Stacked)
+            .show(ui);
+        Button::command(CommandRef::with_params("file.fptTemplate", json!({"kind": "weekly"})))
+            .label(crate::i18n::t_flat("Mẫu FPT Tuần"))
+            .icon(Icon::NewSlide.id())
+            .arrangement(Arrangement::Stacked)
+            .show(ui);
     });
     row.group(RibbonGroup::new("links", tl!("Links"), Icon::Link.id().into()), |ui| {
         let zoom = Button::new(tl!("Zoom"))

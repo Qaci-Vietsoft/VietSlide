@@ -18,6 +18,38 @@ use egui::{Pos2, Rect, pos2, vec2};
 use serde_json::json;
 use std::sync::Arc;
 
+/// The headless host embeds Presenter as a dialog; audience and Presenter both expose Next.
+fn presenter_button<'a>(h: &'a egui_kittest::Harness<'_, SlideApp>, label: &'a str) -> egui_kittest::Node<'a> {
+    use egui_kittest::kittest::Queryable as _;
+    h.get_by_role_and_label(egui::accesskit::Role::Dialog, "Presenter View — VietSlide").get_by_role_and_label(egui::accesskit::Role::Button, label)
+}
+
+/// Solid transition layers must sample egui's white texel, never its glyph atlas.
+#[test]
+fn solid_fade_layer_does_not_sample_glyphs() {
+    let layers = deckcraft_anim::transition_frame("fade", "", 0.5, 16.0 / 9.0);
+    let mesh = super::render::quad_mesh(None, Rect::from_min_size(Pos2::ZERO, vec2(1600.0, 900.0)), &layers[0], egui::Color32::BLACK);
+    assert!(!mesh.vertices.is_empty());
+    assert!(mesh.vertices.iter().all(|vertex| vertex.uv == egui::epaint::WHITE_UV && vertex.color == egui::Color32::BLACK));
+}
+
+/// Transition geometry must stay inside a cached picture's atlas region.
+#[test]
+fn textured_fade_layer_respects_cached_picture_uv() {
+    let layers = deckcraft_anim::transition_frame("fade", "", 0.5, 16.0 / 9.0);
+    let uv = Rect::from_min_max(pos2(0.25, 0.125), pos2(0.75, 0.625));
+    let mesh = super::render::quad_mesh(
+        Some((egui::TextureId::Managed(42), uv)),
+        Rect::from_min_size(Pos2::ZERO, vec2(1600.0, 900.0)),
+        &layers[1],
+        egui::Color32::WHITE,
+    );
+    assert_eq!(mesh.texture_id, egui::TextureId::Managed(42));
+    assert!(mesh.vertices.iter().all(|vertex| uv.contains(vertex.uv)));
+    assert!(mesh.vertices.iter().any(|vertex| vertex.uv == uv.min));
+    assert!(mesh.vertices.iter().any(|vertex| vertex.uv == uv.max));
+}
+
 /// #1005: shapes stacked above a playing video must be drawn over its frame; the video, what
 /// is below it and other videos stay out of that overlay.
 #[test]
@@ -217,15 +249,13 @@ fn set_up_slide_show_keeps_the_cursor_visible() {
 /// #1130: the Presenter View's All slides button opens the grid in that window, not on the audience screen.
 #[test]
 fn presenter_all_slides_does_not_cover_the_audience_screen() {
-    use egui_kittest::kittest::Queryable;
-
     let mut session = deckcraft_engine::Session::with_new();
     session.execute("slide.new", &json!({})).unwrap();
     let doc = session.active().unwrap().doc.clone();
     let mut harness = harness_with(session, Services::default(), egui_kittest::Harness::builder().with_size(vec2(1100.0, 700.0)), |_| {});
     harness.state_mut().show = Some(Show::new(&doc, 0, false, true));
     harness.run_steps(2);
-    harness.get_by_label("All slides").click();
+    presenter_button(&harness, "All slides").click();
     harness.run_steps(2);
     assert!(harness.state().show.as_ref().unwrap().presenter_grid, "the grid opens in the Presenter View");
     assert!(!harness.state().show.as_ref().unwrap().grid, "the audience screen keeps showing the slide");
@@ -439,8 +469,6 @@ fn gif_button_click_needs_an_awake_pointer() {
 /// Presenter keys navigate once, including when the Next button has focus.
 #[test]
 fn presenter_navigation_uses_its_own_keyboard_events() {
-    use egui_kittest::kittest::Queryable;
-
     let mut session = deckcraft_engine::Session::with_new();
     session.execute("slide.new", &json!({})).unwrap();
     session.execute("slide.new", &json!({})).unwrap();
@@ -457,7 +485,7 @@ fn presenter_navigation_uses_its_own_keyboard_events() {
         }),
     );
     harness.run_steps(2);
-    harness.get_by_label("Next ▶").click();
+    presenter_button(&harness, "Next").click();
     harness.run_steps(2);
     harness.key_press(egui::Key::Home);
     harness.run_steps(2);
@@ -484,12 +512,12 @@ fn presenter_navigation_uses_its_own_keyboard_events() {
     harness.key_press(egui::Key::ArrowRight);
     harness.run_steps(2);
     assert!(harness.state().show.as_ref().unwrap().ended);
-    harness.get_by_label("◀ Previous").click();
+    presenter_button(&harness, "Previous").click();
     harness.run_steps(2);
     assert!(!harness.state().show.as_ref().unwrap().ended, "the presenter Previous button also leaves the end screen");
     harness.key_press(egui::Key::Home);
     harness.run_steps(2);
-    harness.get_by_label("Next ▶").click();
+    presenter_button(&harness, "Next").click();
     harness.run_steps(2);
     assert_eq!(harness.state().show.as_ref().unwrap().state.slide, 1);
     harness.key_press(egui::Key::Space);
@@ -1112,14 +1140,12 @@ fn a_zoom_at_the_slides_top_stays_over_the_fitted_picture() {
 /// Number keys pressed in the audience window, or in the presenter window when `presenter`, type a slide number
 /// that Escape clears and Enter goes to.
 fn typed_digits_go_to_a_slide(presenter: bool) {
-    use egui_kittest::kittest::Queryable;
-
     let mut h = show_of_three();
     if presenter {
         let doc = h.state().session.active().unwrap().doc.clone();
         h.state_mut().show = Some(Show::new(&doc, 0, false, true));
         h.run_steps(2);
-        h.get_by_label("Next ▶").click();
+        presenter_button(&h, "Next").click();
     } else {
         click_at(&mut h, pos2(500.0, 350.0));
     }

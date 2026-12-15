@@ -1,6 +1,6 @@
 //! Title bar, ribbon tabs and the ribbon card with every tab's groups.
 
-use craft::menu::ribbon::{RibbonBody, RibbonFit, RibbonLook};
+use craft::menu::ribbon::{RibbonBody, RibbonFit, RibbonGroup, RibbonLook};
 use craft::menu::{Ribbon, RibbonMenuRequest, RibbonTab};
 use craft::ui::contract::{Bind, BodyCx, Show as _};
 use craft::ui::menu::MenuItem;
@@ -32,6 +32,7 @@ mod shape_format;
 mod slide_show;
 mod smartart;
 pub(crate) mod states;
+mod stitch_bar;
 mod table;
 mod title_bar;
 mod transitions;
@@ -193,6 +194,14 @@ pub fn show(app: &mut SlideApp, ui: &mut Ui) {
     {
         app.ui.tab = id.into();
     }
+    let classic_id = ui.scope_id().with("vietslide.classic_ribbon");
+    let mut classic = ui.ctx().data(|d| d.get_temp::<bool>(classic_id).unwrap_or(false));
+    let is_master = matches!(current, TabKey::Tab("Slide Master" | "Handout Master" | "Notes Master"));
+    if !classic && !is_master {
+        stitch_bar::show(app, ui, current, &mut classic);
+        ui.ctx().data_mut(|d| d.insert_temp(classic_id, classic));
+        return;
+    }
     let tabs = tabs(app);
     let mut collapsed = app.ui.ribbon_collapsed;
     let qat_items = app.ui.qat.clone();
@@ -214,6 +223,9 @@ pub fn show(app: &mut SlideApp, ui: &mut Ui) {
             TabKey::Tab("Record") => record(app, row),
             TabKey::Tab("Review") => review(app, row),
             TabKey::Tab("View") => view(app, row),
+            TabKey::Tab("Help") => {
+                row.group(RibbonGroup::new("help", tl!("Help"), Icon::Help.id().into()), |ui| stitch_bar::help_tools(app, ui));
+            }
             TabKey::Tab("Shape Format") => shape_format(app, row),
             TabKey::Tab("Picture Format") => picture_format(app, row),
             TabKey::Tab("Table Design") => table_design(app, row),
@@ -228,6 +240,21 @@ pub fn show(app: &mut SlideApp, ui: &mut Ui) {
         });
     if collapsed != app.ui.ribbon_collapsed {
         app.ui.ribbon_collapsed = collapsed;
+    }
+    if classic && !is_master {
+        // AppShell measures this extra row before rendering it. Keep probe widgets
+        // separate from the live button, just as for the compact ribbon body.
+        let scope = if ui.is_sizing_pass() { ui.unique_id() } else { ui.scope_id() };
+        ui.push_id(("ribbon-mode-switch", ui.is_sizing_pass(), scope), |ui| {
+            ui.horizontal(|ui| {
+                ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                    if ui.small_button("▴ Thu gọn 1 dòng").clicked() {
+                        classic = false;
+                    }
+                });
+            });
+        });
+        ui.ctx().data_mut(|d| d.insert_temp(classic_id, classic));
     }
     if let Some(pick) = pick {
         if pick.remove {
@@ -281,7 +308,8 @@ mod height_tests {
 
     use super::{TabKey, tab_entries};
 
-    /// Every tab, contextual ones included, keeps the ribbon one height, so the canvas below never moves on a tab switch.
+    /// Compact tabs share one height; dedicated full master tabs share another. Returning from
+    /// a master restores the compact height instead of leaving the editor displaced.
     #[test]
     fn every_tab_keeps_the_ribbon_one_height() {
         for insert in [("shape.insert", json!({"preset": "rect", "rect": [100, 100, 200, 100]})), ("insert.table", json!({"rows": 3, "cols": 3}))] {
@@ -305,7 +333,8 @@ mod height_tests {
                 let shown = ribbon(&h);
                 assert_eq!((shown.top(), shown.bottom()), (home.top(), home.bottom()), "{id} keeps Home's ribbon height");
             }
-            // The master views' own tabs, whose placeholder groups stack the most check boxes.
+            // Master tools intentionally retain the full ribbon rather than the compact row.
+            let mut master_bounds = None;
             for (view, tab) in [("view.slideMaster", "Slide Master"), ("view.handoutMaster", "Handout Master"), ("view.notesMaster", "Notes Master")]
             {
                 h.state_mut().session.execute(view, &json!({})).unwrap();
@@ -314,8 +343,14 @@ mod height_tests {
                 let selected = h.get_by_role_and_label(egui::accesskit::Role::Tab, tab).accesskit_node().is_selected();
                 assert_eq!(selected, Some(true), "{tab} is the shown tab, not a fallback to Home");
                 let shown = ribbon(&h);
-                assert_eq!((shown.top(), shown.bottom()), (home.top(), home.bottom()), "{tab} keeps Home's ribbon height");
+                let bounds = (shown.top(), shown.bottom());
+                assert_eq!(shown.top(), home.top(), "{tab} starts below the same title bar");
+                assert!(shown.height() > home.height(), "{tab} exposes the full master tools");
+                assert_eq!(bounds, *master_bounds.get_or_insert(bounds), "master tabs keep one full-ribbon height");
                 h.state_mut().session.execute("view.closeMaster", &json!({})).unwrap();
+                h.run_steps(3);
+                let restored = ribbon(&h);
+                assert_eq!((restored.top(), restored.bottom()), (home.top(), home.bottom()), "closing {tab} restores compact mode");
             }
         }
     }

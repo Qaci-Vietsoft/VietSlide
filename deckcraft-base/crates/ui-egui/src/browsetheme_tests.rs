@@ -23,6 +23,7 @@ fn browse_button_applies_the_picked_files_theme() {
         p.host = p.host.clone().with_files(files.clone())
     });
     h.state_mut().ui.tab = "Design".into();
+    crate::test_harness::expand_ribbon(&mut h);
     h.run_steps(3);
     h.get_by_label("Browse for Themes…").click();
     h.run_steps(3);

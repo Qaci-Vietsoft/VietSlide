@@ -284,7 +284,7 @@ impl PreferencesModel for PreferencesDialog {
         let general = GroupSpec::new(
             Some(tl!("General")),
             vec![
-                RowSpec::new("dark", tl!("Dark appearance"), RowKind::Bool(d.dark)),
+                RowSpec::new("dark", tl!("Dark appearance"), RowKind::CustomRows),
                 RowSpec::new("uiScale", tl!("Interface size"), RowKind::Custom),
                 RowSpec::new("language", tl!("Interface language"), RowKind::choice(language, languages)),
                 RowSpec::new(
@@ -339,6 +339,11 @@ impl PreferencesModel for PreferencesDialog {
 
     fn custom_row(&mut self, ui: &mut Ui, key: &str) -> bool {
         match key {
+            "dark" => {
+                let before = self.draft.dark;
+                Checkbox::new(Bind::bound(&mut self.draft.dark)).label(tl!("Dark appearance")).show(ui);
+                before != self.draft.dark
+            }
             "uiScale" => {
                 let response = SliderField::new(tl!("Interface size"), Bind::bound(&mut self.scale_shown), 0.75..=1.75)
                     .layout(SliderFieldLayout::Inline)
@@ -357,7 +362,14 @@ impl PreferencesModel for PreferencesDialog {
                 let before = self.draft.autocorrect;
                 Row::new().show(ui, |ui, _| {
                     Checkbox::new(Bind::bound(&mut self.draft.autocorrect)).label(tl!("AutoCorrect as you type")).show(ui);
-                    if Button::new(tl!("AutoCorrect Options…")).show(ui).clicks > 0 {
+                    if ui
+                        .add(
+                            egui::Button::new(tl!("AutoCorrect Options…"))
+                                .corner_radius(egui::CornerRadius::same(6))
+                                .min_size(egui::vec2(204.0, 28.0)),
+                        )
+                        .clicked()
+                    {
                         self.autocorrect = Some(AutoCorrectForm::new(&self.draft, &mut self.actions));
                     }
                 });

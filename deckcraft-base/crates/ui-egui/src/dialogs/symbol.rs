@@ -10,12 +10,12 @@ use crate::SlideApp;
 /// Opens a modeless symbol palette that inserts at the text caret.
 pub(crate) fn open(_app: &SlideApp, ctx: &Context, _params: &Value) -> HostedParamDialog {
     let groups: Vec<_> = [
-        ("Punctuation", "–—‘’“”…•·§¶†‡‰′″‹›«»¡¿"),
-        ("Currency", "$€£¥¢₹₩₽₺₿"),
-        ("Math", "±×÷≠≈≤≥∞√∑∏∫∂∆∇∈∉∩∪⊂⊃∀∃¬∧∨⇒⇔°′"),
-        ("Greek", "αβγδεζηθικλμνξοπρστυφχψωΓΔΘΛΞΠΣΦΨΩ"),
-        ("Arrows", "←↑→↓↔↕⇐⇑⇒⇓↖↗↘↙⟵⟶"),
-        ("Shapes", "■□▪▫▲△▶▷▼▽◀◁◆◇○●◎★☆✓✔✗✘♠♣♥♦"),
+        ("Dấu câu", "–—‘’“”…•·§¶†‡‰′″‹›«»¡¿"),
+        ("Tiền tệ", "$€£¥¢₹₩₽₺₿₫"),
+        ("Toán học", "±×÷≠≈≤≥∞√∑∏∫∂∆∇∈∉∩∪⊂⊃∀∃¬∧∨⇒⇔°′"),
+        ("Chữ Hy Lạp", "αβγδεζηθικλμνξοπρστυφχψωΓΔΘΛΞΠΣΦΨΩ"),
+        ("Mũi tên", "←↑→↓↔↕⇐⇑⇒⇓↖↗↘↙⟵⟶"),
+        ("Hình khối", "■□▪▫▲△▶▷▼▽◀◁◆◇○●◎★☆✓✔✗✘♠♣♥♦"),
     ]
     .into_iter()
     .map(|(name, characters)| {
@@ -34,24 +34,37 @@ pub(crate) fn open(_app: &SlideApp, ctx: &Context, _params: &Value) -> HostedPar
     HostedParamDialog::new(ctx, "symbol", DialogFields::new(), move |fields| {
         let groups = groups.clone();
         let params = vec![
-            Param::read_only_text("instructions", "", tl!("Click a symbol to insert it at the insertion point.")).full_width(),
-            Param::custom("symbol", "Symbols", move |ui, _, cx| {
-                let out = IconPicker::new("Symbols", Bind::given(None::<String>), &groups)
-                    .group_display(IconPickerGroups::Headings)
-                    .natural_height(true)
-                    .search(IconPickerSearch::None)
-                    .columns(10)
-                    .show(ui);
-                if let Some(symbol) = out.picked {
+            Param::custom("instructions", "", |ui, _, _| {
+                ui.set_max_width(380.0);
+                ui.add(egui::Label::new(tl!("Click a symbol to insert it at the insertion point.")).wrap())
+            })
+            .full_width(),
+            Param::custom("symbol", "", move |ui, _, cx| {
+                let mut picked = None;
+                let resp = egui::ScrollArea::vertical()
+                    .id_salt("vietslide-symbol-scroll")
+                    .max_height(300.0)
+                    .show(ui, |ui| {
+                        let out = IconPicker::new("Symbols", Bind::given(None::<String>), &groups)
+                            .group_display(IconPickerGroups::Headings)
+                            .natural_height(true)
+                            .search(IconPickerSearch::None)
+                            .columns(10)
+                            .show(ui);
+                        picked = out.picked;
+                        out.response
+                    })
+                    .inner;
+                if let Some(symbol) = picked {
                     cx.request_action(symbol);
                 }
-                out.response
+                resp
             })
             .full_width(),
         ];
         ParamDialog::new("symbol", tl!("Symbol"), params)
             .layout(ParamLayout::Document)
-            .caption_column(true)
+            .caption_column(false)
             .close_unchanged(true)
             .values(Bind::bound(fields))
     })

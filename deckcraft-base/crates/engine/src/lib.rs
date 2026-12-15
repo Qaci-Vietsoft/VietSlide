@@ -23,6 +23,7 @@ pub mod links;
 pub mod media_refs;
 pub mod recovery;
 pub mod sample;
+pub mod slide_design;
 pub mod sounds;
 pub mod spell;
 pub mod templates;
@@ -506,6 +507,7 @@ struct TextEditSession {
 }
 
 pub struct Session {
+    pub(crate) design: cmd::ai_design::Store,
     docs: Vec<DocState>,
     active: Option<usize>,
     pub prefs: Prefs,
@@ -556,6 +558,7 @@ impl Session {
     pub fn new() -> Self {
         guard::install_panic_hook();
         Session {
+            design: Default::default(),
             docs: vec![],
             active: None,
             prefs: Prefs::default(),
@@ -650,6 +653,7 @@ impl Session {
     /// document can have a shape with the same id: a change of active document forgets it.
     fn forget_vertex_kind_unless(&mut self, was: Option<u64>) {
         if self.active().map(|d| d.uid) != was {
+            self.design.clear();
             self.tool.vertex_kind = None;
             self.active_generation = self.active_generation.wrapping_add(1);
             self.text_edit_session = None;
@@ -667,13 +671,19 @@ impl Session {
     /// Run command `id`. A panic inside it becomes [`EngineError::Internal`] and leaves the
     /// presentation as it was.
     pub fn execute(&mut self, id: &str, params: &Value) -> Result<Value> {
-        self.guarded(id, |s| s.execute_unguarded(id, params))
+        let result = self.guarded(id, |s| s.execute_unguarded(id, params));
+        self.design.prune(self.active().map(|d| (d.uid, d.revision)));
+        result
     }
 
     /// Resolve and run a command, settling composition first, checking eligibility, rolling back a
     /// failed outer command, and committing the resulting undo entry or journal record.
     fn execute_unguarded(&mut self, id: &str, params: &Value) -> Result<Value> {
         let spec = find_command(id).ok_or_else(|| EngineError::UnknownCommand(id.into()))?;
+        // A stale AI plan must not even settle an in-progress human composition.
+        if id == "ai.chatApply" {
+            cmd::ai_chat::preflight(self, params)?;
+        }
         if self.depth == 0 {
             let text_input = matches!(
                 id,
@@ -821,6 +831,8 @@ impl Session {
         st.doc = Arc::new(doc);
         st.selection = sel;
         st.revision += 1;
+        let anchor = Some((st.uid, st.revision));
+        self.design.prune(anchor);
         Ok(r)
     }
 

@@ -104,6 +104,7 @@ fn home_convert_to_smartart_gallery_converts_the_text() {
     s.execute("slide.new", &json!({"layout": "blank"})).unwrap();
     s.execute("insert.textBox", &json!({"text": "Goals\nRevenue\nGrowth"})).unwrap();
     let mut h = harness_with(s, Services::default(), Harness::builder().with_size(egui::vec2(1600.0, 900.0)).with_step_dt(1.0 / 60.0), |_| {});
+    crate::test_harness::expand_ribbon(&mut h);
     h.run_steps(3);
     h.get_by_label("Convert to Diagram").click();
     h.run_steps(3);
@@ -123,6 +124,7 @@ fn layout_gallery_shows_cached_pictures_and_previews_on_hover() {
     s.execute("slide.new", &json!({"layout": "blank"})).unwrap();
     s.execute("insert.smartArt", &json!({"kind": "process", "items": ["Plan", "Build", "Ship"]})).unwrap();
     let mut h = harness_with(s, Services::default(), Harness::builder().with_size(egui::vec2(1600.0, 900.0)).with_step_dt(1.0 / 60.0), |_| {});
+    crate::test_harness::expand_ribbon(&mut h);
     h.state_mut().ui.tab = "SmartArt Design".into();
     h.run_steps(3);
     h.get_by_role_and_label(egui::accesskit::Role::Button, "Layouts").click();
@@ -152,6 +154,7 @@ fn layout_gallery_marks_the_graphics_current_layout() {
     s.execute("slide.new", &json!({"layout": "blank"})).unwrap();
     s.execute("insert.smartArt", &json!({"kind": "process", "items": ["Plan", "Build", "Ship"]})).unwrap();
     let mut h = harness_with(s, Services::default(), Harness::builder().with_size(egui::vec2(1600.0, 900.0)).with_step_dt(1.0 / 60.0), |_| {});
+    crate::test_harness::expand_ribbon(&mut h);
     h.state_mut().ui.tab = "SmartArt Design".into();
     h.run_steps(3);
     h.get_by_role_and_label(egui::accesskit::Role::Button, "Layouts").click();

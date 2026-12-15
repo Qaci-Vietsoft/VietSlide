@@ -1,3 +1,0 @@
-insert.chart={"type": "column", "categories": ["Q1"], "series": [{"name": "A", "values": [10]}]}
-chart.data={"categories": ["Q1"], "series": [{"name": "A", "values": [20]}]}
-slide.inspect

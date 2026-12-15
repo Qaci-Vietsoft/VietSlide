@@ -1,0 +1,4 @@
+interface:
+  display_name: "VietSlide Slide Design"
+  short_description: "Design slides through VietSlide engine commands"
+  default_prompt: "Use $vietslide-slide-design to improve this presentation using its existing layouts and reviewable edits."

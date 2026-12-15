@@ -25,6 +25,7 @@ fn ribbon_controls_answer_to_their_spoken_names() {
         );
         h.state_mut().run("shape.insert", json!({"preset": "rect", "rect": [100, 100, 200, 100]})).unwrap();
         h.state_mut().ui.tab = tab.into();
+        crate::test_harness::expand_ribbon(&mut h);
         h.run_steps(4);
         for name in names {
             let found = h.query_all_by_role_and_label(Role::Button, name).count();

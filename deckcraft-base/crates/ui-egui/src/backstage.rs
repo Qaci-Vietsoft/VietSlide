@@ -7,9 +7,7 @@
 //! [`SlideApp::print_pdf`], [`SlideApp::save_as_dialog`]); the state here is UI-only and never
 //! saved. Recent presentations are listed by path: nothing on disk is read until one is picked.
 
-use craft::menu::ribbon::{BackLook, BackstageEntry, BackstageEvent, BackstageView};
-use craft::ui::contract::{BodyCx, Show as _};
-use craft::ui::display::Text;
+use craft::ui::contract::BodyCx;
 use egui::Ui;
 use serde_json::{Value, json};
 
@@ -19,12 +17,11 @@ use crate::icons::Icon;
 mod files;
 mod info;
 pub(crate) mod print;
+mod studio_home;
 
 pub use files::split_path;
-use files::{home, new_page, open_page};
 pub use info::SAVE_TYPES;
-use info::{PROPERTIES, about, commit_props, info, save_as};
-use print::{export, print};
+use info::PROPERTIES;
 pub use print::{print_page_size, print_params, print_slides};
 
 /// A page of the File tab.
@@ -90,19 +87,6 @@ impl Page {
         }
     }
 
-    fn icon(self) -> Icon {
-        match self {
-            Page::Home => Icon::Home,
-            Page::New => Icon::NewFile,
-            Page::Open => Icon::OpenFolder,
-            Page::Info => Icon::Info,
-            Page::SaveAs => Icon::SaveAs,
-            Page::Print => Icon::Print,
-            Page::Export => Icon::Export,
-            Page::About => Icon::Help,
-        }
-    }
-
     /// Pages about the open presentation (hidden on the start screen).
     pub fn needs_doc(self) -> bool {
         matches!(self, Page::Info | Page::SaveAs | Page::Print | Page::Export)
@@ -120,26 +104,6 @@ pub enum Nav {
     Close,
     /// Opens preferences above the File view.
     Options,
-}
-
-impl Nav {
-    fn label(self) -> &'static str {
-        match self {
-            Nav::Page(p) => p.label(),
-            Nav::Save => "Save",
-            Nav::Close => "Close",
-            Nav::Options => "Options",
-        }
-    }
-
-    fn icon(self) -> Icon {
-        match self {
-            Nav::Page(p) => p.icon(),
-            Nav::Save => Icon::Save,
-            Nav::Close => Icon::File,
-            Nav::Options => Icon::Settings,
-        }
-    }
 }
 
 /// The side menu's visual groups, in their keyboard order.
@@ -260,6 +224,7 @@ impl Backstage {
 struct Outcome {
     close: bool,
     page: Option<Page>,
+    focus_page: bool,
 }
 
 /// Runs a side-menu action. Returns the page to show, or None to close the view (Some(current)
@@ -290,18 +255,7 @@ fn act(app: &mut SlideApp, nav: Nav, current: Page) -> Option<Page> {
     }
 }
 
-/// The side menu's entries, captioned in the interface language each pass (the [`Nav`] keys stay English).
-fn view_entries(group: Vec<Nav>) -> Vec<BackstageEntry<'static, Nav>> {
-    group
-        .into_iter()
-        .map(|nav| match nav {
-            Nav::Page(_) => BackstageEntry::page(nav, tl!(nav.label()), nav.icon().id()),
-            _ => BackstageEntry::action(nav, tl!(nav.label()), nav.icon().id()),
-        })
-        .collect()
-}
-
-/// Shows the File view as the shell's page body.
+/// Shows the File view as the shell's page body using the unified modern Backstage shell.
 pub(crate) fn page(app: &mut SlideApp, ui: &mut Ui, cx: &mut BodyCx<'_>) {
     let Some(mut bs) = app.backstage.take() else {
         return;
@@ -310,58 +264,16 @@ pub(crate) fn page(app: &mut SlideApp, ui: &mut Ui, cx: &mut BodyCx<'_>) {
     if !has_doc && bs.page.needs_doc() {
         bs.go(Page::Home);
     }
-    let (first, document, bottom) = entries(has_doc);
-    let first = view_entries(first);
-    let document = view_entries(document);
-    let bottom = view_entries(bottom);
-    // Measuring does not consume the request: the real pass takes it once.
-    let focus_shown = !craft::ui::runtime::measure::active(ui.ctx()) && std::mem::take(&mut bs.focus_shown);
-    let mut view = BackstageView::new(Nav::Page(bs.page))
-        .back(has_doc)
-        .back_look(BackLook::Glyph)
-        .group(&first)
-        .group(&document)
-        .bottom(&bottom)
-        .focus_shown(focus_shown);
-    if bs.page != Page::Home {
-        view = view.heading(tl!(bs.page.label()));
-    }
     let mut out = Outcome::default();
-    let shown = view.show(ui, cx, |ui, cx| {
-        if let Some(message) = app.fresh_status() {
-            let _ = Text::new(message.to_owned()).tone(craft::theme::variant::Tone::Accent).show(ui);
-            ui.ctx().request_repaint_after(std::time::Duration::from_millis(500));
-        }
-        match bs.page {
-            Page::Home => home(app, ui, cx, &mut bs, &mut out),
-            Page::New => new_page(app, ui, cx, &mut bs),
-            Page::Open => open_page(app, ui, cx, &mut bs),
-            // PLAN: assumed info(app, ui, cx, bs) (shell-w8)
-            Page::Info => info(app, ui, cx, &mut bs),
-            // PLAN: assumed save_as(app, ui, cx, bs, out) (shell-w8)
-            Page::SaveAs => save_as(app, ui, cx, &mut bs, &mut out),
-            // PLAN: assumed print(app, ui, cx, bs) (shell-w8)
-            Page::Print => print(app, ui, cx, &mut bs),
-            // PLAN: assumed export(app, ui, cx, bs) (shell-w8)
-            Page::Export => export(app, ui, cx, &mut bs),
-            // PLAN: assumed about(app, ui, cx) (shell-w8)
-            Page::About => about(app, ui, cx),
-        }
-    });
-    match shown.event {
-        Some(BackstageEvent::Show(Nav::Page(page))) => bs.go(page),
-        Some(BackstageEvent::Act(nav)) => {
-            commit_props(app, &bs);
-            match act(app, nav, bs.page) {
-                Some(page) => out.page = Some(page),
-                None => out.close = true,
-            }
-        }
-        Some(BackstageEvent::Back) => out.close = has_doc,
-        _ => {}
-    }
+    let focus = !craft::ui::runtime::measure::active(ui.ctx()) && std::mem::take(&mut bs.focus_shown);
+    studio_home::show_unified(app, ui, cx, &mut bs, &mut out, focus);
+    finish(app, bs, out, has_doc);
+}
+
+fn finish(app: &mut SlideApp, mut bs: Backstage, out: Outcome, has_doc: bool) {
     if let Some(page) = out.page {
         bs.go(page);
+        bs.focus_shown |= out.focus_page;
     }
     // A page command can replace the deck or open another File view during the callback.
     if out.close && has_doc {

@@ -40,12 +40,7 @@ pub(crate) fn transitions(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
             .show(ui);
         // PLAN: ToggleButtonOutput exposes activation through clicks; EditResponse has no clicked method.
         if output.clicks > 0 {
-            let to = app.session.active().map(|d| d.selection.slide).unwrap_or(0);
-            app.start_show(to, true);
-            let now = ui.input(|i| i.time);
-            if let (Some(show), Some(doc)) = (app.show.as_mut(), app.session.active()) {
-                show.start_transition_preview(&doc.doc, now);
-            }
+            preview(app, ui);
         }
     });
     row.group(RibbonGroup::new("transitions", tl!("Transition to This Slide"), Icon::EffectOptions.id().into()), |ui| {
@@ -278,4 +273,14 @@ fn paint_transition_tile(cx: &ContentPainterCx<'_>, r: Rect, id: &str) {
 pub(super) fn transition_effect_rows(kind: &str, current: Option<&str>) -> Vec<(&'static str, bool)> {
     let opts = deckcraft_model::anim::TRANSITIONS.iter().find(|x| x.0 == kind).map(|x| x.4).unwrap_or(&[]);
     marked_options(opts, current)
+}
+
+/// Shared preview action for the compact and full transition toolbars.
+pub(super) fn preview(app: &mut SlideApp, ui: &egui::Ui) {
+    let to = app.session.active().map(|d| d.selection.slide).unwrap_or(0);
+    app.start_show(to, true);
+    let now = ui.input(|i| i.time);
+    if let (Some(show), Some(doc)) = (app.show.as_mut(), app.session.active()) {
+        show.start_transition_preview(&doc.doc, now);
+    }
 }

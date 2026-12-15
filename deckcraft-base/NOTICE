@@ -8,6 +8,10 @@ not open source and are not covered by the license above; their terms are in
 docs/brand/LICENSE-brand.txt.
 
 Third-party material
+VietSlide AI credential storage uses keyring 3.6.3 under its MIT option.
+Source: https://github.com/hwchen/keyring-rs. Licence and copyright notice:
+licenses/vietslide-runtime/keyring-3.6.3-LICENSE-MIT.
+
 VietSlide runtime additions (2026-12-09): ureq 3.5.0, qrcode 0.14.1 and getrandom 0.3.4,
 used under their MIT option. Copyright notices and licence texts are retained in
 licenses/vietslide-runtime/. Project sources: https://github.com/algesten/ureq,
@@ -108,3 +112,8 @@ Permission is hereby granted, free of charge, to any person obtaining a copy of 
 The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+VietSlide reference UI font input: Be Vietnam Pro, Copyright 2021 The Be Vietnam Pro Project Authors (https://github.com/bettergui/BeVietnamPro). Unmodified fonts from Google Fonts, SIL Open Font License 1.1. Full licence: licenses/vietslide-ui/BeVietnamPro-OFL.txt.
+
+VietSlide slide design: public layout documentation reference, Copyright (c) 2026 Rich Liu, MIT. Source revision db697da83e97c4498e9ea1d2abbab7869308534c; full notice: licenses/slide-design/Rich627-MIT.txt. Layout geometry, typography tokens, text and procedural demonstration artwork are authored for VietSlide.
+Inter optional font input: Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter), unmodified under SIL OFL 1.1; full licence: licenses/slide-design/Inter-OFL.txt.

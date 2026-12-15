@@ -10,6 +10,29 @@ fn session() -> Session {
     Session::with_new()
 }
 
+/// Font imports/rescans affect every session in a process. Run those tests in their
+/// own test binary process, preserving every assertion while readers run in parallel.
+pub(crate) fn isolated_font_process() -> bool {
+    #[cfg(not(target_arch = "wasm32"))]
+    {
+        const CHILD: &str = "VIETSLIDE_ISOLATED_FONT_TEST";
+        if std::env::var_os(CHILD).is_some() {
+            return false;
+        }
+        let current = std::thread::current();
+        let name = current.name().expect("Rust test thread has a test name");
+        let status = std::process::Command::new(std::env::current_exe().expect("test executable"))
+            .args(["--exact", name, "--nocapture"])
+            .env(CHILD, "1")
+            .status()
+            .expect("start isolated font test");
+        assert!(status.success(), "isolated font test failed: {name}");
+        true
+    }
+    #[cfg(target_arch = "wasm32")]
+    false
+}
+
 #[test]
 fn new_presentation_and_slides() {
     let mut s = session();
@@ -1514,6 +1537,9 @@ fn save_and_reopen_native() {
 
 #[test]
 fn every_command_survives_empty_and_hostile_params() {
+    if isolated_font_process() {
+        return;
+    }
     let mut s = Session::new();
     sample::open_sample(&mut s).unwrap();
     s.execute("edit.select", &json!({"ids": [s.doc().unwrap().current_slide().unwrap().shapes[0].id.0]})).unwrap();
@@ -2432,6 +2458,9 @@ fn a_macos_hidden_system_font_is_not_reported_missing() {
 
 #[test]
 fn an_embedded_face_is_used_when_the_machine_lacks_it() {
+    if isolated_font_process() {
+        return;
+    }
     let mut p = deckcraft_model::Presentation::default();
     let slide = std::sync::Arc::make_mut(&mut p.slides[0]);
     let mut body = deckcraft_model::text::TextBody::from_text("Hello");
@@ -3284,6 +3313,9 @@ mod copy_remap {
 
 #[test]
 fn font_add_refuses_non_fonts_and_rescan_reports_the_catalog() {
+    if isolated_font_process() {
+        return;
+    }
     let mut s = session();
     let not_font = crate::cmd::base64_encode(b"definitely not a font file");
     assert!(s.execute("font.add", &json!({"data": not_font})).is_err());

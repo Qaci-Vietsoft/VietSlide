@@ -9,7 +9,7 @@ use serde_json::{Value, json};
 use crate::SlideApp;
 
 fn options<const N: usize>(values: [(&'static str, &'static str); N]) -> Vec<(String, Label)> {
-    values.into_iter().map(|(key, label)| (key.into(), label.into())).collect()
+    values.into_iter().map(|(key, label)| (key.into(), crate::i18n::t(label).into())).collect()
 }
 
 /// Opens export format and format-specific options on the document form.
@@ -48,14 +48,13 @@ fn rows(n: i64) -> Vec<Param> {
             ParamKind::radio(
                 options([
                     ("pdf", "PDF document (.pdf)"),
+                    ("pptx", "PowerPoint Presentation (.pptx)"),
                     ("png", "PNG images (current slide)"),
                     ("pngAll", "PNG images (all slides)"),
                     ("jpeg", "JPEG image (current slide)"),
                     ("jpegAll", "JPEG images (all slides)"),
-                    ("pptx", "PowerPoint Presentation (.pptx)"),
                     ("outline", "Outline (.txt)"),
                     ("gif", "Animated GIF (.gif)"),
-                    ("rtf", "Outline/RTF (.rtf)"),
                 ]),
                 Some("pdf".into()),
             ),

@@ -145,6 +145,7 @@ fn set_transparent_color_takes_the_colour_clicked_in_the_picture() {
     session.execute("insert.picture", &json!({"data": data, "name": "a.png", "rect": [100, 100, 400, 200]})).unwrap();
     let mut h = crate::test_harness::harness_with(session, Services::default(), Harness::builder().with_size(egui::vec2(1600.0, 1200.0)), |_| {});
     h.state_mut().ui.tab = "Picture Format".into();
+    crate::test_harness::expand_ribbon(&mut h);
     rerun_input_passes(&h);
     h.run_steps(4);
     h.get_by_label("Color").click();

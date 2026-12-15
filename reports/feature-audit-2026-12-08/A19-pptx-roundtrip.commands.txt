@@ -1,2 +1,0 @@
-shape.insert={"preset": "rect", "rect": [80, 90, 200, 100], "text": "Bài thuyết trình tiếng Việt"}
-slide.new={"title": "Trang hai"}

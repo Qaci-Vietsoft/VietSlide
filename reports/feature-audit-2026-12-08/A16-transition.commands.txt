@@ -1,2 +1,0 @@
-transition.set={"kind": "fade", "duration": 500}
-slide.inspect

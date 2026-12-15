@@ -1,0 +1,83 @@
+{
+  "installed_on": "2026-12-13",
+  "external_helpers_executed": false,
+  "dependency_packages_installed": false,
+  "skills": [
+    {
+      "name": "pptx",
+      "repository": "https://github.com/anthropics/skills",
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "upstream_path": "skills/pptx",
+      "installed_path": ".agents/skills/pptx",
+      "files": 58,
+      "bytes": 1199661,
+      "tree_sha256": "979612aa61e62197c28b000ee23f581e8599c76f5190c7194d73214315abd679",
+      "license_files": [
+        "LICENSE.txt"
+      ]
+    },
+    {
+      "name": "slide-visual-director",
+      "repository": "https://github.com/hiamberhuang/presentation-agent-skills",
+      "commit": "9e868af4104d1c07828701d4c36486bfa3ff75d7",
+      "upstream_path": "skills/slide-visual-director",
+      "installed_path": ".agents/skills/slide-visual-director",
+      "files": 3,
+      "bytes": 7751,
+      "tree_sha256": "568782fa2e56b17e6413c3840d8e17c19f88c2572ef60dadece7d94a43ac2f8d",
+      "license_files": [
+        "UPSTREAM-LICENSE.txt"
+      ]
+    },
+    {
+      "name": "presentation-qa",
+      "repository": "https://github.com/hiamberhuang/presentation-agent-skills",
+      "commit": "9e868af4104d1c07828701d4c36486bfa3ff75d7",
+      "upstream_path": "skills/presentation-qa",
+      "installed_path": ".agents/skills/presentation-qa",
+      "files": 3,
+      "bytes": 6952,
+      "tree_sha256": "797800485440db21d47737c5cf057490e7678f5818c06d719f5f4e57d893e95b",
+      "license_files": [
+        "UPSTREAM-LICENSE.txt"
+      ]
+    },
+    {
+      "name": "ppt-template-creator",
+      "repository": "https://github.com/anthropics/financial-services",
+      "commit": "18162e3e891fc005e5e44523e392e73a1a202da8",
+      "upstream_path": "plugins/vertical-plugins/financial-analysis/skills/ppt-template-creator",
+      "installed_path": ".agents/skills/ppt-template-creator",
+      "files": 2,
+      "bytes": 20315,
+      "tree_sha256": "cc4c9de97c1c7c4c082876651f50d1c96ad7c08dc6cce1a06a4326f312a68fbd",
+      "license_files": [
+        "UPSTREAM-LICENSE.txt"
+      ]
+    },
+    {
+      "name": "slides",
+      "repository": "https://github.com/Rich627/slides-skill",
+      "commit": "db697da83e97c4498e9ea1d2abbab7869308534c",
+      "upstream_path": ".",
+      "installed_path": ".agents/skills/slides",
+      "files": 41,
+      "bytes": 2510578,
+      "tree_sha256": "235b2f15f7274b4fee5cd20d31addf3467fcf419a6745de7a93e951f9cb994d4",
+      "license_files": [
+        "LICENSE"
+      ]
+    }
+  ],
+  "project_skill": {
+    "name": "vietslide-slide-design",
+    "path": ".agents/skills/vietslide-slide-design",
+    "skill_sha256": "e08e4254f9be796674217db604b25a2077ef7eadcc27aabfde1d4a66e7215012"
+  },
+  "runtime_policy": {
+    "path": "deckcraft-base/crates/engine/src/cmd/ai_chat/slide_design.md",
+    "sha256": "3febd129e35e85699dbd7fe8806fb71115c7615d31c8fbdb07f52159985cd938",
+    "bytes": 1232,
+    "full_external_skills_injected": false
+  }
+}

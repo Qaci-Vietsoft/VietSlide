@@ -4,8 +4,7 @@ use craft::behavior::canvas::zoom;
 use craft::behavior::kurbo::{Rect as DocRect, Size};
 use craft::behavior::{Proposal, ZoomScheme};
 use craft::ui::canvas::{
-    Canvas, CanvasScrollbars, NavigationOptions, PageBorder, PageFrame, Pasteboard, ScrollBounds, ShownBars, ToolHost, ViewTarget, WheelScheme,
-    canvas_space, tool_pass,
+    Canvas, CanvasScrollbars, NavigationOptions, PageFrame, ScrollBounds, ShownBars, ToolHost, ViewTarget, WheelScheme, canvas_space, tool_pass,
 };
 use craft::ui::contract::{Bind, Props, Show, ShowContainer, response_of};
 use craft::ui::display::{Shade, Text};
@@ -47,6 +46,8 @@ pub(crate) fn show(app: &mut SlideApp, ui: &mut Ui) {
     let room = ui.available_rect_before_wrap();
     // Pictures and controls must stay inside the editor's room beside the notes and side panes.
     ui.set_clip_rect(ui.clip_rect().intersect(room));
+    let t = crate::theme::Tokens::get(ui);
+    ui.painter().rect_filled(room, 0.0, t.canvas);
     let env = Env::of(ui);
     let scheme = env.get::<ZoomScheme>();
     let ppp = ui.ctx().pixels_per_point();
@@ -83,9 +84,32 @@ pub(crate) fn show(app: &mut SlideApp, ui: &mut Ui) {
         let mut ask = None;
         let mut view = space.target();
         let pages = if empty { Vec::new() } else { vec![PageFrame::new(document)] };
-        Pasteboard::new(Word::plain("Slide pasteboard"), &pages).border(PageBorder::Line).show_at(ui, body.rect);
+        let _ = &pages;
+        // Pure Stitch light-slate canvas backdrop (#F1F5F9 Light / #14161A Dark) painted on the picture layer BEFORE the slide raster
+        let t = crate::theme::Tokens::get(ui);
+        let mut bg_shapes: Vec<egui::Shape> = vec![egui::Shape::rect_filled(body.rect, 0.0, t.canvas)];
+        if !empty {
+            let smin = space.view.to_screen(craft::behavior::kurbo::Point::new(0.0, 0.0));
+            let smax = space.view.to_screen(craft::behavior::kurbo::Point::new(size.width, size.height));
+            let slide_rect = Rect::from_min_max(smin, smax);
+            let shadow = egui::epaint::Shadow {
+                offset: [0, 4],
+                blur: 18,
+                spread: 0,
+                color: if t.dark { egui::Color32::from_black_alpha(110) } else { egui::Color32::from_black_alpha(26) },
+            };
+            bg_shapes.push(shadow.as_shape(slide_rect, egui::CornerRadius::same(2)).into());
+            bg_shapes.push(egui::Shape::rect_filled(slide_rect, egui::CornerRadius::same(2), egui::Color32::WHITE));
+            bg_shapes.push(egui::Shape::rect_stroke(
+                slide_rect,
+                egui::CornerRadius::same(2),
+                egui::Stroke::new(1.0, t.card_border),
+                egui::StrokeKind::Outside,
+            ));
+        }
+        space.paint_picture(ui.ctx(), bg_shapes);
         if empty {
-            let mut prompt = Text::new(Word::plain("Click to add first slide")).role(TypeRole::Heading).shade(Shade::Muted);
+            let mut prompt = Text::new(Word::plain(tl!("Click to add first slide"))).role(TypeRole::Heading).shade(Shade::Muted);
             let extent = prompt.measure_in(ui, Proposal::Width(body.rect.width()));
             prompt.show_at(ui, Rect::from_center_size(body.rect.center(), extent));
         }

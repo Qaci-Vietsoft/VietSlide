@@ -181,9 +181,9 @@ pub(super) fn preview_job(
 
 /// A transition layer as an egui mesh: [`deckcraft_anim::layer_mesh`]'s triangles (perspective
 /// cards subdivided so their pictures stay straight) with per-vertex opacity.
-pub(super) fn quad_mesh(tex: Option<egui::TextureId>, rect: Rect, l: &Layer, color: Color32) -> Mesh {
+pub(super) fn quad_mesh(tex: Option<(egui::TextureId, Rect)>, rect: Rect, l: &Layer, color: Color32) -> Mesh {
     let mut m = match tex {
-        Some(id) => Mesh::with_texture(id),
+        Some((id, _)) => Mesh::with_texture(id),
         None => Mesh::default(),
     };
     let (verts, tris) = deckcraft_anim::layer_mesh(l);
@@ -191,7 +191,13 @@ pub(super) fn quad_mesh(tex: Option<egui::TextureId>, rect: Rect, l: &Layer, col
         let a = if v.a.is_finite() { v.a.clamp(0.0, 1.0) } else { 0.0 };
         let col = if tex.is_some() { Color32::from_white_alpha((a * 255.0).round() as u8) } else { color.gamma_multiply(a as f32) };
         let p = pos2(rect.min.x + v.pos[0] as f32 * rect.width(), rect.min.y + v.pos[1] as f32 * rect.height());
-        m.vertices.push(egui::epaint::Vertex { pos: p, uv: pos2(v.uv[0] as f32, v.uv[1] as f32), color: col });
+        let uv = match tex {
+            Some((_, uv)) => pos2(uv.min.x + v.uv[0] as f32 * uv.width(), uv.min.y + v.uv[1] as f32 * uv.height()),
+            // Untextured layers still use egui's default atlas. Only its white texel
+            // is solid; normalized UVs would sample glyphs and paint black stripes.
+            None => egui::epaint::WHITE_UV,
+        };
+        m.vertices.push(egui::epaint::Vertex { pos: p, uv, color: col });
     }
     for t in tris {
         m.add_triangle(t[0], t[1], t[2]);
