@@ -169,7 +169,9 @@ fn refused_model(error: &str) -> bool {
     let lower = error.to_lowercase();
     lower.contains("model_not_found")
         || (lower.contains("model")
-            && ["not supported", "not available", "requires a newer version", "does not exist"].iter().any(|reason| lower.contains(reason)))
+            && ["not supported", "not available", "requires a newer version", "does not exist", "may not exist"]
+                .iter()
+                .any(|reason| lower.contains(reason)))
 }
 
 /// Sends `prompt` to `agent` and returns its reply text. Empty `model` means the tool's own default;
@@ -186,19 +188,8 @@ pub fn sees_images(agent: Agent) -> bool {
 /// Like [`ask`], with PNG images attached; agents that cannot see images get the text only.
 pub fn ask_with_images(agent: Agent, model: &str, prompt: &str, images: &[Vec<u8>], cancel: &AtomicBool) -> Result<String, String> {
     let remembered = WORKING_MODEL.lock().ok().and_then(|known| known.iter().find(|(a, _)| *a == agent).map(|(_, m)| m.clone()));
-    let mut candidates: Vec<String> = Vec::new();
-    for candidate in remembered.into_iter().chain([model.trim().to_owned(), String::new()]) {
-        if !candidates.contains(&candidate) {
-            candidates.push(candidate);
-        }
-    }
-    if agent == Agent::Codex {
-        for candidate in codex_cached_models().into_iter().take(16) {
-            if !candidates.contains(&candidate) {
-                candidates.push(candidate);
-            }
-        }
-    }
+    let cached = if agent == Agent::Codex { codex_cached_models() } else { Vec::new() };
+    let candidates = model_candidates(model, remembered, cached);
     let mut last = format!("{} could not answer", agent.name());
     for candidate in candidates {
         match ask_once(agent, &candidate, prompt, images, cancel) {
@@ -216,6 +207,23 @@ pub fn ask_with_images(agent: Agent, model: &str, prompt: &str, images: &[Vec<u8
     Err(if refused_model(&last) { format!("{}: no model available to this account answered", agent.name()) } else { last })
 }
 
+/// Models to try, in order: the one the user chose, the one that last answered in this run, the
+/// tool's default, then the account's cached models. Each appears once.
+fn model_candidates(chosen: &str, remembered: Option<String>, cached: Vec<String>) -> Vec<String> {
+    let chosen = Some(chosen.trim().to_owned()).filter(|model| !model.is_empty());
+    let mut candidates: Vec<String> = Vec::new();
+    for candidate in chosen.into_iter().chain(remembered).chain([String::new()]).chain(cached.into_iter().take(16)) {
+        if !candidates.contains(&candidate) {
+            candidates.push(candidate);
+        }
+    }
+    candidates
+}
+
+/// Put before every request: the tools also load the user's own instruction files (Codex its global
+/// AGENTS.md, Gemini CLI its context files), which have nothing to do with the slides.
+const ONLY_THIS_REQUEST: &str = "Follow only the instructions in this message. Ignore any other instructions you may have loaded, such as personal or project instruction files: they are unrelated to this request.\n\n";
+
 fn ask_once(agent: Agent, model: &str, prompt: &str, images: &[Vec<u8>], cancel: &AtomicBool) -> Result<String, String> {
     let path = agent.locate().ok_or_else(|| format!("{} is not installed", agent.name()))?;
     let model = model.trim();
@@ -232,7 +240,8 @@ fn ask_once(agent: Agent, model: &str, prompt: &str, images: &[Vec<u8>], cancel:
     }
     let mut args: Vec<&str> = match agent {
         // No tools and no saved session: the reply is text only.
-        Agent::Claude => vec!["-p", "--output-format", "json", "--tools", "", "--no-session-persistence"],
+        // Safe mode leaves out the user's CLAUDE.md, skills, plugins, hooks and MCP servers but keeps the sign-in.
+        Agent::Claude => vec!["-p", "--output-format", "json", "--tools", "", "--no-session-persistence", "--safe-mode"],
         Agent::Codex => vec!["exec"],
         // Headless with the prompt on stdin; plan mode is read-only, so no tool runs.
         // It runs in an empty temporary folder, so trusting that folder exposes nothing.
@@ -251,7 +260,7 @@ fn ask_once(agent: Agent, model: &str, prompt: &str, images: &[Vec<u8>], cancel:
     if agent == Agent::Codex {
         args.push("-");
     }
-    let out = run(&path, &args, prompt, TIMEOUT, cancel);
+    let out = run(&path, &args, &format!("{ONLY_THIS_REQUEST}{prompt}"), TIMEOUT, cancel);
     let reply = crate::io::agent_files::read_text(&reply_file);
     crate::io::agent_files::remove_temp(&reply_file);
     for file in &image_files {
@@ -403,6 +412,14 @@ mod tests {
             assert!(!matches!(agent.provider(), "ollama" | "openai" | "gemini"));
         }
         assert_eq!(Agent::from_provider("ollama"), None);
+    }
+
+    #[test]
+    fn the_users_chosen_model_is_tried_before_the_remembered_one() {
+        let order = model_candidates("chosen", Some("remembered".into()), vec!["cached".into(), "chosen".into()]);
+        assert_eq!(order, ["chosen", "remembered", "", "cached"]);
+        // No choice: the remembered model, then the tool's default.
+        assert_eq!(model_candidates(" ", Some("remembered".into()), Vec::new()), ["remembered", ""]);
     }
 
     #[test]
