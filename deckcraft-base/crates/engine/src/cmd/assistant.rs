@@ -207,24 +207,30 @@ fn apply(s: &mut Session, p: &Value) -> Result<Value> {
     }
 }
 
+/// Extract readable plain text from uploaded DOCX, UTF-8 TXT, or Markdown bytes.
+pub fn extract_report_bytes(name: &str, bytes: &[u8]) -> std::result::Result<String, String> {
+    if bytes.len() > 20_000_000 {
+        return Err("Tệp đính kèm vượt quá 20 MB".into());
+    }
+    let extension = std::path::Path::new(name).extension().and_then(|ext| ext.to_str()).unwrap_or("").to_ascii_lowercase();
+    let text = match extension.as_str() {
+        "txt" | "md" => String::from_utf8(bytes.to_vec()).map_err(|_| "Tệp TXT/MD cần dùng bảng mã UTF-8".to_string())?,
+        "docx" => docx_text(bytes)?,
+        _ => return Err("Chỉ hỗ trợ tệp .DOCX, .TXT hoặc .MD (chưa hỗ trợ .DOC cũ và .PDF)".into()),
+    };
+    if text.len() > 100_000 {
+        return Err("Nội dung trích xuất vượt quá 100 KB; hãy chọn tài liệu ngắn hơn".into());
+    }
+    if text.trim().is_empty() {
+        return Err("Không tìm thấy văn bản đọc được trong tệp đính kèm".into());
+    }
+    Ok(text)
+}
+
 fn report_text(_: &mut Session, p: &Value) -> Result<Value> {
     let path = str_param(p, "path").ok_or_else(|| bad("ai.reportText", "Missing report path"))?;
     let bytes = crate::io::read_report(path).map_err(|e| bad("ai.reportText", e))?;
-    if bytes.len() > 20_000_000 {
-        return Err(bad("ai.reportText", "Report exceeds 20 MB"));
-    }
-    let extension = std::path::Path::new(path).extension().and_then(|ext| ext.to_str()).unwrap_or("").to_ascii_lowercase();
-    let text = match extension.as_str() {
-        "txt" | "md" => String::from_utf8(bytes).map_err(|_| bad("ai.reportText", "Text reports must use UTF-8"))?,
-        "docx" => docx_text(&bytes).map_err(|e| bad("ai.reportText", e))?,
-        _ => return Err(bad("ai.reportText", "Choose DOCX, UTF-8 TXT or Markdown; legacy DOC and PDF reports are not supported")),
-    };
-    if text.len() > 100_000 {
-        return Err(bad("ai.reportText", "Extracted report exceeds 100 KB; use a shorter report"));
-    }
-    if text.trim().is_empty() {
-        return Err(bad("ai.reportText", "The report contains no readable text"));
-    }
+    let text = extract_report_bytes(path, &bytes).map_err(|e| bad("ai.reportText", e))?;
     Ok(
         json!({"text":text,"notice":"Main document text only. Images, equations, formatting, headers/footers and tracked-change interpretation are not imported. Review the extracted text before generating slides."}),
     )

@@ -18,16 +18,18 @@ pub(crate) fn editing_chat_message(app: &SlideApp, ctx: &egui::Context) -> bool 
     chat::editing_message(app, ctx)
 }
 
+pub(crate) fn attach_report(app: &mut SlideApp, name: String, text: String) {
+    chat::attach_report(app, name, text);
+}
+
+pub(crate) fn set_chat_error(app: &mut SlideApp, error: String) {
+    chat::set_error(app, error);
+}
+
 #[derive(Default)]
 pub(crate) struct State {
     chat: chat::State,
     pending: Option<Pending>,
-    pane_task: String,
-    pane_input: String,
-    pane_report: String,
-    pane_allow_external: bool,
-    pane_language: String,
-    pane_include_image: bool,
 }
 struct Pending {
     receiver: std::sync::mpsc::Receiver<Result<String, String>>,
@@ -207,203 +209,6 @@ pub(crate) fn apply(app: &mut SlideApp, result: &ParamResult, _: &mut DialogHost
 /// Right-hand Copilot-style AI Assistant drawer (`view.pane {"pane": "assistant"}`).
 pub(crate) fn show_pane(app: &mut SlideApp, ui: &mut egui::Ui) {
     chat::show(app, ui);
-}
-
-/// Original quick-task form, retained for compatibility with existing dialogs.
-pub(crate) fn show_task_pane(app: &mut SlideApp, ui: &mut egui::Ui) {
-    if app.assistant.pane_language.is_empty() {
-        app.assistant.pane_language = "en".into();
-    }
-    if app.assistant.pane_task.is_empty() {
-        app.assistant.pane_task = "deck".into();
-    }
-    let t = crate::theme::Tokens::get(ui);
-    let mut trigger_run = false;
-
-    // Clean scrollable Copilot AI drawer with visible full-width primary action button
-    egui::ScrollArea::vertical().show(ui, |ui| {
-        ui.spacing_mut().item_spacing = egui::vec2(6.0, 9.0);
-
-        ui.label(egui::RichText::new("Tác vụ nhanh").strong().size(12.0).color(t.text_dim));
-        let tasks = [
-            ("deck", "Tạo trang chiếu"),
-            ("layout", "Gợi ý bố cục"),
-            ("notes", "Ghi chú"),
-            ("translate", "Dịch"),
-            ("proofread", "Chính tả"),
-            ("altText", "Alt Text"),
-        ];
-        egui::Grid::new("ai_pane_tasks").num_columns(2).spacing([8.0, 8.0]).show(ui, |ui| {
-            let col_w = ((ui.available_width() - 8.0) / 2.0).max(96.0);
-            for (idx, (id, label)) in tasks.iter().enumerate() {
-                let selected = app.assistant.pane_task == *id;
-                let fill = if selected { t.selected } else { t.hover };
-                let text_col = if selected { t.accent } else { t.text };
-                let rich = if selected {
-                    egui::RichText::new(*label).size(12.0).strong().color(text_col)
-                } else {
-                    egui::RichText::new(*label).size(12.0).color(text_col)
-                };
-                let btn = egui::Button::new(rich)
-                    .fill(fill)
-                    .stroke(egui::Stroke::NONE)
-                    .corner_radius(egui::CornerRadius::same(7))
-                    .min_size(egui::vec2(col_w, 30.0));
-                if ui.add(btn).clicked() {
-                    app.assistant.pane_task = (*id).into();
-                }
-                if idx % 2 == 1 {
-                    ui.end_row();
-                }
-            }
-        });
-
-        ui.add_space(2.0);
-        ui.label(egui::RichText::new("Mô hình xử lý").strong().size(12.0).color(t.text_dim));
-        // Clean segmented pill track (matching Stitch Ollama | Gemini toggle)
-        egui::Frame::new().fill(t.hover).corner_radius(egui::CornerRadius::same(8)).inner_margin(egui::Margin::same(3)).show(ui, |ui| {
-            ui.horizontal(|ui| {
-                ui.spacing_mut().item_spacing.x = 4.0;
-                let col_w = ((ui.available_width() - 4.0) / 2.0).max(90.0);
-                for (prov, label) in [("ollama", "Ollama"), ("gemini", "Gemini")] {
-                    let selected = app.ui.ai.provider == prov;
-                    let fill = if selected { t.card } else { egui::Color32::TRANSPARENT };
-                    let text_col = if selected { t.text } else { t.text_dim };
-                    let stroke = if selected { egui::Stroke::new(1.0, t.card_border) } else { egui::Stroke::NONE };
-                    let rich = if selected {
-                        egui::RichText::new(label).size(12.0).strong().color(text_col)
-                    } else {
-                        egui::RichText::new(label).size(12.0).color(text_col)
-                    };
-                    if ui
-                        .add(
-                            egui::Button::new(rich)
-                                .fill(fill)
-                                .stroke(stroke)
-                                .corner_radius(egui::CornerRadius::same(6))
-                                .min_size(egui::vec2(col_w, 26.0)),
-                        )
-                        .clicked()
-                    {
-                        app.assistant.pane_allow_external = false;
-                        if prov == "gemini" {
-                            let mut preset = Config::gemini();
-                            preset.model = "gemini-2.5-flash".into();
-                            app.ui.ai = preset;
-                        } else {
-                            app.ui.ai = Config::default();
-                        }
-                    }
-                }
-            });
-        });
-        ui.label(egui::RichText::new(format!("Model: {}  •  Biến khóa: {}", app.ui.ai.model, app.ui.ai.key_env)).size(11.0).color(t.text_faint));
-
-        if app.assistant.pane_task == "translate" {
-            ui.label("Ngôn ngữ đích (ví dụ: en, vi, ja)");
-            ui.add(egui::TextEdit::singleline(&mut app.assistant.pane_language).char_limit(80).hint_text("en"));
-        }
-        if app.assistant.pane_task == "altText" {
-            ui.checkbox(&mut app.assistant.pane_include_image, "Gửi ảnh toàn bộ slide (cần mô hình hỗ trợ ảnh)");
-        }
-        ui.add_space(2.0);
-        ui.label(egui::RichText::new("Dàn ý hoặc yêu cầu").strong().size(12.0).color(t.text_dim));
-        egui::Frame::new()
-            .fill(t.card)
-            .stroke(egui::Stroke::new(1.0, t.border))
-            .corner_radius(egui::CornerRadius::same(8))
-            .inner_margin(egui::Margin::same(8))
-            .show(ui, |ui| {
-                ui.add(
-                    egui::TextEdit::multiline(&mut app.assistant.pane_input)
-                        .frame(egui::Frame::NONE)
-                        .desired_rows(6)
-                        .desired_width(f32::INFINITY)
-                        .hint_text("Nhập dàn ý bài thuyết trình hoặc nội dung cần tạo trang chiếu..."),
-                );
-            });
-
-        if app.assistant.pane_task == "deck" {
-            egui::Frame::new()
-                .fill(t.hover)
-                .stroke(egui::Stroke::new(1.0, t.card_border))
-                .corner_radius(egui::CornerRadius::same(8))
-                .inner_margin(egui::Margin::symmetric(8, 6))
-                .show(ui, |ui| {
-                    ui.label(egui::RichText::new("Đính kèm tệp .DOCX / .TXT / .MD").size(11.5).color(t.text_dim));
-                    ui.add(
-                        egui::TextEdit::singleline(&mut app.assistant.pane_report)
-                            .frame(egui::Frame::NONE)
-                            .desired_width(f32::INFINITY)
-                            .hint_text("D:\\path\\bao_cao.docx"),
-                    );
-                });
-        }
-
-        ui.checkbox(&mut app.assistant.pane_allow_external, "Cho phép gửi nội dung đến API bên ngoài")
-            .on_hover_text("Không cần bật khi dùng endpoint localhost. Endpoint bên ngoài luôn cần sự đồng ý này.");
-
-        ui.add_space(10.0);
-        let busy = app.assistant.pending.is_some() || chat::is_busy(app);
-        let btn_label = if busy { "Đang tạo bản nháp..." } else { "✦  Tạo bản nháp" };
-        let run_btn = egui::Button::new(egui::RichText::new(btn_label).strong().size(13.0).color(t.accent_text))
-            .fill(t.accent)
-            .stroke(egui::Stroke::NONE)
-            .corner_radius(egui::CornerRadius::same(8))
-            .min_size(egui::vec2(ui.available_width(), 36.0));
-        if ui.add_enabled(!busy, run_btn).clicked() {
-            trigger_run = true;
-        }
-    });
-
-    if trigger_run {
-        let task = app.assistant.pane_task.clone();
-        let mut input = app.assistant.pane_input.clone();
-        let report_path = app.assistant.pane_report.trim().to_owned();
-        if !report_path.is_empty() && task == "deck" {
-            match app.run("ai.reportText", json!({"path": report_path})) {
-                Ok(report) => {
-                    input.push('\n');
-                    input.push_str(report["text"].as_str().unwrap_or(""));
-                    app.open_dialog("assistant", json!({"task":"deck", "input":input}));
-                    return;
-                }
-                Err(e) => {
-                    app.set_status(e);
-                    return;
-                }
-            }
-        }
-        let language = if task == "translate" { app.assistant.pane_language.trim() } else { "vi" };
-        if language.is_empty() {
-            app.set_status("Nhập ngôn ngữ đích trước khi dịch.");
-            return;
-        }
-        let include_image = task == "altText" && app.assistant.pane_include_image;
-        let context = match app.run("ai.context", json!({"task": task, "input": input, "language": language, "includeImage": include_image})) {
-            Ok(c) => c,
-            Err(e) => {
-                app.set_status(e);
-                return;
-            }
-        };
-        let config = app.ui.ai.clone();
-        let allow = app.assistant.pane_allow_external;
-        let (sender, receiver) = std::sync::mpsc::channel();
-        let target = anchor(app);
-        if std::thread::Builder::new()
-            .name("vietslide-ai".into())
-            .spawn(move || {
-                let _ = sender.send(assistant::generate(&config, &context, allow));
-            })
-            .is_ok()
-        {
-            app.assistant.pending = Some(Pending { receiver, anchor: target, task });
-            app.set_status(tl!("Generating AI draft…"));
-        } else {
-            app.set_status("Không thể khởi động tác vụ AI. Vui lòng thử lại.");
-        }
-    }
 }
 
 #[cfg(test)]

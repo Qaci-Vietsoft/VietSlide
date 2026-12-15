@@ -60,7 +60,7 @@ pub(super) struct State {
     context_open: bool,
     diff_open: bool,
     drawer_initialized: bool,
-    quick: bool,
+    attached_report: Option<(String, String)>,
     active_uid: Option<u64>,
     drafts: HashMap<u64, String>,
     settings_focus: Option<egui::Id>,
@@ -79,8 +79,18 @@ fn fingerprint(config: &Config, scope: Scope, notes: bool) -> String {
 
 pub(super) fn open_with_prompt(app: &mut SlideApp, prompt: &str) {
     app.ui.pane = Some("assistant".into());
-    app.assistant.chat.quick = false;
     app.assistant.chat.input = prompt.to_owned();
+}
+
+pub(super) fn attach_report(app: &mut SlideApp, name: String, text: String) {
+    app.ui.pane = Some("assistant".into());
+    app.assistant.chat.error = None;
+    app.assistant.chat.attached_report = Some((name, text));
+}
+
+pub(super) fn set_error(app: &mut SlideApp, error: String) {
+    app.ui.pane = Some("assistant".into());
+    app.assistant.chat.error = Some(error);
 }
 
 pub(super) fn is_busy(app: &SlideApp) -> bool {
@@ -163,6 +173,15 @@ fn send(app: &mut SlideApp, ctx: &egui::Context, probe: bool, override_key: Opti
         app.assistant.chat.error = Some(tl!("Wait for the previous AI connection to close").into());
         return;
     }
+    if !probe && let Some((name, text)) = app.assistant.chat.attached_report.take() {
+        let user_text = app.assistant.chat.input.trim().to_owned();
+        let trimmed = if text.len() > 28_000 { &text[..text.floor_char_boundary(28_000)] } else { text.as_str() };
+        app.assistant.chat.input = if user_text.is_empty() {
+            format!("Hãy tạo các trang chiếu trình bày từ tài liệu đính kèm sau:\n\n[Tệp: {name}]\n{trimmed}")
+        } else {
+            format!("{user_text}\n\n[Tài liệu đính kèm: {name}]\n{trimmed}")
+        };
+    }
     if !probe && app.assistant.chat.design.enabled {
         design::send(app, ctx);
         return;
@@ -244,16 +263,6 @@ pub(super) fn show(app: &mut SlideApp, ui: &mut egui::Ui) {
         app.assistant.chat.drawer_initialized = true;
     }
     let t = crate::studio::style(ui, app.ui.brightness == crate::state::Brightness::Dark);
-    if is_busy(app) {
-        app.assistant.chat.quick = false;
-    }
-    if app.assistant.chat.quick {
-        if ui.button(tl!("Back to chat")).clicked() {
-            app.assistant.chat.quick = false;
-        }
-        super::show_task_pane(app, ui);
-        return;
-    }
     let uid = app.session.active().map(|st| st.uid);
     if app.assistant.chat.active_uid != uid {
         let previous = std::mem::take(&mut app.assistant.chat.input);
@@ -396,8 +405,10 @@ pub(super) fn show(app: &mut SlideApp, ui: &mut egui::Ui) {
     // The task pane itself can be scrollable, giving its body infinite available
     // height. Bound chat history by the visible viewport so the composer stays put.
     let visible_bottom = ui.clip_rect().bottom().min(ui.ctx().content_rect().bottom()).min(ui.max_rect().bottom());
+    let has_attachment = app.assistant.chat.attached_report.is_some();
+    let footer_h = if has_attachment { 112.0 } else { 82.0 };
     let footer_rect =
-        egui::Rect::from_min_max(egui::pos2(ui.max_rect().left(), visible_bottom - 82.0), egui::pos2(ui.max_rect().right(), visible_bottom));
+        egui::Rect::from_min_max(egui::pos2(ui.max_rect().left(), visible_bottom - footer_h), egui::pos2(ui.max_rect().right(), visible_bottom));
     let space = (footer_rect.top() - ui.next_widget_position().y - 6.0).max(40.0);
     egui::ScrollArea::vertical().id_salt("ai-chat-history").max_height(space).auto_shrink([false, false]).stick_to_bottom(true).show(ui, |ui| {
         if let Some(error) = &app.assistant.chat.error {
@@ -654,11 +665,35 @@ pub(super) fn show(app: &mut SlideApp, ui: &mut egui::Ui) {
         || app.assistant.chat.design.review.is_some();
     ui.painter().rect_filled(footer_rect, 0, t.card);
     ui.painter().hline(footer_rect.x_range(), footer_rect.top(), egui::Stroke::new(1.0, t.card_border));
+    let mut clear_attachment = false;
+    let mut pick_report_clicked = false;
     ui.scope_builder(
         egui::UiBuilder::new().max_rect(footer_rect.shrink2(egui::vec2(8.0, 6.0))).layout(egui::Layout::top_down(egui::Align::Min)),
         |ui| {
+            let mut compose_top = footer_rect.top() + 7.0;
+            if let Some((name, text)) = &app.assistant.chat.attached_report {
+                let chip_rect = egui::Rect::from_min_max(
+                    egui::pos2(footer_rect.left() + 8.0, footer_rect.top() + 6.0),
+                    egui::pos2(footer_rect.right() - 8.0, footer_rect.top() + 30.0),
+                );
+                ui.painter().rect(chip_rect, 6, t.selected, egui::Stroke::new(1.0, t.accent.gamma_multiply(0.45)), egui::StrokeKind::Inside);
+                let kb = (text.len() as f32 / 1024.0).max(0.1);
+                let label_rect = egui::Rect::from_min_max(
+                    egui::pos2(chip_rect.left() + 8.0, chip_rect.top() + 3.0),
+                    egui::pos2(chip_rect.right() - 26.0, chip_rect.bottom() - 3.0),
+                );
+                ui.put(
+                    label_rect,
+                    egui::Label::new(RichText::new(format!("Tệp: {name} ({kb:.1} KB)")).size(9.5).color(t.accent)).truncate(),
+                );
+                let close_rect = egui::Rect::from_min_size(egui::pos2(chip_rect.right() - 22.0, chip_rect.top() + 2.0), egui::vec2(20.0, 20.0));
+                if crate::studio::tool_at(ui, crate::icons::Icon::Close, "Gỡ tệp đính kèm", close_rect, &t).clicked() {
+                    clear_attachment = true;
+                }
+                compose_top = footer_rect.top() + 36.0;
+            }
             let compose = egui::Rect::from_min_max(
-                egui::pos2(footer_rect.left() + 8.0, footer_rect.top() + 7.0),
+                egui::pos2(footer_rect.left() + 8.0, compose_top),
                 egui::pos2(footer_rect.right() - 8.0, footer_rect.bottom() - 6.0),
             );
             ui.painter().rect(compose, 8, t.card, egui::Stroke::new(1.0, t.card_border), egui::StrokeKind::Inside);
@@ -678,14 +713,13 @@ pub(super) fn show(app: &mut SlideApp, ui: &mut egui::Ui) {
             if crate::studio::tool_at(
                 ui,
                 crate::icons::Icon::Link,
-                tl!("Create slides from a document"),
+                "Đính kèm tệp .DOCX / .TXT / .MD",
                 egui::Rect::from_min_size(egui::pos2(compose.left() + 4.0, row_y), egui::vec2(23.0, 23.0)),
                 &t,
             )
             .clicked()
             {
-                app.assistant.chat.quick = true;
-                app.assistant.pane_task = "deck".into();
+                pick_report_clicked = true;
             }
             if !has_proposal
                 && crate::studio::tool_at(
@@ -716,7 +750,8 @@ pub(super) fn show(app: &mut SlideApp, ui: &mut egui::Ui) {
                     app.assistant.chat.error = Some(tl!("Stopped. Waiting for the previous connection to close.").into());
                 }
             } else {
-                ui.add_enabled_ui(uid.is_some() && !app.assistant.chat.input.trim().is_empty(), |ui| {
+                let can_send = uid.is_some() && (!app.assistant.chat.input.trim().is_empty() || app.assistant.chat.attached_report.is_some());
+                ui.add_enabled_ui(can_send, |ui| {
                     if ui.put(send_rect, egui::Button::new(RichText::new(tl!("Send")).size(10.0).color(t.accent_text)).fill(t.accent)).clicked() {
                         send_request = true;
                     }
@@ -724,6 +759,12 @@ pub(super) fn show(app: &mut SlideApp, ui: &mut egui::Ui) {
             }
         },
     );
+    if clear_attachment {
+        app.assistant.chat.attached_report = None;
+    }
+    if pick_report_clicked {
+        app.pick_report();
+    }
     if undo_request && let Err(error) = app.run("edit.undo", json!({})) {
         app.assistant.chat.error = Some(error);
     }

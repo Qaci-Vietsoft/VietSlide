@@ -29,6 +29,8 @@ pub(crate) enum FileOperation {
         /// Whether inserted slides retain their source formatting.
         keep: bool,
     },
+    /// Attach a DOCX/TXT/MD document directly into the AI Assistant chat composer.
+    ImportReport,
     /// Finish a document save or an exported copy.
     Save(SaveTransfer),
 }
@@ -82,6 +84,7 @@ fn open_request(purpose: &str) -> PickRequest {
             .filter("Audio", &["wav", "mp3", "m4a", "m4b", "aac", "flac", "ogg", "oga", "opus", "aif", "aiff", "aifc", "caf", "wma", "weba", "mka"]),
         "video" => request.filter("Video", &["mp4", "m4v", "mov", "webm", "mkv", "wmv"]),
         "theme" => request.filter("Themes and presentations", &["thmx", "pptx", "potx", "ppsx"]).filter("Office Theme", &["thmx"]),
+        "report" => request.filter("Tài liệu (.docx, .txt, .md)", &["docx", "txt", "md"]),
         _ => request
             .filter("Presentations", &["deckcraft", "pptx", "potx", "ppsx", "ppt", "pot", "pps", "odp"])
             .filter("OpenDocument Presentation", &["odp"])
@@ -424,6 +427,11 @@ impl SlideApp {
         self.pick_and_run(purpose, cmd, json!({}));
     }
 
+    /// Open the native OS file picker to attach a DOCX/TXT/MD document directly in AI chat.
+    pub(crate) fn pick_report(&mut self) {
+        self.queue_file_pick("report", FileOperation::ImportReport);
+    }
+
     /// Pick a file for a registered command, retaining its parameters and shape targets.
     pub(crate) fn pick_and_run(&mut self, purpose: &str, command: &str, params: Value) {
         let mut params = if params.is_object() { params } else { json!({}) };
@@ -631,6 +639,20 @@ impl SlideApp {
             FileOperation::Command { purpose, command, params } => (command, params, purpose == "picture"),
             FileOperation::Reuse { keep } => {
                 self.begin_reuse_bytes(name, bytes, keep, target);
+                return;
+            }
+            FileOperation::ImportReport => {
+                let display_name = Path::new(name).file_name().and_then(|s| s.to_str()).unwrap_or(name).to_owned();
+                match deckcraft_engine::cmd::assistant::extract_report_bytes(name, bytes) {
+                    Ok(text) => {
+                        crate::assistant::attach_report(self, display_name.clone(), text);
+                        self.set_status(format!("Đã đính kèm tài liệu: {display_name}"));
+                    }
+                    Err(e) => {
+                        crate::assistant::set_chat_error(self, e.clone());
+                        self.set_status(e);
+                    }
+                }
                 return;
             }
             FileOperation::Save(_) => return,
