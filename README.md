@@ -1,56 +1,59 @@
-> **2026-12-08 — nền ứng dụng mới:** Người dùng đã chọn DeckCraft làm nền VietSlide để tái sử dụng nguyên Ribbon và engine. Source mới nằm trong [deckcraft-base](deckcraft-base/VIETSLIDE_FORK.md); chạy `./build-vietslide.ps1` để tạo `dist/VietSlide.exe`. Workspace và hướng dẫn bên dưới là lõi VietSlide cũ được giữ để đối chiếu, không phải entry point của nền mới. Xem [kế hoạch chuyển nền](docs/DECKBASE_MIGRATION.md).
-
-
-> Chuẩn chức năng dài hạn: **PowerPoint 2016 desktop Windows** (theo lựa chọn người dùng). Xem [ma trận chức năng](docs/POWERPOINT_2016_PARITY.md) và [giới hạn](docs/POWERPOINT_2016_LIMITATIONS.md). MVP/Phase 0–6 vẫn là các mốc triển khai, không phải tuyên bố đã đạt toàn bộ chuẩn. WPS add-in và chức năng chỉ có trong Microsoft 365 không tự động thuộc chuẩn.
-
 # VietSlide
 
-Ứng dụng soạn thảo và trình chiếu slide viết bằng **Rust** (`egui` + `eframe` + `wgpu` + `cosmic-text`), hỗ trợ chạy **Native Desktop** (Windows, macOS, Linux) và **WebAssembly (WASM)**, mở/lưu `.pptx`, xuất PDF nhất quán với màn hình và tối ưu tiếng Việt.
+Ứng dụng soạn thảo và trình chiếu slide **tiếng Việt** viết bằng **Rust** (`egui` + `wgpu` + `cosmic-text`), hỗ trợ mở/lưu **`.pptx` (OOXML)** & `.deckcraft`, xuất **PDF / ODP / PNG / JPEG**, tích hợp sẵn **từ điển chính tả tiếng Việt** và **Trợ lý AI / MCP** cho mọi AI Agent.
 
-## 5 Nhóm tính năng cốt lõi
+> **Bản chạy thử hiện tại:** [**VietSlide v0.1-beta (Windows x64 Portable)**](https://github.com/Qaci-Vietsoft/VietSlide/releases/tag/v0.1-beta) — giải nén là chạy ngay, không cần cài đặt.
 
-1. **Slide, Bố cục & Mẫu chủ đề:** Slide Master, ≥ 7 bố cục có sẵn (Layouts) và ≥ 6 mẫu chủ đề (Themes) nhúng font tiếng Việt chuẩn.
-2. **Đối tượng trên Slide:** Văn bản (Rich Text hỗ trợ IME tiếng Việt), Ảnh, Hình khối vector, Bảng và Biểu đồ.
-3. **Chế độ trình chiếu & Màn hình người thuyết trình:** Trình chiếu toàn màn hình, Presenter View cửa sổ riêng (Multi-Viewport) với ghi chú diễn giả, đồng hồ và slide kế tiếp.
-4. **Hiệu ứng chuyển slide & Hoạt ảnh:** Slide Transitions, Object Animations (Entrance/Emphasis/Exit) và Animation Pane.
-5. **Chèn Video & Âm thanh:** Phát media đa nền tảng (Native & WASM) với autoplay, loop và âm thanh xuyên slide.
+---
 
-## Tài liệu dự án
+## Tải về & Chạy thử (Windows 64-bit)
 
-- [Hướng giao diện Start/Ribbon theo ảnh tham chiếu](./docs/UI_GUIDE.md)
+1. Mở trang [**Releases → VietSlide v0.1-beta**](https://github.com/Qaci-Vietsoft/VietSlide/releases/tag/v0.1-beta) và tải tệp **`VietSlide-v0.1-beta-win64.zip`** (~65 MB).
+2. Giải nén vào bất kỳ thư mục nào và nhấp đúp **`VietSlide.exe`**.
+3. **Lưu ý Windows SmartScreen:** Vì bản chạy thử chưa ký số (Code Signing), lần đầu mở Windows có thể hiện *"Windows protected your PC"* → bấm **More info (Thông tin thêm)** → **Run anyway (Vẫn chạy)**.
 
-- [Danh mục Tổng hợp Toàn bộ Tính năng — 10 Modules (`docs/ALL_FEATURES_CATALOG.md`)](./docs/ALL_FEATURES_CATALOG.md)
-- [Product Scope & Requirements (`docs/SCOPE.md`)](./docs/SCOPE.md)
-- [Technical Architecture Specification (`docs/TECHNICAL.md`)](./docs/TECHNICAL.md)
-- [Sơ đồ Cơ sở dữ liệu — ERD (`docs/DATABASE_ERD.md`)](./docs/DATABASE_ERD.md)
-- [Luồng hoạt động 5 tính năng cốt lõi (`docs/FEATURE_FLOWS.md`)](./docs/FEATURE_FLOWS.md)
-- **Đặc tả chi tiết — Nhóm MVP (01–05):**
-  - [Chức năng 1: Slide, Bố cục & Mẫu chủ đề (`docs/features/01-slide-layout-theme.md`)](./docs/features/01-slide-layout-theme.md)
-  - [Chức năng 2: Văn bản, Ảnh, Hình, Bảng & Biểu đồ (`docs/features/02-elements-canvas.md`)](./docs/features/02-elements-canvas.md)
-  - [Chức năng 3: Chế độ Trình chiếu & Màn hình Người thuyết trình (`docs/features/03-presentation-mode.md`)](./docs/features/03-presentation-mode.md)
-  - [Chức năng 4: Hiệu ứng Chuyển slide & Hoạt ảnh (`docs/features/04-transitions-anim.md`)](./docs/features/04-transitions-anim.md)
-  - [Chức năng 5: Chèn Video & Âm thanh (`docs/features/05-video-audio.md`)](./docs/features/05-video-audio.md)
-- **Đặc tả chi tiết — Nhóm Mở rộng & AI (06–10):**
-  - [Chức năng 6: Nội dung & Thiết kế nâng cao (`docs/features/06-advanced-content-design.md`)](./docs/features/06-advanced-content-design.md)
-  - [Chức năng 7: Trình chiếu chuyên nghiệp & Tương tác Khán giả (`docs/features/07-presentation-delivery-pro.md`)](./docs/features/07-presentation-delivery-pro.md)
-  - [Chức năng 8: Nhập/Xuất đa định dạng, In ấn & Tự động hóa (`docs/features/08-import-export-interop.md`)](./docs/features/08-import-export-interop.md)
-  - [Chức năng 9: Cộng tác, Phản biện, Quản lý Phiên bản & Trợ năng (`docs/features/09-collab-review-workspace.md`)](./docs/features/09-collab-review-workspace.md)
-  - [Chức năng 10: Ứng dụng AI toàn diện trong VietSlide (`docs/features/10-ai-in-slides.md`)](./docs/features/10-ai-in-slides.md)
+---
 
-## Yêu cầu môi trường (khi chuyển sang giai đoạn code)
+## Tính năng chính đã có trong v0.1-beta
 
-- `rustup` (Rust stable `>= 1.85`) + Visual Studio C++ Build Tools (trên Windows).
-- Target WASM: `rustup target add wasm32-unknown-unknown` và `trunk`.
+| Nhóm | Tính năng |
+|---|---|
+| **Soạn thảo & Định dạng** | Tạo/mở/lưu `.pptx` (OOXML) và `.deckcraft`; giữ trọn vẹn tiếng Việt (nhúng sẵn font `Be Vietnam Pro` & `Inter`), định dạng chữ, bảng, biểu đồ thật từ dữ liệu TSV, WordArt, ký hiệu (`₫`, toán học…), nhóm/bỏ nhóm, Undo/Redo, Section, Slide/Handout/Notes Master. |
+| **Xuất & Trình chiếu** | Xuất **PDF, ODP, PNG/JPEG**; trình chiếu toàn màn hình; điều khiển từ xa qua điện thoại; chế độ Bình thường / Sắp xếp / Đọc / Ghi chú / Ghi hình (`Record`). |
+| **Tiếng Việt & Chính tả** | Giao diện 100% tiếng Việt; tích hợp sẵn từ điển kiểm tra chính tả tiếng Việt mã nguồn mở Hunspell (`dictionaries/vi_VN.*`). |
+| **Trợ lý AI & Đính kèm tài liệu** | Khung chat **Trợ lý AI** tích hợp sẵn **Hướng dẫn chi tiết 4 tab** (Gemini miễn phí / Ollama offline / Nối AI Agent / Mẹo & Sửa lỗi); nút kẹp giấy (`📎`) mở thẳng Windows Explorer chọn **`.docx` / `.txt` / `.md`** để đính kèm vào chat; xem trước thay đổi & Hoàn tác (`Ctrl+Z`); khóa API lưu an toàn trong Windows Credential Store (không lưu vào `.pptx`). |
+| **Kết nối mọi AI Agent (MCP & CLI)** | Đi kèm `VietSlide-CLI.exe` hỗ trợ MCP Server (`mcp --connect` / `mcp --headless`) cho **Antigravity, Claude Code / Desktop, Codex, Cursor** — có nút **Sao chép Prompt kết nối** tự động điền đúng đường dẫn máy người dùng ngay trong app. Xem thêm [Hướng dẫn kết nối AI Agent](docs/CONNECT_ANY_AI_AGENT.md). |
 
-## Trạng thái hiện tại
+---
 
-- **Đang ở giai đoạn hoàn thiện tài liệu (chưa viết code).**
-- Kiến trúc Rust đang ở mức thiết kế, cần vượt PoC trước khi triển khai; phương án media thuần Rust hoặc FFmpeg native chưa chốt. Xem `docs/TECHNICAL.md`.
+## Chất lượng & Kiểm thử
 
-## Kế hoạch bắt đầu triển khai
+- **Engine unit tests (`deckcraft-engine`):** 734/734 PASS
+- **UI unit tests (`deckcraft-ui-egui`):** 426/426 PASS
+- **Kiểm thử E2E & bảo mật (50+ màn hình):** 59/61 PASS *(2 ca còn mở là edge-case chụp cửa sổ Presenter phụ và resize DPI trong test harness)*
 
-Change [phase-0-editor-foundation](./openspec/changes/phase-0-editor-foundation/proposal.md) gồm proposal, design, 5 capability specs và [tasks](./openspec/changes/phase-0-editor-foundation/tasks.md). Kế hoạch đã soạn; task và PoC chưa được thực hiện. Các nhãn MVP/Mở rộng/Pro khác với milestone Phase 0–6.
+### Giới hạn bản chạy thử (Beta)
+- Chưa hỗ trợ xuất **GIF động / Video (`.mp4`)**, **SmartArt nâng cao**, **mô hình 3D**, **Equations**, chạy **macro VBA/COM Add-in**, định dạng `.ppt/.pot/.pps` cũ và cộng tác đám mây thời gian thực.
+- Khuyến nghị sao lưu bản gốc trước khi chỉnh sửa tệp `.pptx` quan trọng.
+- Xem thêm phân tích giới hạn nền tảng tại [docs/POWERPOINT_2016_LIMITATIONS.md](docs/POWERPOINT_2016_LIMITATIONS.md).
 
-## Ribbon tham khảo DeckCraft
+---
 
-Đã tải và cố định revision DeckCraft để chuyển dần chức năng vào model/engine VietSlide. Xem [phạm vi và bằng chứng](docs/DECKCRAFT_PORT.md), [kiểm kê lệnh](docs/reference/deckcraft-ribbon.json) và [ghi nguồn](THIRD_PARTY_NOTICES.md). Hiện mới chuyển một nhóm lệnh Home cùng các đường vào Review/View; chưa phải bản sao đầy đủ mọi tab.
+## Tự build từ mã nguồn (Windows)
+
+Yêu cầu: Rust toolchain (`rustup`, stable) + Visual Studio C++ Build Tools.
+
+```powershell
+.\build-vietslide.ps1
+```
+
+Kết quả build sẽ được xuất ra thư mục `dist/` (`VietSlide.exe`, từ điển tiếng Việt, tài liệu hướng dẫn và giấy phép nguồn mở).
+
+---
+
+## Nguồn gốc & Giấy phép
+
+VietSlide được phát triển trên nền mã nguồn mở **DeckCraft** (`deckcraft-base/`). Toàn bộ thông báo bản quyền, ghi nhận tác giả và giấy phép bên thứ ba được giữ nguyên tại:
+- [deckcraft-base/VIETSLIDE_FORK.md](deckcraft-base/VIETSLIDE_FORK.md)
+- [deckcraft-base/NOTICE](deckcraft-base/NOTICE) & [deckcraft-base/ATTRIBUTION.md](deckcraft-base/ATTRIBUTION.md)
+- [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)
