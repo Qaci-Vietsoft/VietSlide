@@ -33,6 +33,15 @@ if (-not (Test-Path -LiteralPath $BridgeScript -PathType Leaf)) {
     throw "Bridge script not found at $BridgeScript"
 }
 
+# Clean up any stale antigravity_bridge.py processes holding the bridge port so requests never hit an old cached token.
+Get-CimInstance Win32_Process | Where-Object {
+    $_.Name -like 'python*' -and $_.CommandLine -like '*antigravity_bridge.py*' -and $_.CommandLine -like "*--port*$BridgePort*"
+} | ForEach-Object {
+    Write-Host "[launcher] Stopping stale bridge PID $($_.ProcessId)"
+    Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue
+}
+Start-Sleep -Milliseconds 300
+
 # Let VietSlide create a fresh per-launch control token file in a private local folder.
 $RuntimeDir = Join-Path $env:TEMP 'vietslide-antigravity'
 New-Item -ItemType Directory -Force -Path $RuntimeDir | Out-Null
@@ -91,10 +100,14 @@ Write-Host " Press Ctrl+C in this window to stop the bridge."
 Write-Host "================================================================="
 Write-Host ""
 
+$LaunchTokenSnapshot = if (Test-Path -LiteralPath $TokenFile) { (Get-Content -LiteralPath $TokenFile -Raw -ErrorAction SilentlyContinue) } else { $null }
 try {
     & $VenvPython @bridgeArgs
 } finally {
-    if (Test-Path -LiteralPath $TokenFile) {
-        Remove-Item -LiteralPath $TokenFile -Force -ErrorAction SilentlyContinue
+    if ($LaunchTokenSnapshot -and (Test-Path -LiteralPath $TokenFile)) {
+        $currentTok = Get-Content -LiteralPath $TokenFile -Raw -ErrorAction SilentlyContinue
+        if ($currentTok -eq $LaunchTokenSnapshot) {
+            Remove-Item -LiteralPath $TokenFile -Force -ErrorAction SilentlyContinue
+        }
     }
 }

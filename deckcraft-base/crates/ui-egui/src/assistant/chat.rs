@@ -70,7 +70,7 @@ pub(super) struct State {
     message_id: Option<egui::Id>,
     guide_open: bool,
     guide_tab: u8,
-    guide_copied: bool,
+    guide_notice: Option<&'static str>,
 }
 
 fn fingerprint(config: &Config, scope: Scope, notes: bool) -> String {
@@ -339,7 +339,7 @@ pub(super) fn show(app: &mut SlideApp, ui: &mut egui::Ui) {
                     ui.set_min_width(210.0);
                     if ui.button("Hướng dẫn kết nối AI…").clicked() {
                         app.assistant.chat.guide_open = true;
-                        app.assistant.chat.guide_copied = false;
+                        app.assistant.chat.guide_notice = None;
                         ui.close();
                     }
                     ui.separator();
@@ -443,11 +443,17 @@ pub(super) fn show(app: &mut SlideApp, ui: &mut egui::Ui) {
                 let user = message.role == "user";
                 let width = ui.available_width();
                 ui.horizontal(|ui| {
+                    let gap = ui.spacing().item_spacing.x;
                     if user {
                         ui.add_space(width * 0.10);
                     }
+                    let bubble_w = if user {
+                        (width * 0.90 - gap - 18.0).max(50.0)
+                    } else {
+                        (width - 18.0).max(50.0)
+                    };
                     egui::Frame::new().fill(if user { t.accent } else { t.card }).corner_radius(10).inner_margin(7).show(ui, |ui| {
-                        ui.set_width((width * if user { 0.90 } else { 1.0 } - 14.0).max(50.0));
+                        ui.set_width(bubble_w);
                         if user {
                             ui.visuals_mut().override_text_color = Some(t.accent_text);
                         }
@@ -590,12 +596,14 @@ pub(super) fn show(app: &mut SlideApp, ui: &mut egui::Ui) {
                     .inner_margin(egui::Margin::symmetric(10, 9))
                     .show(ui, |ui| {
                         ui.set_width(ui.available_width());
-                        ui.label(RichText::new("Hướng dẫn kết nối AI & Agent").font(crate::studio::bold(10.5)).color(t.text));
+                        ui.label(RichText::new("Hướng dẫn kết nối & Sử dụng AI").font(crate::studio::bold(10.5)).color(t.text));
                         ui.add_space(2.0);
                         ui.add(
                             egui::Label::new(
                                 RichText::new(
-                                    "• Dùng Gemini (miễn phí), Ollama (offline) hoặc nối AI Agent (Antigravity / Claude / Codex).\n• Chú thích: Khóa API lưu an toàn trên máy, không lưu vào slide. Mọi thay đổi đều xem trước và Hoàn tác (Ctrl+Z) được.",
+                                    "1. Chọn nguồn AI: Gemini miễn phí, Ollama offline hoặc nối AI Agent (Antigravity / Claude / Codex).\n\
+                                     2. Mở \"Hướng dẫn chi tiết\" để xem từng bước, lấy link / lệnh / Prompt 1 chạm và mẹo xử lý lỗi.\n\
+                                     3. Chú thích: Khóa API lưu an toàn trên máy (không lưu vào .pptx). Mọi sửa đổi đều Xem trước & Ctrl+Z được.",
                                 )
                                 .size(9.0)
                                 .color(t.text_dim),
@@ -606,14 +614,14 @@ pub(super) fn show(app: &mut SlideApp, ui: &mut egui::Ui) {
                         ui.horizontal(|ui| {
                             if ui
                                 .add(
-                                    egui::Button::new(RichText::new("Xem hướng dẫn & Prompt").size(9.5).color(t.accent_text))
+                                    egui::Button::new(RichText::new("Hướng dẫn chi tiết").size(9.5).color(t.accent_text))
                                         .fill(t.accent)
                                         .corner_radius(6),
                                 )
                                 .clicked()
                             {
                                 app.assistant.chat.guide_open = true;
-                                app.assistant.chat.guide_copied = false;
+                                app.assistant.chat.guide_notice = None;
                             }
                             if ui
                                 .add(
@@ -1052,6 +1060,7 @@ fn connection_guide(app: &mut SlideApp, ctx: &egui::Context) {
     }
     let mut close = false;
     let mut open_settings = false;
+    let mut fill_prompt: Option<&'static str> = None;
     let t = chat_tokens(app.ui.brightness);
     egui::Window::new("Hướng dẫn kết nối AI")
         .id(egui::Id::unique("ai-chat-connection-guide"))
@@ -1067,11 +1076,11 @@ fn connection_guide(app: &mut SlideApp, ctx: &egui::Context) {
                 .inner_margin(20)
                 .shadow(egui::epaint::Shadow { offset: [0, 8], blur: 24, spread: 0, color: egui::Color32::from_black_alpha(35) }),
         )
-        .default_width(510.0)
+        .default_width(570.0)
         .show(ctx, |ui| {
             let t = crate::studio::style(ui, app.ui.brightness == crate::state::Brightness::Dark);
             ui.painter().rect_filled(ui.max_rect(), 8.0, t.card);
-            ui.spacing_mut().item_spacing.y = 10.0;
+            ui.spacing_mut().item_spacing.y = 9.0;
 
             ui.horizontal(|ui| {
                 let (badge, _) = ui.allocate_exact_size(egui::vec2(34.0, 34.0), egui::Sense::hover());
@@ -1079,8 +1088,12 @@ fn connection_guide(app: &mut SlideApp, ctx: &egui::Context) {
                 crate::studio::icon(ui, crate::icons::Icon::Sparkle, badge.shrink(8.0), t.accent);
                 ui.vertical(|ui| {
                     ui.spacing_mut().item_spacing.y = 2.0;
-                    ui.label(RichText::new("Hướng dẫn kết nối Trợ lý AI").font(crate::studio::bold(13.0)));
-                    ui.label(RichText::new("Hỗ trợ Gemini, OpenAI, Ollama offline và mọi AI Agent (Antigravity / Claude / Codex)").size(9.5).color(t.text_dim));
+                    ui.label(RichText::new("Hướng dẫn chi tiết Trợ lý AI VietSlide").font(crate::studio::bold(13.0)));
+                    ui.label(
+                        RichText::new("Cầm tay chỉ việc: Gemini miễn phí, Ollama offline, nối AI Agent & xử lý lỗi")
+                            .size(9.5)
+                            .color(t.text_dim),
+                    );
                 });
                 ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                     if crate::studio::tool(ui, crate::icons::Icon::Close, tl!("Close"), &t).clicked() {
@@ -1090,14 +1103,19 @@ fn connection_guide(app: &mut SlideApp, ctx: &egui::Context) {
             });
             ui.separator();
 
-            // 3 clean mode tabs
+            // 4 clean mode tabs on a single row
             ui.horizontal(|ui| {
                 ui.spacing_mut().item_spacing.x = 6.0;
-                for (idx, label) in [(0_u8, "1. Gemini / OpenAI"), (1_u8, "2. Ollama Offline"), (2_u8, "3. Nối AI Agent (Prompt)")] {
+                for (idx, label) in [
+                    (0_u8, "1. Gemini / OpenAI"),
+                    (1_u8, "2. Ollama Offline"),
+                    (2_u8, "3. Nối AI Agent"),
+                    (3_u8, "4. Mẹo & Sửa lỗi"),
+                ] {
                     let active = app.assistant.chat.guide_tab == idx;
                     if ui
                         .add(
-                            egui::Button::new(RichText::new(label).size(10.0).color(if active { t.accent } else { t.text }))
+                            egui::Button::new(RichText::new(label).size(9.8).color(if active { t.accent } else { t.text }))
                                 .selected(active)
                                 .fill(if active { t.selected } else { t.card })
                                 .stroke(egui::Stroke::new(if active { 1.3 } else { 1.0 }, if active { t.accent } else { t.card_border }))
@@ -1106,76 +1124,198 @@ fn connection_guide(app: &mut SlideApp, ctx: &egui::Context) {
                         .clicked()
                     {
                         app.assistant.chat.guide_tab = idx;
+                        app.assistant.chat.guide_notice = None;
                     }
                 }
             });
 
-            match app.assistant.chat.guide_tab {
-                0 => {
-                    egui::Frame::new().fill(t.chrome).stroke(egui::Stroke::new(1.0, t.card_border)).corner_radius(10).inner_margin(12).show(ui, |ui| {
-                        ui.set_width(ui.available_width());
-                        ui.label(RichText::new("Cách kết nối nhanh bằng API Key (khuyên dùng)").font(crate::studio::bold(10.5)));
-                        ui.add(
-                            egui::Label::new(
-                                "1. Bấm nút \"Mở cấu hình AI\" bên dưới → chọn Google Gemini (có gói miễn phí, hỗ trợ tiếng Việt tốt) hoặc OpenAI.\n\
-                                 2. Tạo khóa API tại aistudio.google.com (với Gemini) rồi dán vào ô Khóa API.\n\
-                                 3. Mở \"Thiết lập kết nối nâng cao\" → bật quyền gửi nội dung tới API ngoài.\n\
-                                 4. Bấm \"Kiểm tra kết nối\" → \"Lưu cấu hình\" và bắt đầu chat.",
-                            )
-                            .wrap(),
-                        );
-                    });
-                }
-                1 => {
-                    egui::Frame::new().fill(t.chrome).stroke(egui::Stroke::new(1.0, t.card_border)).corner_radius(10).inner_margin(12).show(ui, |ui| {
-                        ui.set_width(ui.available_width());
-                        ui.label(RichText::new("Chạy AI 100% nội bộ trên máy (không cần Internet)").font(crate::studio::bold(10.5)));
-                        ui.add(
-                            egui::Label::new(
-                                "1. Cài Ollama tại ollama.com và chạy lệnh: ollama pull qwen2.5:7b\n\
-                                 2. Mở \"Cấu hình AI\" → chọn dịch vụ Ollama → Mô hình: qwen2.5:7b.\n\
-                                 3. Địa chỉ mặc định: http://127.0.0.1:11434 (hoặc http://127.0.0.1:18787 nếu dùng Bridge).\n\
-                                 4. Bấm \"Kiểm tra kết nối\" → \"Lưu cấu hình\".",
-                            )
-                            .wrap(),
-                        );
-                    });
-                }
-                _ => {
-                    let prompt = agent_connect_prompt();
-                    ui.add(
-                        egui::Label::new(
-                            RichText::new(
-                                "Copy Prompt dưới đây gửi cho Antigravity, Claude Code, Codex hoặc Cursor đang cài trên máy bạn. Đường dẫn VietSlide.exe và VietSlide-CLI.exe đã được tự động điền theo máy hiện tại:",
-                            )
-                            .size(9.5)
-                            .color(t.text_dim),
-                        )
-                        .wrap(),
-                    );
-                    egui::Frame::new().fill(t.chrome).stroke(egui::Stroke::new(1.0, t.card_border)).corner_radius(8).inner_margin(10).show(ui, |ui| {
-                        ui.set_width(ui.available_width());
-                        egui::ScrollArea::vertical().id_salt("ai-guide-prompt-scroll").max_height(145.0).show(ui, |ui| {
-                            ui.add(egui::Label::new(RichText::new(&prompt).size(9.2).color(t.text)).wrap());
+            egui::ScrollArea::vertical().id_salt("ai-guide-body-scroll").max_height(265.0).show(ui, |ui| {
+                ui.set_width(ui.available_width());
+                match app.assistant.chat.guide_tab {
+                    0 => {
+                        egui::Frame::new().fill(t.chrome).stroke(egui::Stroke::new(1.0, t.card_border)).corner_radius(10).inner_margin(12).show(ui, |ui| {
+                            ui.set_width(ui.available_width());
+                            ui.label(RichText::new("Cách nhanh nhất cho người mới — Google Gemini (Miễn phí)").font(crate::studio::bold(10.5)));
+                            ui.add_space(4.0);
+                            ui.add(
+                                egui::Label::new(
+                                    "Bước 1 — Lấy khóa API miễn phí (30 giây, không cần thẻ):\n\
+                                     • Mở trình duyệt vào https://aistudio.google.com/apikey → đăng nhập Gmail → bấm \"Create API key\" → sao chép chuỗi bắt đầu bằng AIza…\n\n\
+                                     Bước 2 — Điền vào VietSlide:\n\
+                                     • Bấm \"Mở cấu hình AI\" bên dưới → chọn Google Gemini.\n\
+                                     • Ô Mô hình: nhập gemini-2.5-flash (hỗ trợ tiếng Việt tốt, có gói miễn phí).\n\
+                                     • Ô Khóa API: dán chuỗi AIza… vừa sao chép → bấm \"Kiểm tra kết nối\" → \"Lưu cấu hình\".\n\n\
+                                     Bước 3 — Bật công tắc gửi API ngoài (RẤT QUAN TRỌNG, hay quên):\n\
+                                     • Quay lại khung Trợ lý AI → gạt bật công tắc hình ổ khóa \"Cho phép API ngoài\" ngay phía trên khung chat (VietSlide mặc định tắt để bảo vệ quyền riêng tư).\n\n\
+                                     • (Nếu dùng OpenAI: chọn OpenAI, điền mô hình gpt-4o-mini, dán khóa sk-… và gạt bật \"Cho phép API ngoài\".)",
+                                )
+                                .wrap(),
+                            );
+                            ui.add_space(6.0);
+                            ui.horizontal(|ui| {
+                                if ui
+                                    .add(
+                                        egui::Button::new(RichText::new("Sao chép link lấy Key Gemini").size(9.5).color(t.accent_text))
+                                            .fill(t.accent)
+                                            .corner_radius(6),
+                                    )
+                                    .clicked()
+                                {
+                                    ctx.copy_text("https://aistudio.google.com/apikey".to_owned());
+                                    app.assistant.chat.guide_notice = Some("Đã sao chép link aistudio.google.com/apikey!");
+                                }
+                                if ui
+                                    .add(
+                                        egui::Button::new(RichText::new("Sao chép tên mô hình").size(9.5).color(t.text))
+                                            .fill(t.card)
+                                            .stroke(egui::Stroke::new(1.0, t.card_border))
+                                            .corner_radius(6),
+                                    )
+                                    .clicked()
+                                {
+                                    ctx.copy_text("gemini-2.5-flash".to_owned());
+                                    app.assistant.chat.guide_notice = Some("Đã sao chép: gemini-2.5-flash");
+                                }
+                            });
                         });
-                    });
-                    ui.horizontal(|ui| {
-                        if ui
-                            .add(
-                                egui::Button::new(RichText::new("Sao chép Prompt kết nối Agent").size(10.0).color(t.accent_text))
-                                    .fill(t.accent)
-                                    .corner_radius(7),
+                    }
+                    1 => {
+                        egui::Frame::new().fill(t.chrome).stroke(egui::Stroke::new(1.0, t.card_border)).corner_radius(10).inner_margin(12).show(ui, |ui| {
+                            ui.set_width(ui.available_width());
+                            ui.label(RichText::new("Chạy AI 100% nội bộ (Không Internet, không giới hạn lượt)").font(crate::studio::bold(10.5)));
+                            ui.add_space(4.0);
+                            ui.add(
+                                egui::Label::new(
+                                    "Yêu cầu máy tính: RAM từ 8 GB trở lên (máy 8 GB chọn qwen2.5:3b; máy 16 GB+ chọn qwen2.5:7b cho tiếng Việt mượt hơn).\n\n\
+                                     Bước 1 — Cài Ollama:\n\
+                                     • Tải bản Windows tại https://ollama.com và cài đặt như phần mềm thường.\n\
+                                     • Sau khi cài, đảm bảo biểu tượng Ollama đang chạy ở khay hệ thống (góc dưới phải màn hình).\n\n\
+                                     Bước 2 — Tải mô hình tiếng Việt (chỉ làm 1 lần):\n\
+                                     • Mở PowerShell / Command Prompt và chạy lệnh: ollama pull qwen2.5:7b\n\n\
+                                     Bước 3 — Kết nối trong VietSlide:\n\
+                                     • Bấm \"Mở cấu hình AI\" → chọn Ollama.\n\
+                                     • Mô hình: qwen2.5:7b (nhập đúng tên mô hình vừa tải).\n\
+                                     • Địa chỉ mặc định: http://127.0.0.1:11434 (hoặc http://127.0.0.1:18787 nếu dùng cầu nối Bridge).\n\
+                                     • Bấm \"Kiểm tra kết nối\" → \"Lưu cấu hình\" → chat không cần mạng!",
+                                )
+                                .wrap(),
+                            );
+                            ui.add_space(6.0);
+                            ui.horizontal(|ui| {
+                                if ui
+                                    .add(
+                                        egui::Button::new(RichText::new("Sao chép lệnh: ollama pull qwen2.5:7b").size(9.5).color(t.accent_text))
+                                            .fill(t.accent)
+                                            .corner_radius(6),
+                                    )
+                                    .clicked()
+                                {
+                                    ctx.copy_text("ollama pull qwen2.5:7b".to_owned());
+                                    app.assistant.chat.guide_notice = Some("Đã sao chép lệnh ollama pull qwen2.5:7b!");
+                                }
+                                if ui
+                                    .add(
+                                        egui::Button::new(RichText::new("Sao chép link ollama.com").size(9.5).color(t.text))
+                                            .fill(t.card)
+                                            .stroke(egui::Stroke::new(1.0, t.card_border))
+                                            .corner_radius(6),
+                                    )
+                                    .clicked()
+                                {
+                                    ctx.copy_text("https://ollama.com".to_owned());
+                                    app.assistant.chat.guide_notice = Some("Đã sao chép link https://ollama.com!");
+                                }
+                            });
+                        });
+                    }
+                    2 => {
+                        let prompt = agent_connect_prompt();
+                        ui.add(
+                            egui::Label::new(
+                                RichText::new(
+                                    "Dành cho máy đã cài Antigravity, Claude Code, Codex hoặc Cursor — tận dụng trực tiếp Agent sẵn có để vẽ slide thẳng lên cửa sổ VietSlide (bạn vẫn sửa chữ, kéo thả và trình chiếu trực tiếp):\n\
+                                     1. Bấm \"Sao chép Prompt kết nối Agent\" (đường dẫn máy bạn đã được tự động điền).\n\
+                                     2. Dán vào khung chat của AI Agent → chờ Agent xác nhận \"Đã kết nối VietSlide thành công\".",
+                                )
+                                .size(9.3)
+                                .color(t.text_dim),
                             )
-                            .clicked()
-                        {
-                            ctx.copy_text(prompt);
-                            app.assistant.chat.guide_copied = true;
-                        }
-                        if app.assistant.chat.guide_copied {
-                            ui.label(RichText::new("Đã sao chép vào Clipboard!").size(9.5).color(egui::Color32::from_rgb(22, 136, 74)));
-                        }
-                    });
+                            .wrap(),
+                        );
+                        egui::Frame::new().fill(t.chrome).stroke(egui::Stroke::new(1.0, t.card_border)).corner_radius(8).inner_margin(10).show(ui, |ui| {
+                            ui.set_width(ui.available_width());
+                            egui::ScrollArea::vertical().id_salt("ai-guide-prompt-scroll").max_height(130.0).show(ui, |ui| {
+                                ui.add(egui::Label::new(RichText::new(&prompt).size(9.0).color(t.text)).wrap());
+                            });
+                        });
+                        ui.horizontal(|ui| {
+                            if ui
+                                .add(
+                                    egui::Button::new(RichText::new("Sao chép Prompt kết nối Agent").size(9.8).color(t.accent_text))
+                                        .fill(t.accent)
+                                        .corner_radius(7),
+                                )
+                                .clicked()
+                            {
+                                ctx.copy_text(prompt);
+                                app.assistant.chat.guide_notice = Some("Đã sao chép Prompt kết nối vào Clipboard!");
+                            }
+                        });
+                    }
+                    _ => {
+                        egui::Frame::new().fill(t.chrome).stroke(egui::Stroke::new(1.0, t.card_border)).corner_radius(10).inner_margin(12).show(ui, |ui| {
+                            ui.set_width(ui.available_width());
+                            ui.label(RichText::new("Mẫu câu lệnh hiệu quả (bấm \"Dùng thử\" để điền thẳng vào ô chat)").font(crate::studio::bold(10.5)));
+                            ui.add_space(4.0);
+                            for (short_lbl, full_cmd) in [
+                                (
+                                    "Rút gọn trang hiện tại",
+                                    "Rút gọn nội dung trang chiếu hiện tại thành tối đa 4 gạch đầu dòng súc tích, giữ nguyên các số liệu quan trọng.",
+                                ),
+                                (
+                                    "Viết lời dẫn thuyết trình",
+                                    "Viết ghi chú diễn giả tiếng Việt tự nhiên (khoảng 1 phút trình bày) cho trang chiếu hiện tại.",
+                                ),
+                                (
+                                    "Sắp xếp lại bố cục rõ hơn",
+                                    "Đề xuất cách cấu trúc lại tiêu đề và ý chính trên trang chiếu hiện tại để người xem dễ đọc khi trình chiếu.",
+                                ),
+                            ] {
+                                ui.horizontal(|ui| {
+                                    if ui
+                                        .add(
+                                            egui::Button::new(RichText::new("Dùng thử").size(9.0).color(t.accent))
+                                                .fill(t.selected)
+                                                .stroke(egui::Stroke::new(1.0, t.accent.gamma_multiply(0.5)))
+                                                .corner_radius(5),
+                                        )
+                                        .clicked()
+                                    {
+                                        fill_prompt = Some(full_cmd);
+                                        close = true;
+                                    }
+                                    ui.add(egui::Label::new(RichText::new(format!("{short_lbl}: {full_cmd}")).size(9.2)).wrap());
+                                });
+                            }
+                            ui.add_space(6.0);
+                            ui.separator();
+                            ui.add_space(4.0);
+                            ui.label(RichText::new("Xử lý nhanh 3 lỗi thường gặp").font(crate::studio::bold(10.2)));
+                            ui.add(
+                                egui::Label::new(
+                                    "• Báo bị chặn / từ chối gửi tới API ngoài: Gạt bật công tắc hình ổ khóa \"Cho phép API ngoài\" ngay phía trên khung chat Trợ lý AI.\n\
+                                     • Báo lỗi 429 / Quá giới hạn (Quota): Gói Gemini miễn phí giới hạn lượt gọi theo phút → đợi khoảng 60 giây rồi bấm Gửi lại.\n\
+                                     • Ollama không kết nối được: Kiểm tra app Ollama đã mở trên Windows và đúng địa chỉ http://127.0.0.1:11434.",
+                                )
+                                .wrap(),
+                            );
+                        });
+                    }
                 }
+            });
+
+            if let Some(notice) = app.assistant.chat.guide_notice {
+                ui.label(RichText::new(notice).size(9.5).color(egui::Color32::from_rgb(22, 136, 74)));
             }
 
             // Important notes callout
@@ -1190,9 +1330,9 @@ fn connection_guide(app: &mut SlideApp, ctx: &egui::Context) {
                     ui.add(
                         egui::Label::new(
                             RichText::new(
-                                "• Bảo mật: Khóa API lưu trong Credential Store của hệ điều hành, không bao giờ lưu vào tệp .pptx.\n\
-                                 • An toàn nội dung: Trợ lý chỉ đề xuất bản xem trước; slide chỉ đổi khi bạn bấm Áp dụng và luôn Hoàn tác (Ctrl+Z) được.\n\
-                                 • Mẹo: Dùng hộp chọn phạm vi ở trên khung chat (Trang hiện tại / Đối tượng đang chọn / Toàn bài) để AI hiểu đúng ngữ cảnh.",
+                                "• Bảo mật: Khóa API lưu trong Windows Credential Store, không bao giờ lưu vào tệp .pptx.\n\
+                                 • An toàn nội dung: Trợ lý chỉ đề xuất bản xem trước; slide chỉ thay đổi khi bạn bấm Áp dụng và luôn Hoàn tác (Ctrl+Z) được.\n\
+                                 • Minh bạch dữ liệu: Bấm biểu tượng Con mắt ở thanh trên khung chat để xem đúng nội dung sắp gửi cho AI.",
                             )
                             .size(9.0)
                             .color(t.text_dim),
@@ -1219,6 +1359,9 @@ fn connection_guide(app: &mut SlideApp, ctx: &egui::Context) {
             });
         });
 
+    if let Some(text) = fill_prompt {
+        app.assistant.chat.input = text.to_owned();
+    }
     close |= ctx.input(|input| input.key_pressed(egui::Key::Escape));
     if close {
         app.assistant.chat.guide_open = false;

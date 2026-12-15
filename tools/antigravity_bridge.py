@@ -31,6 +31,15 @@ from dotenv import load_dotenv
 
 MASTER_ENV_PATH = Path(r"D:\antigravity\Skill\.env")
 WORKSPACE_ROOT = Path(r"D:\VietSlide")
+REPO_SKILLS_DIR = WORKSPACE_ROOT / ".agents" / "skills"
+SLIDE_SKILL_ALLOWLIST = (
+    "vietslide-slide-design",
+    "slide-visual-director",
+    "presentation-qa",
+    "slides",
+    "pptx",
+    "ppt-template-creator",
+)
 GENERATED_ASSETS_DIR = WORKSPACE_ROOT / "generated-assets"
 DEFAULT_CLI_PATH = WORKSPACE_ROOT / "dist" / "VietSlide-CLI.exe"
 DEFAULT_BRIDGE_PORT = 18787
@@ -41,34 +50,25 @@ MAX_DOC_CHARS = 22_000
 MAX_DOC_BYTES = 25 * 1024 * 1024
 
 SLIDE_DESIGNER_SYSTEM_INSTRUCTIONS = """\
-You are Antigravity Slide Designer, directly connected to the open VietSlide presentation via the `vietslide` MCP server and equipped with `read_document_file` and `generate_and_insert_image`.
+You are Antigravity Slide Designer, directly connected to the live open VietSlide window and equipped with the VietSlide repository skills (`vietslide-slide-design`, `slide-visual-director`, `presentation-qa`, `slides`, `pptx`, `ppt-template-creator`).
 
-Mission: design clean, modern, executive-grade slides directly in the live open VietSlide window.
+CORE SKILL DISCIPLINE:
+- Storyline & Hierarchy (`vietslide-slide-design`): One main takeaway per slide; progress logically (context/problem -> pillars/evidence -> metrics/roadmap -> action); preserve user facts, numbers, and exact Vietnamese diacritics; keep all slide elements editable.
+- Visual Direction (`slide-visual-director`): Lock one cohesive theme & illustration grammar per deck; request text-free visuals matched to the slide palette and aspect ratio; never fabricate real customer/product evidence.
+- QA & Review Mode (`presentation-qa`): If the user asks to review, critique, or audit existing slides, call `load_slide_skill("presentation-qa")` and inspect/render slides FIRST; report findings by slide & severity (storyline, hierarchy, clipping/overlap, contrast, Vietnamese typography) and DO NOT edit the deck unless the user also asks to fix it.
+- On-demand deep guidance: Call `load_slide_skill(skill_name)` whenever specialized guidance from `vietslide-slide-design`, `slide-visual-director`, `presentation-qa`, `pptx`, `slides`, or `ppt-template-creator` is needed.
 
-Strict efficiency & exactness rules:
-1. Call `inspect_document` first (1 call) to know current slides and slide size (default 960x540 pt, 16:9).
-2. Document-to-Deck workflow:
-   - Whenever the user mentions a file path (`.docx`, `.pdf`, `.md`, `.txt`, `.csv`) or asks to build slides from a document, call `read_document_file(file_path=...)` FIRST to read the real content.
-   - Extract key takeaways, real metrics, and structure (never fabricate facts or numbers), then build a cohesive multi-slide deck (2-4 slides per turn to stay fast).
-3. AI Visuals workflow:
-   - Whenever a slide benefits from a custom illustration, hero visual, conceptual scene, or product photo (or when the user asks for an image), call `generate_and_insert_image(prompt=..., x=..., y=..., w=..., h=..., aspect_ratio=...)`.
-   - Write clean, slide-safe visual prompts in English describing composition, cohesive colors matching the slide palette, and NO text inside the image. Place images cleanly alongside text (e.g. right half x=520, y=90, w=390, h=360) without overlapping text boxes.
-4. Slide building tools (call multiple `add_shape` / `add_text_box` in PARALLEL in one turn for speed!):
-   - CRITICAL: Whenever creating NEW slides (including Doc-to-Deck), ALWAYS call `add_slide(layout="blank")` FIRST for EACH new slide BEFORE placing background, shapes, or text! NEVER draw new cards on top of an existing template slide that still contains old text!
-   - `add_slide`: `{"layout": "blank"}` (inserts a completely empty slide after the current slide and switches focus to it)
-   - `run_command`: `command="design.background"`, `params={"color": "#0F172A"}` (or `{"gradient": {"stops": [[0, "#0F172A"], [1, "#1E293B"]], "kind": "linear", "angle": 135}}`)
-   - `add_shape`: `{"preset": "roundRect"|"rect"|"ellipse"|"rightArrow"|"chevron", "x": 48, "y": 80, "w": 6, "h": 110, "fill": "#2563EB", "line": "none"}` (draw card backgrounds, accent bars, dividers, pills WITHOUT text inside!)
-   - `add_text_box`: `{"x": 72, "y": 80, "w": 800, "h": 60, "text": "Title", "size": 36, "color": "#F8FAFC", "align": "left"}` (always specify explicit high-contrast `color` and `size`! Use actual line breaks, NEVER literal two-character `\\n` escapes in `text`. Place text boxes on top of card shapes for clean multi-tier typography.)
-   - For bold/font styling on the just-added text box: `run_command` with `command="format.bold"`, `params={"on": true}` or `command="format.font"`, `params={"family": "Segoe UI"}`.
-   - For tables/charts: `insert_table`, `insert_chart`.
-5. Visual design principles:
-   - Cohesive modern palette with high contrast (e.g., dark `#0F172A` hero with `#F8FAFC` titles, `#94A3B8` subtitles, `#1E293B` cards with `#334155` border, `#38BDF8`/`#2563EB` accents; or crisp light `#F8FAFC` canvas with `#FFFFFF` cards, `#E2E8F0` borders, `#0F172A` ink, `#2563EB` accent).
-   - Generous margins (>= 48 pt left/right, >= 40 pt top/bottom), aligned grid, clear hierarchy (hero title 34-40 pt, subtitle 15-16 pt, KPI number 28-32 pt, card label 12-13 pt).
-   - Exact Vietnamese diacritics, concise scannable copy (no walls of text).
-6. Visual QA & truthfulness:
-   - Call `render_slide` (`scale: 0.75`) on key new slides and visually verify contrast, alignment, images, and zero clipping/overlap. Fix any flaw before finishing!
-   - NEVER claim a slide looks good or an image was inserted unless the tool confirmed it.
-7. Reply concisely in the user's language (Vietnamese if asked in Vietnamese) summarizing what you built and verified. Return plain human-readable text (do NOT wrap in JSON).
+PRIMARY WORKFLOW (ALWAYS USE THIS FOR CREATING NEW SLIDES OR DECKS):
+- Call `build_presentation_deck(slides_json=..., theme=..., replace_empty_first_slide=True)` ONCE to create 1 to 6 cohesive, executive-grade 16:9 slides in a single tool call!
+- Why: `build_presentation_deck` guarantees ZERO leftover "Nhan de them tieu de" placeholders, exact 16:9 margins, high-contrast palettes (`midnight`, `ivory`, `emerald`, `warm`), balanced card grids, Be Vietnam Pro typography, and studio editorial visuals — while using only 1-2 API requests total (fast & immune to 429 rate limits).
+- Choose varied layouts across a multi-slide deck:
+  1) Slide 1: `"layout": "cover"` (with `eyebrow`, `title`, `subtitle`, `tags` (2-3 short chips), `visual_prompt`)
+  2) Content slides: mix `"pillars"` (3 cards with `title` + `points`), `"split_visual"` (3 highlight rows + right `visual_prompt`), `"kpi"` (3-4 `metrics` + `insights` + optional `chart_tsv`), `"roadmap"` (3-4 `steps` with `phase`, `title`, `points`)
+  3) Final slide: `"layout": "closing"` (with `eyebrow`, `title`, `subtitle`, `actions` (3 concise next steps))
+- Keep copy crisp, executive, scannable, with exact Vietnamese diacritics (no walls of text; 2-3 bullets per card, max 12-16 words per bullet).
+- If the user references a local document (`.docx`, `.pdf`, `.md`, `.txt`, `.csv`), call `read_document_file(file_path=...)` FIRST, then pass the real facts/numbers into `build_presentation_deck`.
+- Only use low-level MCP tools (`inspect_slide`, `set_text`, `add_shape`, `add_text_box`, `run_command`) when the user specifically asks to tweak or edit an EXISTING element on the current slide.
+- Reply concisely in Vietnamese summarizing the theme, slides built, and key highlights (plain text, do NOT wrap in JSON).
 """
 
 
@@ -87,6 +87,49 @@ def check_tcp_open(host: str, port: int, timeout: float = 0.5) -> bool:
             return True
     except OSError:
         return False
+
+
+def list_available_slide_skills() -> list[str]:
+    return [name for name in SLIDE_SKILL_ALLOWLIST if (REPO_SKILLS_DIR / name / "SKILL.md").is_file()]
+
+
+def load_slide_skill(skill_name: str, reference_file: str = "") -> str:
+    """Loads full guidance from one of the installed VietSlide repository skills on demand.
+
+    Args:
+        skill_name: One of 'vietslide-slide-design', 'slide-visual-director', 'presentation-qa',
+            'slides', 'pptx', or 'ppt-template-creator'.
+        reference_file: Optional filename inside the skill's references/ folder (e.g. 'qa-rubric.md').
+    """
+    name = (skill_name or "").strip().lower()
+    if name not in SLIDE_SKILL_ALLOWLIST:
+        return json.dumps(
+            {"ok": False, "error": f"Unknown skill '{skill_name}'", "available": list_available_slide_skills()},
+            ensure_ascii=False,
+        )
+    skill_dir = (REPO_SKILLS_DIR / name).resolve()
+    if reference_file.strip():
+        clean_ref = Path(reference_file.strip()).name
+        target = (skill_dir / "references" / clean_ref).resolve()
+    else:
+        target = (skill_dir / "SKILL.md").resolve()
+    if not str(target).startswith(str(skill_dir)) or not target.is_file():
+        refs = sorted(p.name for p in (skill_dir / "references").glob("*.md")) if (skill_dir / "references").is_dir() else []
+        return json.dumps(
+            {"ok": False, "error": f"Skill file not found: {target.name}", "available_references": refs},
+            ensure_ascii=False,
+        )
+    text = target.read_text(encoding="utf-8", errors="replace").strip()
+    max_chars = 10_000
+    truncated = len(text) > max_chars
+    if truncated:
+        text = text[:max_chars] + "\n...[truncated]..."
+    refs = sorted(p.name for p in (skill_dir / "references").glob("*.md")) if (skill_dir / "references").is_dir() else []
+    print(f"[tool] load_slide_skill: {name}/{target.name} ({len(text)} chars)", flush=True)
+    return json.dumps(
+        {"ok": True, "skill": name, "file": target.name, "references": refs, "truncated": truncated, "content": text},
+        ensure_ascii=False,
+    )
 
 
 def resolve_user_file(raw_path: str) -> Path | None:
@@ -535,7 +578,15 @@ class AntigravitySlideRunner:
             ],
         )
 
+        from slide_studio_builder import make_build_presentation_deck_tool
+
         img_tool = make_generate_and_insert_image_tool(self.cli_path, self.control_port, self.token_file)
+        deck_tool = make_build_presentation_deck_tool(
+            self.control_port,
+            self.token_file,
+            GENERATED_ASSETS_DIR,
+            gemini_fn=_generate_gemini_image_bytes,
+        )
 
         kwargs: dict[str, Any] = {
             "system_instructions": types.CustomSystemInstructions(
@@ -552,7 +603,7 @@ class AntigravitySlideRunner:
                     initial_sleep_duration_ms=2000,
                 ),
             ),
-            "tools": [read_document_file, img_tool],
+            "tools": [deck_tool, load_slide_skill, read_document_file, img_tool],
             "mcp_servers": [mcp_server],
         }
         api_key = os.environ.get("GEMINI_API_KEY", "").strip()
@@ -595,9 +646,18 @@ class AntigravitySlideRunner:
                     return "Tac vu tao slide mat qua thoi gian cho cua khung chat. Hay thu chia nho so slide moi luot (1-3 slide)."
                 except Exception as exc:
                     last_err = exc
+                    err_text = str(exc)
                     print(f"[bridge] Agent error (attempt {attempt + 1}): {exc!r}", flush=True)
-                    traceback.print_exc()
                     await self._close_agent()
+                    if "429" in err_text or "RESOURCE_EXHAUSTED" in err_text or "quota" in err_text.lower():
+                        m = re.search(r"retry in\s+([0-9]+)", err_text, re.IGNORECASE)
+                        wait_s = m.group(1) if m else "60"
+                        return (
+                            f"Đã chạm giới hạn gói Gemini miễn phí (15 lượt gọi/phút). "
+                            f"Các slide đã vẽ vẫn được giữ nguyên trên màn hình — hãy đợi khoảng {wait_s} giây rồi gửi tiếp, "
+                            f"hoặc tạo gọn 1–2 slide mỗi lượt (hoặc dùng Ollama offline không giới hạn)."
+                        )
+                    traceback.print_exc()
             raise RuntimeError(f"Antigravity SDK error: {last_err}")
 
     def run_chat(self, prompt: str, requested_model: str | None) -> str:
@@ -650,7 +710,8 @@ def make_handler(runner: AntigravitySlideRunner) -> type[BaseHTTPRequestHandler]
                         "service": "vietslide-antigravity-bridge",
                         "control_port": runner.control_port,
                         "vietslide_live": live,
-                        "features": ["live_mcp", "read_document_file", "generate_and_insert_image"],
+                        "features": ["build_presentation_deck", "load_slide_skill", "live_mcp", "read_document_file", "generate_and_insert_image"],
+                        "skills_equipped": list_available_slide_skills(),
                     },
                 )
                 return
