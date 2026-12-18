@@ -139,19 +139,20 @@ impl PhType {
     pub fn is_title(self) -> bool {
         matches!(self, PhType::Title | PhType::CtrTitle)
     }
-    /// The prompt shown in an empty placeholder in Normal view.
+    /// The prompt shown in an empty placeholder in Normal view, in English: the interface shows it
+    /// in its own language through `RenderOpts::prompt`.
     pub fn prompt(self) -> &'static str {
         match self {
-            PhType::Title | PhType::CtrTitle => "Nhấn để thêm tiêu đề",
-            PhType::SubTitle => "Nhấn để thêm phụ đề",
-            PhType::Body | PhType::Obj => "Nhấn để thêm nội dung",
-            PhType::Chart => "Nhấn biểu tượng để thêm biểu đồ",
-            PhType::Table => "Nhấn biểu tượng để thêm bảng",
-            PhType::Diagram => "Nhấn biểu tượng để thêm sơ đồ",
-            PhType::Media => "Nhấn biểu tượng để thêm phương tiện",
-            PhType::Picture | PhType::ClipArt => "Nhấn biểu tượng để thêm ảnh",
-            PhType::Date => "Ngày",
-            PhType::Footer => "Chân trang",
+            PhType::Title | PhType::CtrTitle => "Click to add title",
+            PhType::SubTitle => "Click to add subtitle",
+            PhType::Body | PhType::Obj => "Click to add text",
+            PhType::Chart => "Click icon to add chart",
+            PhType::Table => "Click icon to add table",
+            PhType::Diagram => "Click icon to add SmartArt graphic",
+            PhType::Media => "Click icon to add media",
+            PhType::Picture | PhType::ClipArt => "Click icon to add picture",
+            PhType::Date => "Date",
+            PhType::Footer => "Footer",
             PhType::SlideNum => "‹#›",
             PhType::Header => "Đầu trang",
             PhType::SlideImage => "",

@@ -111,6 +111,9 @@ pub struct RenderOpts<'a> {
     /// only what is on the slide is drawn over transparency: PNG export with a transparent
     /// background. Shapes filled with the background (`useBgFill`) still show it.
     pub transparent_background: bool,
+    /// The interface's wording of an empty placeholder's English prompt (`PhType::prompt`), for
+    /// editor rendering; `None` shows the English.
+    pub prompt: Option<fn(&'static str) -> String>,
 }
 
 impl Default for RenderOpts<'_> {
@@ -131,6 +134,7 @@ impl Default for RenderOpts<'_> {
             date_text: None,
             now: None,
             transparent_background: false,
+            prompt: None,
         }
     }
 }

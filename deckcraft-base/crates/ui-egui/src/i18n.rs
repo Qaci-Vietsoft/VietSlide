@@ -213,6 +213,12 @@ pub fn display_title(raw: &str) -> String {
     if recovered { fmt(t("{title} (Recovered)"), &[("title", &title)]) } else { title }
 }
 
+/// An empty placeholder's English prompt ("Click to add title") in the interface language, for
+/// `RenderOpts::prompt`.
+pub fn placeholder_prompt(english: &'static str) -> String {
+    t(english).to_owned()
+}
+
 /// A comment author as the interface shows it: the default name in the current language.
 pub fn display_author(author: &str) -> &str {
     if author == "Presenter" { t("Presenter") } else { author }

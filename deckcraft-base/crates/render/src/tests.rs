@@ -66,6 +66,19 @@ fn a_quick_style_fills_an_empty_placeholder() {
     assert_eq!(img.pixel(280, 185), [255, 255, 255, 255], "an unformatted placeholder has no fill");
 }
 
+/// QA 2026-12-18: an empty title showed its prompt in Vietnamese in an English interface. The
+/// prompt is English and the editor's wording function decides what is drawn.
+#[test]
+fn an_empty_placeholder_shows_its_prompt_in_the_wording_given() {
+    // The default slide's empty title and subtitle show prompts in edit view.
+    let p = Presentation::default();
+    assert!(PhType::Title.prompt().is_ascii(), "the model's prompt is the English key");
+    let draw = |prompt| render_slide(&p, 0, &RenderOpts { scale: 0.5, edit: true, prompt, ..Default::default() });
+    let english = draw(None);
+    let worded = draw(Some(|_: &'static str| "WWWWWWWWWWWWWWWWWWWWWWWWWW".to_owned()));
+    assert_ne!(english.pixels, worded.pixels, "the wording function changes the drawn prompt");
+}
+
 #[test]
 fn render_shapes_draws_the_selection_on_a_transparent_canvas() {
     let sh = Shape {

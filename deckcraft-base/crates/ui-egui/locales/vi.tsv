@@ -1344,3 +1344,20 @@ compact	Outline	Viền
 	Quick fixes for 3 common problems	Xử lý nhanh 3 lỗi thường gặp
 	Notes & safety	Chú thích & Lưu ý an toàn
 	File: {name} ({kb} KB)	Tệp: {name} ({kb} KB)
+	Page {p} of {n}	Trang {p} / {n}
+	Sheet {p} of {n}	Trang tính {p} / {n}
+	Preview: page {p} of {n}	Xem trước: trang {p} / {n}
+	Preview: sheet {p} of {n}	Xem trước: trang tính {p} / {n}
+	No pages	Không có trang nào
+	No sheets	Không có trang tính nào
+	Zoom in	Phóng to
+	Zoom out	Thu nhỏ
+	Rendering preview	Đang dựng bản xem trước
+	Click to add title	Nhấn để thêm tiêu đề
+	Click to add subtitle	Nhấn để thêm phụ đề
+	Click to add text	Nhấn để thêm nội dung
+	Click icon to add chart	Nhấn biểu tượng để thêm biểu đồ
+	Click icon to add table	Nhấn biểu tượng để thêm bảng
+	Click icon to add SmartArt graphic	Nhấn biểu tượng để thêm sơ đồ
+	Click icon to add media	Nhấn biểu tượng để thêm phương tiện
+	Click icon to add picture	Nhấn biểu tượng để thêm ảnh

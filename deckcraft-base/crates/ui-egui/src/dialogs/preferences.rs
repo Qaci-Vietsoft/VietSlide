@@ -88,7 +88,8 @@ pub(crate) fn of(app: &SlideApp) -> PrefDraft {
         snap_to_grid: prefs.snap_to_grid,
         smart_quotes: prefs.smart_quotes,
         autocorrect: prefs.autocorrect,
-        author: prefs.author.clone(),
+        // The default name ("Presenter") shows in the interface language; an unchanged field keeps it stored as is.
+        author: crate::i18n::display_author(&prefs.author).to_owned(),
         ac_two_initials: prefs.ac_two_initials,
         ac_sentence_caps: prefs.ac_sentence_caps,
         ac_days: prefs.ac_days,
@@ -138,7 +139,7 @@ pub(crate) fn write(app: &mut SlideApp, draft: &PrefDraft) {
         ac_ordinals,
         ac_lists,
     );
-    if prefs.author != draft.author {
+    if draft.author != crate::i18n::display_author(&prefs.author) {
         prefs.author.clone_from(&draft.author);
     }
 }
@@ -284,8 +285,14 @@ impl PreferencesModel for PreferencesDialog {
         let general = GroupSpec::new(
             Some(tl!("General")),
             vec![
-                // A plain switch row, aligned with the page's other settings (a custom row sat indented).
-                RowSpec::new("dark", tl!("Dark appearance"), RowKind::Bool(d.dark)),
+                // A labelled choice like Measurement units: a check box here sat in the value
+                // column, under no label, and looked indented.
+                RowSpec::new(
+                    "dark",
+                    tl!("Appearance"),
+                    RowKind::choice(if d.dark { "dark" } else { "light" }, vec![Entry::new("light", tl!("Light")), Entry::new("dark", tl!("Dark"))]),
+                )
+                .pills(true),
                 RowSpec::new("uiScale", tl!("Interface size"), RowKind::Custom),
                 RowSpec::new("language", tl!("Interface language"), RowKind::choice(language, languages)),
                 RowSpec::new(
@@ -329,6 +336,7 @@ impl PreferencesModel for PreferencesDialog {
     fn set(&mut self, key: &str, value: PrefValue) {
         let json = match value {
             PrefValue::Bool(value) => json!(value),
+            PrefValue::Choice(value) if key == "dark" => json!(value == "dark"),
             PrefValue::Text(value) | PrefValue::Choice(value) => json!(value),
             PrefValue::Float(value) => json!(value),
             _ => return,

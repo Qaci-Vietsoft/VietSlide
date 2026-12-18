@@ -73,6 +73,8 @@ fn window(cc: &mut eframe::CreationContext<'_>, session: Session, services: Serv
         let host =
             craft::host::Host::builder(craft::host::AppInfo { id: "deckcraft", name: crate::flavor::app_name(), version: crate::flavor::version() })
                 .files(Arc::new(craft::host::ScriptedFiles::new()))
+                // As the app does, so craft-ui words follow the interface language.
+                .i18n(crate::i18n::host_i18n())
                 .build();
         let clipboard = craft::platform::clipboard::Clipboard::new(craft::platform::clipboard::MemoryClipboard::default());
         let mut platform = Platform {

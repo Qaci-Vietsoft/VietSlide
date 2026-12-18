@@ -755,3 +755,22 @@ fn local_history_buttons_restore_a_copy_without_discarding_current_edits() {
     assert_eq!(h.state().session.documents()[0].doc, current);
     std::fs::remove_dir_all(dir).unwrap();
 }
+
+/// QA 2026-12-18: in Vietnamese the print page still showed "Page 1 of 6" and named its
+/// preview "Print preview".
+#[test]
+fn the_print_page_speaks_the_interface_language() {
+    let mut session = Session::with_new();
+    session.execute("slide.new", &json!({})).unwrap();
+    let mut h = harness(session, Arc::new(ScriptedFiles::new()));
+    h.state_mut().run("app.language", json!({"language": "vi"})).unwrap();
+    h.state_mut().run("app.backstage", json!({"page": "print"})).unwrap();
+    h.run_steps(4);
+    let english: Vec<String> = h
+        .root()
+        .query_all_by(|node| node.label().or(node.value()).is_some_and(|text| text.contains("Page ") || text == "Print preview"))
+        .filter_map(|node| node.accesskit_node().label().or(node.accesskit_node().value()))
+        .collect();
+    assert!(english.is_empty(), "print page text left in English: {english:?}");
+    assert!(h.query_by_label(crate::tl!("Print preview")).is_some(), "the preview is named in Vietnamese");
+}

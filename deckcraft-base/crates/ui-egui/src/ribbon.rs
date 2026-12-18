@@ -247,13 +247,20 @@ pub fn show(app: &mut SlideApp, ui: &mut Ui) {
         // separate from the live button, just as for the compact ribbon body.
         let scope = if ui.is_sizing_pass() { ui.unique_id() } else { ui.scope_id() };
         ui.push_id(("ribbon-mode-switch", ui.is_sizing_pass(), scope), |ui| {
-            // One row of a fixed height: a bare right-to-left layout here took less than the button
-            // needs and cut off its lower half.
-            ui.allocate_ui_with_layout(egui::vec2(ui.available_width(), 24.0), egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                if ui.small_button(format!("▴ {}", tl!("Collapse to one row"))).clicked() {
-                    classic = false;
-                }
-            });
+            // The row reserves its whole height in the sizing pass too, so AppShell's measure of the
+            // ribbon includes it; a layout sized by its content measured short and cut off the
+            // button's lower half (and the marks under Vietnamese letters).
+            let label = format!("▴ {}", tl!("Collapse to one row"));
+            let galley =
+                egui::WidgetText::from(label.as_str()).into_galley(ui, Some(egui::TextWrapMode::Extend), f32::INFINITY, egui::TextStyle::Button);
+            let size = galley.size() + 2.0 * ui.spacing().button_padding;
+            let button = egui::Button::new(label).wrap_mode(egui::TextWrapMode::Extend);
+            let height = size.y + 6.0;
+            let (row, _) = ui.allocate_exact_size(egui::vec2(ui.available_width(), height), egui::Sense::hover());
+            let rect = egui::Rect::from_min_size(egui::pos2(row.right() - size.x - 4.0, row.center().y - size.y / 2.0), size);
+            if ui.put(rect, button).clicked() {
+                classic = false;
+            }
         });
         ui.ctx().data_mut(|d| d.insert_temp(classic_id, classic));
     }
