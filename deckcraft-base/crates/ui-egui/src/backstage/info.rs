@@ -60,6 +60,14 @@ pub(super) fn task_row(ui: &mut Ui, icon: Icon, label: &'static str, title: &'st
         .unwrap_or(false)
 }
 
+/// A saved version's UTC timestamp (RFC 3339) as local date and time to the second; text that is
+/// not a timestamp is shown as it is.
+pub(super) fn local_time(saved: &str) -> String {
+    chrono::DateTime::parse_from_rfc3339(saved)
+        .map(|at| at.with_timezone(&chrono::Local).format("%d/%m/%Y %H:%M:%S").to_string())
+        .unwrap_or_else(|_| saved.to_owned())
+}
+
 /// The presentation's location, inspection actions and editable document properties.
 pub(super) fn info(app: &mut SlideApp, ui: &mut Ui, _cx: &mut BodyCx<'_>, bs: &mut Backstage) {
     let Ok(v) = app.session.execute("file.info", &json!({})) else {
@@ -69,18 +77,24 @@ pub(super) fn info(app: &mut SlideApp, ui: &mut Ui, _cx: &mut BodyCx<'_>, bs: &m
     let path = v.get("path").and_then(Value::as_str).map(str::to_string);
     let title = super::studio_home::clean_title(v.get("title").and_then(Value::as_str).unwrap_or(""));
     let dirty = v.get("dirty").and_then(Value::as_bool).unwrap_or(false);
+    // List the saved versions when Info first shows this file: one engine call, not one per frame.
+    if bs.versions_for != path {
+        bs.versions_for.clone_from(&path);
+        bs.versions = if path.is_some() { app.session.execute("file.versions.list", &json!({})).ok() } else { None };
+    }
     Text::new(title).role(TypeRole::Display).tone(Tone::Accent).show(ui);
     Text::new(path.as_deref().unwrap_or(tl!("Not saved yet")).to_string()).shade(Shade::Muted).show(ui);
     if let Some(path) = &path {
         Row::new().wrap(true).show(ui, |ui, _| {
-            if Button::new(tl!("Copy path")).show(ui).clicked() {
+            // Plain egui buttons, as for the version history below: labels are never cut short.
+            if ui.add(egui::Button::new(tl!("Copy path")).wrap_mode(egui::TextWrapMode::Extend)).clicked() {
                 match ClipboardHandle::of(ui.ctx()).offer(&[ClipItem::Text(path.as_str().into())]) {
-                    Ok(_) => app.set_status("Copied the path"),
+                    Ok(_) => app.set_status(tl!("Copied the path")),
                     Err(reason) => app.set_status(reason.to_string()),
                 }
             }
             #[cfg(not(target_arch = "wasm32"))]
-            if Button::new(tl!("Open file location")).show(ui).clicked() {
+            if ui.add(egui::Button::new(tl!("Open file location")).wrap_mode(egui::TextWrapMode::Extend)).clicked() {
                 app.reveal_file(std::path::PathBuf::from(path));
             }
         });
@@ -145,7 +159,7 @@ pub(super) fn info(app: &mut SlideApp, ui: &mut Ui, _cx: &mut BodyCx<'_>, bs: &m
                     let saved = row["saved"].as_str().unwrap_or("");
                     ui.push_id(id, |ui| {
                         ui.horizontal_wrapped(|ui| {
-                            ui.label(saved);
+                            ui.label(local_time(saved));
                             if ui.add(egui::Button::new(tl!("Open Version as Copy")).wrap_mode(egui::TextWrapMode::Extend)).clicked() {
                                 let _ = app.run("file.versions.open", json!({"id": id}));
                             }

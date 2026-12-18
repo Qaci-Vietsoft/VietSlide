@@ -38,7 +38,8 @@ pub(crate) fn chart_design(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
             .label(tl!("Edit Data"))
             .arrangement(Arrangement::Stacked)
             .show(ui);
-        if Button::new(crate::i18n::t_flat("Dán từ Excel")).icon(Icon::Paste.id()).arrangement(Arrangement::Stacked).show(ui).clicked() {
+        if Button::new(crate::i18n::t_flat(tl!("Paste from Spreadsheet"))).icon(Icon::Paste.id()).arrangement(Arrangement::Stacked).show(ui).clicked()
+        {
             match craft::ui::runtime::commands::ClipboardHandle::of(ui.ctx()).read_text() {
                 Ok(Some(tsv)) if !tsv.trim().is_empty() => {
                     let mut params = json!({"tsv": tsv});
@@ -46,12 +47,12 @@ pub(crate) fn chart_design(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
                         params["id"] = json!(id.0);
                     }
                     match app.run("chart.pasteTsv", params) {
-                        Ok(_) => app.set_status("Đã dán dữ liệu bảng từ Excel/VietCell vào biểu đồ."),
-                        Err(e) => app.set_status(format!("Lỗi dán dữ liệu biểu đồ: {e}")),
+                        Ok(_) => app.set_status(tl!("Pasted the spreadsheet data into the chart.")),
+                        Err(e) => app.set_status(crate::i18n::fmt(tl!("Couldn't paste the chart data: {reason}"), &[("reason", &e.to_string())])),
                     }
                 }
-                Ok(_) => app.set_status("Clipboard trống — hãy copy vùng ô từ Excel/VietCell trước."),
-                Err(e) => app.set_status(format!("Không đọc được clipboard: {e}")),
+                Ok(_) => app.set_status(tl!("The clipboard is empty. Copy cells from a spreadsheet first.")),
+                Err(e) => app.set_status(crate::i18n::fmt(tl!("Couldn't read the clipboard: {reason}"), &[("reason", &e.to_string())])),
             }
         }
     });

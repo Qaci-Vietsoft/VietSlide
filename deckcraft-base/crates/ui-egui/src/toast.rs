@@ -4,15 +4,20 @@ use crate::SlideApp;
 
 /// The notice for fonts a presentation uses that aren't installed, or `None` when all are.
 pub fn missing_fonts_message(fonts: &[String]) -> Option<String> {
+    let fmt = crate::i18n::fmt;
     let names = match fonts {
         [] => return None,
         [a] => a.clone(),
-        [a, b] => format!("{a} and {b}"),
-        [a, b, c] => format!("{a}, {b} and {c}"),
-        [a, b, c, rest @ ..] => format!("{a}, {b}, {c} and {} more", rest.len()),
+        [a, b] => fmt(tl!("{a} and {b}"), &[("a", a), ("b", b)]),
+        [a, b, c] => fmt(tl!("{a}, {b} and {c}"), &[("a", a), ("b", b), ("c", c)]),
+        [a, b, c, rest @ ..] => fmt(tl!("{a}, {b}, {c} and {n} more"), &[("a", a), ("b", b), ("c", c), ("n", &rest.len().to_string())]),
     };
-    let (it, them) = if fonts.len() == 1 { ("isn't", "it") } else { ("aren't", "them") };
-    Some(format!("{names} {it} installed on this computer. Text that uses {them} is shown in a similar font."))
+    let message = if fonts.len() == 1 {
+        tl!("{names} isn't installed on this computer. Text that uses it is shown in a similar font.")
+    } else {
+        tl!("{names} aren't installed on this computer. Text that uses them is shown in a similar font.")
+    };
+    Some(fmt(message, &[("names", &names)]))
 }
 
 /// Notify about the active presentation's missing fonts, once per opened document.

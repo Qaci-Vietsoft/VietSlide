@@ -210,9 +210,7 @@ pub(super) fn template_preview_shapes(r: egui::Rect, name: &str, th: &deckcraft_
 
     let w = r.width();
     let h = r.height();
-    let at = |x: f32, y: f32, bw: f32, bh: f32| {
-        egui::Rect::from_min_size(egui::pos2(r.left() + x * w, r.top() + y * h), egui::vec2(bw * w, bh * h))
-    };
+    let at = |x: f32, y: f32, bw: f32, bh: f32| egui::Rect::from_min_size(egui::pos2(r.left() + x * w, r.top() + y * h), egui::vec2(bw * w, bh * h));
     let mut shapes = vec![egui::Shape::rect_filled(r, 4.0, bg)];
 
     match name {

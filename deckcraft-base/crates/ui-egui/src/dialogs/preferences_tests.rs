@@ -143,7 +143,8 @@ fn autocorrect_list_edits_survive_nested_and_preferences_cancel() {
         assert!(h.state().session.prefs.ac_entries.iter().any(|(key, value)| key == from && value == to), "Add reaches the engine");
         if remove {
             set(&mut h, "from", json!(from));
-            h.get_by_role_and_label(egui::accesskit::Role::Button, "Delete").click_accesskit();
+            // The ribbon's Delete button shares the name; the dialog's own is drawn after it.
+            h.get_all_by_role_and_label(egui::accesskit::Role::Button, "Delete").last().unwrap().click_accesskit();
             h.run_steps(2);
             assert!(!h.state().session.prefs.ac_entries.iter().any(|(key, _)| key == from), "Delete reaches the engine");
         }

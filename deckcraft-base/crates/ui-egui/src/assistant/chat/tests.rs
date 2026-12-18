@@ -199,10 +199,11 @@ fn chat_composer_and_send_stay_inside_small_and_large_windows() {
             assert!(bounds.contains_rect(h.get_by_role_and_label(Role::MultilineTextInput, "Message").rect()));
             assert!(bounds.contains_rect(h.get_by_role_and_label(Role::Button, "Send").rect()));
             assert!(
-                h.get_by_role_and_label(Role::Button, "Send").rect().bottom() <= h.get_by_role_and_label(Role::Button, "Vừa").rect().top(),
+                h.get_by_role_and_label(Role::Button, "Send").rect().bottom()
+                    <= h.get_by_role_and_label(Role::Button, crate::i18n::tc("compact", "Fit")).rect().top(),
                 "composer action must stay above the status bar: send={:?} status={:?}",
                 h.get_by_role_and_label(Role::Button, "Send").rect(),
-                h.get_by_role_and_label(Role::Button, "Vừa").rect()
+                h.get_by_role_and_label(Role::Button, crate::i18n::tc("compact", "Fit")).rect()
             );
             let snapshot: Snapshot = serde_json::from_value(h.state_mut().run("ai.chatContext", json!({"notes":true})).unwrap()).unwrap();
             let plan = Plan {

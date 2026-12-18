@@ -137,6 +137,8 @@ pub enum ExportTask {
     Handouts,
     /// A copy in a selected presentation, text or picture format.
     FileType,
+    /// An MP4 video or an animated GIF of the slides.
+    Video,
 }
 
 /// The File tab's state while it is open.
@@ -156,6 +158,8 @@ pub struct Backstage {
     props: Vec<String>,
     /// Info: local history fetched on demand, never read from disk during painting.
     versions: Option<Value>,
+    /// Info: the file [`Self::versions`] was listed for, so opening Info on another file lists its own.
+    versions_for: Option<String>,
     /// Which slides the print preview and output include.
     pub print_scope: PrintScope,
     /// A one-based slide range when the scope is custom.
@@ -196,6 +200,7 @@ impl Backstage {
             query: String::new(),
             props: vec![String::new(); PROPERTIES.len()],
             versions: None,
+            versions_for: None,
             print_scope: PrintScope::All,
             print_range: String::new(),
             print_layout: "slides",

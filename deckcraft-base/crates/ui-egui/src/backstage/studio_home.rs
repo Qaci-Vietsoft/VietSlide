@@ -21,14 +21,7 @@ pub(super) fn clean_title(raw: &str) -> String {
 }
 
 /// Renders the unified File Backstage shell for every File page (Home, New, Open, Info, Save As, Print, Export, About).
-pub(super) fn show_unified(
-    app: &mut SlideApp,
-    ui: &mut Ui,
-    cx: &mut BodyCx<'_>,
-    bs: &mut Backstage,
-    out: &mut Outcome,
-    focus: bool,
-) {
+pub(super) fn show_unified(app: &mut SlideApp, ui: &mut Ui, cx: &mut BodyCx<'_>, bs: &mut Backstage, out: &mut Outcome, focus: bool) {
     let dark = app.ui.brightness == crate::state::Brightness::Dark;
     let t = studio::style(ui, dark);
     let current = bs.page;
@@ -52,50 +45,41 @@ pub(super) fn show_unified(
         let pad_x = 40.0_f32.min((room.width() * 0.05).max(16.0));
         let max_w = if current == Page::Print { 1240.0 } else { 1040.0 };
         let content_w = (room.width() - pad_x * 2.0).clamp(480.0, max_w).min((room.width() - 24.0).max(240.0));
-        let left_x = if current == Page::Home {
-            room.center().x - content_w * 0.5
-        } else {
-            room.left() + pad_x
-        };
+        let left_x = if current == Page::Home { room.center().x - content_w * 0.5 } else { room.left() + pad_x };
         let content_rect = Rect::from_min_size(pos2(left_x.max(room.left() + 12.0), room.top()), vec2(content_w, room.height()));
 
         ui.scope_builder(UiBuilder::new().max_rect(content_rect).layout(Layout::top_down(Align::Min)), |ui| {
-            egui::ScrollArea::vertical()
-                .id_salt(("unified-backstage-scroll", current))
-                .auto_shrink([false, false])
-                .show(ui, |ui| {
-                    ui.set_width(content_w);
-                    ui.add_space(24.0);
-                    if current == Page::Home {
-                        home_body(app, ui, out, &t, content_w);
-                    } else {
-                        let page_notice = app
-                            .fresh_status()
-                            .or_else(|| (current == Page::Open).then(|| app.status.as_ref().map(|(m, _)| m.as_str())).flatten());
-                        if let Some(message) = page_notice {
-                            let _ = Text::new(message.to_owned()).tone(craft::theme::variant::Tone::Accent).show(ui);
-                            ui.add_space(8.0);
-                            ui.ctx().request_repaint_after(std::time::Duration::from_millis(500));
-                        }
-                        Text::new(tl!(current.label())).role(TypeRole::Display).show(ui);
-                        ui.add_space(16.0);
-                        match current {
-                            Page::Home => {}
-                            Page::New => super::files::new_page(app, ui, cx, bs),
-                            Page::Open => super::files::open_page(app, ui, cx, bs),
-                            Page::Info => super::info::info(app, ui, cx, bs),
-                            Page::SaveAs => super::info::save_as(app, ui, cx, bs, out),
-                            Page::Print => super::print::print(app, ui, cx, bs),
-                            Page::Export => super::print::export(app, ui, cx, bs),
-                            Page::About => super::info::about(app, ui, cx),
-                        }
+            egui::ScrollArea::vertical().id_salt(("unified-backstage-scroll", current)).auto_shrink([false, false]).show(ui, |ui| {
+                ui.set_width(content_w);
+                ui.add_space(24.0);
+                if current == Page::Home {
+                    home_body(app, ui, out, &t, content_w);
+                } else {
+                    let page_notice =
+                        app.fresh_status().or_else(|| (current == Page::Open).then(|| app.status.as_ref().map(|(m, _)| m.as_str())).flatten());
+                    if let Some(message) = page_notice {
+                        let _ = Text::new(message.to_owned()).tone(craft::theme::variant::Tone::Accent).show(ui);
+                        ui.add_space(8.0);
+                        ui.ctx().request_repaint_after(std::time::Duration::from_millis(500));
                     }
-                    ui.add_space(36.0);
-                });
+                    Text::new(tl!(current.label())).role(TypeRole::Display).show(ui);
+                    ui.add_space(16.0);
+                    match current {
+                        Page::Home => {}
+                        Page::New => super::files::new_page(app, ui, cx, bs),
+                        Page::Open => super::files::open_page(app, ui, cx, bs),
+                        Page::Info => super::info::info(app, ui, cx, bs),
+                        Page::SaveAs => super::info::save_as(app, ui, cx, bs, out),
+                        Page::Print => super::print::print(app, ui, cx, bs),
+                        Page::Export => super::print::export(app, ui, cx, bs),
+                        Page::About => super::info::about(app, ui, cx),
+                    }
+                }
+                ui.add_space(36.0);
+            });
         });
 
-        if craft::ui::runtime::keys::with_window_intents(ui.ctx(), false, |intents| intents.take(craft::ui::runtime::keys::Intent::Cancel))
-            && has_doc
+        if craft::ui::runtime::keys::with_window_intents(ui.ctx(), false, |intents| intents.take(craft::ui::runtime::keys::Intent::Cancel)) && has_doc
         {
             out.close = true;
         }
@@ -107,15 +91,7 @@ enum SideAction {
     Nav(Nav),
 }
 
-fn navigation(
-    app: &mut SlideApp,
-    ui: &mut Ui,
-    rail: Rect,
-    bs: &Backstage,
-    out: &mut Outcome,
-    t: &Tokens,
-    focus: bool,
-) {
+fn navigation(app: &mut SlideApp, ui: &mut Ui, rail: Rect, bs: &Backstage, out: &mut Outcome, t: &Tokens, focus: bool) {
     let current = bs.page;
     let has_doc = app.session.active().is_some();
     let mut y = rail.top() + 12.0;
@@ -283,11 +259,8 @@ fn home_body(app: &mut SlideApp, ui: &mut Ui, out: &mut Outcome, t: &Tokens, wid
         ui.label(egui::RichText::new(format!("{}  ·  {title}", tl!("File"))).font(studio::font(12.5)).color(t.text_dim));
         if has_doc {
             ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
-                let (badge_text, badge_color) = if saved {
-                    (tl!("Saved"), Color32::from_rgb(22, 136, 74))
-                } else {
-                    (tl!("Not saved yet"), t.text_dim)
-                };
+                let (badge_text, badge_color) =
+                    if saved { (tl!("Saved"), Color32::from_rgb(22, 136, 74)) } else { (tl!("Not saved yet"), t.text_dim) };
                 egui::Frame::new()
                     .fill(badge_color.gamma_multiply(0.10))
                     .corner_radius(CornerRadius::same(10))
@@ -304,9 +277,7 @@ fn home_body(app: &mut SlideApp, ui: &mut Ui, out: &mut Outcome, t: &Tokens, wid
     ui.horizontal(|ui| {
         ui.label(egui::RichText::new(tl!("Create a new presentation")).font(studio::bold(18.0)).color(t.text));
         ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
-            let more = ui.add(
-                egui::Button::new(egui::RichText::new(tl!("See all templates")).font(studio::bold(12.5)).color(t.accent)).frame(false),
-            );
+            let more = ui.add(egui::Button::new(egui::RichText::new(tl!("See all templates")).font(studio::bold(12.5)).color(t.accent)).frame(false));
             if more.clicked() {
                 out.page = Some(Page::New);
             }
@@ -319,12 +290,8 @@ fn home_body(app: &mut SlideApp, ui: &mut Ui, out: &mut Outcome, t: &Tokens, wid
     let card_h = (card_w * 9.0 / 16.0).clamp(96.0, 150.0);
     let themes = deckcraft_model::theme::builtin_themes();
     let mut choices: Vec<(Option<(&'static str, &'static str)>, String)> = vec![(None, tl!("Blank Presentation").to_owned())];
-    choices.extend(
-        deckcraft_engine::templates::starters()
-            .iter()
-            .take(3)
-            .map(|starter| (Some((starter.name, starter.theme)), starter.name.to_owned())),
-    );
+    choices
+        .extend(deckcraft_engine::templates::starters().iter().take(3).map(|starter| (Some((starter.name, starter.theme)), starter.name.to_owned())));
 
     let (row_rect, _) = ui.allocate_exact_size(vec2(width, card_h + 34.0), egui::Sense::hover());
     for (index, (starter_info, label)) in choices.into_iter().enumerate() {
@@ -431,9 +398,7 @@ fn home_body(app: &mut SlideApp, ui: &mut Ui, out: &mut Outcome, t: &Tokens, wid
     ui.horizontal(|ui| {
         ui.label(egui::RichText::new(tl!("Recent Presentations")).font(studio::bold(18.0)).color(t.text));
         ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
-            let open_all = ui.add(
-                egui::Button::new(egui::RichText::new(tl!("See all")).font(studio::bold(12.5)).color(t.accent)).frame(false),
-            );
+            let open_all = ui.add(egui::Button::new(egui::RichText::new(tl!("See all")).font(studio::bold(12.5)).color(t.accent)).frame(false));
             if open_all.clicked() {
                 out.page = Some(Page::Open);
             }

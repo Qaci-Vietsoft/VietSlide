@@ -66,27 +66,30 @@ fn header_frame(t: &Tokens) -> egui::Frame {
     egui::Frame::new().fill(t.card).stroke(Stroke::new(0.7, t.border)).corner_radius(CornerRadius::same(3))
 }
 
+/// The width the tab strip's trailing actions take, measured from their labels in the current
+/// language, so the tabs get the rest of the row.
+pub(super) fn header_width(ui: &Ui, t: &Tokens, wide: bool) -> f32 {
+    let labels: &[&str] =
+        if wide { &[tl!("Comments"), tl!("AI Assistant"), tl!("Present"), tl!("Export ▾")] } else { &[tl!("Present"), tl!("Export ▾")] };
+    let content: f32 =
+        labels.iter().map(|label| ui.painter().layout_no_wrap((*label).to_owned(), FontId::proportional(13.0), t.text).size().x + 39.0).sum();
+    content + 4.0 * labels.len().saturating_sub(1) as f32 + 8.0
+}
+
 pub(super) fn header_actions(app: &mut SlideApp, ui: &mut Ui, t: &Tokens, wide: bool) {
     ui.spacing_mut().item_spacing.x = 4.0;
-    let labels: &[&str] = if wide {
-        &["Bình luận", "Trợ lý AI", "Chiếu ngay", "Xuất ▾"]
-    } else {
-        &["Chiếu ngay", "Xuất ▾"]
-    };
-    let content_width: f32 =
-        labels.iter().map(|label| ui.painter().layout_no_wrap((*label).to_owned(), FontId::proportional(13.0), t.text).size().x + 39.0).sum();
-    let room = (ui.available_width() - content_width - 4.0 * labels.len().saturating_sub(1) as f32 - 8.0).max(0.0);
+    let room = (ui.available_width() - header_width(ui, t, wide)).max(0.0);
     ui.add_space(room);
     if wide {
         header_frame(t).show(ui, |ui| {
-            action(ui, Icon::CommentsBubble, "Bình luận", "view.pane", json!({"pane":"comments","toggle":true}), t);
+            action(ui, Icon::CommentsBubble, tl!("Comments"), "view.pane", json!({"pane":"comments","toggle":true}), t);
         });
         header_frame(t).show(ui, |ui| {
-            action(ui, Icon::Sparkle, "Trợ lý AI", "view.pane", json!({"pane":"assistant","toggle":true}), t);
+            action(ui, Icon::Sparkle, tl!("AI Assistant"), "view.pane", json!({"pane":"assistant","toggle":true}), t);
         });
     }
     header_frame(t).show(ui, |ui| {
-        action(ui, Icon::PlayFromStart, "Chiếu ngay", "show.fromCurrent", json!({}), t);
+        action(ui, Icon::PlayFromStart, tl!("Present"), "show.fromCurrent", json!({}), t);
     });
     let mut export_style = *t;
     export_style.text = Color32::WHITE;
@@ -95,17 +98,19 @@ pub(super) fn header_actions(app: &mut SlideApp, ui: &mut Ui, t: &Tokens, wide: 
     let response = egui::Frame::new()
         .fill(Color32::from_rgb(194, 65, 12))
         .corner_radius(CornerRadius::same(4))
-        .show(ui, |ui| tool(ui, Icon::Export, "Xuất ▾", false, &export_style))
+        .show(ui, |ui| tool(ui, Icon::Export, tl!("Export ▾"), false, &export_style))
         .inner;
     egui::Popup::menu(&response).show(|ui| {
-        item(app, ui, "Lưu bản sao (.pptx / .odp)…", "app.backstage", json!({"page":"saveAs"}));
-        item(app, ui, "Xuất PDF hoặc ảnh…", "app.exportDialog", json!({}));
+        item(app, ui, tl!("Save a Copy (.pptx / .odp)…"), "app.backstage", json!({"page":"saveAs"}));
+        item(app, ui, tl!("Export PDF or Pictures…"), "app.exportDialog", json!({}));
     });
 }
 
 pub(super) fn clipboard(_app: &mut SlideApp, ui: &mut Ui, t: &Tokens) {
     menu(ui, Icon::Paste, "", t, |ui| {
-        for (icon, label, id) in [(Icon::Paste, "Dán", "edit.paste"), (Icon::Cut, "Cắt", "edit.cut"), (Icon::Copy, "Sao chép", "edit.copy")] {
+        for (icon, label, id) in
+            [(Icon::Paste, tl!("Paste"), "edit.paste"), (Icon::Cut, tl!("Cut"), "edit.cut"), (Icon::Copy, tl!("Copy"), "edit.copy")]
+        {
             if action(ui, icon, label, id, json!({}), t) {
                 ui.close();
             }
@@ -127,106 +132,108 @@ pub(super) fn font_sizes(ui: &mut Ui, t: &Tokens) {
 
 pub(super) fn home_drawing(app: &mut SlideApp, ui: &mut Ui, t: &Tokens) {
     menu(ui, Icon::ShapeFill, "▾", t, |ui| {
-        for (label, color) in [("Xanh", "#2E6FD8"), ("Cam", "#E85D1A"), ("Đỏ", "#C82828"), ("Trắng", "#FFFFFF")] {
+        for (label, color) in
+            [(tl!("Blue"), "#2E6FD8"), (tl!("Orange"), "#E85D1A"), (tl!("Red"), "#C82828"), (crate::i18n::tc("compact", "White"), "#FFFFFF")]
+        {
             item(app, ui, label, "shape.fill", json!({"color":color}));
         }
-        item(app, ui, "Không tô", "shape.fill", json!({"none":true}));
+        item(app, ui, crate::i18n::tc("compact", "No Fill"), "shape.fill", json!({"none":true}));
     });
     menu(ui, Icon::Arrange, "▾", t, |ui| {
         for (label, id) in [
-            ("Đưa lên trên cùng", "arrange.bringToFront"),
-            ("Đưa xuống dưới cùng", "arrange.sendToBack"),
-            ("Nhóm", "arrange.group"),
-            ("Bỏ nhóm", "arrange.ungroup"),
-            ("Xoay trái", "arrange.rotateLeft"),
-            ("Xoay phải", "arrange.rotateRight"),
+            (tl!("Bring to Front"), "arrange.bringToFront"),
+            (tl!("Send to Back"), "arrange.sendToBack"),
+            (tl!("Group"), "arrange.group"),
+            (tl!("Ungroup"), "arrange.ungroup"),
+            (tl!("Rotate Left"), "arrange.rotateLeft"),
+            (tl!("Rotate Right"), "arrange.rotateRight"),
         ] {
             item(app, ui, label, id, json!({}));
         }
         ui.separator();
-        for (label, edge) in [("Căn trái", "left"), ("Căn giữa", "center"), ("Căn phải", "right")] {
+        for (label, edge) in [(tl!("Align Left"), "left"), (tl!("Center"), "center"), (tl!("Align Right"), "right")] {
             item(app, ui, label, "arrange.align", json!({"edge":edge}));
         }
     });
-    action(ui, Icon::Search, "Tìm", "app.dialog", json!({"id":"find"}), t);
+    action(ui, Icon::Search, tl!("Find"), "app.dialog", json!({"id":"find"}), t);
 }
 
 pub(super) fn animations(app: &mut SlideApp, ui: &mut Ui, t: Tokens) {
-    action(ui, Icon::Preview, "Xem trước", "animation.preview", json!({}), &t);
+    action(ui, Icon::Preview, tl!("Preview"), "animation.preview", json!({}), &t);
     bar_sep(ui, &t);
-    for (name, effect) in [("Xuất hiện", "appear"), ("Mờ dần", "fade"), ("Bay vào", "fly"), ("Phóng to", "zoom"), ("Xoay", "spin")] {
+    for (name, effect) in [(tl!("Appear"), "appear"), (tl!("Fade"), "fade"), (tl!("Fly In"), "fly"), (tl!("Zoom In"), "zoom"), ("Xoay", "spin")] {
         action(ui, Icon::AnimEntrance, name, "animation.set", json!({"effect":effect}), &t);
     }
-    menu(ui, Icon::AddAnimation, "Thêm hiệu ứng ▾", &t, |ui| {
-        for (name, effect) in [("Xuất hiện", "appear"), ("Mờ dần", "fade"), ("Nhấp nháy", "pulse"), ("Thoát mờ", "fadeOut")] {
+    menu(ui, Icon::AddAnimation, tl!("Add Animation ▾"), &t, |ui| {
+        for (name, effect) in [(tl!("Appear"), "appear"), (tl!("Fade"), "fade"), (tl!("Pulse"), "pulse"), (tl!("Fade Out"), "fadeOut")] {
             item(app, ui, name, "animation.add", json!({"effect":effect}));
         }
     });
     bar_sep(ui, &t);
-    action(ui, Icon::AnimationPane, "Ngăn hoạt ảnh", "view.pane", json!({"pane":"animation","toggle":true}), &t);
+    action(ui, Icon::AnimationPane, tl!("Animation Pane"), "view.pane", json!({"pane":"animation","toggle":true}), &t);
 }
 
 pub(super) fn slide_show(app: &mut SlideApp, ui: &mut Ui, t: Tokens) {
-    action(ui, Icon::PlayFromStart, "Từ đầu", "show.start", json!({}), &t);
-    action(ui, Icon::PlayFromCurrent, "Từ trang hiện tại", "show.fromCurrent", json!({}), &t);
-    action(ui, Icon::PresenterView, "Dạng xem diễn giả", "show.start", json!({"presenter":true}), &t);
+    action(ui, Icon::PlayFromStart, tl!("From Beginning"), "show.start", json!({}), &t);
+    action(ui, Icon::PlayFromCurrent, tl!("From Current Slide"), "show.fromCurrent", json!({}), &t);
+    action(ui, Icon::PresenterView, tl!("Presenter View"), "show.start", json!({"presenter":true}), &t);
     bar_sep(ui, &t);
-    action(ui, Icon::CustomShow, "Trình chiếu tùy chỉnh", "app.dialog", json!({"id":"customShow"}), &t);
-    action(ui, Icon::RehearseTimings, "Tập thời gian", "show.start", json!({"rehearse":true}), &t);
-    menu(ui, Icon::SetUpShow, "Thiết lập ▾", &t, |ui| {
-        item(app, ui, "Thiết lập trình chiếu…", "app.dialog", json!({"id":"setupShow"}));
-        item(app, ui, "Ẩn/hiện trang chiếu", "slide.hide", json!({}));
-        item(app, ui, "Điều khiển bằng điện thoại…", "app.phoneControl", json!({"on":true}));
+    action(ui, Icon::CustomShow, tl!("Custom Slide Show"), "app.dialog", json!({"id":"customShow"}), &t);
+    action(ui, Icon::RehearseTimings, tl!("Rehearse Timings"), "show.start", json!({"rehearse":true}), &t);
+    menu(ui, Icon::SetUpShow, tl!("Set Up ▾"), &t, |ui| {
+        item(app, ui, tl!("Set Up Slide Show…"), "app.dialog", json!({"id":"setupShow"}));
+        item(app, ui, tl!("Hide/Show Slide"), "slide.hide", json!({}));
+        item(app, ui, tl!("Phone Remote…"), "app.phoneControl", json!({"on":true}));
     });
 }
 
 pub(super) fn insert(app: &mut SlideApp, ui: &mut Ui, t: Tokens) {
-    action(ui, Icon::NewSlide, "Trang mới", "slide.new", json!({}), &t);
+    action(ui, Icon::NewSlide, crate::i18n::tc("compact", "New Slide"), "slide.new", json!({}), &t);
     bar_sep(ui, &t);
-    action(ui, Icon::TextBox, "Hộp văn bản", "insert.textBox", json!({}), &t);
-    menu(ui, Icon::Table, "Bảng ▾", &t, |ui| {
+    action(ui, Icon::TextBox, tl!("Text Box"), "insert.textBox", json!({}), &t);
+    menu(ui, Icon::Table, tl!("Table ▾"), &t, |ui| {
         for n in [2, 3, 4, 5] {
-            item(app, ui, &format!("Bảng {n} × {n}"), "insert.table", json!({"rows":n,"cols":n}));
+            item(app, ui, &crate::i18n::fmt(tl!("Table {n} × {n}"), &[("n", &n.to_string())]), "insert.table", json!({"rows":n,"cols":n}));
         }
-        item(app, ui, "Chèn bảng…", "app.dialog", json!({"id":"table"}));
+        item(app, ui, tl!("Insert Table…"), "app.dialog", json!({"id":"table"}));
     });
     menu(ui, Icon::Picture, "Ảnh ▾", &t, |ui| {
-        item(app, ui, "Ảnh từ máy…", "app.insertPictureDialog", json!({}));
-        item(app, ui, "Album ảnh…", "app.dialog", json!({"id":"photoAlbum"}));
+        item(app, ui, tl!("Pictures from This Device…"), "app.insertPictureDialog", json!({}));
+        item(app, ui, tl!("Photo Album…"), "app.dialog", json!({"id":"photoAlbum"}));
     });
     action(ui, Icon::Video, "Video", "app.insertVideoDialog", json!({}), &t);
     action(ui, Icon::Audio, "Âm thanh", "app.insertAudioDialog", json!({}), &t);
     bar_sep(ui, &t);
-    menu(ui, Icon::Shapes, "Hình dạng ▾", &t, |ui| {
+    menu(ui, Icon::Shapes, tl!("Shapes ▾"), &t, |ui| {
         for (name, preset) in [
-            ("Chữ nhật", "rect"),
-            ("Bo góc", "roundRect"),
+            (crate::i18n::tc("compact", "Rectangle"), "rect"),
+            (tl!("Rounded"), "roundRect"),
             ("Elip", "ellipse"),
-            ("Tam giác", "triangle"),
-            ("Mũi tên", "rightArrow"),
-            ("Ngôi sao", "star5"),
+            (tl!("Triangle"), "triangle"),
+            (tl!("Arrows"), "rightArrow"),
+            (tl!("Star"), "star5"),
         ] {
             item(app, ui, name, "shape.insert", json!({"preset":preset}));
         }
     });
-    menu(ui, Icon::Icons, "Biểu tượng ▾", &t, |ui| {
+    menu(ui, Icon::Icons, tl!("Icons ▾"), &t, |ui| {
         egui::ScrollArea::vertical().max_height(300.0).show(ui, |ui| {
             for icon in deckcraft_engine::icons::icons() {
                 item(app, ui, icon.label, "insert.icon", json!({"name":icon.name}));
             }
         });
     });
-    action(ui, Icon::SmartArt, "Sơ đồ", "app.dialog", json!({"id":"smartart"}), &t);
-    menu(ui, Icon::Chart, "Biểu đồ ▾", &t, |ui| {
-        for (label, kind) in [("Cột", "column"), ("Đường", "line"), ("Tròn", "pie"), ("Thanh ngang", "bar")] {
+    action(ui, Icon::SmartArt, tl!("Diagram"), "app.dialog", json!({"id":"smartart"}), &t);
+    menu(ui, Icon::Chart, tl!("Chart ▾"), &t, |ui| {
+        for (label, kind) in [(tl!("Column"), "column"), (crate::i18n::tc("compact", "Line"), "line"), (tl!("Pie"), "pie"), ("Thanh ngang", "bar")] {
             item(app, ui, label, "insert.chart", json!({"type":kind}));
         }
     });
     bar_sep(ui, &t);
-    action(ui, Icon::Link, "Liên kết", "app.dialog", json!({"id":"hyperlink"}), &t);
-    menu(ui, Icon::HeaderFooter, "Văn bản khác ▾", &t, |ui| {
-        item(app, ui, "Chữ nghệ thuật", "insert.wordArt", json!({"text":"VietSlide"}));
-        for (label, id) in [("Đầu trang và chân trang", "headerFooter"), ("Công thức", "equation"), ("Ký hiệu", "symbol")] {
+    action(ui, Icon::Link, tl!("Link"), "app.dialog", json!({"id":"hyperlink"}), &t);
+    menu(ui, Icon::HeaderFooter, tl!("More Text ▾"), &t, |ui| {
+        item(app, ui, tl!("Word Art"), "insert.wordArt", json!({"text":"VietSlide"}));
+        for (label, id) in [(tl!("Header & Footer"), "headerFooter"), (tl!("Equation"), "equation"), (tl!("Symbol"), "symbol")] {
             item(app, ui, label, "app.dialog", json!({"id":id}));
         }
     });
@@ -235,14 +242,14 @@ pub(super) fn insert(app: &mut SlideApp, ui: &mut Ui, t: Tokens) {
 pub(super) fn draw(app: &mut SlideApp, ui: &mut Ui, t: Tokens) {
     action(ui, Icon::Undo, "", "edit.undo", json!({}), &t);
     bar_sep(ui, &t);
-    if ink_button(ui, "Chọn", "select", Color32::TRANSPARENT, app.session.tool.kind == deckcraft_engine::ToolKind::Select, &t) {
+    if ink_button(ui, tl!("Select"), "select", Color32::TRANSPARENT, app.session.tool.kind == deckcraft_engine::ToolKind::Select, &t) {
         let _ = app.run("tool.set", json!({"kind":"select"}));
     }
     for (label, mode, color, width) in [
-        ("Tẩy", "eraser", [0, 0, 0], 2.0),
-        ("Bút đen", "pen", [20, 20, 20], 1.5),
-        ("Bút đỏ", "pen", [200, 30, 40], 1.5),
-        ("Dạ quang", "highlighter", [255, 230, 0], 10.0),
+        (tl!("Eraser"), "eraser", [0, 0, 0], 2.0),
+        (tl!("Black Pen"), "pen", [20, 20, 20], 1.5),
+        (tl!("Red Pen"), "pen", [200, 30, 40], 1.5),
+        (tl!("Highlighter"), "highlighter", [255, 230, 0], 10.0),
     ] {
         let color = deckcraft_color::Rgba::rgb(color[0], color[1], color[2]);
         let selected = matches!(&app.session.tool.kind,deckcraft_engine::ToolKind::Ink{mode:m,color:c,..} if m==mode && *c==color);
@@ -251,8 +258,8 @@ pub(super) fn draw(app: &mut SlideApp, ui: &mut Ui, t: Tokens) {
         }
     }
     bar_sep(ui, &t);
-    action(ui, Icon::Ruler, "Thước", "view.ruler", json!({}), &t);
-    action(ui, Icon::InkToShape, "Mực thành hình", "draw.inkToShape", json!({}), &t);
+    action(ui, Icon::Ruler, tl!("Ruler"), "view.ruler", json!({}), &t);
+    action(ui, Icon::InkToShape, crate::i18n::tc("compact", "Ink to Shape"), "draw.inkToShape", json!({}), &t);
 }
 
 /// Original, scalable palette silhouettes; no external product artwork.
@@ -348,22 +355,22 @@ pub(super) fn design(app: &mut SlideApp, ui: &mut Ui, t: Tokens) {
         for theme in &themes {
             item(app, ui, crate::flavor::display_theme_name(&theme.name).as_ref(), "design.theme", json!({"name":theme.name}));
         }
-        item(app, ui, "Duyệt chủ đề…", "app.browseThemeDialog", json!({}));
+        item(app, ui, tl!("Browse Themes…"), "app.browseThemeDialog", json!({}));
     });
     bar_sep(ui, &t);
     variant_swatches(app, ui, &t);
     menu(ui, Icon::Variants, "▾", &t, |ui| {
         for i in 0..4 {
-            item(app, ui, &format!("Biến thể {}", i + 1), "design.variant", json!({"index":i}));
+            item(app, ui, &crate::i18n::fmt(tl!("Variant {n}"), &[("n", &(i + 1).to_string())]), "design.variant", json!({"index":i}));
         }
-        item(app, ui, "Màu chủ đề…", "app.dialog", json!({"id":"themeColors"}));
-        item(app, ui, "Phông chủ đề…", "app.dialog", json!({"id":"themeFonts"}));
+        item(app, ui, tl!("Theme Colors…"), "app.dialog", json!({"id":"themeColors"}));
+        item(app, ui, tl!("Theme Fonts…"), "app.dialog", json!({"id":"themeFonts"}));
     });
-    menu(ui, Icon::Layout, "Bố cục ▾", &t, |ui| layouts(app, ui));
-    action(ui, Icon::SlideSize, "Kích thước trang", "app.dialog", json!({"id":"slideSize"}), &t);
-    action(ui, Icon::FormatBackground, "Nền", "view.pane", json!({"pane":"background","toggle":true}), &t);
+    menu(ui, Icon::Layout, tl!("Layout ▾"), &t, |ui| layouts(app, ui));
+    action(ui, Icon::SlideSize, crate::i18n::tc("compact", "Slide Size"), "app.dialog", json!({"id":"slideSize"}), &t);
+    action(ui, Icon::FormatBackground, tl!("Background"), "view.pane", json!({"pane":"background","toggle":true}), &t);
     bar_sep(ui, &t);
-    action(ui, Icon::DesignIdeas, "Gợi ý thiết kế", "view.pane", json!({"pane":"designer","toggle":true}), &t);
+    action(ui, Icon::DesignIdeas, tl!("Design Ideas"), "view.pane", json!({"pane":"designer","toggle":true}), &t);
 }
 
 fn variant_swatches(app: &mut SlideApp, ui: &mut Ui, t: &Tokens) {
@@ -371,7 +378,7 @@ fn variant_swatches(app: &mut SlideApp, ui: &mut Ui, t: &Tokens) {
     let Some(variants) = data["variants"].as_array() else { return };
     for (index, variant) in variants.iter().enumerate() {
         let selected = data["current"].as_u64() == Some(index as u64);
-        let label = format!("Biến thể {}", index + 1);
+        let label = crate::i18n::fmt(tl!("Variant {n}"), &[("n", &(index + 1).to_string())]);
         let (rect, response) = ui.allocate_exact_size(vec2(44.0, 30.0), Sense::click());
         response.widget_info(|| egui::WidgetInfo::selected(egui::Role::RadioButton, ui.is_enabled(), selected, &label));
         let color = |i: usize| {
@@ -395,165 +402,182 @@ fn variant_swatches(app: &mut SlideApp, ui: &mut Ui, t: &Tokens) {
 pub(super) fn transitions(app: &mut SlideApp, ui: &mut Ui, t: Tokens) {
     let state = app.session.execute("slide.inspect", &json!({})).unwrap_or_default();
     let kind = state["transition"]["kind"].as_str().or_else(|| state["transition"].as_str()).unwrap_or("none");
-    if ui.add_enabled_ui(kind != "none", |ui| tool(ui, Icon::Preview, "Xem trước", false, &t)).inner.clicked() {
+    if ui.add_enabled_ui(kind != "none", |ui| tool(ui, Icon::Preview, tl!("Preview"), false, &t)).inner.clicked() {
         super::super::transitions::preview(app, ui);
     }
     bar_sep(ui, &t);
     for (label, id, icon) in [
-        ("Không", "none", Icon::Slide),
-        ("Biến hình", "morph", Icon::Shapes),
-        ("Cắt", "cut", Icon::ViewNormal),
-        ("Mờ dần", "fade", Icon::DuplicateSlide),
-        ("Đẩy", "push", Icon::Arrange),
-        ("Quét", "wipe", Icon::Slide),
+        (tl!("None"), "none", Icon::Slide),
+        (tl!("Morph"), "morph", Icon::Shapes),
+        (tl!("Cut"), "cut", Icon::ViewNormal),
+        (tl!("Fade"), "fade", Icon::DuplicateSlide),
+        (tl!("Push"), "push", Icon::Arrange),
+        (tl!("Wipe"), "wipe", Icon::Slide),
     ] {
         if tool(ui, icon, label, kind == id, &t).clicked() {
             let _ = app.run("transition.set", json!({"kind":id}));
         }
     }
-    menu(ui, Icon::EffectOptions, "Thêm ▾", &t, |ui| {
-        for (label, id) in [("Tách", "split"), ("Mở", "reveal"), ("Phủ", "cover"), ("Lật", "flip")] {
+    menu(ui, Icon::EffectOptions, tl!("More ▾"), &t, |ui| {
+        for (label, id) in [(tl!("Split"), "split"), (tl!("Reveal"), "reveal"), (tl!("Cover"), "cover"), (tl!("Flip"), "flip")] {
             item(app, ui, label, "transition.set", json!({"kind":id}));
         }
     });
     bar_sep(ui, &t);
     let mut ms = state["transition"]["durationMs"].as_f64().unwrap_or(500.0) / 1000.0;
-    ui.label("Thời lượng");
+    ui.label(tl!("Duration"));
     if ui.add_enabled(kind != "none", egui::DragValue::new(&mut ms).range(0.05..=60.0).speed(0.1).suffix(" s")).changed() {
         let _ = app.run("transition.timing", json!({"duration":(ms*1000.0).round() as u64}));
     }
     bar_sep(ui, &t);
-    action(ui, Icon::ApplyToAll, "Áp dụng tất cả", "transition.applyAll", json!({}), &t);
+    action(ui, Icon::ApplyToAll, crate::i18n::tc("compact", "Apply to All"), "transition.applyAll", json!({}), &t);
 }
 
 pub(super) fn review(app: &mut SlideApp, ui: &mut Ui, t: Tokens) {
-    menu(ui, Icon::Spelling, "Kiểm lỗi ▾", &t, |ui| {
-        if ui.add(egui::Button::new("Kiểm lỗi tiếng Việt bằng AI").frame(false)).clicked() {
-            crate::assistant::open_chat_prompt(app, "Kiểm tra lỗi chính tả, câu chữ và diễn đạt tiếng Việt trên trang chiếu hiện tại.");
+    menu(ui, Icon::Spelling, tl!("Proofing ▾"), &t, |ui| {
+        if ui.add(egui::Button::new(tl!("Check Vietnamese with AI")).frame(false)).clicked() {
+            crate::assistant::open_chat_prompt(app, tl!("Check the spelling, wording and phrasing of the Vietnamese text on the current slide."));
             ui.close();
         }
-        if ui.add(egui::Button::new("Dịch trang chiếu bằng AI").frame(false)).clicked() {
-            crate::assistant::open_chat_prompt(app, "Dịch toàn bộ nội dung trên trang chiếu hiện tại sang tiếng Anh tự nhiên, giữ nguyên bố cục.");
+        if ui.add(egui::Button::new(tl!("Translate Slide with AI")).frame(false)).clicked() {
+            crate::assistant::open_chat_prompt(app, tl!("Translate all text on the current slide into natural English and keep the layout."));
             ui.close();
         }
         ui.separator();
-        item(app, ui, "Chính tả…", "app.dialog", json!({"id":"spelling"}));
+        item(app, ui, tl!("Spelling…"), "app.dialog", json!({"id":"spelling"}));
     });
-    action(ui, Icon::Accessibility, "Kiểm tra trợ năng", "app.dialog", json!({"id":"accessibility"}), &t);
+    action(ui, Icon::Accessibility, crate::i18n::tc("compact", "Check Accessibility"), "app.dialog", json!({"id":"accessibility"}), &t);
     bar_sep(ui, &t);
-    action(ui, Icon::NewComment, "Bình luận mới", "app.dialog", json!({"id":"comment"}), &t);
+    action(ui, Icon::NewComment, tl!("New Comment"), "app.dialog", json!({"id":"comment"}), &t);
     let focus = app.ui.comment_focus.filter(|(slide, index)| {
         app.session.active().is_some_and(|d| d.selection.slide == *slide && d.current_slide().is_some_and(|s| *index < s.comments.len()))
     });
     let params = focus.map(|(slide, index)| json!({"slide":slide,"index":index})).unwrap_or(json!({}));
     ui.add_enabled_ui(focus.is_some(), |ui| {
-        action(ui, Icon::DeleteComment, "Xóa", "comment.delete", params.clone(), &t);
+        action(ui, Icon::DeleteComment, tl!("Delete"), "comment.delete", params.clone(), &t);
     });
     let comments = app.session.active().is_some_and(|d| d.doc.slides.iter().any(|s| !s.comments.is_empty()));
     ui.add_enabled_ui(comments, |ui| {
-        action(ui, Icon::PrevComment, "Trước", "comment.prev", params.clone(), &t);
-        action(ui, Icon::NextComment, "Tiếp", "comment.next", params, &t);
+        action(ui, Icon::PrevComment, tl!("Previous"), "comment.prev", params.clone(), &t);
+        action(ui, Icon::NextComment, crate::i18n::tc("compact", "Next"), "comment.next", params, &t);
     });
-    action(ui, Icon::ShowComments, "Hiện bình luận", "view.pane", json!({"pane":"comments","toggle":true}), &t);
+    action(ui, Icon::ShowComments, tl!("Show Comments"), "view.pane", json!({"pane":"comments","toggle":true}), &t);
 }
 
 pub(super) fn view(app: &mut SlideApp, ui: &mut Ui, t: Tokens) {
-    action(ui, Icon::Notes, "Ghi chú", "view.notes", json!({}), &t);
-    action(ui, Icon::Ruler, "Thước", "view.ruler", json!({}), &t);
+    action(ui, Icon::Notes, crate::i18n::tc("compact", "Notes"), "view.notes", json!({}), &t);
+    action(ui, Icon::Ruler, tl!("Ruler"), "view.ruler", json!({}), &t);
     bar_sep(ui, &t);
-    menu(ui, Icon::SlideMaster, "Bản cái ▾", &t, |ui| {
-        for (name, id) in [("Trang chiếu cái", "view.slideMaster"), ("Bản phát cái", "view.handoutMaster"), ("Ghi chú cái", "view.notesMaster")]
-        {
+    menu(ui, Icon::SlideMaster, tl!("Masters ▾"), &t, |ui| {
+        for (name, id) in [
+            (tl!("Slide Master"), "view.slideMaster"),
+            (crate::i18n::tc("compact", "Handout Master"), "view.handoutMaster"),
+            (crate::i18n::tc("compact", "Notes Master"), "view.notesMaster"),
+        ] {
             item(app, ui, name, id, json!({}));
         }
     });
-    action(ui, Icon::ViewSorter, "Sắp xếp trang", "view.sorter", json!({}), &t);
-    action(ui, Icon::ViewNormal, "Bình thường", "view.normal", json!({}), &t);
-    action(ui, Icon::ViewNotesPage, "Trang ghi chú", "view.notesPage", json!({}), &t);
-    action(ui, Icon::ViewReading, "Chế độ đọc", "view.reading", json!({}), &t);
+    action(ui, Icon::ViewSorter, crate::i18n::tc("compact", "Slide Sorter"), "view.sorter", json!({}), &t);
+    action(ui, Icon::ViewNormal, crate::i18n::tc("compact", "Normal"), "view.normal", json!({}), &t);
+    action(ui, Icon::ViewNotesPage, tl!("Notes Page"), "view.notesPage", json!({}), &t);
+    action(ui, Icon::ViewReading, crate::i18n::tc("compact", "Reading View"), "view.reading", json!({}), &t);
     bar_sep(ui, &t);
-    action(ui, Icon::Zoom, "Thu phóng", "view.zoomDialog", json!({}), &t);
-    action(ui, Icon::FitToWindow, "Vừa cửa sổ", "view.fit", json!({}), &t);
-    action(ui, Icon::Palette, "Sáng/Tối", "view.dark", json!({}), &t);
-    menu(ui, Icon::Gridlines, "Lưới ▾", &t, |ui| {
-        item(app, ui, "Đường lưới", "view.gridlines", json!({}));
-        item(app, ui, "Đường căn", "view.guides", json!({}));
-        item(app, ui, "Tùy chọn lưới…", "view.gridOptions", json!({}));
+    action(ui, Icon::Zoom, tl!("Zoom"), "view.zoomDialog", json!({}), &t);
+    action(ui, Icon::FitToWindow, tl!("Fit to Window"), "view.fit", json!({}), &t);
+    action(ui, Icon::Palette, tl!("Light/Dark"), "view.dark", json!({}), &t);
+    menu(ui, Icon::Gridlines, tl!("Grid ▾"), &t, |ui| {
+        item(app, ui, tl!("Gridlines"), "view.gridlines", json!({}));
+        item(app, ui, tl!("Guides"), "view.guides", json!({}));
+        item(app, ui, tl!("Grid Options…"), "view.gridOptions", json!({}));
     });
 }
 
 pub(super) fn help(_app: &mut SlideApp, ui: &mut Ui, t: Tokens) {
-    action(ui, Icon::Search, "Tìm lệnh / phím tắt", "app.palette", json!({}), &t);
-    action(ui, Icon::Info, "Giới thiệu VietSlide", "app.backstage", json!({"page":"about"}), &t);
-    ui.label("VietSlide • Trình soạn thảo trên máy");
+    action(ui, Icon::Search, tl!("Search Commands / Shortcuts"), "app.palette", json!({}), &t);
+    action(ui, Icon::Info, tl!("About VietSlide"), "app.backstage", json!({"page":"about"}), &t);
+    ui.label(tl!("VietSlide • Desktop editor"));
 }
 
 pub(super) fn contextual(app: &mut SlideApp, ui: &mut Ui, t: Tokens, tab: &str) {
     match tab {
         "Shape Format" => {
             home_drawing(app, ui, &t);
-            menu(ui, Icon::ShapeOutline, "Viền ▾", &t, |ui| {
-                item(app, ui, "Viền đen", "shape.line", json!({"color":"#333333","width":1}));
-                item(app, ui, "Không viền", "shape.line", json!({"none":true}));
+            menu(ui, Icon::ShapeOutline, tl!("Outline ▾"), &t, |ui| {
+                item(app, ui, tl!("Black Outline"), "shape.line", json!({"color":"#333333","width":1}));
+                item(app, ui, tl!("No Outline"), "shape.line", json!({"none":true}));
             });
-            action(ui, Icon::ShapeEffects, "Định dạng…", "view.pane", json!({"pane":"format","toggle":true}), &t);
+            action(ui, Icon::ShapeEffects, tl!("Format…"), "view.pane", json!({"pane":"format","toggle":true}), &t);
         }
         "Picture Format" => {
-            menu(ui, Icon::Picture, "Kiểu ảnh ▾", &t, |ui| {
-                for (name, style) in [("Không hiệu ứng", "none"), ("Khung trắng", "simpleFrameWhite"), ("Bóng đổ", "dropShadowRectangle")]
+            menu(ui, Icon::Picture, tl!("Picture Styles ▾"), &t, |ui| {
+                for (name, style) in
+                    [(tl!("No Effect"), "none"), (tl!("White Frame"), "simpleFrameWhite"), (tl!("Drop Shadow"), "dropShadowRectangle")]
                 {
                     item(app, ui, name, "picture.style", json!({"style":style}));
                 }
             });
-            action(ui, Icon::FormatBackground, "Định dạng ảnh…", "view.pane", json!({"pane":"format","toggle":true}), &t);
+            action(ui, Icon::FormatBackground, tl!("Format Picture…"), "view.pane", json!({"pane":"format","toggle":true}), &t);
             home_drawing(app, ui, &t);
         }
         "Table Design" => {
-            menu(ui, Icon::Table, "Kiểu bảng ▾", &t, |ui| {
-                for (name, style) in [("Lưới", "grid"), ("Nhấn màu", "medium2-accent1"), ("Sáng", "light1-accent2"), ("Không kiểu", "none")]
+            menu(ui, Icon::Table, tl!("Table Styles ▾"), &t, |ui| {
+                for (name, style) in
+                    [(tl!("Grid"), "grid"), (tl!("Accent"), "medium2-accent1"), (tl!("Light"), "light1-accent2"), (tl!("No Style"), "none")]
                 {
                     item(app, ui, name, "table.style", json!({"style":style}));
                 }
             });
-            action(ui, Icon::ShapeFill, "Định dạng bảng…", "view.pane", json!({"pane":"format","toggle":true}), &t);
+            action(ui, Icon::ShapeFill, tl!("Format Table…"), "view.pane", json!({"pane":"format","toggle":true}), &t);
         }
         "Layout" => {
-            action(ui, Icon::Table, "Thêm hàng trên", "table.insertRowAbove", json!({}), &t);
-            action(ui, Icon::Table, "Thêm hàng dưới", "table.insertRowBelow", json!({}), &t);
-            action(ui, Icon::Table, "Thêm cột trái", "table.insertColumnLeft", json!({}), &t);
-            action(ui, Icon::Table, "Thêm cột phải", "table.insertColumnRight", json!({}), &t);
-            menu(ui, Icon::DeleteSlide, "Xóa ▾", &t, |ui| {
-                item(app, ui, "Xóa hàng", "table.deleteRow", json!({}));
-                item(app, ui, "Xóa cột", "table.deleteColumn", json!({}));
+            action(ui, Icon::Table, tl!("Insert Row Above"), "table.insertRowAbove", json!({}), &t);
+            action(ui, Icon::Table, tl!("Insert Row Below"), "table.insertRowBelow", json!({}), &t);
+            action(ui, Icon::Table, tl!("Insert Column Left"), "table.insertColumnLeft", json!({}), &t);
+            action(ui, Icon::Table, tl!("Insert Column Right"), "table.insertColumnRight", json!({}), &t);
+            menu(ui, Icon::DeleteSlide, tl!("Delete ▾"), &t, |ui| {
+                item(app, ui, tl!("Delete Rows"), "table.deleteRow", json!({}));
+                item(app, ui, tl!("Delete Columns"), "table.deleteColumn", json!({}));
             });
         }
         "Chart Design" => {
-            action(ui, Icon::EditData, "Sửa dữ liệu…", "app.dialog", json!({"id":"chartData"}), &t);
-            menu(ui, Icon::ChangeChartType, "Loại biểu đồ ▾", &t, |ui| {
-                for (name, kind) in [("Cột", "column"), ("Đường", "line"), ("Tròn", "pie"), ("Thanh ngang", "bar")] {
+            action(ui, Icon::EditData, tl!("Edit Data…"), "app.dialog", json!({"id":"chartData"}), &t);
+            menu(ui, Icon::ChangeChartType, tl!("Chart Type ▾"), &t, |ui| {
+                for (name, kind) in
+                    [(tl!("Column"), "column"), (crate::i18n::tc("compact", "Line"), "line"), (tl!("Pie"), "pie"), ("Thanh ngang", "bar")]
+                {
                     item(app, ui, name, "chart.type", json!({"type":kind}));
                 }
             });
-            action(ui, Icon::ChartStyles, "Định dạng…", "view.pane", json!({"pane":"format","toggle":true}), &t);
+            action(ui, Icon::ChartStyles, tl!("Format…"), "view.pane", json!({"pane":"format","toggle":true}), &t);
         }
         "SmartArt Design" => {
-            action(ui, Icon::SmartArt, "Thêm mục", "smartArt.addNode", json!({"text":"Mục mới"}), &t);
-            menu(ui, Icon::Layout, "Bố cục ▾", &t, |ui| {
-                for (name, kind) in [("Danh sách", "list"), ("Quy trình", "process"), ("Chu kỳ", "cycle"), ("Phân cấp", "hierarchy")] {
+            action(ui, Icon::SmartArt, tl!("Add Item"), "smartArt.addNode", json!({"text":tl!("New item")}), &t);
+            menu(ui, Icon::Layout, tl!("Layout ▾"), &t, |ui| {
+                for (name, kind) in [
+                    (tl!("List"), "list"),
+                    (tl!("Process"), "process"),
+                    (tl!("Cycle"), "cycle"),
+                    (crate::i18n::tc("compact", "Hierarchy"), "hierarchy"),
+                ] {
                     item(app, ui, name, "smartArt.layout", json!({"kind":kind}));
                 }
             });
-            menu(ui, Icon::QuickStyles, "Kiểu ▾", &t, |ui| {
-                for (name, style) in [("Phẳng", "flat"), ("Nhẹ", "subtle"), ("Nổi bật", "intense"), ("Viền", "outline")] {
+            menu(ui, Icon::QuickStyles, tl!("Styles ▾"), &t, |ui| {
+                for (name, style) in [
+                    (tl!("Flat"), "flat"),
+                    (tl!("Subtle"), "subtle"),
+                    (tl!("Bold Style"), "intense"),
+                    (crate::i18n::tc("compact", "Outline"), "outline"),
+                ] {
                     item(app, ui, name, "smartArt.style", json!({"style":style}));
                 }
             });
         }
         "Playback" => {
-            action(ui, Icon::Play, "Phát", "media.play", json!({}), &t);
-            action(ui, Icon::Pause, "Tạm dừng", "media.pause", json!({}), &t);
-            action(ui, Icon::Stop, "Dừng", "media.stop", json!({}), &t);
-            action(ui, Icon::TrimMedia, "Cắt media…", "app.dialog", json!({"id":"trim"}), &t);
+            action(ui, Icon::Play, tl!("Play"), "media.play", json!({}), &t);
+            action(ui, Icon::Pause, tl!("Pause"), "media.pause", json!({}), &t);
+            action(ui, Icon::Stop, tl!("Stop"), "media.stop", json!({}), &t);
+            action(ui, Icon::TrimMedia, tl!("Trim Media…"), "app.dialog", json!({"id":"trim"}), &t);
         }
         _ => {}
     }
@@ -578,7 +602,7 @@ mod tests {
         custom.id = deckcraft_model::LayoutId(9002);
         master.layouts.push(custom);
         let mut h = crate::test_harness::harness(session, crate::Services::default());
-        for (tab, menu) in [("Home", "Bố cục"), ("Design", "Bố cục ▾")] {
+        for (tab, menu) in [("Home", crate::tl!("Layout")), ("Design", crate::tl!("Layout ▾"))] {
             h.state_mut().ui.tab = tab.into();
             h.run_steps(3);
             h.get_by_role_and_label(Role::Group, "Ribbon").get_by_role_and_label(Role::Button, menu).click();
@@ -597,9 +621,9 @@ mod tests {
         h.ctx.options_mut(|options| options.warn_on_id_clash = true);
         h.state_mut().ui.tab = "Layout".into();
         h.run_steps(3);
-        h.get_by_role_and_label(Role::Button, "Công cụ khác").click();
+        h.get_by_role_and_label(Role::Button, crate::tl!("More Tools")).click();
         h.run_steps(3);
-        h.get_by_role_and_label(Role::Button, "Mở toàn bộ công cụ nâng cao (Ribbon 2 tầng)").click();
+        h.get_by_role_and_label(Role::Button, crate::tl!("Open All Advanced Tools (Two-Row Ribbon)")).click();
         h.run_steps(3);
         assert_eq!(h.state().ui.tab, "Layout");
         let clashes: Vec<_> = h
@@ -612,10 +636,10 @@ mod tests {
             })
             .collect();
         assert!(clashes.is_empty(), "expanded ribbon must not reuse widget IDs: {clashes:?}");
-        h.get_by_role_and_label(Role::Button, "▴ Thu gọn 1 dòng").click();
+        h.get_by_role_and_label(Role::Button, &format!("▴ {}", crate::tl!("Collapse to one row"))).click();
         h.run_steps(3);
         assert_eq!(h.state().ui.tab, "Layout");
-        h.get_by_role_and_label(Role::Button, "Thêm hàng dưới").click();
+        h.get_by_role_and_label(Role::Button, crate::tl!("Insert Row Below")).click();
         h.run_steps(3);
         let document = h.state().session.active().unwrap();
         let table = document
@@ -638,12 +662,12 @@ mod tests {
         h.state_mut().ui.comment_focus = None;
         h.run_steps(3);
         assert!(
-            h.get_by_role_and_label(Role::Group, "Ribbon").get_by_role_and_label(Role::Button, "Xóa").accesskit_node().is_disabled(),
+            h.get_by_role_and_label(Role::Group, "Ribbon").get_by_role_and_label(Role::Button, crate::tl!("Delete")).accesskit_node().is_disabled(),
             "a thread must be selected before deleting it"
         );
         h.state_mut().ui.comment_focus = Some((0, 1));
         h.run_steps(3);
-        h.get_by_role_and_label(Role::Group, "Ribbon").get_by_role_and_label(Role::Button, "Xóa").click();
+        h.get_by_role_and_label(Role::Group, "Ribbon").get_by_role_and_label(Role::Button, crate::tl!("Delete")).click();
         h.run_steps(3);
         let comments = &h.state().session.active().unwrap().current_slide().unwrap().comments;
         assert_eq!(comments.len(), 1, "deleting the focused thread must not clear the slide");

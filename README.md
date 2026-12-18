@@ -37,7 +37,7 @@ Không có công cụ nào ở trên? Vào **Cấu hình AI → Tùy chọn khá
 | Nhóm | Tính năng |
 |---|---|
 | **Soạn thảo & Định dạng** | Tạo/mở/lưu `.pptx` (OOXML) và `.deckcraft`; giữ trọn vẹn tiếng Việt (nhúng sẵn font `Be Vietnam Pro` & `Inter`), định dạng chữ, bảng, biểu đồ thật từ dữ liệu TSV, WordArt, ký hiệu (`₫`, toán học…), nhóm/bỏ nhóm, Undo/Redo, Section, Slide/Handout/Notes Master. |
-| **Xuất & Trình chiếu** | Xuất **PDF, ODP, PNG/JPEG**; trình chiếu toàn màn hình; điều khiển từ xa qua điện thoại; chế độ Bình thường / Sắp xếp / Đọc / Ghi chú / Ghi hình (`Record`). |
+| **Xuất & Trình chiếu** | Xuất **PDF, ODP, PNG/JPEG, GIF động** và **video MP4** (Windows; theo thời gian đã tập và lời thuyết minh, mỗi trang là ảnh tĩnh, chưa có hiệu ứng động); trình chiếu toàn màn hình; điều khiển từ xa qua điện thoại; chế độ Bình thường / Sắp xếp / Đọc / Ghi chú / Ghi hình (`Record`). |
 | **Tiếng Việt & Chính tả** | Giao diện 100% tiếng Việt; tích hợp sẵn từ điển kiểm tra chính tả tiếng Việt mã nguồn mở Hunspell (`dictionaries/vi_VN.*`). |
 | **Thiết kế slide bằng AI** | Kết nối một chạm với Codex / Claude Code / Gemini CLI đã đăng nhập; AI tự hiểu yêu cầu, chọn trong **15 bố cục** (bìa, mục lục, thẻ, dòng thời gian, số liệu, trích dẫn, lưới, trang kết…) và **9 bộ màu**; nút **Làm đẹp cả bài**; luôn giữ nguyên chữ gốc, không bịa số liệu; xem trước rồi mới áp dụng. |
 | **Trợ lý AI & Đính kèm tài liệu** | Khung chat **Trợ lý AI** tích hợp sẵn **Hướng dẫn chi tiết 4 tab** (Gemini miễn phí / Ollama offline / Nối AI Agent / Mẹo & Sửa lỗi); nút kẹp giấy (`📎`) mở thẳng Windows Explorer chọn **`.docx` / `.txt` / `.md`** để đính kèm vào chat; xem trước thay đổi & Hoàn tác (`Ctrl+Z`); khóa API lưu an toàn trong Windows Credential Store (không lưu vào `.pptx`). |
@@ -54,7 +54,8 @@ Không có công cụ nào ở trên? Vào **Cấu hình AI → Tùy chọn khá
 - Bản web (WASM) chưa được kiểm tra lại trong v0.2-beta.
 
 ### Giới hạn bản chạy thử (Beta)
-- Chưa hỗ trợ xuất **GIF động / Video (`.mp4`)**, **SmartArt nâng cao**, **mô hình 3D**, **Equations**, chạy **macro VBA/COM Add-in**, định dạng `.ppt/.pot/.pps` cũ và cộng tác đám mây thời gian thực.
+- GIF động và video MP4 hiện mỗi trang thành ảnh tĩnh: chưa có hiệu ứng chuyển trang và hoạt ảnh. Video MP4 chỉ có trên Windows.
+- Chưa hỗ trợ **SmartArt nâng cao**, **mô hình 3D**, **Equations**, chạy **macro VBA/COM Add-in**, định dạng `.ppt/.pot/.pps` cũ và cộng tác đám mây thời gian thực.
 - Khuyến nghị sao lưu bản gốc trước khi chỉnh sửa tệp `.pptx` quan trọng.
 - Xem thêm phân tích giới hạn nền tảng tại [docs/POWERPOINT_2016_LIMITATIONS.md](docs/POWERPOINT_2016_LIMITATIONS.md).
 

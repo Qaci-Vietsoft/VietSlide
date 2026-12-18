@@ -247,12 +247,12 @@ pub fn show(app: &mut SlideApp, ui: &mut Ui) {
         // separate from the live button, just as for the compact ribbon body.
         let scope = if ui.is_sizing_pass() { ui.unique_id() } else { ui.scope_id() };
         ui.push_id(("ribbon-mode-switch", ui.is_sizing_pass(), scope), |ui| {
-            ui.horizontal(|ui| {
-                ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                    if ui.small_button("▴ Thu gọn 1 dòng").clicked() {
-                        classic = false;
-                    }
-                });
+            // One row of a fixed height: a bare right-to-left layout here took less than the button
+            // needs and cut off its lower half.
+            ui.allocate_ui_with_layout(egui::vec2(ui.available_width(), 24.0), egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                if ui.small_button(format!("▴ {}", tl!("Collapse to one row"))).clicked() {
+                    classic = false;
+                }
             });
         });
         ui.ctx().data_mut(|d| d.insert_temp(classic_id, classic));

@@ -21,30 +21,30 @@ pub(crate) fn flat_tool(ui: &mut Ui, glyph: Option<Icon>, label: &str, active: b
     let total_w = pad_x * 2.0 + icon_w + gap + galley.size().x;
     let (rect, resp) = ui.allocate_exact_size(vec2(total_w, 28.0), Sense::click());
     let accessible_name = match (glyph, label) {
-        (Some(Icon::Undo), "") => "Hoàn tác",
-        (Some(Icon::Redo), "") => "Làm lại",
-        (Some(Icon::Paste), "") => "Dán",
-        (Some(Icon::Cut), "") => "Cắt",
-        (Some(Icon::Copy), "") => "Sao chép",
-        (Some(Icon::DeleteSlide), "") => "Xóa",
-        (Some(Icon::FormatPainter), "") => "Sao chép định dạng",
-        (Some(Icon::FontGrow), "") => "Tăng cỡ chữ",
-        (Some(Icon::FontShrink), "") => "Giảm cỡ chữ",
-        (Some(Icon::NewSlide), "") => "Trang chiếu mới",
-        (Some(Icon::EyeOff), "") => "Ẩn hoặc hiện trang chiếu",
-        (Some(Icon::Layout), "▾") => "Bố cục",
-        (Some(Icon::Shapes), "▾") => "Hình dạng",
-        (Some(Icon::ShapeFill), "▾") => "Tô hình",
-        (Some(Icon::Arrange), "▾") => "Sắp đặt",
-        (Some(Icon::Themes), "▾") => "Chủ đề khác",
-        (Some(Icon::Variants), "▾") => "Biến thể khác",
-        (Some(Icon::FontColor), "▾") => "Màu chữ",
-        (Some(Icon::AlignLeft), "▾") => "Căn lề đoạn văn",
-        (Some(Icon::Bullets), "▾") => "Dấu đầu dòng và đánh số",
-        (Some(Icon::More), _) => "Công cụ khác",
-        (_, "B") => "In đậm",
-        (_, "I") => "In nghiêng",
-        (_, "U") => "Gạch chân",
+        (Some(Icon::Undo), "") => tl!("Undo"),
+        (Some(Icon::Redo), "") => tl!("Redo"),
+        (Some(Icon::Paste), "") => tl!("Paste"),
+        (Some(Icon::Cut), "") => tl!("Cut"),
+        (Some(Icon::Copy), "") => tl!("Copy"),
+        (Some(Icon::DeleteSlide), "") => tl!("Delete"),
+        (Some(Icon::FormatPainter), "") => tl!("Format Painter"),
+        (Some(Icon::FontGrow), "") => tl!("Increase Font Size"),
+        (Some(Icon::FontShrink), "") => tl!("Decrease Font Size"),
+        (Some(Icon::NewSlide), "") => tl!("New Slide"),
+        (Some(Icon::EyeOff), "") => tl!("Hide or Show Slide"),
+        (Some(Icon::Layout), "▾") => tl!("Layout"),
+        (Some(Icon::Shapes), "▾") => crate::i18n::tc("compact", "Shapes"),
+        (Some(Icon::ShapeFill), "▾") => tl!("Shape Fill"),
+        (Some(Icon::Arrange), "▾") => crate::i18n::tc("compact", "Arrange"),
+        (Some(Icon::Themes), "▾") => tl!("More Themes"),
+        (Some(Icon::Variants), "▾") => tl!("More Variants"),
+        (Some(Icon::FontColor), "▾") => tl!("Font Color"),
+        (Some(Icon::AlignLeft), "▾") => tl!("Paragraph Alignment"),
+        (Some(Icon::Bullets), "▾") => tl!("Bullets and Numbering"),
+        (Some(Icon::More), _) => tl!("More Tools"),
+        (_, "B") => crate::i18n::tc("compact", "Bold"),
+        (_, "I") => crate::i18n::tc("compact", "Italic"),
+        (_, "U") => tl!("Underline"),
         _ => label,
     };
     resp.widget_info(|| egui::WidgetInfo::selected(egui::Role::Button, ui.is_enabled(), active, accessible_name));
@@ -97,7 +97,8 @@ fn bordered_select(ui: &mut Ui, label: &str, text: &str, min_w: f32, t: &crate::
     let display = if empty { label } else { text };
     let text_col = if empty || !ui.is_enabled() { t.text_faint } else { t.text };
     let galley = ui.painter().layout_no_wrap(display.to_owned(), font, text_col);
-    let arrow = ui.painter().layout_no_wrap("▾".to_owned(), egui::FontId::proportional(10.5), if ui.is_enabled() { t.text_dim } else { t.text_faint });
+    let arrow =
+        ui.painter().layout_no_wrap("▾".to_owned(), egui::FontId::proportional(10.5), if ui.is_enabled() { t.text_dim } else { t.text_faint });
     let w = (galley.size().x + arrow.size().x + 22.0).max(min_w);
     let (rect, resp) = ui.allocate_exact_size(vec2(w, 26.0), Sense::click());
     resp.widget_info(|| {
@@ -152,7 +153,9 @@ fn show_contents(app: &mut SlideApp, ui: &mut Ui, current: TabKey, classic: &mut
         ui.horizontal_centered(|ui| {
             ui.spacing_mut().item_spacing.x = 12.0;
             let wide = full_w > 1350.0;
-            let actions_width = if wide { 550.0 } else { 245.0 };
+            // Measured, not fixed: a fixed 550 px left too little room at 1366 px, and contextual
+            // tabs such as Chart Design were cut off or hidden.
+            let actions_width = reference_tools::header_width(ui, &t, wide) + 8.0;
             let tabs_width = (full_w - actions_width - 40.0).max(150.0);
             ui.allocate_ui_with_layout(vec2(tabs_width, 32.0), egui::Layout::top_down(egui::Align::Min), |ui| {
                 ui.set_min_width(tabs_width);
@@ -169,11 +172,7 @@ fn show_contents(app: &mut SlideApp, ui: &mut Ui, current: TabKey, classic: &mut
                         ui.horizontal_centered(|ui| {
                             for entry in &entries {
                                 let active = entry.key == current;
-                                let label_text = match entry.label {
-                                    "Home" => "Trang chủ".to_owned(),
-                                    "View" => "Xem".to_owned(),
-                                    other => tl!(other).to_owned(),
-                                };
+                                let label_text = tl!(entry.label).to_owned();
                                 let col = if active {
                                     if entry.contextual { t.contextual } else { t.text }
                                 } else if entry.contextual {
@@ -336,34 +335,34 @@ fn show_contents(app: &mut SlideApp, ui: &mut Ui, current: TabKey, classic: &mut
 /// Keep access to advanced tools visible even when the compact toolbar scrolls.
 fn more_menu(app: &mut SlideApp, ui: &mut Ui, classic: &mut bool, t: &crate::theme::Tokens) {
     bar_sep(ui, t);
-    let more_btn = flat_tool(ui, Some(Icon::More), "", false, t).on_hover_text("Công cụ nâng cao & Mở rộng Ribbon");
+    let more_btn = flat_tool(ui, Some(Icon::More), "", false, t).on_hover_text(tl!("Advanced Tools and Full Ribbon"));
     egui::Popup::menu(&more_btn).show(|ui| {
-        if ui.button("Tìm & Thay thế…").clicked() {
+        if ui.button(tl!("Find and Replace…")).clicked() {
             let _ = app.run("app.dialog", json!({"id": "find"}));
             ui.close();
         }
-        if ui.button("Đặt lại trang chiếu").clicked() {
+        if ui.button(tl!("Reset Slide")).clicked() {
             let _ = app.run("slide.reset", json!({}));
             ui.close();
         }
-        if ui.button("Ngăn Chọn (Selection Pane)").clicked() {
+        if ui.button(crate::i18n::tc("compact", "Selection Pane")).clicked() {
             let _ = app.run("view.pane", json!({"pane": "selection", "toggle": true}));
             ui.close();
         }
-        if ui.button("Định dạng hình dạng…").clicked() {
+        if ui.button(crate::i18n::tc("compact", "Format Shape…")).clicked() {
             let _ = app.run("view.pane", json!({"pane": "format", "toggle": true}));
             ui.close();
         }
-        if ui.button("Trợ lý AI…").clicked() {
+        if ui.button(tl!("AI Assistant…")).clicked() {
             let _ = app.run("view.pane", json!({"pane":"assistant","toggle":true}));
             ui.close();
         }
-        if ui.button("Ghi hình / tập thời gian…").clicked() {
+        if ui.button(tl!("Record / Rehearse Timings…")).clicked() {
             app.ui.tab = "Record".into();
             ui.close();
         }
         ui.separator();
-        if ui.button("Mở toàn bộ công cụ nâng cao (Ribbon 2 tầng)").clicked() {
+        if ui.button(tl!("Open All Advanced Tools (Two-Row Ribbon)")).clicked() {
             *classic = true;
             ui.close();
         }
@@ -371,10 +370,10 @@ fn more_menu(app: &mut SlideApp, ui: &mut Ui, classic: &mut bool, t: &crate::the
 }
 
 fn home_tools(app: &mut SlideApp, ui: &mut Ui, t: crate::theme::Tokens, format: &serde_json::Value) {
-    if flat_tool(ui, Some(Icon::Undo), "", false, &t).on_hover_text("Hoàn tác (Ctrl+Z)").clicked() {
+    if flat_tool(ui, Some(Icon::Undo), "", false, &t).on_hover_text(tl!("Undo (Ctrl+Z)")).clicked() {
         let _ = app.run("edit.undo", json!({}));
     }
-    if flat_tool(ui, Some(Icon::Redo), "", false, &t).on_hover_text("Làm lại (Ctrl+Y)").clicked() {
+    if flat_tool(ui, Some(Icon::Redo), "", false, &t).on_hover_text(tl!("Redo (Ctrl+Y)")).clicked() {
         let _ = app.run("edit.redo", json!({}));
     }
     bar_sep(ui, &t);
@@ -391,7 +390,7 @@ fn home_tools(app: &mut SlideApp, ui: &mut Ui, t: crate::theme::Tokens, format: 
     let formatting_enabled = craft::ui::runtime::commands::resolve(ui.ctx(), "format.font").enabled;
     ui.add_enabled_ui(formatting_enabled, |ui| {
         // Font Family bordered selector
-        let font_btn = bordered_select(ui, "Phông chữ", format["font"].as_str().unwrap_or(""), 126.0, &t);
+        let font_btn = bordered_select(ui, tl!("Font"), format["font"].as_str().unwrap_or(""), 126.0, &t);
         egui::Popup::menu(&font_btn).show(|ui| {
             egui::ScrollArea::vertical().max_height(240.0).show(ui, |ui| {
                 for fam in deckcraft_fonts::FontDb::global().families() {
@@ -402,14 +401,14 @@ fn home_tools(app: &mut SlideApp, ui: &mut Ui, t: crate::theme::Tokens, format: 
                 }
             });
             ui.separator();
-            if ui.button("Thêm phông chữ… (TTF/OTF)").clicked() {
+            if ui.button(tl!("Add Font… (TTF/OTF)")).clicked() {
                 let _ = app.run("app.dialog", json!({"id": "font"}));
                 ui.close();
             }
         });
 
         // Font Size bordered selector
-        let size_btn = bordered_select(ui, "Cỡ chữ", &format["size"].as_f64().map(|size| size.to_string()).unwrap_or_default(), 52.0, &t);
+        let size_btn = bordered_select(ui, tl!("Font Size"), &format["size"].as_f64().map(|size| size.to_string()).unwrap_or_default(), 52.0, &t);
         egui::Popup::menu(&size_btn).show(|ui| {
             for sz in [12, 14, 16, 18, 20, 24, 28, 32, 36, 44, 54, 64] {
                 if ui.button(format!("{sz}")).clicked() {
@@ -422,28 +421,28 @@ fn home_tools(app: &mut SlideApp, ui: &mut Ui, t: crate::theme::Tokens, format: 
 
         reference_tools::font_sizes(ui, &t);
         // B / I / U / Text Color A
-        if flat_tool(ui, None, "B", format["bold"].as_bool().unwrap_or(false), &t).on_hover_text("In đậm (Ctrl+B)").clicked() {
+        if flat_tool(ui, None, "B", format["bold"].as_bool().unwrap_or(false), &t).on_hover_text(tl!("Bold (Ctrl+B)")).clicked() {
             let _ = app.run("format.bold", json!({}));
         }
-        if flat_tool(ui, None, "I", format["italic"].as_bool().unwrap_or(false), &t).on_hover_text("In nghiêng (Ctrl+I)").clicked() {
+        if flat_tool(ui, None, "I", format["italic"].as_bool().unwrap_or(false), &t).on_hover_text(tl!("Italic (Ctrl+I)")).clicked() {
             let _ = app.run("format.italic", json!({}));
         }
-        if flat_tool(ui, None, "U", format["underline"].as_bool().unwrap_or(false), &t).on_hover_text("Gạch chân (Ctrl+U)").clicked() {
+        if flat_tool(ui, None, "U", format["underline"].as_bool().unwrap_or(false), &t).on_hover_text(tl!("Underline (Ctrl+U)")).clicked() {
             let _ = app.run("format.underline", json!({}));
         }
         let mut color_tokens = t;
         if let Some(color) = format["color"].as_str().and_then(deckcraft_color::Rgba::from_hex) {
             color_tokens.accent = Color32::from_rgba_unmultiplied(color.r, color.g, color.b, color.a);
         }
-        let col_btn = flat_tool(ui, Some(Icon::FontColor), "▾", false, &color_tokens).on_hover_text("Màu chữ");
+        let col_btn = flat_tool(ui, Some(Icon::FontColor), "▾", false, &color_tokens).on_hover_text(tl!("Font Color"));
         egui::Popup::menu(&col_btn).show(|ui| {
             for (lbl, hex) in [
-                ("Đen (#1E293B)", "#1E293B"),
+                (tl!("Black (#1E293B)"), "#1E293B"),
                 ("Xanh VietSlide (#2563EB)", "#2563EB"),
-                ("Đỏ (#DC2626)", "#DC2626"),
-                ("Xanh lá (#15803D)", "#15803D"),
+                (tl!("Red (#DC2626)"), "#DC2626"),
+                (tl!("Green (#15803D)"), "#15803D"),
                 ("Cam (#EA580C)", "#EA580C"),
-                ("Trắng (#FFFFFF)", "#FFFFFF"),
+                (tl!("White (#FFFFFF)"), "#FFFFFF"),
             ] {
                 if ui.button(lbl).clicked() {
                     let _ = app.run("format.color", json!({"color": hex}));
@@ -454,26 +453,26 @@ fn home_tools(app: &mut SlideApp, ui: &mut Ui, t: crate::theme::Tokens, format: 
         bar_sep(ui, &t);
 
         // Align + Bullets dropdowns
-        let align_btn = flat_tool(ui, Some(Icon::AlignLeft), "▾", false, &t).on_hover_text("Căn lề đoạn văn");
+        let align_btn = flat_tool(ui, Some(Icon::AlignLeft), "▾", false, &t).on_hover_text(tl!("Paragraph Alignment"));
         egui::Popup::menu(&align_btn).show(|ui| {
-            for (lbl, al) in [("Căn trái", "left"), ("Căn giữa", "center"), ("Căn phải", "right"), ("Căn đều", "justify")] {
+            for (lbl, al) in [(tl!("Align Left"), "left"), (tl!("Center"), "center"), (tl!("Align Right"), "right"), (tl!("Justify"), "justify")] {
                 if ui.button(lbl).clicked() {
                     let _ = app.run("format.align", json!({"align": al}));
                     ui.close();
                 }
             }
         });
-        let bul_btn = flat_tool(ui, Some(Icon::Bullets), "▾", false, &t).on_hover_text("Dấu đầu dòng & Đánh số");
+        let bul_btn = flat_tool(ui, Some(Icon::Bullets), "▾", false, &t).on_hover_text(tl!("Bullets & Numbering"));
         egui::Popup::menu(&bul_btn).show(|ui| {
-            if ui.button("• Dấu đầu dòng").clicked() {
+            if ui.button(tl!("• Bullets")).clicked() {
                 let _ = app.run("format.bullets", json!({"on": true}));
                 ui.close();
             }
-            if ui.button("1. Đánh số").clicked() {
+            if ui.button(tl!("1. Numbering")).clicked() {
                 let _ = app.run("format.numbering", json!({"on": true}));
                 ui.close();
             }
-            if ui.button("Không dùng danh sách").clicked() {
+            if ui.button(tl!("No List")).clicked() {
                 let _ = app.run("format.bullets", json!({"on": false}));
                 ui.close();
             }
@@ -484,13 +483,13 @@ fn home_tools(app: &mut SlideApp, ui: &mut Ui, t: crate::theme::Tokens, format: 
     let shape_btn = flat_tool(ui, Some(Icon::Shapes), "▾", false, &t);
     egui::Popup::menu(&shape_btn).show(|ui| {
         for (lbl, kind) in [
-            ("Hộp văn bản", "__textbox"),
-            ("Hình chữ nhật", "rect"),
-            ("Hình chữ nhật bo góc", "roundRect"),
-            ("Hình tròn / Elip", "ellipse"),
-            ("Mũi tên phải", "rightArrow"),
-            ("Đường thẳng", "line"),
-            ("Ngôi sao 5 cánh", "star5"),
+            (tl!("Text Box"), "__textbox"),
+            (tl!("Rectangle"), "rect"),
+            (tl!("Rounded Rectangle"), "roundRect"),
+            (tl!("Oval"), "ellipse"),
+            (tl!("Right Arrow"), "rightArrow"),
+            (tl!("Line"), "line"),
+            (tl!("5-Point Star"), "star5"),
         ] {
             if ui.button(lbl).clicked() {
                 if kind == "__textbox" {
@@ -536,11 +535,11 @@ fn record_tools(app: &mut SlideApp, ui: &mut Ui, t: crate::theme::Tokens) {
     bar_sep(ui, &t);
     crate::video_job::controls(app, ui, &t);
     bar_sep(ui, &t);
-    if flat_tool(ui, Some(Icon::Duration), "Tập thời gian từ đầu", false, &t).clicked() {
+    if flat_tool(ui, Some(Icon::Duration), tl!("Rehearse from Beginning"), false, &t).clicked() {
         let _ = app.run("show.start", json!({"rehearse": true}));
     }
     let from = app.session.active().map_or(0, |d| d.selection.slide);
-    if flat_tool(ui, Some(Icon::Duration), "Từ trang hiện tại", false, &t).clicked() {
+    if flat_tool(ui, Some(Icon::Duration), tl!("From Current Slide"), false, &t).clicked() {
         let _ = app.run("show.start", json!({"from": from, "rehearse": true}));
     }
 }
@@ -560,23 +559,68 @@ fn view_tools(app: &mut SlideApp, ui: &mut Ui, t: crate::theme::Tokens) {
 #[cfg(test)]
 mod tests {
     use egui::accesskit::Role;
-    use egui_kittest::kittest::Queryable;
+    use egui_kittest::kittest::{NodeT, Queryable};
 
     #[test]
     fn compact_tabs_keep_keyboard_focus_on_selected_tab() {
         let mut h = crate::test_harness::harness(deckcraft_engine::Session::with_new(), crate::Services::default());
-        h.get_by_role_and_label(Role::Tab, "Trang chủ").focus();
+        h.get_by_role_and_label(Role::Tab, crate::tl!("Home")).focus();
         h.run_steps(3);
         for (key, id, label) in [
             (egui::Key::ArrowRight, "Insert", crate::i18n::t_flat("Insert")),
             (egui::Key::ArrowRight, "Draw", crate::i18n::t_flat("Draw")),
             (egui::Key::ArrowLeft, "Insert", crate::i18n::t_flat("Insert")),
-            (egui::Key::Home, "Home", "Trang chủ".into()),
+            (egui::Key::Home, "Home", crate::tl!("Home").into()),
         ] {
             h.key_press(key);
             h.run_steps(3);
             assert_eq!(h.state().ui.tab, id);
             assert!(h.get_by_role_and_label(Role::Tab, &label).is_focused());
         }
+    }
+
+    /// Whether `text` has a letter only Vietnamese spells with.
+    fn vietnamese(text: &str) -> bool {
+        text.chars().any(|c| "ăâđêôơưĂÂĐÊÔƠƯ".contains(c) || ('\u{1EA0}'..='\u{1EF9}').contains(&c) || "àáảãạèéẻẽẹìíỉĩịòóỏõọùúủũụỳýỷỹỵ".contains(c))
+    }
+
+    #[test]
+    fn the_english_interface_names_no_ribbon_or_status_control_in_vietnamese() {
+        let mut h = crate::test_harness::harness(deckcraft_engine::Session::with_new(), crate::Services::default());
+        h.state_mut().run("app.language", serde_json::json!({"language": "en"})).expect("English is offered");
+        h.run_steps(3);
+        let mixed: Vec<String> = [Role::Button, Role::Tab, Role::RadioButton]
+            .into_iter()
+            .flat_map(|role| h.query_all_by_role(role).filter_map(|node| node.accesskit_node().label()).collect::<Vec<_>>())
+            .filter(|label| vietnamese(label))
+            .collect();
+        assert!(mixed.is_empty(), "controls still named in Vietnamese: {mixed:?}");
+    }
+
+    #[test]
+    fn contextual_tabs_fit_beside_the_actions_on_a_1366_px_laptop() {
+        let mut session = deckcraft_engine::Session::with_new();
+        session.execute("insert.chart", &serde_json::json!({})).unwrap();
+        let builder = egui_kittest::Harness::builder().with_size(egui::vec2(1366.0, 768.0)).with_step_dt(1.0 / 60.0);
+        let mut h = crate::test_harness::harness_with(session, crate::Services::default(), builder, |_| {});
+        h.state_mut().run("app.language", serde_json::json!({"language": "vi"})).expect("Vietnamese is offered");
+        h.run_steps(3);
+        // A tab can report its whole size while the tab strip's scroll area hides part of its
+        // label, so look at the painted text: each tab label must lie inside its clip.
+        let tabs: Vec<String> = h.query_all_by_role(Role::Tab).filter_map(|tab| tab.accesskit_node().label()).collect();
+        assert!(tabs.iter().any(|label| label == crate::tl!("Chart Design")), "a chart shows its contextual tab: {tabs:?}");
+        let cut: Vec<String> = h
+            .output()
+            .shapes
+            .iter()
+            .filter_map(|clipped| match &clipped.shape {
+                egui::Shape::Text(text) if tabs.contains(&text.galley.job.text) => {
+                    let painted = egui::Rect::from_min_size(text.pos, text.galley.size());
+                    (!clipped.clip_rect.contains_rect(painted)).then(|| text.galley.job.text.clone())
+                }
+                _ => None,
+            })
+            .collect();
+        assert!(cut.is_empty(), "tab labels cut off by the tab strip: {cut:?}");
     }
 }

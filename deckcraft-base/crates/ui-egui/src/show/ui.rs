@@ -533,7 +533,10 @@ fn finish(app: &mut SlideApp, mut show: Show, now: f64, keep: bool) {
             for (i, secs) in show.timings.clone() {
                 let _ = app.run("transition.timing", json!({"index": i, "after": (secs * 1000.0).round() as u64}));
             }
-            app.set_status(format!("Đã lưu thời gian tập cho {count} trang chiếu (tổng {total:.1}s)."));
+            app.set_status(crate::i18n::fmt(
+                tl!("Saved rehearsed timings for {count} slides ({total} s in all)."),
+                &[("count", &count.to_string()), ("total", &format!("{total:.1}"))],
+            ));
         }
         let last = show.state.slide;
         let _ = app.run("slide.go", json!({"index": last}));

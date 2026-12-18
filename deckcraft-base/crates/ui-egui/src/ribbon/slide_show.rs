@@ -33,7 +33,7 @@ pub(crate) fn slide_show(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
             .show(ui);
         Button::command(CommandRef::with_params("show.start", json!({"presenter": true})))
             .icon(Icon::PresenterView.id())
-            .label(crate::i18n::t_flat("Mở dạng diễn giả"))
+            .label(crate::i18n::t_flat(tl!("Open Presenter View")))
             .arrangement(Arrangement::Stacked)
             .show(ui);
         Button::command(CommandRef::with_params("app.dialog", json!({"id": "customShow"})))
@@ -60,7 +60,7 @@ pub(crate) fn slide_show(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
             .enabled(app.video_available())
             .icon(Icon::Record.id())
             .arrangement(Arrangement::Stacked)
-            .tooltip(TooltipSpec::new("Xuất MP4").disabled_text("Nền tảng này chưa cài bộ xuất video."))
+            .tooltip(TooltipSpec::new(tl!("Export MP4")).disabled_text(tl!("This platform has no video exporter.")))
             .show(ui)
             .clicked()
         {

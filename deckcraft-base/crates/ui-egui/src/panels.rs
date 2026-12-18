@@ -47,7 +47,7 @@ craft::ui::words! {
         smartart: plain = "Text Pane";
         thesaurus: plain = "Thesaurus";
         revisions: plain = "Revisions";
-        assistant: plain = "Trợ lý AI VietSlide";
+        assistant: plain = "VietSlide AI Assistant";
         pane: plain = "Pane";
         slides: plain = "Slides";
         outline: plain = "Outline";

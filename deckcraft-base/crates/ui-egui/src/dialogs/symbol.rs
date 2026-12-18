@@ -10,12 +10,12 @@ use crate::SlideApp;
 /// Opens a modeless symbol palette that inserts at the text caret.
 pub(crate) fn open(_app: &SlideApp, ctx: &Context, _params: &Value) -> HostedParamDialog {
     let groups: Vec<_> = [
-        ("Dấu câu", "–—‘’“”…•·§¶†‡‰′″‹›«»¡¿"),
-        ("Tiền tệ", "$€£¥¢₹₩₽₺₿₫"),
-        ("Toán học", "±×÷≠≈≤≥∞√∑∏∫∂∆∇∈∉∩∪⊂⊃∀∃¬∧∨⇒⇔°′"),
-        ("Chữ Hy Lạp", "αβγδεζηθικλμνξοπρστυφχψωΓΔΘΛΞΠΣΦΨΩ"),
-        ("Mũi tên", "←↑→↓↔↕⇐⇑⇒⇓↖↗↘↙⟵⟶"),
-        ("Hình khối", "■□▪▫▲△▶▷▼▽◀◁◆◇○●◎★☆✓✔✗✘♠♣♥♦"),
+        (tl!("Punctuation"), "–—‘’“”…•·§¶†‡‰′″‹›«»¡¿"),
+        (tl!("Currency"), "$€£¥¢₹₩₽₺₿₫"),
+        (tl!("Math"), "±×÷≠≈≤≥∞√∑∏∫∂∆∇∈∉∩∪⊂⊃∀∃¬∧∨⇒⇔°′"),
+        (tl!("Greek"), "αβγδεζηθικλμνξοπρστυφχψωΓΔΘΛΞΠΣΦΨΩ"),
+        (tl!("Arrows"), "←↑→↓↔↕⇐⇑⇒⇓↖↗↘↙⟵⟶"),
+        (tl!("Geometric Shapes"), "■□▪▫▲△▶▷▼▽◀◁◆◇○●◎★☆✓✔✗✘♠♣♥♦"),
     ]
     .into_iter()
     .map(|(name, characters)| {

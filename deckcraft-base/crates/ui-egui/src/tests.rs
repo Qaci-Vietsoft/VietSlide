@@ -795,18 +795,18 @@ fn copy_and_cut_commands_reach_the_system_clipboard() {
     harness.run_steps(1);
     assert_eq!(copied(&harness), None);
 
-    harness.get_by_role_and_label(egui::accesskit::Role::Button, "Dán").click();
+    harness.get_by_role_and_label(egui::accesskit::Role::Button, crate::tl!("Paste")).click();
     harness.run_steps(2);
-    harness.get_by_role_and_label(egui::accesskit::Role::Button, "Sao chép").click();
+    harness.get_by_role_and_label(egui::accesskit::Role::Button, crate::tl!("Copy")).click();
     harness.run_steps(1);
     assert_eq!(copied(&harness).as_deref(), Some("Aurora"), "Copy puts the text on the clipboard");
     assert_eq!(clipboard.offer(&[ClipItem::Text("clipboard sentinel".into())]).unwrap(), Written::Written);
     harness.run_steps(1);
     assert_eq!(copied(&harness).as_deref(), Some("clipboard sentinel"), "copy is published once");
 
-    harness.get_by_role_and_label(egui::accesskit::Role::Button, "Dán").click();
+    harness.get_by_role_and_label(egui::accesskit::Role::Button, crate::tl!("Paste")).click();
     harness.run_steps(2);
-    harness.get_by_role_and_label(egui::accesskit::Role::Button, "Cắt").click();
+    harness.get_by_role_and_label(egui::accesskit::Role::Button, crate::tl!("Cut")).click();
     harness.run_steps(1);
     assert_eq!(copied(&harness).as_deref(), Some("Aurora"), "Cut does too");
     assert!(harness.state().session.active().unwrap().doc.slides[0].shapes.iter().all(|s| s.id.0 != title), "and removes the shape");

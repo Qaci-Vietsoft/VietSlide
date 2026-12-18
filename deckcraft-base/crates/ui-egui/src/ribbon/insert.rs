@@ -123,12 +123,12 @@ pub(crate) fn insert(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
             let _ = app.run("insert.chart", json!({"type": kind}));
         }
         Button::command(CommandRef::with_params("file.fptTemplate", json!({"kind": "thesis"})))
-            .label(crate::i18n::t_flat("Mẫu FPT Đồ án"))
+            .label(crate::i18n::t_flat(tl!("FPT Thesis Template")))
             .icon(Icon::NewSlide.id())
             .arrangement(Arrangement::Stacked)
             .show(ui);
         Button::command(CommandRef::with_params("file.fptTemplate", json!({"kind": "weekly"})))
-            .label(crate::i18n::t_flat("Mẫu FPT Tuần"))
+            .label(crate::i18n::t_flat(tl!("FPT Weekly Template")))
             .icon(Icon::NewSlide.id())
             .arrangement(Arrangement::Stacked)
             .show(ui);

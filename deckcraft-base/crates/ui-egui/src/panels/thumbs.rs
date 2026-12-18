@@ -28,7 +28,7 @@ craft::ui::words! {
     struct ThumbWords {
         slides: plain = "Slides";
         masters: plain = "Masters";
-        new_slide: plain = "+ Trang mới";
+        new_slide: plain = "+ New Slide";
         has_animation: plain = "Has animation or transition";
         slide_menu: plain = "Slide";
         section_menu: plain = "Section";

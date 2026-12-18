@@ -1,7 +1,7 @@
 //! Bounded AI requests and explicit, undoable application of reviewed results.
 //! Providers return text/data, never executable engine commands.
 
-use super::{CommandSpec, bad, cmd, has_slide, str_param};
+use super::{CommandSpec, always, bad, cmd, has_slide, str_param};
 use crate::{Result, Session};
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
@@ -54,8 +54,8 @@ pub fn specs() -> Vec<CommandSpec> {
             "FPT Presentation Template",
             [],
             None,
-            "{kind: thesis|course|weekly} → create a themed Vietnamese FPT template deck",
-            has_slide,
+            "{kind: thesis|course|weekly} → create a themed Vietnamese FPT template deck (opens a new presentation when none is open)",
+            always,
             fpt_template
         ),
         cmd!(query "file.exportVideo", "Export Video (MP4)", [], None, "{path: string, width?: px, fps?: 1..30, secondsPerSlide?: s, useTimings?: bool, narration?: bool} → desktop Windows host exports H.264/AAC MP4 with timings and narration; headless engine has no native video host", has_slide, export_video),
@@ -442,6 +442,10 @@ fn fpt_template(s: &mut Session, p: &Value) -> Result<Value> {
         _ => return Err(bad("file.fptTemplate", "Choose `thesis`, `course`, or `weekly`")),
     };
     let deck = parse_deck_json(draft).ok_or_else(|| bad("file.fptTemplate", "Invalid template"))?;
+    // From the start screen or an agent with nothing open: start a presentation to fill.
+    if s.active().is_none() {
+        s.execute("file.new", &json!({}))?;
+    }
     apply_rich_deck(s, &deck)
 }
 
@@ -653,6 +657,13 @@ mod tests {
         let res = s.execute("file.fptTemplate", &json!({"kind": "thesis"})).unwrap();
         assert_eq!(res["created"], 5);
         assert_eq!(s.doc().unwrap().doc.slides.len(), before + 5);
+    }
+    #[test]
+    fn fpt_template_opens_a_presentation_from_the_start_screen() {
+        let mut s = Session::new();
+        assert!(s.doc().is_err(), "the start screen has nothing open");
+        s.execute("file.fptTemplate", &json!({"kind": "weekly"})).unwrap();
+        assert!(s.doc().is_ok_and(|d| !d.doc.slides.is_empty()), "the template fills a new presentation");
     }
     #[test]
     #[cfg(not(target_arch = "wasm32"))]

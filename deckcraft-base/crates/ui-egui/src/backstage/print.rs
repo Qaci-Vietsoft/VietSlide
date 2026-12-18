@@ -5,6 +5,7 @@ use crate::thumb_source::{DeckThumbs, ThumbKey, paint, thumbnails};
 use craft::behavior::{ColumnWidth, Selection, SelectionChange, keyed};
 use craft::ui::buttons::{Arrangement, Button, Link};
 use craft::ui::choice::Checkbox;
+use craft::ui::contract::TooltipSpec;
 use craft::ui::contract::{
     Bind, BodyCx, CollectionEvent, Entry, Gap, LeastWidth, Props as _, SelectMode, Show as _, ShowCollection as _, ShowContainer as _, Sizing,
     WrapWidth,
@@ -318,16 +319,19 @@ pub(super) fn export(app: &mut SlideApp, ui: &mut Ui, _cx: &mut BodyCx<'_>, bs: 
             ("pdf", tl!("Create PDF Document"), "", Some(Icon::File)),
             ("handouts", tl!("Create Handouts"), "", Some(Icon::Notes)),
             ("type", tl!("Change File Type"), "", Some(Icon::Export)),
+            ("video", tl!("Create a Video"), "", Some(Icon::Record)),
         ];
         let current = match bs.export {
             ExportTask::Pdf => "pdf",
             ExportTask::Handouts => "handouts",
             ExportTask::FileType => "type",
+            ExportTask::Video => "video",
         };
         Stack::new().least_width(LeastWidth::SideMenu).show(ui, |ui, _| {
             bs.export = match in_places(ui, |ui| choose(ui, "Export", &tasks, current)) {
                 "handouts" => ExportTask::Handouts,
                 "type" => ExportTask::FileType,
+                "video" => ExportTask::Video,
                 _ => ExportTask::Pdf,
             };
         });
@@ -389,6 +393,29 @@ pub(super) fn export(app: &mut SlideApp, ui: &mut Ui, _cx: &mut BodyCx<'_>, bs: 
                 {
                     let extra = if png && bs.png_transparent { json!({"transparentBackground": true}) } else { json!({}) };
                     app.export_as(bs.file_type, extra);
+                }
+            }
+            ExportTask::Video => {
+                Text::new(tl!("Create a Video")).role(TypeRole::Heading).show(ui);
+                Text::new(format!("• {}", tl!("MP4 plays the slides with their rehearsed timings and recorded narration"))).show(ui);
+                Text::new(format!("• {}", tl!("An animated GIF shows each slide as a still picture, without sound"))).show(ui);
+                Row::new().wrap(true).show(ui, |ui, _| {
+                    if Button::new(tl!("Export MP4"))
+                        .icon(Icon::Record.id())
+                        .arrangement(Arrangement::Stacked)
+                        .enabled(app.video_available())
+                        .tooltip(TooltipSpec::new(tl!("Export MP4")).disabled_text(tl!("This platform has no video exporter.")))
+                        .show(ui)
+                        .clicked()
+                    {
+                        let _ = app.run("file.exportVideo", json!({}));
+                    }
+                    if Button::new(tl!("Export Animated GIF…")).icon(Icon::Export.id()).arrangement(Arrangement::Stacked).show(ui).clicked() {
+                        let _ = app.run("app.exportDialog", json!({}));
+                    }
+                });
+                if !app.video_available() {
+                    Text::new(tl!("This platform has no video exporter.")).shade(Shade::Muted).show(ui);
                 }
             }
         });

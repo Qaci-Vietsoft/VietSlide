@@ -1,6 +1,6 @@
 @id	language.name	Tiếng Việt
 	File	Tệp
-	Home	Trang đầu
+	Home	Trang chủ
 	Insert	Chèn
 	Draw	Vẽ
 	Design	Thiết kế
@@ -9,7 +9,7 @@
 	Slide Show	Trình chiếu
 	Record	Ghi hình
 	Review	Xem lại
-	View	Hiển thị
+	View	Xem
 	Help	Trợ giúp
 	New	Tạo mới
 	Open	Mở
@@ -1059,3 +1059,243 @@
 	Redesign this slide with a cleaner, more attractive layout	Thiết kế lại slide này với bố cục gọn và đẹp hơn
 	Polish the whole presentation	Làm đẹp cả bài
 	Redesign the whole presentation with one consistent theme and fitting layouts	Thiết kế lại cả bài với một bộ màu thống nhất và bố cục phù hợp từng trang
+	Show All	Hiện tất cả
+	Hide All	Ẩn tất cả
+	Copied the path	Đã sao chép đường dẫn
+	Print preview	Xem trước bản in
+	Collapse to one row	Thu gọn 1 dòng
+compact	Shapes	Hình dạng
+compact	Arrange	Sắp đặt
+compact	Bold	In đậm
+compact	Italic	In nghiêng
+compact	Format Shape…	Định dạng hình dạng…
+compact	Fit	Vừa
+compact	Normal	Bình thường
+compact	Notes	Ghi chú
+compact	New presentation	Bản trình bày mới
+compact	White	Trắng
+compact	No Fill	Không tô
+compact	New Slide	Trang mới
+compact	Rectangle	Chữ nhật
+compact	Line	Đường
+compact	Ink to Shape	Mực thành hình
+compact	Slide Size	Kích thước trang
+compact	Apply to All	Áp dụng tất cả
+compact	Check Accessibility	Kiểm tra trợ năng
+compact	Next	Tiếp
+compact	Handout Master	Bản phát cái
+compact	Notes Master	Ghi chú cái
+compact	Slide Sorter	Sắp xếp trang
+compact	Reading View	Chế độ đọc
+compact	Hierarchy	Phân cấp
+compact	Outline	Viền
+	Increase Font Size	Tăng cỡ chữ
+	Decrease Font Size	Giảm cỡ chữ
+	Hide or Show Slide	Ẩn hoặc hiện trang chiếu
+	More Themes	Chủ đề khác
+	More Variants	Biến thể khác
+	Paragraph Alignment	Căn lề đoạn văn
+	More Tools	Công cụ khác
+	Advanced Tools and Full Ribbon	Công cụ nâng cao & Mở rộng Ribbon
+	Find and Replace…	Tìm & Thay thế…
+	AI Assistant…	Trợ lý AI…
+	Record / Rehearse Timings…	Ghi hình / tập thời gian…
+	Open All Advanced Tools (Two-Row Ribbon)	Mở toàn bộ công cụ nâng cao (Ribbon 2 tầng)
+	Undo (Ctrl+Z)	Hoàn tác (Ctrl+Z)
+	Redo (Ctrl+Y)	Làm lại (Ctrl+Y)
+	Add Font… (TTF/OTF)	Thêm phông chữ… (TTF/OTF)
+	Bold (Ctrl+B)	In đậm (Ctrl+B)
+	Italic (Ctrl+I)	In nghiêng (Ctrl+I)
+	Underline (Ctrl+U)	Gạch chân (Ctrl+U)
+	Black (#1E293B)	Đen (#1E293B)
+	Red (#DC2626)	Đỏ (#DC2626)
+	Green (#15803D)	Xanh lá (#15803D)
+	White (#FFFFFF)	Trắng (#FFFFFF)
+	Bullets & Numbering	Dấu đầu dòng & Đánh số
+	• Bullets	• Dấu đầu dòng
+	1. Numbering	1. Đánh số
+	No List	Không dùng danh sách
+	Rectangle	Hình chữ nhật
+	Rounded Rectangle	Hình chữ nhật bo góc
+	Oval	Hình tròn / Elip
+	Right Arrow	Mũi tên phải
+	5-Point Star	Ngôi sao 5 cánh
+	Rehearse from Beginning	Tập thời gian từ đầu
+	Vietnamese	Tiếng Việt
+	Proofing language	Ngôn ngữ kiểm lỗi
+	Zoom In	Phóng to
+	Choose zoom level	Chọn mức thu phóng
+	Zoom Out	Thu nhỏ
+	Reading	Đọc
+	Sorter	Sắp xếp
+	+ New Slide	+ Trang mới
+	Paste from Spreadsheet	Dán từ Excel
+	FPT Thesis Template	Mẫu FPT Đồ án
+	FPT Weekly Template	Mẫu FPT Tuần
+	Open Presenter View	Mở dạng diễn giả
+	This platform has no video exporter.	Nền tảng này chưa cài bộ xuất video.
+	The clipboard is empty. Copy cells from a spreadsheet first.	Clipboard trống — hãy copy vùng ô từ Excel/VietCell trước.
+	Pasted the spreadsheet data into the chart.	Đã dán dữ liệu bảng từ Excel/VietCell vào biểu đồ.
+	Punctuation	Dấu câu
+	Currency	Tiền tệ
+	Math	Toán học
+	Greek	Chữ Hy Lạp
+	Geometric Shapes	Hình khối
+	Documents (.docx, .txt, .md)	Tài liệu (.docx, .txt, .md)
+	Present	Chiếu ngay
+	Export ▾	Xuất ▾
+	Save a Copy (.pptx / .odp)…	Lưu bản sao (.pptx / .odp)…
+	Export PDF or Pictures…	Xuất PDF hoặc ảnh…
+	Red	Đỏ
+	Blue	Xanh
+	Orange	Cam
+	Rotate Left	Xoay trái
+	Rotate Right	Xoay phải
+	Appear	Xuất hiện
+	Fade	Mờ dần
+	Fly In	Bay vào
+	Add Animation ▾	Thêm hiệu ứng ▾
+	Pulse	Nhấp nháy
+	Fade Out	Thoát mờ
+	Set Up ▾	Thiết lập ▾
+	Set Up Slide Show…	Thiết lập trình chiếu…
+	Hide/Show Slide	Ẩn/hiện trang chiếu
+	Phone Remote…	Điều khiển bằng điện thoại…
+	Table ▾	Bảng ▾
+	Pictures from This Device…	Ảnh từ máy…
+	Photo Album…	Album ảnh…
+	Shapes ▾	Hình dạng ▾
+	Rounded	Bo góc
+	Triangle	Tam giác
+	Star	Ngôi sao
+	Icons ▾	Biểu tượng ▾
+	Chart ▾	Biểu đồ ▾
+	Column	Cột
+	Pie	Tròn
+	More Text ▾	Văn bản khác ▾
+	Word Art	Chữ nghệ thuật
+	Eraser	Tẩy
+	Black Pen	Bút đen
+	Red Pen	Bút đỏ
+	Highlighter	Dạ quang
+	Browse Themes…	Duyệt chủ đề…
+	Theme Colors…	Màu chủ đề…
+	Theme Fonts…	Phông chủ đề…
+	Layout ▾	Bố cục ▾
+	Morph	Biến hình
+	Push	Đẩy
+	Wipe	Quét
+	More ▾	Thêm ▾
+	Split	Tách
+	Reveal	Mở
+	Cover	Phủ
+	Flip	Lật
+	Proofing ▾	Kiểm lỗi ▾
+	Check Vietnamese with AI	Kiểm lỗi tiếng Việt bằng AI
+	Check the spelling, wording and phrasing of the Vietnamese text on the current slide.	Kiểm tra lỗi chính tả, câu chữ và diễn đạt tiếng Việt trên trang chiếu hiện tại.
+	Translate Slide with AI	Dịch trang chiếu bằng AI
+	Translate all text on the current slide into natural English and keep the layout.	Dịch toàn bộ nội dung trên trang chiếu hiện tại sang tiếng Anh tự nhiên, giữ nguyên bố cục.
+	Spelling…	Chính tả…
+	Masters ▾	Bản cái ▾
+	Light/Dark	Sáng/Tối
+	Grid ▾	Lưới ▾
+	Grid Options…	Tùy chọn lưới…
+	Search Commands / Shortcuts	Tìm lệnh / phím tắt
+	About VietSlide	Giới thiệu VietSlide
+	VietSlide • Desktop editor	VietSlide • Trình soạn thảo trên máy
+	Outline ▾	Viền ▾
+	Black Outline	Viền đen
+	Format…	Định dạng…
+	Picture Styles ▾	Kiểu ảnh ▾
+	No Effect	Không hiệu ứng
+	White Frame	Khung trắng
+	Drop Shadow	Bóng đổ
+	Format Picture…	Định dạng ảnh…
+	Table Styles ▾	Kiểu bảng ▾
+	Accent	Nhấn màu
+	No Style	Không kiểu
+	Format Table…	Định dạng bảng…
+	Insert Row Above	Thêm hàng trên
+	Insert Row Below	Thêm hàng dưới
+	Insert Column Left	Thêm cột trái
+	Insert Column Right	Thêm cột phải
+	Delete ▾	Xóa ▾
+	Delete Rows	Xóa hàng
+	Delete Columns	Xóa cột
+	Edit Data…	Sửa dữ liệu…
+	Chart Type ▾	Loại biểu đồ ▾
+	Add Item	Thêm mục
+	New item	Mục mới
+	List	Danh sách
+	Process	Quy trình
+	Cycle	Chu kỳ
+	Styles ▾	Kiểu ▾
+	Flat	Phẳng
+	Subtle	Nhẹ
+	Bold Style	Nổi bật
+	Trim Media…	Cắt media…
+	Table {n} × {n}	Bảng {n} × {n}
+	Variant {n}	Biến thể {n}
+	Zoom {zoom}%	Thu phóng {zoom}%
+	Saved rehearsed timings for {count} slides ({total} s in all).	Đã lưu thời gian tập cho {count} trang chiếu (tổng {total}s).
+	Couldn't paste the chart data: {reason}	Lỗi dán dữ liệu biểu đồ: {reason}
+	Couldn't read the clipboard: {reason}	Không đọc được clipboard: {reason}
+	Attached the document: {name}	Đã đính kèm tài liệu: {name}
+	Create a Video	Tạo video
+	MP4 plays the slides with their rehearsed timings and recorded narration	MP4 phát các trang chiếu theo thời gian đã tập và lời thuyết minh đã ghi
+	An animated GIF shows each slide as a still picture, without sound	GIF động hiện mỗi trang chiếu thành một ảnh tĩnh, không có tiếng
+	Export Animated GIF…	Xuất GIF động…
+	Find text	Tìm văn bản
+	Searching… {s}/{p}	Đang tìm… {s}/{p}
+	No matches	Không tìm thấy
+	Find options	Tùy chọn tìm
+	Whole words only	Chỉ cả từ
+	Case-sensitive	Phân biệt hoa thường
+	Close (Esc)	Đóng (Esc)
+	Show replace	Hiện ô thay thế
+	Find and Replace	Tìm và Thay thế
+	Go To	Đi tới
+	Find what:	Tìm gì:
+	Replace with:	Thay bằng:
+	Match case	Phân biệt hoa thường
+	Whole words	Cả từ
+	Find whole words only	Chỉ tìm cả từ
+	Use wildcards	Dùng ký tự đại diện
+	Search Options	Tùy chọn tìm kiếm
+	Match prefix	Khớp đầu từ
+	Match suffix	Khớp cuối từ
+	Ignore punctuation characters	Bỏ qua dấu câu
+	Ignore white-space characters	Bỏ qua khoảng trắng
+	Regular expressions	Biểu thức chính quy
+	Special	Đặc biệt
+	Find Next	Tìm tiếp
+	Replace & Find	Thay rồi tìm tiếp
+	Replace…	Thay thế…
+	Replace All	Thay tất cả
+	All done. We made {n} replacements.	Xong. Đã thay {n} chỗ.
+	Go to what:	Đi tới:
+	Clear	Xóa
+	Highlight All	Tô sáng tất cả
+	Clear Highlighting	Bỏ tô sáng
+	PowerPoint Presentation (*.pptx)	Bản trình chiếu PowerPoint (*.pptx)
+	VietSlide Presentation	Bản trình chiếu VietSlide
+	Native presentation: keeps all supported document data	Định dạng riêng: giữ mọi dữ liệu tài liệu được hỗ trợ
+	PDF (*.pdf)	PDF (*.pdf)
+	A fixed copy that keeps its layout on any device	Bản cố định, giữ nguyên bố cục trên mọi thiết bị
+	Outline (*.txt)	Dàn ý (*.txt)
+	The slide titles and bullet text as plain text	Tiêu đề và gạch đầu dòng của các trang chiếu, dạng văn bản thuần
+	Outline/RTF (*.rtf)	Dàn ý RTF (*.rtf)
+	The slide titles and bullet text for word processors	Tiêu đề và gạch đầu dòng cho trình soạn thảo văn bản
+	PNG Picture (*.png)	Ảnh PNG (*.png)
+	The current slide as a picture	Trang chiếu hiện tại thành ảnh
+	JPEG Picture (*.jpg)	Ảnh JPEG (*.jpg)
+	The current slide as a compressed picture	Trang chiếu hiện tại thành ảnh nén
+	PNG Pictures, all slides (*.png)	Ảnh PNG, mọi trang chiếu (*.png)
+	Every slide as its own picture	Mỗi trang chiếu thành một ảnh riêng
+	JPEG Pictures, all slides (*.jpg)	Ảnh JPEG, mọi trang chiếu (*.jpg)
+	Every slide as its own compressed picture	Mỗi trang chiếu thành một ảnh nén riêng
+	{a} and {b}	{a} và {b}
+	{a}, {b} and {c}	{a}, {b} và {c}
+	{a}, {b}, {c} and {n} more	{a}, {b}, {c} và {n} phông khác
+	{names} isn't installed on this computer. Text that uses it is shown in a similar font.	Máy này chưa cài phông {names}. Chữ dùng phông đó được hiện bằng phông tương tự.
+	{names} aren't installed on this computer. Text that uses them is shown in a similar font.	Máy này chưa cài các phông {names}. Chữ dùng các phông đó được hiện bằng phông tương tự.

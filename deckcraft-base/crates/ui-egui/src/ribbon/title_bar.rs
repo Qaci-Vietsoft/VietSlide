@@ -25,7 +25,7 @@ pub fn title_bar(app: &mut SlideApp, ui: &mut egui::Ui, _cx: &mut BodyCx<'_>) {
             }
             if rec { format!("{s} (Recovered)") } else { s }
         })
-        .unwrap_or_else(|| "Bản trình bày mới".into());
+        .unwrap_or_else(|| crate::i18n::tc("compact", "New presentation").into());
     // A new presentation that was never written to a file is not "saved", even before its first edit.
     let saved = app.session.active().map(|doc| doc.path.is_some() && !doc.is_dirty());
     let full_w = ui.available_width();
@@ -74,7 +74,7 @@ pub fn title_bar(app: &mut SlideApp, ui: &mut egui::Ui, _cx: &mut BodyCx<'_>) {
                     ui.label(RichText::new(if saved { tl!("Saved") } else { tl!("Not saved yet") }).size(11.5).color(t.text_dim));
                 }
                 ui.add_space(6.0);
-                if ui.add(egui::Button::new(RichText::new("Tìm lệnh").size(12.0).color(t.text)).frame(false)).clicked() {
+                if ui.add(egui::Button::new(RichText::new(tl!("Search commands")).size(12.0).color(t.text)).frame(false)).clicked() {
                     let _ = app.run("app.palette", json!({}));
                 }
             });

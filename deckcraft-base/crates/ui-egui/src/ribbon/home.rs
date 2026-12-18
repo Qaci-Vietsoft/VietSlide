@@ -454,10 +454,10 @@ fn drawing(app: &mut SlideApp, ui: &mut Ui) {
 
 /// Opens the Home tab's groups in document-editing order.
 pub(crate) fn home(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
-    row.group(RibbonGroup::new("vietslide.assistant", tl!("AI Assistant"), Icon::Language.id().into()), |ui| {
+    row.group(RibbonGroup::new("vietslide.assistant", tl!("AI Assistant"), Icon::Sparkle.id().into()), |ui| {
         Button::command(CommandRef::with_params("app.dialog", json!({"id":"assistant"})))
             .label(tl!("AI Assistant"))
-            .icon(Icon::Language.id())
+            .icon(Icon::Sparkle.id())
             .arrangement(Arrangement::Stacked)
             .show(ui);
         Button::command(CommandRef::with_params("app.dialog", json!({"id":"assistant","provider":"gemini"})))
@@ -467,12 +467,12 @@ pub(crate) fn home(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
             .show(ui);
         Button::command(CommandRef::with_params("app.dialog", json!({"id":"dictationHelp"})))
             .label(tl!("System Dictation"))
-            .icon(Icon::Language.id())
+            .icon(Icon::Audio.id())
             .arrangement(Arrangement::Stacked)
             .show(ui);
         Button::command(CommandRef::with_params("app.dialog", json!({"id":"embedFonts"})))
             .label(tl!("Embed Editable Fonts"))
-            .icon(Icon::Language.id())
+            .icon(Icon::Fonts.id())
             .arrangement(Arrangement::Stacked)
             .show(ui);
     });

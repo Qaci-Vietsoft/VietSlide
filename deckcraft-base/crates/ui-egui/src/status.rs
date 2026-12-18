@@ -43,8 +43,8 @@ pub fn status_bar(app: &mut SlideApp, ui: &mut Ui) {
             ui.label(RichText::new(&counter).size(11.5).color(t.text_dim));
             ui.label(RichText::new("•").size(11.0).color(t.text_faint));
             if ui
-                .add(egui::Button::new(RichText::new("Tiếng Việt").size(11.5).color(t.text_dim)).frame(false))
-                .on_hover_text("Ngôn ngữ kiểm lỗi")
+                .add(egui::Button::new(RichText::new(tl!("Vietnamese")).size(11.5).color(t.text_dim)).frame(false))
+                .on_hover_text(tl!("Proofing language"))
                 .clicked()
             {
                 app.open_dialog("language", json!({}));
@@ -60,7 +60,10 @@ pub fn status_bar(app: &mut SlideApp, ui: &mut Ui) {
                 ui.spacing_mut().item_spacing.x = 8.0;
 
                 // Fit to window button
-                if ui.add(egui::Button::new(RichText::new("Vừa").size(11.5).color(t.text_dim)).frame(false)).on_hover_text("Vừa cửa sổ").clicked()
+                if ui
+                    .add(egui::Button::new(RichText::new(crate::i18n::tc("compact", "Fit")).size(11.5).color(t.text_dim)).frame(false))
+                    .on_hover_text(tl!("Fit to Window"))
+                    .clicked()
                 {
                     let _ = app.run("view.fit", json!({}));
                 }
@@ -69,15 +72,20 @@ pub fn status_bar(app: &mut SlideApp, ui: &mut Ui) {
                     .add(
                         egui::Button::new(RichText::new("+").size(12.5).color(t.text_dim)).fill(Color32::TRANSPARENT).min_size(Vec2::new(18.0, 18.0)),
                     )
-                    .on_hover_text("Phóng to")
+                    .on_hover_text(tl!("Zoom In"))
                     .clicked()
                 {
                     let _ = app.run("view.zoomIn", json!({}));
                 }
                 // Zoom percentage (opens Zoom dialog on click)
                 if ui
-                    .add(egui::Button::new(RichText::new(format!("Thu phóng {zoom_pct}%")).size(11.5).color(t.text_dim)).frame(false))
-                    .on_hover_text("Chọn mức thu phóng")
+                    .add(
+                        egui::Button::new(
+                            RichText::new(crate::i18n::fmt(tl!("Zoom {zoom}%"), &[("zoom", &zoom_pct.to_string())])).size(11.5).color(t.text_dim),
+                        )
+                        .frame(false),
+                    )
+                    .on_hover_text(tl!("Choose zoom level"))
                     .clicked()
                 {
                     let _ = app.run("view.zoomDialog", json!({}));
@@ -87,7 +95,7 @@ pub fn status_bar(app: &mut SlideApp, ui: &mut Ui) {
                     .add(
                         egui::Button::new(RichText::new("−").size(12.5).color(t.text_dim)).fill(Color32::TRANSPARENT).min_size(Vec2::new(18.0, 18.0)),
                     )
-                    .on_hover_text("Thu nhỏ")
+                    .on_hover_text(tl!("Zoom Out"))
                     .clicked()
                 {
                     let _ = app.run("view.zoomOut", json!({}));
@@ -107,27 +115,27 @@ pub fn status_bar(app: &mut SlideApp, ui: &mut Ui) {
                     )
                     .clicked()
                 };
-                if view_btn(ui, "Trình chiếu", false) {
+                if view_btn(ui, tl!("Slide Show"), false) {
                     let _ = app.run("show.fromCurrent", json!({}));
                 }
-                if view_btn(ui, "Đọc", current_view == ViewMode::Reading) {
+                if view_btn(ui, tl!("Reading"), current_view == ViewMode::Reading) {
                     let _ = app.run("view.reading", json!({}));
                 }
-                if view_btn(ui, "Sắp xếp", current_view == ViewMode::Sorter) {
+                if view_btn(ui, tl!("Sorter"), current_view == ViewMode::Sorter) {
                     let _ = app.run("view.sorter", json!({}));
                 }
-                if view_btn(ui, "Bình thường", current_view == ViewMode::Normal) {
+                if view_btn(ui, crate::i18n::tc("compact", "Normal"), current_view == ViewMode::Normal) {
                     let _ = app.run("view.normal", json!({}));
                 }
 
                 ui.separator();
 
                 // Comments toggle (untruncated)
-                if view_btn(ui, "Bình luận", comments_open) {
+                if view_btn(ui, tl!("Comments"), comments_open) {
                     let _ = app.run("view.pane", json!({"pane": "comments", "toggle": true}));
                 }
                 // Notes toggle (untruncated)
-                if view_btn(ui, "Ghi chú", notes_open) {
+                if view_btn(ui, crate::i18n::tc("compact", "Notes"), notes_open) {
                     let _ = app.run("view.notes", json!({}));
                 }
             });

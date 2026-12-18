@@ -799,6 +799,7 @@ fn backstage_edit(value: &Value) -> Result<BackstageEdit, String> {
                     "pdf" => ExportTask::Pdf,
                     "handouts" => ExportTask::Handouts,
                     "fileType" => ExportTask::FileType,
+                    "video" => ExportTask::Video,
                     _ => return Err(format!("unknown export task `{text}`")),
                 })
             }

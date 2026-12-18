@@ -8,7 +8,7 @@ use std::collections::HashSet;
 
 use craft::behavior::{ColumnKey, DisplayOrder, ItemSource, Selection, SelectionChange};
 use craft::ui::bars::{Bar, BarKind};
-use craft::ui::buttons::{Button, IconButton};
+use craft::ui::buttons::IconButton;
 use craft::ui::contract::{
     Bind, CollectionEvent, ColumnSpec, DragScope, DragSelection, Entry, Props as _, ReorderRule, Show as _, ShowCollection as _, ShowContainer as _,
     ToggleColumn,
@@ -152,8 +152,10 @@ fn toolbar(ui: &mut Ui, has_selection: bool, commands: &mut Vec<Command>) {
             }
         })
         .show(ui, |ui, _| {
-            for (label, command) in [("Hiện", "selection.showAll"), ("Ẩn", "selection.hideAll")] {
-                if Button::new(label).show(ui).clicked() {
+            // Plain egui buttons measure and paint the label with one galley, so a Vietnamese label
+            // is never cut short with an ellipsis.
+            for (label, command) in [("Show All", "selection.showAll"), ("Hide All", "selection.hideAll")] {
+                if ui.add(egui::Button::new(tl!(label)).wrap_mode(egui::TextWrapMode::Extend)).clicked() {
                     commands.push((command, json!({})));
                 }
             }

@@ -12,9 +12,9 @@ pub(crate) fn harness(session: Session, services: Services) -> egui_kittest::Har
 pub(crate) fn expand_ribbon(h: &mut egui_kittest::Harness<'_, SlideApp>) {
     use egui_kittest::kittest::Queryable as _;
     h.run_steps(3);
-    h.get_by_role_and_label(egui::accesskit::Role::Button, "Công cụ khác").click();
+    h.get_by_role_and_label(egui::accesskit::Role::Button, crate::tl!("More Tools")).click();
     h.run_steps(3);
-    h.get_by_role_and_label(egui::accesskit::Role::Button, "Mở toàn bộ công cụ nâng cao (Ribbon 2 tầng)").click();
+    h.get_by_role_and_label(egui::accesskit::Role::Button, crate::tl!("Open All Advanced Tools (Two-Row Ribbon)")).click();
     h.run_steps(3);
 }
 

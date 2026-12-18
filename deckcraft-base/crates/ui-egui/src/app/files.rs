@@ -84,7 +84,7 @@ fn open_request(purpose: &str) -> PickRequest {
             .filter("Audio", &["wav", "mp3", "m4a", "m4b", "aac", "flac", "ogg", "oga", "opus", "aif", "aiff", "aifc", "caf", "wma", "weba", "mka"]),
         "video" => request.filter("Video", &["mp4", "m4v", "mov", "webm", "mkv", "wmv"]),
         "theme" => request.filter("Themes and presentations", &["thmx", "pptx", "potx", "ppsx"]).filter("Office Theme", &["thmx"]),
-        "report" => request.filter("Tài liệu (.docx, .txt, .md)", &["docx", "txt", "md"]),
+        "report" => request.filter(tl!("Documents (.docx, .txt, .md)"), &["docx", "txt", "md"]),
         _ => request
             .filter("Presentations", &["deckcraft", "pptx", "potx", "ppsx", "ppt", "pot", "pps", "odp"])
             .filter("OpenDocument Presentation", &["odp"])
@@ -646,7 +646,7 @@ impl SlideApp {
                 match deckcraft_engine::cmd::assistant::extract_report_bytes(name, bytes) {
                     Ok(text) => {
                         crate::assistant::attach_report(self, display_name.clone(), text);
-                        self.set_status(format!("Đã đính kèm tài liệu: {display_name}"));
+                        self.set_status(crate::i18n::fmt(tl!("Attached the document: {name}"), &[("name", &display_name)]));
                     }
                     Err(e) => {
                         crate::assistant::set_chat_error(self, e.clone());
