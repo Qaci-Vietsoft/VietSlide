@@ -281,15 +281,37 @@ fn text_with_levels(text: &str) -> TextBody {
 }
 
 /// A new presentation filled with `name`'s slides. `size` is the slide size in points.
+/// Faces most computers have, with Vietnamese letters, tried in order for a theme face that is missing.
+const COMMON_FACES: [&str; 2] = ["Segoe UI", "Arial"];
+
+/// A new presentation from a starter should open without a missing-font notice: a theme face this
+/// computer lacks (Ember's Montserrat and Lato on a plain Windows) becomes the first common face it
+/// has. A face that is there, or no common face at all, leaves the theme as it is.
+fn installed_theme_fonts(theme: &mut deckcraft_model::theme::Theme, installed: impl Fn(&str) -> bool) {
+    for set in [&mut theme.fonts.major, &mut theme.fonts.minor] {
+        if !installed(&set.latin)
+            && let Some(face) = COMMON_FACES.into_iter().find(|face| installed(face))
+        {
+            set.latin = face.to_owned();
+        }
+    }
+}
+
+/// The first of [`COMMON_FACES`] this computer has.
+pub(crate) fn common_installed_face() -> Option<&'static str> {
+    COMMON_FACES.into_iter().find(|face| deckcraft_fonts::FontDb::global().has_family(face))
+}
+
 pub fn build(name: &str, size: Size) -> Result<Presentation> {
     let starter = find(name).ok_or_else(|| {
         let names = starters().iter().map(|t| t.name).collect::<Vec<_>>().join(", ");
         bad("file.new", format!("no template `{name}`; use {names}"))
     })?;
-    let theme = deckcraft_model::theme::builtin_themes()
+    let mut theme = deckcraft_model::theme::builtin_themes()
         .into_iter()
         .find(|t| t.name.eq_ignore_ascii_case(starter.theme))
         .ok_or_else(|| bad("file.new", format!("template `{}` names a missing theme `{}`", starter.name, starter.theme)))?;
+    installed_theme_fonts(&mut theme, |family| deckcraft_fonts::FontDb::global().has_family(family));
     let mut doc = defaults::blank_presentation(size, theme, false);
     for seed in starter.slides {
         let key = Value::String(seed.layout.to_string());
@@ -321,6 +343,21 @@ pub fn build(name: &str, size: Size) -> Result<Presentation> {
 
 #[cfg(test)]
 mod tests {
+
+    #[test]
+    fn a_missing_theme_face_becomes_a_common_installed_one() {
+        let mut theme = deckcraft_model::theme::builtin_themes().into_iter().find(|t| t.name == "Ember").unwrap();
+        let (major, minor) = (theme.fonts.major.latin.clone(), theme.fonts.minor.latin.clone());
+        // A computer with Arial but neither Ember face nor Segoe UI.
+        super::installed_theme_fonts(&mut theme, |face| face == "Arial");
+        assert_ne!(theme.fonts.major.latin, major);
+        assert_eq!((theme.fonts.major.latin.as_str(), theme.fonts.minor.latin.as_str()), ("Arial", "Arial"));
+        // A computer that has the theme's faces keeps them.
+        let mut theme = deckcraft_model::theme::builtin_themes().into_iter().find(|t| t.name == "Ember").unwrap();
+        super::installed_theme_fonts(&mut theme, |_| true);
+        assert_eq!((theme.fonts.major.latin, theme.fonts.minor.latin), (major, minor));
+    }
+
     use serde_json::json;
 
     use super::*;

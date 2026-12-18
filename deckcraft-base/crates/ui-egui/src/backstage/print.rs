@@ -90,7 +90,8 @@ pub(super) fn print(app: &mut SlideApp, ui: &mut Ui, _cx: &mut BodyCx<'_>, bs: &
         return;
     };
     const COLUMNS: [ColumnWidth; 2] = [ColumnWidth::Content, ColumnWidth::fill(1.0)];
-    Grid::new(&COLUMNS).cells(CellAlign::Top).sizing(Sizing::FillWidth).show(ui, |ui, _| {
+    // A section gap keeps the settings text off the preview's edge.
+    Grid::new(&COLUMNS).gap(Gap::Section).cells(CellAlign::Top).sizing(Sizing::FillWidth).show(ui, |ui, _| {
         let mut slides = print_slides(&doc, bs, current);
         let mut range_changed = false;
         Stack::new().wrap_width(WrapWidth::Column).show(ui, |ui, _| {

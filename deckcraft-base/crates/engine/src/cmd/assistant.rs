@@ -302,6 +302,21 @@ fn apply_rich_deck(s: &mut Session, deck: &DeckDraft) -> Result<Value> {
     }
     if let Some(theme) = deck.theme.as_deref().map(str::trim).filter(|t| !t.is_empty()) {
         s.execute("design.theme", &json!({"name": theme}))?;
+        // A generated deck opens without a missing-font notice: theme faces this computer lacks
+        // become a common face it has, as a new presentation from a starter does.
+        let missing: Vec<String> = s
+            .doc()
+            .ok()
+            .and_then(|d| d.doc.masters.first().map(|m| [m.theme.fonts.major.latin.clone(), m.theme.fonts.minor.latin.clone()]))
+            .into_iter()
+            .flatten()
+            .filter(|family| !family.is_empty() && !deckcraft_fonts::FontDb::global().has_family(family))
+            .collect();
+        if let Some(face) = crate::templates::common_installed_face() {
+            for family in missing {
+                s.execute("font.replace", &json!({"from": family, "to": face}))?;
+            }
+        }
     }
     let trans_kind = deck.transition.as_deref().filter(|k| matches!(*k, "fade" | "push" | "wipe" | "morph"));
     let mut created = 0usize;
