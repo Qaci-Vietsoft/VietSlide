@@ -174,6 +174,9 @@ fn mcp_when_closed_and_the_deprecated_connect() {
     fails(&["--when-closed", "launch", "--headless"], "--when-closed is for the open window");
     fails(&["--when-closed=error", "--sample"], "--when-closed is for the open window");
     fails(&["--headless", "--connect", "7979"], "give one of them");
+    // Without a window an agent gets no files until the person names the folders.
+    fails(&["--headless"], "needs --automation-read-root DIR and --automation-write-root DIR");
+    fails(&["--sample"], "needs --automation-read-root DIR and --automation-write-root DIR");
     let err = fails(&["--connect", "127.0.0.1:1"], "--connect is deprecated");
     assert!(err.contains("token") || err.contains("can't reach"), "{err}");
 }

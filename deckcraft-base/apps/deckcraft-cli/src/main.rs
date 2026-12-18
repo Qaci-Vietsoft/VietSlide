@@ -59,7 +59,7 @@ fn main() -> ExitCode {
         .take_while(|arg| arg.as_str() != "--")
         .any(|arg| arg == "--launch-profile" || arg == "--profile-root" || arg.starts_with("--launch-profile=") || arg.starts_with("--profile-root="))
     {
-        eprintln!("nightly-v1 is supported only by the DeckCraft desktop launcher protocol");
+        eprintln!("nightly-v1 is supported only by the VietSlide desktop launcher protocol");
         return ExitCode::from(2);
     }
     let rest = args.get(1..).unwrap_or(&[]);
@@ -87,7 +87,7 @@ fn main() -> ExitCode {
             },
         },
         Some("--version" | "-V" | "version") => {
-            outln!("deckcraft-cli {}", env!("CARGO_PKG_VERSION"));
+            outln!("VietSlide-CLI {}", env!("CARGO_PKG_VERSION"));
             ExitCode::SUCCESS
         }
         Some("info") => report(info(rest)),
@@ -720,9 +720,9 @@ fn app(args: &[String]) -> Result<(), String> {
     let token = control_token(tokens)?;
     let mut r = Remote::connect(&control_addr(&port), &token).map_err(|e| {
         if e.kind() == std::io::ErrorKind::PermissionDenied {
-            format!("DeckCraft app on port {port} refused the control token: {e}")
+            format!("VietSlide app on port {port} refused the control token: {e}")
         } else {
-            format!("no DeckCraft app on port {port} ({e}); start it with `deckcraft --control {port}` and pass its token with --control-token-file PATH or --control-token TOKEN")
+            format!("no VietSlide app on port {port} ({e}); start it with `deckcraft --control {port}` and pass its token with --control-token-file PATH or --control-token TOKEN")
         }
     })?;
     let parse = |s: Option<&String>| -> Result<Value, String> {
@@ -741,7 +741,7 @@ fn app(args: &[String]) -> Result<(), String> {
 
 /// The stderr line `mcp --connect` prints: the flag works for one more release.
 #[cfg(not(target_arch = "wasm32"))]
-const CONNECT_DEPRECATED: &str = "deckcraft-cli: --connect is deprecated and will be removed in a later release; plain `deckcraft-cli mcp` finds the open DeckCraft window while AI agents are on in ArtCraft Launcher › Settings › AI agents";
+const CONNECT_DEPRECATED: &str = "deckcraft-cli: --connect is deprecated and will be removed in a later release; plain `deckcraft-cli mcp` finds the open VietSlide window while AI agents are on in VietSlide › Preferences › AI Integrations";
 
 /// Plain `mcp`'s window lookup: the agent settings in the app's settings folder `dir`, the
 /// closed-app choice (`--when-closed` overrides the saved one) and the desktop app beside this CLI
@@ -754,7 +754,7 @@ fn live_backend(dir: std::path::PathBuf, when_closed: Option<craft::automation::
     deckcraft_mcp::agents::LiveBackend::new(cfg)
 }
 
-/// `mcp`: the open DeckCraft window while the person lets agents use it (the ArtCraft Launcher's
+/// `mcp`: the open VietSlide window while the person lets agents use it (the ArtCraft Launcher's
 /// switch), found through its connection file on every tool call, otherwise a headless session
 /// (`deckcraft_mcp::agents`). `--headless`, `--sample` and the automation roots always run headless.
 /// `--connect PORT` drives an app started with `deckcraft --control PORT` (deprecated).
@@ -831,6 +831,12 @@ so drop --connect (or use --connect without the roots)"
             return server.serve(stdin.lock(), std::io::stdout()).map_err(|e| e.to_string());
         }
         // No settings folder (no home folder): no window can be found either.
+    }
+    // An agent entry point without a window works only inside folders the person named.
+    if connect.is_none() && roots.is_none() {
+        return Err("mcp without a window needs --automation-read-root DIR and --automation-write-root DIR: \
+            the agent's commands then read and write files only inside those folders"
+            .into());
     }
     let backend: Box<dyn Backend> = match connect {
         Some(c) => {

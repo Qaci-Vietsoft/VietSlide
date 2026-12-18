@@ -99,11 +99,9 @@ pub(super) fn animation(app: &mut SlideApp, ui: &mut Ui) {
         (false, None) => tl!("▶ Play All"),
     };
     let play_clicked = ui
-        .allocate_ui_with_layout(
-            egui::vec2(126.0, 30.0),
-            egui::Layout::centered_and_justified(egui::Direction::LeftToRight),
-            |ui| ui.add_enabled(!anims.is_empty() || playing, egui::Button::new(label).corner_radius(egui::CornerRadius::same(7))),
-        )
+        .allocate_ui_with_layout(egui::vec2(126.0, 30.0), egui::Layout::centered_and_justified(egui::Direction::LeftToRight), |ui| {
+            ui.add_enabled(!anims.is_empty() || playing, egui::Button::new(label).corner_radius(egui::CornerRadius::same(7)))
+        })
         .inner
         .clicked();
     if play_clicked {

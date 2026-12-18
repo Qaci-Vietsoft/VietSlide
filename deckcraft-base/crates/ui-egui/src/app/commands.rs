@@ -29,8 +29,9 @@ impl SlideApp {
         // The current slide by place and by id: a delete or an undo can put another slide at the same place.
         let current = |d: &deckcraft_engine::DocState| (d.uid, d.selection.slide, d.current_slide().map(|slide| slide.id));
         let before = self.session.active().map(current);
+        let mut shown = None;
         let r = if id == "file.exportVideo" || id.starts_with("app.video.") || id == "app.screen.start" {
-            self.video_command(id,&params)
+            self.video_command(id, &params)
         } else if is_ui_command(id) {
             self.run_ui(id, &params)
         } else if id == "file.save" && self.host.files().saves_to_page() && params.get("path").is_none() {
@@ -48,7 +49,11 @@ impl SlideApp {
                 None => Err("no presentation is open".into()),
             }
         } else {
-            self.session.execute(id, &params).map_err(|e| e.to_string())
+            self.session.execute(id, &params).map_err(|e| {
+                // Automation gets the engine's own text; the status bar a short translated one.
+                shown = Some(status_text(&e));
+                e.to_string()
+            })
         };
         match &r {
             Ok(v) if matches!(id, "comment.next" | "comment.prev") => {
@@ -62,7 +67,7 @@ impl SlideApp {
                 }
             }
             Ok(_) => {}
-            Err(e) => self.set_status(e.clone()),
+            Err(e) => self.set_status(shown.unwrap_or_else(|| format!("⚠ {e}"))),
         }
         if r.is_ok() {
             match id {
@@ -458,6 +463,18 @@ impl SlideApp {
                 }
             }
         }
+    }
+}
+
+/// A command failure as the status bar shows it: marked with a warning sign (not by colour alone)
+/// and, for a command that can't run now, its reason in the current language without the id.
+fn status_text(error: &deckcraft_engine::EngineError) -> String {
+    match error {
+        deckcraft_engine::EngineError::Disabled(_, reason) => {
+            format!("⚠ {}", crate::i18n::fmt(tl!("Not available right now: {reason}"), &[("reason", crate::i18n::t(reason))]))
+        }
+        deckcraft_engine::EngineError::NoDocument => format!("⚠ {}", tl!("No presentation is open.")),
+        other => format!("⚠ {other}"),
     }
 }
 

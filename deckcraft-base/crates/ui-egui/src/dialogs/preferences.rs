@@ -284,7 +284,8 @@ impl PreferencesModel for PreferencesDialog {
         let general = GroupSpec::new(
             Some(tl!("General")),
             vec![
-                RowSpec::new("dark", tl!("Dark appearance"), RowKind::CustomRows),
+                // A plain switch row, aligned with the page's other settings (a custom row sat indented).
+                RowSpec::new("dark", tl!("Dark appearance"), RowKind::Bool(d.dark)),
                 RowSpec::new("uiScale", tl!("Interface size"), RowKind::Custom),
                 RowSpec::new("language", tl!("Interface language"), RowKind::choice(language, languages)),
                 RowSpec::new(
@@ -339,11 +340,6 @@ impl PreferencesModel for PreferencesDialog {
 
     fn custom_row(&mut self, ui: &mut Ui, key: &str) -> bool {
         match key {
-            "dark" => {
-                let before = self.draft.dark;
-                Checkbox::new(Bind::bound(&mut self.draft.dark)).label(tl!("Dark appearance")).show(ui);
-                before != self.draft.dark
-            }
             "uiScale" => {
                 let response = SliderField::new(tl!("Interface size"), Bind::bound(&mut self.scale_shown), 0.75..=1.75)
                     .layout(SliderFieldLayout::Inline)

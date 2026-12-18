@@ -41,7 +41,7 @@ Hãy kết nối với ứng dụng VietSlide trên máy Windows của tôi đ�
 - Cổng điều khiển trực tiếp: 7979
   (Tạo sẵn file chứa chuỗi token 64 ký tự hex, giới hạn quyền chỉ chủ sở hữu đọc tại "%TEMP%\vietslide-agent\control.token", sau đó khởi chạy:
    "<THU_MUC_VIETSLIDE>\VietSlide.exe" --control 7979 --control-token-file "%TEMP%\vietslide-agent\control.token")
-- Lưu ý: Có thể chạy "<THU_MUC_VIETSLIDE>\VietSlide-CLI.exe" mcp --headless nếu muốn AI tạo/sửa file .pptx độc lập mà không cần mở cửa sổ GUI.
+- Lưu ý: Có thể chạy "<THU_MUC_VIETSLIDE>\VietSlide-CLI.exe" mcp --headless --automation-read-root "<THU_MUC>" --automation-write-root "<THU_MUC>" nếu muốn AI tạo/sửa file .pptx độc lập mà không cần mở cửa sổ GUI. Bắt buộc có hai thư mục này: AI chỉ đọc, ghi tệp trong đó.
 
 2. Cách điều khiển slide trực tiếp (chọn 1 trong 2 cách phù hợp với bạn):
 - Nếu bạn hỗ trợ MCP (stdio): đăng ký/kết nối MCP server với lệnh:

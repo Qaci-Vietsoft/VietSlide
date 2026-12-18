@@ -197,6 +197,43 @@ pub fn t(s: &str) -> &str {
     tr(current(), s)
 }
 
+/// A document title as the interface shows it: the engine's untitled name (`Presentation3`) and
+/// the ` (Recovered)` mark in the current language. The stored title is unchanged.
+pub fn display_title(raw: &str) -> String {
+    let mut title = raw.trim();
+    let mut recovered = false;
+    while let Some(stripped) = title.strip_suffix(" (Recovered)") {
+        recovered = true;
+        title = stripped.trim_end();
+    }
+    let title = match title.strip_prefix("Presentation") {
+        Some(n) if !n.is_empty() && n.bytes().all(|b| b.is_ascii_digit()) => fmt(t("Presentation {n}"), &[("n", n)]),
+        _ => title.to_owned(),
+    };
+    if recovered { fmt(t("{title} (Recovered)"), &[("title", &title)]) } else { title }
+}
+
+/// A comment author as the interface shows it: the default name in the current language.
+pub fn display_author(author: &str) -> &str {
+    if author == "Presenter" { t("Presenter") } else { author }
+}
+
+/// An engine transition or effect id (`fade`, `randomBars`) as its translated name.
+pub fn effect_name(kind: &str) -> String {
+    let mut words = String::new();
+    for (i, c) in kind.chars().enumerate() {
+        if i == 0 {
+            words.extend(c.to_uppercase());
+        } else if c.is_uppercase() {
+            words.push(' ');
+            words.push(c);
+        } else {
+            words.push(c);
+        }
+    }
+    t(&words).to_owned()
+}
+
 /// `s` in `lang`; strings without a translation come back unchanged.
 pub fn tr(lang: Lang, s: &str) -> &str {
     lang.i18n().t(lang.lang, s)

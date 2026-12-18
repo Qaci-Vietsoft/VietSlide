@@ -11,13 +11,7 @@ use egui::{Align, Align2, Color32, CornerRadius, Layout, Margin, Rect, Stroke, U
 
 /// Deduplicates repeated ` (Recovered)` suffixes for clean display.
 pub(super) fn clean_title(raw: &str) -> String {
-    let mut s = raw.trim();
-    let mut recovered = false;
-    while let Some(stripped) = s.strip_suffix(" (Recovered)") {
-        recovered = true;
-        s = stripped.trim_end();
-    }
-    if recovered { format!("{s} (Recovered)") } else { s.to_owned() }
+    crate::i18n::display_title(raw)
 }
 
 /// Renders the unified File Backstage shell for every File page (Home, New, Open, Info, Save As, Print, Export, About).

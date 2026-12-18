@@ -356,9 +356,9 @@ pub(super) fn show(app: &mut SlideApp, ui: &mut egui::Ui) {
                 });
             ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                 ui.spacing_mut().item_spacing.x = 4.0;
-                ui.menu_button(RichText::new("Tùy chọn ▾").size(10.0).color(t.text_dim), |ui| {
+                ui.menu_button(RichText::new(tl!("Options ▾")).size(10.0).color(t.text_dim), |ui| {
                     ui.set_min_width(210.0);
-                    if ui.button("Hướng dẫn kết nối AI…").clicked() {
+                    if ui.button(tl!("AI Connection Guide…")).clicked() {
                         app.assistant.chat.guide_open = true;
                         app.assistant.chat.guide_notice = None;
                         ui.close();
@@ -449,11 +449,7 @@ pub(super) fn show(app: &mut SlideApp, ui: &mut egui::Ui) {
                     if user {
                         ui.add_space(width * 0.10);
                     }
-                    let bubble_w = if user {
-                        (width * 0.90 - gap - 18.0).max(50.0)
-                    } else {
-                        (width - 18.0).max(50.0)
-                    };
+                    let bubble_w = if user { (width * 0.90 - gap - 18.0).max(50.0) } else { (width - 18.0).max(50.0) };
                     egui::Frame::new().fill(if user { t.accent } else { t.card }).corner_radius(10).inner_margin(7).show(ui, |ui| {
                         ui.set_width(bubble_w);
                         if user {
@@ -607,10 +603,7 @@ pub(super) fn show(app: &mut SlideApp, ui: &mut egui::Ui) {
                 }
                 ui.add_space(6.0);
                 for label in [tl!("Summarize this slide"), tl!("Write speaker notes"), tl!("Suggest a clearer layout")] {
-                    if ui
-                        .add_sized([ui.available_width(), 34.0], egui::Button::new(label).corner_radius(8))
-                        .clicked()
-                    {
+                    if ui.add_sized([ui.available_width(), 34.0], egui::Button::new(label).corner_radius(8)).clicked() {
                         app.assistant.chat.input = label.into();
                         // Notes can only be written when they are in the approved scope.
                         if label == tl!("Write speaker notes") {
@@ -674,10 +667,15 @@ pub(super) fn show(app: &mut SlideApp, ui: &mut egui::Ui) {
                 );
                 ui.put(
                     label_rect,
-                    egui::Label::new(RichText::new(format!("Tệp: {name} ({kb:.1} KB)")).size(9.5).color(t.accent)).truncate(),
+                    egui::Label::new(
+                        RichText::new(crate::i18n::fmt(tl!("File: {name} ({kb} KB)"), &[("name", name), ("kb", &format!("{kb:.1}"))]))
+                            .size(9.5)
+                            .color(t.accent),
+                    )
+                    .truncate(),
                 );
                 let close_rect = egui::Rect::from_min_size(egui::pos2(chip_rect.right() - 22.0, chip_rect.top() + 2.0), egui::vec2(20.0, 20.0));
-                if crate::studio::tool_at(ui, crate::icons::Icon::Close, "Gỡ tệp đính kèm", close_rect, &t).clicked() {
+                if crate::studio::tool_at(ui, crate::icons::Icon::Close, tl!("Remove Attachment"), close_rect, &t).clicked() {
                     clear_attachment = true;
                 }
                 compose_top = footer_rect.top() + 36.0;
@@ -703,7 +701,7 @@ pub(super) fn show(app: &mut SlideApp, ui: &mut egui::Ui) {
             if crate::studio::tool_at(
                 ui,
                 crate::icons::Icon::Link,
-                "Đính kèm tệp .DOCX / .TXT / .MD",
+                tl!("Attach a .DOCX / .TXT / .MD file"),
                 egui::Rect::from_min_size(egui::pos2(compose.left() + 4.0, row_y), egui::vec2(23.0, 23.0)),
                 &t,
             )
@@ -827,7 +825,8 @@ fn chat_tokens(brightness: crate::state::Brightness) -> crate::theme::Tokens {
 }
 
 fn settings(app: &mut SlideApp, ctx: &egui::Context) {
-    if !app.assistant.chat.settings {
+    // The guide opened from here stands alone: the settings come back when it closes.
+    if !app.assistant.chat.settings || app.assistant.chat.guide_open {
         return;
     }
     let mut save = false;
@@ -990,32 +989,37 @@ fn settings(app: &mut SlideApp, ctx: &egui::Context) {
                 app.assistant.chat.allow = false;
                 app.assistant.chat.consent = fp;
             }
-            egui::Frame::new().fill(t.chrome).stroke(egui::Stroke::new(1.0, t.card_border)).corner_radius(10).inner_margin(egui::Margin::symmetric(12, 10)).show(ui, |ui| {
-                ui.set_width(ui.available_width());
-                ui.horizontal(|ui| {
-                    if app.assistant.chat.pending.as_ref().is_some_and(|p| p.probe) {
-                        ui.horizontal(|ui| {
-                            ui.spinner();
-                            ui.label(tl!("Testing connection…"));
-                        });
-                    } else if app.assistant.chat.connection_ok && app.assistant.chat.connection_identity == credentials::identity(&app.ui.ai) {
-                        ui.label(RichText::new(tl!("Connection successful")).strong().color(t.accent));
-                    } else {
-                        ui.label(tl!("Connection not verified"));
-                    }
-                    ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                        if ui
-                            .add_enabled(app.assistant.chat.pending.is_none(), egui::Button::new(tl!("Test connection")).corner_radius(7))
-                            .clicked()
-                        {
-                            probe = true;
+            egui::Frame::new()
+                .fill(t.chrome)
+                .stroke(egui::Stroke::new(1.0, t.card_border))
+                .corner_radius(10)
+                .inner_margin(egui::Margin::symmetric(12, 10))
+                .show(ui, |ui| {
+                    ui.set_width(ui.available_width());
+                    ui.horizontal(|ui| {
+                        if app.assistant.chat.pending.as_ref().is_some_and(|p| p.probe) {
+                            ui.horizontal(|ui| {
+                                ui.spinner();
+                                ui.label(tl!("Testing connection…"));
+                            });
+                        } else if app.assistant.chat.connection_ok && app.assistant.chat.connection_identity == credentials::identity(&app.ui.ai) {
+                            ui.label(RichText::new(tl!("Connection successful")).strong().color(t.accent));
+                        } else {
+                            ui.label(tl!("Connection not verified"));
                         }
+                        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                            if ui
+                                .add_enabled(app.assistant.chat.pending.is_none(), egui::Button::new(tl!("Test connection")).corner_radius(7))
+                                .clicked()
+                            {
+                                probe = true;
+                            }
+                        });
                     });
+                    if let Some(error) = &app.assistant.chat.error {
+                        ui.add(egui::Label::new(crate::i18n::t(error)).wrap());
+                    }
                 });
-                if let Some(error) = &app.assistant.chat.error {
-                    ui.add(egui::Label::new(crate::i18n::t(error)).wrap());
-                }
-            });
             ui.separator();
             // One row tall: a bare right-to-left layout here would take the window's whole remaining
             // height and centre the buttons in it, leaving a tall gap above them.
@@ -1092,7 +1096,8 @@ fn agent_connect_prompt() -> String {
          2. Chọn 1 trong 2 cách kết nối:\n\
          - Cách A (MCP Live - chat trên Antigravity / Claude / Codex / Cursor):\n\
            • Kết nối cửa sổ đang mở: \"{cli_path}\" mcp --connect 7979 --control-token-file \"%TEMP%\\vietslide-agent\\control.token\"\n\
-           • Hoặc chạy độc lập không cần mở cửa sổ: \"{cli_path}\" mcp --headless\n\
+           • Hoặc chạy độc lập không cần mở cửa sổ (AI chỉ đọc, ghi tệp trong thư mục chỉ định; tạo thư mục trước):\n\
+             \"{cli_path}\" mcp --headless --automation-read-root \"%USERPROFILE%\\Documents\\VietSlide\" --automation-write-root \"%USERPROFILE%\\Documents\\VietSlide\"\n\
          - Cách B (Chat ngay trong ngăn Trợ lý AI của VietSlide):\n\
            Tạo local HTTP bridge cổng 18787 theo chuẩn Ollama (GET /api/tags, POST /api/chat) hoặc OpenAI (/v1/chat/completions), nối sang Agent/CLI của bạn kèm quyền gọi MCP/CLI VietSlide.\n\
          \n\
@@ -1133,9 +1138,9 @@ fn connection_guide(app: &mut SlideApp, ctx: &egui::Context) {
                 crate::studio::icon(ui, crate::icons::Icon::Sparkle, badge.shrink(8.0), t.accent);
                 ui.vertical(|ui| {
                     ui.spacing_mut().item_spacing.y = 2.0;
-                    ui.label(RichText::new("Hướng dẫn chi tiết Trợ lý AI VietSlide").font(crate::studio::bold(13.0)));
+                    ui.label(RichText::new(tl!("VietSlide AI Assistant Guide")).font(crate::studio::bold(13.0)));
                     ui.label(
-                        RichText::new("Cầm tay chỉ việc: Gemini miễn phí, Ollama offline, nối AI Agent & xử lý lỗi")
+                        RichText::new(tl!("Step by step: free Gemini, offline Ollama, connecting an AI agent, and fixing problems"))
                             .size(9.5)
                             .color(t.text_dim),
                     );
@@ -1154,8 +1159,8 @@ fn connection_guide(app: &mut SlideApp, ctx: &egui::Context) {
                 for (idx, label) in [
                     (0_u8, "1. Gemini / OpenAI"),
                     (1_u8, "2. Ollama Offline"),
-                    (2_u8, "3. Nối AI Agent"),
-                    (3_u8, "4. Mẹo & Sửa lỗi"),
+                    (2_u8, tl!("3. Connect an AI Agent")),
+                    (3_u8, tl!("4. Tips & Troubleshooting")),
                 ] {
                     let active = app.assistant.chat.guide_tab == idx;
                     if ui
@@ -1180,7 +1185,7 @@ fn connection_guide(app: &mut SlideApp, ctx: &egui::Context) {
                     0 => {
                         egui::Frame::new().fill(t.chrome).stroke(egui::Stroke::new(1.0, t.card_border)).corner_radius(10).inner_margin(12).show(ui, |ui| {
                             ui.set_width(ui.available_width());
-                            ui.label(RichText::new("Cách nhanh nhất cho người mới — Google Gemini (Miễn phí)").font(crate::studio::bold(10.5)));
+                            ui.label(RichText::new(tl!("Quickest start — Google Gemini (free)")).font(crate::studio::bold(10.5)));
                             ui.add_space(4.0);
                             ui.add(
                                 egui::Label::new(
@@ -1200,7 +1205,7 @@ fn connection_guide(app: &mut SlideApp, ctx: &egui::Context) {
                             ui.horizontal(|ui| {
                                 if ui
                                     .add(
-                                        egui::Button::new(RichText::new("Sao chép link lấy Key Gemini").size(9.5).color(t.accent_text))
+                                        egui::Button::new(RichText::new(tl!("Copy the Gemini key link")).size(9.5).color(t.accent_text))
                                             .fill(t.accent)
                                             .corner_radius(6),
                                     )
@@ -1211,7 +1216,7 @@ fn connection_guide(app: &mut SlideApp, ctx: &egui::Context) {
                                 }
                                 if ui
                                     .add(
-                                        egui::Button::new(RichText::new("Sao chép tên mô hình").size(9.5).color(t.text))
+                                        egui::Button::new(RichText::new(tl!("Copy the model name")).size(9.5).color(t.text))
                                             .fill(t.card)
                                             .stroke(egui::Stroke::new(1.0, t.card_border))
                                             .corner_radius(6),
@@ -1227,7 +1232,7 @@ fn connection_guide(app: &mut SlideApp, ctx: &egui::Context) {
                     1 => {
                         egui::Frame::new().fill(t.chrome).stroke(egui::Stroke::new(1.0, t.card_border)).corner_radius(10).inner_margin(12).show(ui, |ui| {
                             ui.set_width(ui.available_width());
-                            ui.label(RichText::new("Chạy AI 100% nội bộ (Không Internet, không giới hạn lượt)").font(crate::studio::bold(10.5)));
+                            ui.label(RichText::new(tl!("Run AI entirely on this computer (no internet, no request limit)")).font(crate::studio::bold(10.5)));
                             ui.add_space(4.0);
                             ui.add(
                                 egui::Label::new(
@@ -1249,14 +1254,14 @@ fn connection_guide(app: &mut SlideApp, ctx: &egui::Context) {
                             ui.horizontal(|ui| {
                                 if ui
                                     .add(
-                                        egui::Button::new(RichText::new("Sao chép lệnh: ollama pull qwen2.5:7b").size(9.5).color(t.accent_text))
+                                        egui::Button::new(RichText::new(tl!("Copy command: ollama pull qwen2.5:7b")).size(9.5).color(t.accent_text))
                                             .fill(t.accent)
                                             .corner_radius(6),
                                     )
                                     .clicked()
                                 {
                                     ctx.copy_text("ollama pull qwen2.5:7b".to_owned());
-                                    app.assistant.chat.guide_notice = Some("Đã sao chép lệnh ollama pull qwen2.5:7b!");
+                                    app.assistant.chat.guide_notice = Some(tl!("Copied ollama pull qwen2.5:7b"));
                                 }
                                 if ui
                                     .add(
@@ -1296,40 +1301,40 @@ fn connection_guide(app: &mut SlideApp, ctx: &egui::Context) {
                         ui.horizontal(|ui| {
                             if ui
                                 .add(
-                                    egui::Button::new(RichText::new("Sao chép Prompt kết nối Agent").size(9.8).color(t.accent_text))
+                                    egui::Button::new(RichText::new(tl!("Copy the agent connection prompt")).size(9.8).color(t.accent_text))
                                         .fill(t.accent)
                                         .corner_radius(7),
                                 )
                                 .clicked()
                             {
                                 ctx.copy_text(prompt);
-                                app.assistant.chat.guide_notice = Some("Đã sao chép Prompt kết nối vào Clipboard!");
+                                app.assistant.chat.guide_notice = Some(tl!("Copied the connection prompt"));
                             }
                         });
                     }
                     _ => {
                         egui::Frame::new().fill(t.chrome).stroke(egui::Stroke::new(1.0, t.card_border)).corner_radius(10).inner_margin(12).show(ui, |ui| {
                             ui.set_width(ui.available_width());
-                            ui.label(RichText::new("Mẫu câu lệnh hiệu quả (bấm \"Dùng thử\" để điền thẳng vào ô chat)").font(crate::studio::bold(10.5)));
+                            ui.label(RichText::new(tl!("Sample requests (Try fills the chat box)")).font(crate::studio::bold(10.5)));
                             ui.add_space(4.0);
                             for (short_lbl, full_cmd) in [
                                 (
-                                    "Rút gọn trang hiện tại",
+                                    tl!("Shorten this slide"),
                                     "Rút gọn nội dung trang chiếu hiện tại thành tối đa 4 gạch đầu dòng súc tích, giữ nguyên các số liệu quan trọng.",
                                 ),
                                 (
-                                    "Viết lời dẫn thuyết trình",
+                                    tl!("Write a presentation script"),
                                     "Viết ghi chú diễn giả tiếng Việt tự nhiên (khoảng 1 phút trình bày) cho trang chiếu hiện tại.",
                                 ),
                                 (
-                                    "Sắp xếp lại bố cục rõ hơn",
+                                    tl!("Clearer layout"),
                                     "Đề xuất cách cấu trúc lại tiêu đề và ý chính trên trang chiếu hiện tại để người xem dễ đọc khi trình chiếu.",
                                 ),
                             ] {
                                 ui.horizontal(|ui| {
                                     if ui
                                         .add(
-                                            egui::Button::new(RichText::new("Dùng thử").size(9.0).color(t.accent))
+                                            egui::Button::new(RichText::new(tl!("Try")).size(9.0).color(t.accent))
                                                 .fill(t.selected)
                                                 .stroke(egui::Stroke::new(1.0, t.accent.gamma_multiply(0.5)))
                                                 .corner_radius(5),
@@ -1345,7 +1350,7 @@ fn connection_guide(app: &mut SlideApp, ctx: &egui::Context) {
                             ui.add_space(6.0);
                             ui.separator();
                             ui.add_space(4.0);
-                            ui.label(RichText::new("Xử lý nhanh 3 lỗi thường gặp").font(crate::studio::bold(10.2)));
+                            ui.label(RichText::new(tl!("Quick fixes for 3 common problems")).font(crate::studio::bold(10.2)));
                             ui.add(
                                 egui::Label::new(
                                     "• Báo bị chặn / từ chối gửi tới API ngoài: Gạt bật công tắc hình ổ khóa \"Cho phép API ngoài\" ngay phía trên khung chat Trợ lý AI.\n\
@@ -1371,7 +1376,7 @@ fn connection_guide(app: &mut SlideApp, ctx: &egui::Context) {
                 .inner_margin(egui::Margin::symmetric(10, 8))
                 .show(ui, |ui| {
                     ui.set_width(ui.available_width());
-                    ui.label(RichText::new("Chú thích & Lưu ý an toàn").font(crate::studio::bold(10.0)).color(t.accent));
+                    ui.label(RichText::new(tl!("Notes & safety")).font(crate::studio::bold(10.0)).color(t.accent));
                     ui.add(
                         egui::Label::new(
                             RichText::new(
@@ -1391,11 +1396,10 @@ fn connection_guide(app: &mut SlideApp, ctx: &egui::Context) {
                 if ui.add_sized([80.0, 30.0], egui::Button::new(tl!("Close")).corner_radius(8)).clicked() {
                     close = true;
                 }
+                // Opened from the settings, the guide leads back to them rather than opening them anew.
+                let label = if app.assistant.chat.settings { tl!("Back to AI settings") } else { tl!("Open AI settings") };
                 if ui
-                    .add_sized(
-                        [130.0, 30.0],
-                        egui::Button::new(RichText::new("Mở cấu hình AI").color(t.accent_text)).fill(t.accent).corner_radius(8),
-                    )
+                    .add_sized([130.0, 30.0], egui::Button::new(RichText::new(label).color(t.accent_text)).fill(t.accent).corner_radius(8))
                     .clicked()
                 {
                     open_settings = true;
@@ -1411,7 +1415,8 @@ fn connection_guide(app: &mut SlideApp, ctx: &egui::Context) {
     if close {
         app.assistant.chat.guide_open = false;
     }
-    if open_settings {
+    // Already open behind the guide: keep the draft and its original rather than restarting them.
+    if open_settings && !app.assistant.chat.settings {
         app.assistant.chat.settings_original = Some(app.ui.ai.clone());
         app.assistant.chat.settings = true;
     }

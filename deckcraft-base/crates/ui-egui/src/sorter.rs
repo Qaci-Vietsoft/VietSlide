@@ -130,11 +130,9 @@ pub fn show(app: &mut SlideApp, ui: &mut Ui) {
         }
         // The button stands off the window's edge, as production's 24 pt inset row.
         let add = Stack::new().pad(Pad::Roomy).show(ui, |ui, _| {
-            ui.allocate_ui_with_layout(
-                egui::vec2(128.0, 32.0),
-                egui::Layout::centered_and_justified(egui::Direction::LeftToRight),
-                |ui| ui.add(egui::Button::new(words.add_section.as_str()).corner_radius(egui::CornerRadius::same(7))),
-            )
+            ui.allocate_ui_with_layout(egui::vec2(128.0, 32.0), egui::Layout::centered_and_justified(egui::Direction::LeftToRight), |ui| {
+                ui.add(egui::Button::new(words.add_section.as_str()).corner_radius(egui::CornerRadius::same(7)))
+            })
             .inner
             .clicked()
         });
@@ -176,7 +174,7 @@ pub fn show(app: &mut SlideApp, ui: &mut Ui) {
                     thumb_source::picture(words.slide.fill(&[("number", &(index + 1).to_string())]), ThumbKey::Slide(id), &thumbs, &pictures),
                 );
                 if let Some(transition) = slide.transition.as_ref().filter(|transition| transition.kind != "none") {
-                    tile = tile.detail(words.transition.fill(&[("kind", &transition.kind)]));
+                    tile = tile.detail(words.transition.fill(&[("kind", &crate::i18n::effect_name(&transition.kind))]));
                 }
                 if slide.hidden {
                     tile = tile.hidden();

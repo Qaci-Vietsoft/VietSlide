@@ -16,15 +16,7 @@ pub fn title_bar(app: &mut SlideApp, ui: &mut egui::Ui, _cx: &mut BodyCx<'_>) {
     let doc_title = app
         .session
         .active()
-        .map(|doc| {
-            let mut s = doc.title().trim().to_string();
-            let mut rec = false;
-            while let Some(stripped) = s.strip_suffix(" (Recovered)") {
-                rec = true;
-                s = stripped.trim_end().to_string();
-            }
-            if rec { format!("{s} (Recovered)") } else { s }
-        })
+        .map(|doc| crate::i18n::display_title(&doc.title()))
         .unwrap_or_else(|| crate::i18n::tc("compact", "New presentation").into());
     // A new presentation that was never written to a file is not "saved", even before its first edit.
     let saved = app.session.active().map(|doc| doc.path.is_some() && !doc.is_dirty());

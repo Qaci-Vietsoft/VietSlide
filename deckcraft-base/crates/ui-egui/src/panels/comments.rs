@@ -52,7 +52,7 @@ pub(super) fn comments(app: &mut SlideApp, ui: &mut Ui) {
                 ui.set_width(ui.available_width());
                 if let Some(message) = thread.messages.first() {
                     ui.horizontal_wrapped(|ui| {
-                        if ui.button(egui::RichText::new(&message.author).strong().color(t.accent)).clicked() {
+                        if ui.button(egui::RichText::new(crate::i18n::display_author(&message.author)).strong().color(t.accent)).clicked() {
                             edits.push(CommentEdit::Select(vec![thread.id]));
                         }
                         if ui.small_button(if resolved { tl!("Reopen") } else { tl!("Resolve") }).clicked()
@@ -67,7 +67,7 @@ pub(super) fn comments(app: &mut SlideApp, ui: &mut Ui) {
                     for (index, message) in thread.messages.iter().enumerate() {
                         ui.add(egui::Label::new(&message.text).wrap());
                         if index > 0 {
-                            ui.label(egui::RichText::new(&message.author).small().color(t.text_dim));
+                            ui.label(egui::RichText::new(crate::i18n::display_author(&message.author)).small().color(t.text_dim));
                         }
                     }
                 }

@@ -1299,3 +1299,48 @@ compact	Outline	Viền
 	{a}, {b}, {c} and {n} more	{a}, {b}, {c} và {n} phông khác
 	{names} isn't installed on this computer. Text that uses it is shown in a similar font.	Máy này chưa cài phông {names}. Chữ dùng phông đó được hiện bằng phông tương tự.
 	{names} aren't installed on this computer. Text that uses them is shown in a similar font.	Máy này chưa cài các phông {names}. Chữ dùng các phông đó được hiện bằng phông tương tự.
+	Presentation {n}	Bản trình chiếu {n}
+	{title} (Recovered)	{title} (Đã khôi phục)
+	Presenter	Người trình bày
+	Random Bars	Thanh ngẫu nhiên
+	Shape	Hình dạng
+	Uncover	Lộ ra
+	Dissolve	Hòa tan
+	Clock	Đồng hồ
+	Ripple	Gợn sóng
+	Vortex	Xoáy
+	Not available right now: {reason}	Chưa dùng được lúc này: {reason}
+	no presentation open	chưa mở bài trình chiếu nào
+	no slides	bài chưa có trang chiếu nào
+	nothing selected	chưa chọn đối tượng nào
+	nothing to undo	không còn thao tác để hoàn tác
+	nothing to redo	không còn thao tác để làm lại
+	select two or more objects	hãy chọn từ hai đối tượng trở lên
+	no text insertion point	chưa đặt con trỏ trong văn bản
+	select text or a shape	hãy chọn văn bản hoặc một hình
+	Back to AI settings	Quay lại cấu hình
+	Open AI settings	Mở cấu hình AI
+	Options ▾	Tùy chọn ▾
+	AI Connection Guide…	Hướng dẫn kết nối AI…
+	Remove Attachment	Gỡ tệp đính kèm
+	Attach a .DOCX / .TXT / .MD file	Đính kèm tệp .DOCX / .TXT / .MD
+	VietSlide AI Assistant Guide	Hướng dẫn chi tiết Trợ lý AI VietSlide
+	Step by step: free Gemini, offline Ollama, connecting an AI agent, and fixing problems	Cầm tay chỉ việc: Gemini miễn phí, Ollama offline, nối AI Agent & xử lý lỗi
+	3. Connect an AI Agent	3. Nối AI Agent
+	4. Tips & Troubleshooting	4. Mẹo & Sửa lỗi
+	Quickest start — Google Gemini (free)	Cách nhanh nhất cho người mới — Google Gemini (Miễn phí)
+	Copy the Gemini key link	Sao chép link lấy Key Gemini
+	Copy the model name	Sao chép tên mô hình
+	Run AI entirely on this computer (no internet, no request limit)	Chạy AI 100% nội bộ (Không Internet, không giới hạn lượt)
+	Copy command: ollama pull qwen2.5:7b	Sao chép lệnh: ollama pull qwen2.5:7b
+	Copied ollama pull qwen2.5:7b	Đã sao chép lệnh ollama pull qwen2.5:7b!
+	Copy the agent connection prompt	Sao chép Prompt kết nối Agent
+	Copied the connection prompt	Đã sao chép Prompt kết nối vào Clipboard!
+	Sample requests (Try fills the chat box)	Mẫu câu lệnh hiệu quả (bấm "Dùng thử" để điền thẳng vào ô chat)
+	Shorten this slide	Rút gọn trang hiện tại
+	Write a presentation script	Viết lời dẫn thuyết trình
+	Clearer layout	Sắp xếp lại bố cục rõ hơn
+	Try	Dùng thử
+	Quick fixes for 3 common problems	Xử lý nhanh 3 lỗi thường gặp
+	Notes & safety	Chú thích & Lưu ý an toàn
+	File: {name} ({kb} KB)	Tệp: {name} ({kb} KB)
