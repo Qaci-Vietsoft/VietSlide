@@ -82,6 +82,15 @@ const MAX_SLIDE_ENTRIES: usize = 10_000;
 /// Checks `ppt/presentation.xml` for > 10,000 slide-list entries (refused instead of truncated)
 /// and collects any `sldId` entries whose relationship is missing so `import_checked` /
 /// `import_report` report them as lost slides.
+/// Whether `xml` is well-formed: every tag closed and end tags matching. The DOM reader is
+/// lenient (it closes what is left open at the end), which suits slightly odd files but hides a
+/// part that was cut short or damaged.
+fn well_formed(xml: &[u8]) -> Result<(), String> {
+    let mut options = craft_xml::Options::local();
+    options.strict_end_tags = true;
+    options.parse(xml).map(|_| ()).map_err(|e| e.to_string())
+}
+
 fn preflight_slides(bytes: &[u8]) -> Result<Vec<String>, PptxError> {
     let Ok(mut pkg) = craft_opc::LazyPackage::open(bytes, &craft_pptx::LIMITS) else {
         return Ok(vec![]);
@@ -91,9 +100,10 @@ fn preflight_slides(bytes: &[u8]) -> Result<Vec<String>, PptxError> {
     let Ok(Some(pres_bytes)) = pkg.read_limited(&pres_path, craft_pptx::MAX_XML_PART as u64) else {
         return Ok(vec![]);
     };
-    let Ok(pres_el) = craft_drawingml::xmlx::parse(&pres_bytes) else {
-        return Ok(vec![]);
-    };
+    // A presentation part that is not XML would open as an empty presentation with no word of
+    // what went wrong: refuse the file instead (BUG-0021).
+    well_formed(&pres_bytes).map_err(|e| PptxError::Xml(format!("{pres_path} is damaged: {e}")))?;
+    let pres_el = craft_drawingml::xmlx::parse(&pres_bytes).map_err(|e| PptxError::Xml(format!("{pres_path} is damaged: {e}")))?;
     let pres_rels = pkg.rels(&pres_path).unwrap_or_default();
     let mut lost = Vec::new();
     if let Some(list) = pres_el.child(craft_xml::Local("sldIdLst")) {
@@ -104,9 +114,18 @@ fn preflight_slides(bytes: &[u8]) -> Result<Vec<String>, PptxError> {
                 return Err(PptxError::Unsupported(format!("presentation has more than {MAX_SLIDE_ENTRIES} slides")));
             }
             let rid = s.attr_local("r:id").unwrap_or("");
-            if pres_rels.target(rid).is_none() {
-                let id = s.attr_local("id").and_then(craft_xml::value::to_u32_lossy).unwrap_or(0);
-                lost.push(format!("slide {id} (missing relationship {rid})"));
+            let id = s.attr_local("id").and_then(craft_xml::value::to_u32_lossy).unwrap_or(0);
+            match pres_rels.target(rid) {
+                None => lost.push(format!("slide {id} (missing relationship {rid})")),
+                // A slide whose XML does not parse opens empty: report it as lost, so the person
+                // is told its content is gone rather than seeing a blank slide.
+                Some(part) => {
+                    if let Ok(Some(bytes)) = pkg.read_limited(part, craft_pptx::MAX_XML_PART as u64)
+                        && well_formed(&bytes).is_err()
+                    {
+                        lost.push(part.to_string());
+                    }
+                }
             }
         }
     }
@@ -641,7 +660,12 @@ pub fn import_checked(bytes: &[u8]) -> Result<(Presentation, Vec<String>), PptxE
 pub fn import_report(bytes: &[u8]) -> Result<(Presentation, Vec<String>, Vec<String>), PptxError> {
     let mut missing = preflight_slides(bytes)?;
     let (p, lost, warnings) = craft_pptx::import_report(bytes, &DeckDefaults)?;
-    missing.extend(lost);
+    // The reader names a slide it left out by part, as the preflight does: once each.
+    for part in lost {
+        if !missing.contains(&part) {
+            missing.push(part);
+        }
+    }
     let mut pres = convert::pres_from_craft(p);
     post_import_timing(bytes, &mut pres);
     Ok((pres, missing, warnings))
@@ -743,7 +767,9 @@ fn collect_grp_fill_pic_spids(shapes: &[Shape]) -> std::collections::HashSet<u32
 fn write_media_node(w: &mut craft_xml::Writer, id: &mut u32, spid: u32, clip: &deckcraft_model::MediaClip) {
     let tag = if clip.video { "p:video" } else { "p:audio" };
     let mut t = w.tag(tag);
-    if !clip.video && clip.narration { t = t.attr("isNarration", "1"); }
+    if !clip.video && clip.narration {
+        t = t.attr("isNarration", "1");
+    }
     if clip.video && clip.full_screen {
         t = t.attr("fullScrn", "1");
     }

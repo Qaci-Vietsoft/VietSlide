@@ -474,3 +474,26 @@ fn notes_master_and_handout_master_shape_count_bounds() {
     assert_eq!(q.handout_master.as_ref().expect("handout_master").shapes.len(), 20_000);
     deckcraft_pptx::export(&q).expect("re-export");
 }
+
+/// BUG-0021: a presentation part that is not well-formed XML is refused with a reason instead of
+/// opening as an empty presentation, and a slide part cut short is reported as lost rather than
+/// opening as a blank slide.
+#[test]
+fn damaged_presentation_or_slide_xml_is_not_opened_silently() {
+    let es = entries(&valid());
+    let with = |part: &str, xml: &[u8]| {
+        let mut v = es.clone();
+        v.iter_mut().find(|(n, _)| n == part).expect(part).1 = xml.to_vec();
+        rezip(&v)
+    };
+    for bad in [&b"<p:presentation><unclosed>"[..], b"<p:presentation><a></b></p:presentation>"] {
+        let err = deckcraft_pptx::import_report(&with("ppt/presentation.xml", bad)).err().expect("a damaged presentation part is refused");
+        assert!(err.to_string().contains("ppt/presentation.xml"), "{err}");
+        assert!(deckcraft_pptx::import(&with("ppt/presentation.xml", bad)).is_err());
+    }
+    let (_, lost, _) = deckcraft_pptx::import_report(&with("ppt/slides/slide1.xml", b"<p:sld><p:cSld><unclosed>")).expect("the file still opens");
+    assert_eq!(lost, vec!["ppt/slides/slide1.xml".to_string()]);
+    // An intact file reports nothing.
+    let (_, lost, _) = deckcraft_pptx::import_report(&valid()).expect("valid");
+    assert!(lost.is_empty(), "{lost:?}");
+}
