@@ -586,7 +586,7 @@
 	Spacing	Khoảng cách
 	Spacing (in):	Khoảng cách (in):
 	Spacing (pt):	Khoảng cách (pt):
-	Spelling is checked for languages marked (dictionary).	Kiểm tra chính tả áp dụng cho ngôn ngữ có đánh dấu (dictionary).
+	Spelling is checked for languages marked (dictionary).	Kiểm tra chính tả áp dụng cho ngôn ngữ có đánh dấu (từ điển).
 	Start at	Bắt đầu từ
 	Style {n}	Kiểu {n}
 	Tables	Bảng
@@ -1934,3 +1934,27 @@ size	Scale Height	Tỉ lệ cao
 size	Scale Width	Tỉ lệ rộng
 	Baseline	Đường cơ sở
 	Picture options	Tùy chọn ảnh
+	Selected text	Văn bản đã chọn
+	Whole presentation	Toàn bộ bản trình bày
+	Mark selected text as:	Đánh dấu văn bản đã chọn là:
+	Mark all text in the presentation as:	Đánh dấu toàn bộ văn bản trong bản trình bày là:
+	(dictionary)	(từ điển)
+	Select text or a shape to apply a language to selected text.	Chọn văn bản hoặc hình để áp dụng ngôn ngữ cho văn bản đã chọn.
+	Text box:	Hộp văn bản:
+	Text box	Hộp văn bản
+	Text: {text}	Văn bản: {text}
+	More Brightness	Tăng độ sáng
+	Less Brightness	Giảm độ sáng
+	More Contrast	Tăng độ tương phản
+	Less Contrast	Giảm độ tương phản
+	Fit to slide	Vừa với trang chiếu
+	1 picture	1 hình ảnh
+	2 pictures	2 hình ảnh
+	4 pictures	4 hình ảnh
+	1 picture with title	1 hình ảnh có tiêu đề
+	2 pictures with title	2 hình ảnh có tiêu đề
+	4 pictures with title	4 hình ảnh có tiêu đề
+	Simple, white	Đơn giản, trắng
+	Select a picture to rotate it or change brightness and contrast	Chọn một hình ảnh để xoay hoặc đổi độ sáng và độ tương phản
+	Text boxes have no picture options	Hộp văn bản không có tùy chọn hình ảnh
+	Rotation {rot}°, brightness {brightness}, contrast {contrast}	Xoay {rot}°, độ sáng {brightness}, độ tương phản {contrast}

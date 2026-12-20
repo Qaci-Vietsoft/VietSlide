@@ -162,6 +162,7 @@ fn show_contents(app: &mut SlideApp, ui: &mut Ui, current: TabKey, classic: &mut
             ui.allocate_ui_with_layout(vec2(tabs_width, 32.0), egui::Layout::top_down(egui::Align::Min), |ui| {
                 ui.set_min_width(tabs_width);
                 ui.set_height(32.0);
+                solid_strip_scroll(ui);
                 egui::ScrollArea::horizontal()
                     .id_salt("reference-ribbon-tabs")
                     .max_width(tabs_width)
@@ -170,7 +171,8 @@ fn show_contents(app: &mut SlideApp, ui: &mut Ui, current: TabKey, classic: &mut
                     // BUG-0025: a strip that does not fit shows its scroll bar.
                     .scroll_bar_visibility(egui::scroll_area::ScrollBarVisibility::VisibleWhenNeeded)
                     .show(ui, |ui| {
-                        ui.set_height(32.0);
+                        // The bar, when shown, takes its height from the strip.
+                        ui.set_height(ui.available_height());
                         ui.spacing_mut().interact_size.y = 32.0;
                         ui.horizontal_centered(|ui| {
                             for entry in &entries {
@@ -286,6 +288,7 @@ fn show_contents(app: &mut SlideApp, ui: &mut Ui, current: TabKey, classic: &mut
                 ui.allocate_ui_with_layout(vec2(tools_width, 30.0), egui::Layout::top_down(egui::Align::Min), |ui| {
                     ui.set_min_width(tools_width);
                     ui.set_height(30.0);
+                    solid_strip_scroll(ui);
                     egui::ScrollArea::horizontal()
                         .max_width(tools_width)
                         .max_height(30.0)
@@ -294,7 +297,7 @@ fn show_contents(app: &mut SlideApp, ui: &mut Ui, current: TabKey, classic: &mut
                         .scroll_bar_visibility(egui::scroll_area::ScrollBarVisibility::VisibleWhenNeeded)
                         .id_salt("vietslide_stitch_bar")
                         .show(ui, |ui| {
-                            ui.set_height(30.0);
+                            ui.set_height(ui.available_height());
                             ui.spacing_mut().interact_size.y = 30.0;
                             ui.horizontal_centered(|ui| {
                                 ui.spacing_mut().item_spacing.x = 3.0;
@@ -558,6 +561,18 @@ fn review_tools(app: &mut SlideApp, ui: &mut Ui, t: crate::theme::Tokens) {
 
 fn view_tools(app: &mut SlideApp, ui: &mut Ui, t: crate::theme::Tokens) {
     reference_tools::view(app, ui, t);
+}
+
+/// BUG-0025/0026: egui's default scroll bar stays hidden until hovered, so a cut-off strip gave no
+/// sign that it scrolls. A thin solid bar shows at rest whenever the strip overflows.
+fn solid_strip_scroll(ui: &mut egui::Ui) {
+    ui.spacing_mut().scroll = egui::style::ScrollStyle {
+        bar_width: 4.0,
+        bar_inner_margin: 2.0,
+        dormant_handle_opacity: 1.0,
+        dormant_background_opacity: 1.0,
+        ..egui::style::ScrollStyle::solid()
+    };
 }
 
 #[cfg(test)]

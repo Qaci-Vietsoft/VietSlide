@@ -28,9 +28,9 @@ craft::ui::words! {
 fn album_item_label(v: &Value) -> String {
     if let Some(text) = v.get("text").and_then(Value::as_str) {
         let text = text.trim();
-        if text.is_empty() { "Text Box".to_string() } else { format!("Text: {text}") }
+        if text.is_empty() { tl!("Text Box").to_string() } else { tl!("Text: {text}").replace("{text}", text) }
     } else {
-        v.get("name").and_then(Value::as_str).filter(|s| !s.is_empty()).unwrap_or("Picture").to_string()
+        v.get("name").and_then(Value::as_str).filter(|s| !s.is_empty()).unwrap_or(tl!("Picture")).to_string()
     }
 }
 
@@ -92,7 +92,7 @@ impl DisplayOrder<usize> for AlbumRows<'_> {
 impl ItemSource<usize> for AlbumRows<'_> {}
 
 fn choice(key: &str, label: &str, default: &str, options: &[(&str, &str)]) -> Param {
-    let options = options.iter().map(|(id, name)| ((*id).into(), Label::from((*name).to_string()))).collect();
+    let options = options.iter().map(|(id, name)| ((*id).into(), Label::from(crate::i18n::t(name).to_string()))).collect();
     Param::new(key, Label::from(label.to_string()), ParamKind::choice(options, Some(default.into())))
 }
 
@@ -101,7 +101,7 @@ pub(crate) fn open(app: &SlideApp, ctx: &egui::Context, params: &Value) -> Hoste
     let mut fields = DialogFields::new();
     fields.set("items", FieldValue::Json(params.get("items").cloned().unwrap_or_else(|| json!([]))));
     fields.set("sel", 0_i64);
-    fields.set("boxText", "Text Box");
+    fields.set("boxText", tl!("Text Box"));
     let theme = params.get("theme").and_then(Value::as_str).filter(|name| !name.is_empty()).map(str::to_string).unwrap_or_else(|| current_theme(app));
     fields.set("themeWas", theme.clone());
     fields.set("theme", theme);
@@ -128,7 +128,7 @@ pub(crate) fn open(app: &SlideApp, ctx: &egui::Context, params: &Value) -> Hoste
                     let mut edited = false;
                     let mut selection = sel.map(Selection::single).unwrap_or_default();
                     Text::new(tl!("Pictures in album")).show(ui);
-                    let output = List::new("Pictures in album")
+                    let output = List::new(tl!("Pictures in album"))
                         .select(SelectMode::Single)
                         .selection(Bind::bound(&mut selection))
                         .min_rows(5)
@@ -145,7 +145,7 @@ pub(crate) fn open(app: &SlideApp, ctx: &egui::Context, params: &Value) -> Hoste
                             }
                         }
                     }
-                    let mut text = fields.text("boxText").unwrap_or("Text Box").to_string();
+                    let mut text = fields.text("boxText").unwrap_or(tl!("Text Box")).to_string();
                     Row::new().show(ui, |ui, _| {
                         let can_pick = Host::of(ui).files().can_pick();
                         let add = Button::new(tl!("Add Pictures…")).enabled(can_pick).tooltip("Pass pictures to insert.photoAlbum").show(ui);
@@ -176,7 +176,7 @@ pub(crate) fn open(app: &SlideApp, ctx: &egui::Context, params: &Value) -> Hoste
                         // #1488 showed this caption translated; a caption the words left in English is looked up here.
                         let caption = Env::of(ui).words::<AlbumWords>().text_box_caption.clone();
                         Text::new(crate::i18n::t(caption.as_str()).to_owned()).show(ui);
-                        let edit = TextField::new("Text box", Bind::bound(&mut text)).show(ui);
+                        let edit = TextField::new(tl!("Text box"), Bind::bound(&mut text)).show(ui);
                         if edit.value().is_some() {
                             fields.set("boxText", text.clone());
                         }
