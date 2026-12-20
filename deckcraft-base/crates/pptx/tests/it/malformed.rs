@@ -487,7 +487,7 @@ fn damaged_presentation_or_slide_xml_is_not_opened_silently() {
         rezip(&v)
     };
     for bad in [&b"<p:presentation><unclosed>"[..], b"<p:presentation><a></b></p:presentation>"] {
-        let err = deckcraft_pptx::import_report(&with("ppt/presentation.xml", bad)).err().expect("a damaged presentation part is refused");
+        let err = deckcraft_pptx::import_report(&with("ppt/presentation.xml", bad)).expect_err("a damaged presentation part is refused");
         assert!(err.to_string().contains("ppt/presentation.xml"), "{err}");
         assert!(deckcraft_pptx::import(&with("ppt/presentation.xml", bad)).is_err());
     }
