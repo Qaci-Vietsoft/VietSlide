@@ -63,7 +63,13 @@ fn findings(app: &mut SlideApp) -> (Vec<Finding>, Vec<(u64, Option<u64>)>) {
         let issue = item.get("issue").and_then(Value::as_str).unwrap_or("");
         let name = item.get("name").and_then(Value::as_str).map(|name| format!(" — {name}")).unwrap_or_default();
         // The row id and its target share one ordering; only the displayed slide is one-based.
-        findings.push(Finding::new(targets.len() as u64, Severity::Warning, format!("Slide {}: {issue}{name}", slide + 1)));
+        // The engine reports in English; the list reads in the interface language (BUG-0345).
+        let issue = match issue.strip_prefix("Hard-to-read text contrast (").and_then(|r| r.strip_suffix(":1)")) {
+            Some(ratio) => crate::i18n::fmt(tl!("Hard-to-read text contrast ({ratio}:1)"), &[("ratio", ratio)]),
+            None => crate::i18n::t(issue).to_owned(),
+        };
+        let slide_name = crate::i18n::fmt(tl!("Slide {n}"), &[("n", &(slide + 1).to_string())]);
+        findings.push(Finding::new(targets.len() as u64, Severity::Warning, format!("{slide_name}: {issue}{name}")));
         targets.push((slide, item.get("shape").and_then(Value::as_u64)));
     }
     (findings, targets)

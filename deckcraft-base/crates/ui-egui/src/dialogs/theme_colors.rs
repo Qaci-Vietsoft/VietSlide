@@ -32,10 +32,13 @@ fn hex(rgb: deckcraft_color::Rgba) -> String {
 pub(crate) fn open(app: &SlideApp, ctx: &egui::Context, params: &Value) -> HostedParamDialog {
     let mut fields = DialogFields::new();
     let active_theme = app.session.active().and_then(|d| d.doc.masters.first()).map(|m| &m.theme);
-    fields.set(
-        "schemeName",
-        params.get("name").and_then(Value::as_str).unwrap_or_else(|| active_theme.map_or("Custom", |t| t.name.as_str())),
-    );
+    // The theme's name as the interface shows it: the built-in theme is VietSlide, not the
+    // upstream name (BUG-0001).
+    let name = match params.get("name").and_then(Value::as_str) {
+        Some(name) => name.to_owned(),
+        None => active_theme.map_or_else(|| tl!("Custom").to_owned(), |t| crate::flavor::display_theme_name(&t.name).into_owned()),
+    };
+    fields.set("schemeName", name);
     for slot in SchemeSlot::THEME {
         let fallback = active_theme.map_or(deckcraft_color::Rgba::BLACK, |t| t.colors.get(slot));
         let color = params
@@ -47,14 +50,14 @@ pub(crate) fn open(app: &SlideApp, ctx: &egui::Context, params: &Value) -> Hoste
         fields.set(slot.xml_name(), hex(color));
     }
     HostedParamDialog::new(ctx, "themeColors", fields, |fields| {
-        let colors = Param::custom("colors", "Colors", |ui, fields, context| {
+        let colors = Param::custom("colors", tl!("Colors"), |ui, fields, context| {
             Grid::new(&COLUMNS)
                 .fit(GridFit::Fixed)
                 .show(ui, |ui, _| {
                     for pair in SLOT_ROWS {
                         for slot in pair {
                             Row::new().id_salt(slot.xml_name()).show(ui, |ui, _| {
-                                let label = slot.label();
+                                let label = crate::i18n::t(slot.label());
                                 let rgb = deckcraft_color::Rgba::from_hex(fields.text(slot.xml_name()).unwrap_or("000000"))
                                     .unwrap_or(deckcraft_color::Rgba::BLACK);
                                 let mut rgba = Rgba([rgb.r, rgb.g, rgb.b, 255]);

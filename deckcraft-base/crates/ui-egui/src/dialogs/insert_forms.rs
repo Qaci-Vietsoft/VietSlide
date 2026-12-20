@@ -131,7 +131,12 @@ pub(crate) mod outline {
                     tl!("Paste or type an outline. Unindented lines become slide titles; tab-indented lines become bullets."),
                 )
                 .full_width(),
-                Param::new("text", tl!("Outline"), ParamKind::text("")).multiline(10).mono().hint(tl!("Outline")).full_width(),
+                // "Outline" here is the text outline (headings and points), not a shape's border (BUG-0032).
+                Param::new("text", crate::i18n::tc("text-outline", "Outline"), ParamKind::text(""))
+                    .multiline(10)
+                    .mono()
+                    .hint(crate::i18n::tc("text-outline", "Outline"))
+                    .full_width(),
             ],
             "Insert",
         )

@@ -320,8 +320,10 @@ fn master_list(app: &mut SlideApp, ui: &mut Ui, cx: &mut BodyCx<'_>) {
     let aspect = ThumbAspect::from_ratio((doc.slide_size.width / doc.slide_size.height) as f32);
     let mut rows = Vec::new();
     for (mi, master) in doc.masters.iter().enumerate() {
-        rows.push(((mi, None), words.master.fill(&[("name", &master.name)])));
-        rows.extend(master.layouts.iter().enumerate().map(|(li, layout)| ((mi, Some(li)), layout.name.clone())));
+        // The built-in theme shows as VietSlide, and the built-in layout names in the interface
+        // language (BUG-0033); the stored names are unchanged.
+        rows.push(((mi, None), words.master.fill(&[("name", &crate::flavor::display_theme_name(&master.name))])));
+        rows.extend(master.layouts.iter().enumerate().map(|(li, layout)| ((mi, Some(li)), crate::i18n::t(&layout.name).to_owned())));
     }
     let current = match target {
         Target::Master { master } => Some((master, None)),

@@ -1886,3 +1886,27 @@ compact	Outline	Viền
 	The Eyedropper takes colours from a slide	Ống nhỏ giọt lấy màu từ trang chiếu
 	Icon sheet	Bảng biểu tượng
 	Selection actions	Hành động trên vùng chọn
+text-outline	Outline	Dàn ý
+	Text/Background - Dark 1	Văn bản/Nền - Tối 1
+	Text/Background - Light 1	Văn bản/Nền - Sáng 1
+	Text/Background - Dark 2	Văn bản/Nền - Tối 2
+	Text/Background - Light 2	Văn bản/Nền - Sáng 2
+	Accent 1	Nhấn 1
+	Accent 2	Nhấn 2
+	Accent 3	Nhấn 3
+	Accent 4	Nhấn 4
+	Accent 5	Nhấn 5
+	Accent 6	Nhấn 6
+	Hyperlink	Siêu liên kết
+	Followed Hyperlink	Siêu liên kết đã mở
+	Existing File or Web Page	Tệp hoặc trang web có sẵn
+	Change	Đổi
+	Check Spelling	Kiểm tra chính tả
+	Clear All	Xóa tất cả
+	Tabs	Tab
+	Insert Hyperlink	Chèn siêu liên kết
+	Missing slide title	Thiếu tiêu đề trang chiếu
+	Missing alternative text	Thiếu văn bản thay thế
+	Alternative text is a file name	Văn bản thay thế là tên tệp
+	Hard-to-read text contrast ({ratio}:1)	Độ tương phản chữ khó đọc ({ratio}:1)
+	Remove {name} from the recent list	Xóa {name} khỏi danh sách gần đây

@@ -431,6 +431,8 @@ fn home_body(app: &mut SlideApp, ui: &mut Ui, out: &mut Outcome, t: &Tokens, wid
                     let (rect, _) = ui.allocate_exact_size(vec2(row_w, 46.0), egui::Sense::hover());
                     let open_rect = Rect::from_min_max(rect.min, pos2(rect.right() - 34.0, rect.bottom()));
                     let resp = ui.interact(open_rect, ui.make_persistent_id(("home-recent", idx, path)), egui::Sense::click());
+                    // Drawn rows: give screen readers the file and the action (BUG-0249, BUG-0250).
+                    resp.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, true, format!("{name} — {folder}")));
                     if resp.hovered() {
                         ui.painter().rect_filled(rect, CornerRadius::same(7), t.hover);
                     }
@@ -444,6 +446,13 @@ fn home_body(app: &mut SlideApp, ui: &mut Ui, out: &mut Outcome, t: &Tokens, wid
                     }
                     let rm_rect = Rect::from_center_size(pos2(rect.right() - 18.0, rect.center().y), vec2(24.0, 24.0));
                     let rm = ui.interact(rm_rect, ui.make_persistent_id(("home-recent-rm", idx, path)), egui::Sense::click());
+                    rm.widget_info(|| {
+                        egui::WidgetInfo::labeled(
+                            egui::Role::Button,
+                            true,
+                            crate::i18n::fmt(tl!("Remove {name} from the recent list"), &[("name", &name)]),
+                        )
+                    });
                     if rm.hovered() {
                         ui.painter().rect_filled(rm_rect, CornerRadius::same(6), t.hover);
                     }

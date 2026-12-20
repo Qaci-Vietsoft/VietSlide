@@ -103,3 +103,17 @@ fn blank_comments_unknown_themes_and_blank_section_names() {
     s.execute("section.add", &json!({"name": "  "})).unwrap();
     assert_eq!(s.doc().unwrap().doc.sections.last().unwrap().name, "Untitled Section");
 }
+
+/// BUG-0038: a refused recipe preview names the preview, not the apply command, so a script
+/// reading the error knows which call failed.
+#[test]
+fn recipe_preview_errors_name_the_preview() {
+    let mut s = Session::with_new();
+    for cmd in ["design.previewRecipe", "design.applyRecipe"] {
+        let err = s.execute(cmd, &json!({"recipeId": 7})).expect_err("an invalid recipe input is refused");
+        match err {
+            crate::EngineError::BadParams { cmd: named, .. } => assert_eq!(named, cmd),
+            other => panic!("{cmd}: unexpected error {other:?}"),
+        }
+    }
+}

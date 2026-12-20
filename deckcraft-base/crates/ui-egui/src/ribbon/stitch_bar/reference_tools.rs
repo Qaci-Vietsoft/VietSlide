@@ -42,7 +42,10 @@ pub(super) fn layouts(app: &mut SlideApp, ui: &mut Ui) {
         .doc
         .masters
         .iter()
-        .map(|master| (master.name.clone(), master.layouts.iter().map(|layout| (layout.id, layout.name.clone())).collect::<Vec<_>>()))
+        .map(|master| {
+            let layouts = master.layouts.iter().map(|layout| (layout.id, crate::i18n::t(&layout.name).to_owned())).collect::<Vec<_>>();
+            (crate::flavor::display_theme_name(&master.name).into_owned(), layouts)
+        })
         .collect();
     let enabled = commands::resolve(ui.ctx(), "slide.layout").enabled;
     egui::ScrollArea::vertical().max_height(320.0).show(ui, |ui| {

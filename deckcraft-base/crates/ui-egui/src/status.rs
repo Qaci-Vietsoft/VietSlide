@@ -12,10 +12,14 @@ pub fn status_bar(app: &mut SlideApp, ui: &mut Ui) {
     let t = crate::theme::Tokens::get(ui);
     let count = st.doc.slides.len();
     let current_slide = st.selection.slide.saturating_add(1).min(count);
-    let counter = if st.selection.target == deckcraft_engine::Target::Slides {
-        crate::i18n::fmt(tl!("Slide {n} of {total}"), &[("n", &current_slide.to_string()), ("total", &count.to_string())])
-    } else {
-        tl!("Slide Master").into()
+    let counter = match st.selection.target {
+        deckcraft_engine::Target::Slides => {
+            crate::i18n::fmt(tl!("Slide {n} of {total}"), &[("n", &current_slide.to_string()), ("total", &count.to_string())])
+        }
+        // BUG-0275: the handout and notes masters said "Slide Master".
+        deckcraft_engine::Target::Handout => tl!("Handout Master").into(),
+        deckcraft_engine::Target::NotesMaster => tl!("Notes Master").into(),
+        deckcraft_engine::Target::Master { .. } | deckcraft_engine::Target::Layout { .. } => tl!("Slide Master").into(),
     };
     let message = app.fresh_status().map(str::to_owned);
     let zoom_pct = (app.ui.zoom.unwrap_or_else(|| app.canvas_scale()) * 100.0).round() as i32;

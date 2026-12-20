@@ -46,6 +46,8 @@ pub fn title_bar(app: &mut SlideApp, ui: &mut egui::Ui, _cx: &mut BodyCx<'_>) {
                 CornerRadius::same(1),
                 Color32::from_white_alpha(160),
             );
+            // A drawn button: screen readers hear what it does (BUG-0252).
+            icon_resp.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, true, tl!("File")));
             if icon_resp.clicked() {
                 let _ = app.run("app.backstage", json!({"open": true}));
             }

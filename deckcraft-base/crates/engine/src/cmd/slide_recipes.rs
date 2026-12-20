@@ -23,28 +23,33 @@ pub fn specs() -> Vec<CommandSpec> {
 fn catalog(_: &mut Session, _: &Value) -> Result<Value> {
     Ok(slide_design::catalog())
 }
-fn prepare(s: &Session, p: &Value) -> Result<(deckcraft_model::Presentation, usize)> {
+/// The trial document with the recipe applied; errors name `cmd`, the command the caller ran
+/// (BUG-0038: a preview's errors said `design.applyRecipe`).
+fn prepare(s: &Session, p: &Value, cmd: &str) -> Result<(deckcraft_model::Presentation, usize)> {
     if p.to_string().len() > 100_000 {
-        return Err(bad("design.applyRecipe", "Recipe input exceeds 100 KB"));
+        return Err(bad(cmd, "Recipe input exceeds 100 KB"));
     }
-    let input: Composition = serde_json::from_value(p.clone()).map_err(|e| bad("design.applyRecipe", format!("Invalid recipe input: {e}")))?;
+    let input: Composition = serde_json::from_value(p.clone()).map_err(|e| bad(cmd, format!("Invalid recipe input: {e}")))?;
     let st = s.doc()?;
     if st.composition.is_some() || st.interaction.is_some() {
-        return Err(bad("design.applyRecipe", "Finish editing first"));
+        return Err(bad(cmd, "Finish editing first"));
     }
     let mut doc = (*st.doc).clone();
-    let index = slide_design::materialize(&mut doc, st.selection.slide, &input)?;
+    let index = slide_design::materialize(&mut doc, st.selection.slide, &input).map_err(|e| match e {
+        crate::EngineError::BadParams { msg, .. } => bad(cmd, msg),
+        other => other,
+    })?;
     Ok((doc, index))
 }
 fn preview(s: &mut Session, p: &Value) -> Result<Value> {
-    let (doc, index) = prepare(s, p)?;
+    let (doc, index) = prepare(s, p, "design.previewRecipe")?;
     let surplus = doc.slides[index].tags.iter().find(|(k, _)| k == "vietslide.surplus").map(|(_, v)| v.as_str());
     Ok(
         json!({"slideId":doc.slides[index].id,"objects":doc.slides[index].shapes,"background":doc.slides[index].background,"preservedObjectIds":surplus.and_then(|v|serde_json::from_str::<Value>(v).ok()).unwrap_or_else(||json!([])),"reviewRequired":surplus.is_some(),"applied":false}),
     )
 }
 fn apply(s: &mut Session, p: &Value) -> Result<Value> {
-    let (trial, index) = prepare(s, p)?;
+    let (trial, index) = prepare(s, p, "design.applyRecipe")?;
     s.edit(|doc, selection| {
         *doc = trial;
         selection.slide = index;
