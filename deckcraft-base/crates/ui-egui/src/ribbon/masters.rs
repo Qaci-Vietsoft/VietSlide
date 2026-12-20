@@ -140,15 +140,13 @@ pub(crate) fn notes_master(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
 /// Opens the handout master's page layout, placeholder and background groups.
 pub(crate) fn handout_master(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
     row.group(RibbonGroup::new("handout.layout", tl!("Page Layout"), Icon::Layout.id().into()), |ui| {
-        let opener = Button::new(format!("Slides Per Page: {}", app.ui.handout_per_page))
-            .icon(Icon::Layout.id())
-            .arrangement(Arrangement::Stacked)
-            .trailing_icon(DisclosureGlyph::menu_button())
-            .show(ui);
-        Menu::new("Slides Per Page").opened_by(&opener.response, Trigger::Click).show(ui, |ui, cx| {
+        let per_page = crate::i18n::fmt(tl!("Slides Per Page: {n}"), &[("n", &app.ui.handout_per_page.to_string())]);
+        let opener =
+            Button::new(per_page).icon(Icon::Layout.id()).arrangement(Arrangement::Stacked).trailing_icon(DisclosureGlyph::menu_button()).show(ui);
+        Menu::new(tl!("Slides Per Page")).opened_by(&opener.response, Trigger::Click).show(ui, |ui, cx| {
             for n in [1u8, 2, 3, 4, 6, 9] {
                 if MenuItem::command(CommandRef::with_params("view.handoutPerPage", json!({"n": n})))
-                    .label(format!("{n} Slide{}", if n == 1 { "" } else { "s" }))
+                    .label(if n == 1 { tl!("1 Slide").to_owned() } else { crate::i18n::fmt(tl!("{n} Slides"), &[("n", &n.to_string())]) })
                     .show(ui)
                     .ran
                 {

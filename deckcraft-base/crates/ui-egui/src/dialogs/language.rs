@@ -67,7 +67,7 @@ pub(crate) fn open(app: &SlideApp, ctx: &Context, _params: &Value) -> HostedPara
         let rows = rows.clone();
         let params = vec![
             scope,
-            Param::custom("lang", "Language", move |ui, fields, _| {
+            Param::custom("lang", tl!("Language"), move |ui, fields, _| {
                 let heading =
                     Text::new(if fields.text("scope") == Some("all") { "Mark all text in the presentation as:" } else { "Mark selected text as:" })
                         .show(ui);

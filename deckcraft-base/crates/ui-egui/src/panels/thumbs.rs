@@ -87,7 +87,9 @@ pub(crate) fn body(app: &mut SlideApp, ui: &mut Ui, cx: &mut BodyCx<'_>) {
             let end = sections.get(gi + 1).map_or(doc.slides.len(), |(at, _)| *at);
             let section = &doc.sections[si];
             let count = cx.format().integer(section.slides.len() as u64);
-            let title = words.section.fill(&[("name", section.name.as_str()), ("count", count.as_str())]);
+            // The engine's default name for a new section reads in the interface language.
+            let name = if section.name == "Untitled Section" { tl!("Untitled Section") } else { section.name.as_str() };
+            let title = words.section.fill(&[("name", name), ("count", count.as_str())]);
             let open = fold(si).is_none_or(|key| !app.sorter.collapsed.contains(&key));
             TileGroup::new(SECTION_KEYS + si as u64, at, end - at, title).open(open)
         })
@@ -218,8 +220,12 @@ pub(crate) fn slide_menu(ui: &mut Ui, app: &mut SlideApp, key: u64, opener: &Res
         app.pane_menu = None;
         return;
     };
-    let layouts: Vec<_> =
-        state.doc.masters.first().map(|master| master.layouts.iter().map(|layout| (layout.name.clone(), layout.id.0)).collect()).unwrap_or_default();
+    let layouts: Vec<_> = state
+        .doc
+        .masters
+        .first()
+        .map(|master| master.layouts.iter().map(|layout| (crate::i18n::t(&layout.name).to_owned(), layout.id.0)).collect())
+        .unwrap_or_default();
     let words = Env::of(ui).view().words::<ThumbWords>();
     let requested = app.pane_menu.as_ref().is_some_and(|(kind, held)| kind == "thumbs" && usize::try_from(*held).is_ok_and(|held| held == at));
     let mut menu = Menu::context(words.slide_menu.clone(), opener);
@@ -341,9 +347,9 @@ fn master_list(app: &mut SlideApp, ui: &mut Ui, cx: &mut BodyCx<'_>) {
         .selection(Bind::given(selection.clone()))
         .show_items(ui, &source, &mut |&(master, layout), _| {
             let name = if let Some(layout) = layout {
-                doc.masters[master].layouts[layout].name.clone()
+                crate::i18n::t(&doc.masters[master].layouts[layout].name).to_owned()
             } else {
-                words.master.fill(&[("name", &doc.masters[master].name)])
+                words.master.fill(&[("name", &crate::flavor::display_theme_name(&doc.masters[master].name))])
             };
             ListRow::new(name.clone()).tooltip(name).depth(usize::from(layout.is_some())).thumb_aspect(ThumbSize::Large, aspect, move |cx, rect| {
                 thumb_source::paint(cx, rect, ThumbKey::Layout { master, layout }, store, pictures)

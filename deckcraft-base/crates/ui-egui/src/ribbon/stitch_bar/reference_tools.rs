@@ -71,26 +71,33 @@ fn header_frame(t: &Tokens) -> egui::Frame {
 
 /// The width the tab strip's trailing actions take, measured from their labels in the current
 /// language, so the tabs get the rest of the row.
+/// An icon-only header action with its frame: 6 px padding each side, an 18 px icon, the frame.
+const ICON_ACTION_WIDTH: f32 = 32.0;
+
 pub(super) fn header_width(ui: &Ui, t: &Tokens, wide: bool) -> f32 {
     let labels: &[&str] =
         if wide { &[tl!("Comments"), tl!("AI Assistant"), tl!("Present"), tl!("Export ▾")] } else { &[tl!("Present"), tl!("Export ▾")] };
     let content: f32 =
         labels.iter().map(|label| ui.painter().layout_no_wrap((*label).to_owned(), FontId::proportional(13.0), t.text).size().x + 39.0).sum();
-    content + 4.0 * labels.len().saturating_sub(1) as f32 + 8.0
+    // Narrow windows keep Comments and AI Assistant as icon buttons (BUG-0027).
+    let icons = if wide { 0.0 } else { 2.0 * ICON_ACTION_WIDTH };
+    let count = labels.len() + if wide { 0 } else { 2 };
+    content + icons + 4.0 * count.saturating_sub(1) as f32 + 8.0
 }
 
 pub(super) fn header_actions(app: &mut SlideApp, ui: &mut Ui, t: &Tokens, wide: bool) {
     ui.spacing_mut().item_spacing.x = 4.0;
     let room = (ui.available_width() - header_width(ui, t, wide)).max(0.0);
     ui.add_space(room);
-    if wide {
-        header_frame(t).show(ui, |ui| {
-            action(ui, Icon::CommentsBubble, tl!("Comments"), "view.pane", json!({"pane":"comments","toggle":true}), t);
-        });
-        header_frame(t).show(ui, |ui| {
-            action(ui, Icon::Sparkle, tl!("AI Assistant"), "view.pane", json!({"pane":"assistant","toggle":true}), t);
-        });
-    }
+    // Narrow windows show these two as icons with their names for screen readers, so the
+    // assistant and comments stay reachable at 1024 px (BUG-0027).
+    let (comments, assistant) = if wide { (tl!("Comments"), tl!("AI Assistant")) } else { ("", "") };
+    header_frame(t).show(ui, |ui| {
+        action(ui, Icon::CommentsBubble, comments, "view.pane", json!({"pane":"comments","toggle":true}), t);
+    });
+    header_frame(t).show(ui, |ui| {
+        action(ui, Icon::Sparkle, assistant, "view.pane", json!({"pane":"assistant","toggle":true}), t);
+    });
     header_frame(t).show(ui, |ui| {
         action(ui, Icon::PlayFromStart, tl!("Present"), "show.fromCurrent", json!({}), t);
     });

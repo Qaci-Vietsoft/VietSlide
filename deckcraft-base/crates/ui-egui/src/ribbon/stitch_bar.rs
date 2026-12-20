@@ -42,6 +42,8 @@ pub(crate) fn flat_tool(ui: &mut Ui, glyph: Option<Icon>, label: &str, active: b
         (Some(Icon::AlignLeft), "▾") => tl!("Paragraph Alignment"),
         (Some(Icon::Bullets), "▾") => tl!("Bullets and Numbering"),
         (Some(Icon::More), _) => tl!("More Tools"),
+        (Some(Icon::CommentsBubble), "") => tl!("Comments"),
+        (Some(Icon::Sparkle), "") => tl!("AI Assistant"),
         (_, "B") => crate::i18n::tc("compact", "Bold"),
         (_, "I") => crate::i18n::tc("compact", "Italic"),
         (_, "U") => tl!("Underline"),
@@ -165,7 +167,8 @@ fn show_contents(app: &mut SlideApp, ui: &mut Ui, current: TabKey, classic: &mut
                     .max_width(tabs_width)
                     .max_height(32.0)
                     .auto_shrink([false, false])
-                    .scroll_bar_visibility(egui::scroll_area::ScrollBarVisibility::AlwaysHidden)
+                    // BUG-0025: a strip that does not fit shows its scroll bar.
+                    .scroll_bar_visibility(egui::scroll_area::ScrollBarVisibility::VisibleWhenNeeded)
                     .show(ui, |ui| {
                         ui.set_height(32.0);
                         ui.spacing_mut().interact_size.y = 32.0;
@@ -287,7 +290,8 @@ fn show_contents(app: &mut SlideApp, ui: &mut Ui, current: TabKey, classic: &mut
                         .max_width(tools_width)
                         .max_height(30.0)
                         .auto_shrink([false, false])
-                        .scroll_bar_visibility(egui::scroll_area::ScrollBarVisibility::AlwaysHidden)
+                        // BUG-0026: tools that do not fit show the scroll bar.
+                        .scroll_bar_visibility(egui::scroll_area::ScrollBarVisibility::VisibleWhenNeeded)
                         .id_salt("vietslide_stitch_bar")
                         .show(ui, |ui| {
                             ui.set_height(30.0);

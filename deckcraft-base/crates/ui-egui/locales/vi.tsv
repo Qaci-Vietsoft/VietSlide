@@ -1910,3 +1910,27 @@ text-outline	Outline	Dàn ý
 	Alternative text is a file name	Văn bản thay thế là tên tệp
 	Hard-to-read text contrast ({ratio}:1)	Độ tương phản chữ khó đọc ({ratio}:1)
 	Remove {name} from the recent list	Xóa {name} khỏi danh sách gần đây
+	{name} Slide Master	Trang chiếu cái {name}
+	Title and Content	Tiêu đề và nội dung
+	Two Content	Hai nội dung
+	Comparison	So sánh
+	Title Only	Chỉ tiêu đề
+	Blank	Trống
+	Content with Caption	Nội dung có chú thích
+	Picture with Caption	Ảnh có chú thích
+	Title and Vertical Text	Tiêu đề và văn bản dọc
+	Vertical Title and Text	Tiêu đề dọc và văn bản
+	Body	Nội dung
+	Headings	Tiêu đề
+	Slides Per Page: {n}	Số trang chiếu mỗi trang: {n}
+	Slides Per Page	Số trang chiếu mỗi trang
+	1 Slide	1 trang chiếu
+	{n} Slides	{n} trang chiếu
+	Untitled Section	Phần chưa đặt tên
+	Slide layouts	Bố cục trang chiếu
+size	Height	Cao
+size	Width	Rộng
+size	Scale Height	Tỉ lệ cao
+size	Scale Width	Tỉ lệ rộng
+	Baseline	Đường cơ sở
+	Picture options	Tùy chọn ảnh

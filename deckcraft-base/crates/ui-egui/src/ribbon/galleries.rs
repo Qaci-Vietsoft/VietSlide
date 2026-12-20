@@ -493,8 +493,8 @@ pub(crate) fn layout_gallery(app: &mut SlideApp, ui: &mut Ui, cx: &mut BodyCx<'_
     let layouts = &master.layouts;
     let thumbs = thumb_source::thumbnails(ui.ctx());
     let pictures = DeckThumbs::new(doc.clone(), app.ui.grayscale);
-    let source = craft::behavior::keyed(layouts, |layout| layout.id).with_text(|layout| layout.name.as_str().into());
-    let out = TileGrid::new("Slide layouts")
+    let source = craft::behavior::keyed(layouts, |layout| layout.id).with_text(|layout| crate::i18n::t(&layout.name).into());
+    let out = TileGrid::new(tl!("Slide layouts"))
         .id_salt(cmd)
         .natural_height(true)
         .card_columns(4)
@@ -504,7 +504,7 @@ pub(crate) fn layout_gallery(app: &mut SlideApp, ui: &mut Ui, cx: &mut BodyCx<'_
         .activate(ActivateOn::Click)
         .slow_click_rename(false)
         .show_items(ui, &source, &mut |_, item| {
-            let name = &layouts[item.at].name;
+            let name = crate::i18n::t(&layouts[item.at].name).to_owned();
             Tile::new(name.clone()).picture(
                 ThumbAspect::new(96, 54),
                 thumb_source::picture(name.clone(), ThumbKey::Layout { master: 0, layout: Some(item.at) }, &thumbs, &pictures),
