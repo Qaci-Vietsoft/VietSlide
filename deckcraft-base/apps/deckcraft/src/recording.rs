@@ -31,6 +31,8 @@ pub struct Microphone {
     finished: Option<PathBuf>,
     device_names: OnceLock<Vec<String>>,
     initial_paused: bool,
+    /// Where drafts live; `None` is the profile's RecordingDrafts folder. Tests use a temp folder.
+    dir: Option<PathBuf>,
 }
 fn append<T: Copy>(input: &[T], tx: &SyncSender<Vec<i16>>, m: &Meter, convert: impl Fn(T) -> i16) {
     if m.paused.load(Ordering::Relaxed) || m.failed.load(Ordering::Relaxed) {
@@ -45,8 +47,11 @@ fn append<T: Copy>(input: &[T], tx: &SyncSender<Vec<i16>>, m: &Meter, convert: i
         m.samples.fetch_add(count, Ordering::Relaxed);
     }
 }
-fn drafts_dir() -> Result<PathBuf, String> {
-    let dir = crate::app_dirs::config_dir().ok_or("Không tìm thấy hồ sơ người dùng")?.join("RecordingDrafts");
+fn drafts_dir(custom: Option<&Path>) -> Result<PathBuf, String> {
+    let dir = match custom {
+        Some(dir) => dir.to_path_buf(),
+        None => crate::app_dirs::config_dir().ok_or("Không tìm thấy hồ sơ người dùng")?.join("RecordingDrafts"),
+    };
     std::fs::create_dir_all(&dir).map_err(|e| format!("Lỗi ghi âm: {e}"))?;
     Ok(dir)
 }
@@ -200,7 +205,8 @@ impl Recorder for Microphone {
         if !matches!(supported.sample_format(), cpal::SampleFormat::F32 | cpal::SampleFormat::I16 | cpal::SampleFormat::U16) {
             return Err("Mic cần hỗ trợ PCM F32/I16/U16".into());
         }
-        let path = drafts_dir()?.join(format!("recording-{}-{}.wav", chrono::Utc::now().format("%Y%m%dT%H%M%S%.9f"), std::process::id()));
+        let path =
+            drafts_dir(self.dir.as_deref())?.join(format!("recording-{}-{}.wav", chrono::Utc::now().format("%Y%m%dT%H%M%S%.9f"), std::process::id()));
         let mut file = std::fs::OpenOptions::new().create_new(true).write(true).open(&path).map_err(|e| format!("Lỗi ghi âm: {e}"))?;
         let mut header = wav(&vec![0; channels as usize], rate, channels)?;
         header.truncate(44);
@@ -258,6 +264,13 @@ impl Recorder for Microphone {
     fn preserve(&mut self) {
         let _ = self.seal();
     }
+    /// The slide now holds the finished or recovered audio, so its draft goes (BUG-1198). Only
+    /// the acknowledged file: a failed insertion never calls this and keeps the draft.
+    fn committed(&mut self) {
+        if let Some(path) = self.finished.take() {
+            let _ = std::fs::remove_file(path);
+        }
+    }
     fn failed(&self) -> bool {
         self.capture.as_ref().is_some_and(|c| c.meter.failed.load(Ordering::Relaxed))
     }
@@ -271,7 +284,7 @@ impl Recorder for Microphone {
         self.capture.as_ref().map(|c|json!({"paused":c.meter.paused.load(Ordering::Relaxed),"level":c.meter.peak.load(Ordering::Relaxed) as f32/32768.0,"seconds":c.meter.samples.load(Ordering::Relaxed) as f64/(c.rate as f64*c.channels as f64),"draft":c.path.file_name().and_then(|s|s.to_str())})).unwrap_or_else(||json!({"paused":false,"level":0.0,"seconds":0.0}))
     }
     fn drafts(&self) -> Vec<String> {
-        let Ok(dir) = drafts_dir() else {
+        let Ok(dir) = drafts_dir(self.dir.as_deref()) else {
             return Vec::new();
         };
         let Ok(entries) = std::fs::read_dir(dir) else {
@@ -291,7 +304,7 @@ impl Recorder for Microphone {
         if !id.starts_with("recording-") || !id.ends_with(".wav") || id.contains(['/', '\\', ':']) || id.contains("..") {
             return Err("Mã bản thu không hợp lệ".into());
         }
-        let path = drafts_dir()?.join(id);
+        let path = drafts_dir(self.dir.as_deref())?.join(id);
         if self.capture.as_ref().is_some_and(|c| c.path == path)
             || std::fs::symlink_metadata(&path).map_err(|e| format!("Lỗi ghi âm: {e}"))?.file_type().is_symlink()
         {
@@ -376,5 +389,31 @@ mod tests {
         assert_eq!(&bytes[44..48], &[7, 0, 7, 0]);
         std::fs::remove_file(path).unwrap();
         std::fs::remove_dir(dir).unwrap();
+    }
+    /// BUG-1198: a committed draft is removed once; a draft whose insertion failed, and
+    /// unrelated drafts, stay listed for recovery.
+    #[test]
+    fn a_committed_draft_is_removed_and_the_others_stay() {
+        let dir = std::env::temp_dir().join(format!("vietslide-drafts-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).unwrap();
+        let (a, b) = ("recording-20261220T000001.000000000-1.wav", "recording-20261220T000002.000000000-1.wav");
+        for name in [a, b] {
+            std::fs::write(dir.join(name), wav(&[0, 100, -100, 200], 16000, 1).unwrap()).unwrap();
+        }
+        let mut mic = Microphone::default();
+        mic.dir = Some(dir.clone());
+        assert_eq!(mic.drafts(), [a, b]);
+        assert!(mic.recover(a).is_ok());
+        mic.committed();
+        assert_eq!(mic.drafts(), [b], "the inserted draft is gone, the other stays");
+        mic.committed();
+        assert_eq!(mic.drafts(), [b], "a second acknowledgement removes nothing");
+        // Recovered, then the insertion failed: no acknowledgement, the draft stays.
+        assert!(mic.recover(b).is_ok());
+        assert_eq!(mic.drafts(), [b]);
+        drop(mic);
+        assert!(dir.join(b).is_file());
+        std::fs::remove_dir_all(dir).unwrap();
     }
 }
