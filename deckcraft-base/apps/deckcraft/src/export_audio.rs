@@ -10,7 +10,8 @@ pub(crate) const RATE: u32 = 48_000;
 /// The frame each slide starts on, and the end frame last: the running total of the slide
 /// durations, rounded to a frame. Each boundary is within half a frame of its true time, so the
 /// whole video is too, however many short slides there are (BUG-1201). A slide shorter than half
-/// a frame may get no frame of its own.
+/// a frame may get no frame of its own; as its audio stops at the next slide, as in playback, the
+/// export loses at most that half frame of it.
 pub(crate) fn boundaries(durations: &[f64], fps: u32) -> Vec<u64> {
     let mut out = Vec::with_capacity(durations.len() + 1);
     out.push(0);
@@ -73,7 +74,9 @@ impl Track {
         if gain <= 0.0 {
             return [0.0; 2];
         }
-        let i = (t * f64::from(RATE)).round() as usize;
+        // The sample at or before t, as playback reads, never past the last one before the end.
+        let last = ((end * f64::from(RATE)).ceil() as usize).saturating_sub(1);
+        let i = ((t * f64::from(RATE) + 1e-6).floor() as usize).min(last);
         [self.left.get(i).copied().unwrap_or(0.0) * gain, self.right.get(i).copied().unwrap_or(0.0) * gain]
     }
 }
@@ -117,6 +120,19 @@ mod tests {
         assert!((audible_seconds(&played(&whole, 10.0)) - 9.0).abs() < 0.01);
         let invalid = Track::new(&pcm, ClipParams::from_ms(6000, 6000, 0, 0, 1.0), false).unwrap();
         assert!((audible_seconds(&played(&invalid, 11.0)) - 10.0).abs() < 0.01);
+    }
+
+    /// The tail trim is a hard edge: nothing after the trimmed end is ever read, even on the
+    /// last sample before it.
+    #[test]
+    fn the_tail_trim_never_reads_past_the_end() {
+        let rate = RATE as usize;
+        let mut samples = vec![0.0; rate];
+        samples.extend(std::iter::repeat_n(1.0, rate));
+        let pcm = Pcm { rate: RATE, channels: 1, samples };
+        let track = Track::new(&pcm, ClipParams::from_ms(0, 1000, 0, 0, 1.0), false).unwrap();
+        let loud = played(&track, 2.0).iter().position(|s| s[0].abs() > 0.01);
+        assert_eq!(loud, None, "audio from after the trimmed end was played");
     }
 
     /// BUG-1200: the export's gain is ClipParams::gain at the same media time, for no fade, short
