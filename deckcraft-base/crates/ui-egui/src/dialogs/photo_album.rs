@@ -215,28 +215,29 @@ pub(crate) fn open(app: &SlideApp, ctx: &egui::Context, params: &Value) -> Hoste
                         None => words.nothing_selected.clone(),
                     };
                     Text::new(status).show(ui);
-                    Row::new().wrap(true).show(ui, |ui, _| {
-                        for (label, key, delta) in [
-                            ("Rotate Left", "rot", -90.0),
-                            ("Rotate Right", "rot", 90.0),
-                            ("More Brightness", "brightness", 0.1),
-                            ("Less Brightness", "brightness", -0.1),
-                            ("More Contrast", "contrast", 0.1),
-                            ("Less Contrast", "contrast", -0.1),
-                        ] {
-                            if clicked(&Button::new(crate::i18n::t(label)).enabled(picture.is_some()).show(ui))
-                                && let Some(obj) = picture.and_then(|at| list[at].as_object_mut())
-                            {
-                                edited = true;
-                                if key == "rot" {
-                                    let cur = obj.get(key).and_then(Value::as_f64).unwrap_or(0.0);
-                                    obj.insert(key.into(), json!((cur + delta).rem_euclid(360.0)));
-                                } else {
-                                    nudge_picture(obj, key, delta);
+                    // Two buttons a row: a wrapped row of six hid the last one under the next form row once
+                    // the Vietnamese labels needed a third line.
+                    for pair in [
+                        [("Rotate Left", "rot", -90.0), ("Rotate Right", "rot", 90.0)],
+                        [("More Brightness", "brightness", 0.1), ("Less Brightness", "brightness", -0.1)],
+                        [("More Contrast", "contrast", 0.1), ("Less Contrast", "contrast", -0.1)],
+                    ] {
+                        Row::new().show(ui, |ui, _| {
+                            for (label, key, delta) in pair {
+                                if clicked(&Button::new(crate::i18n::t(label)).enabled(picture.is_some()).show(ui))
+                                    && let Some(obj) = picture.and_then(|at| list[at].as_object_mut())
+                                {
+                                    edited = true;
+                                    if key == "rot" {
+                                        let cur = obj.get(key).and_then(Value::as_f64).unwrap_or(0.0);
+                                        obj.insert(key.into(), json!((cur + delta).rem_euclid(360.0)));
+                                    } else {
+                                        nudge_picture(obj, key, delta);
+                                    }
                                 }
                             }
-                        }
-                    });
+                        });
+                    }
                     if edited {
                         fields.set("items", FieldValue::Json(json!(list)));
                     }
