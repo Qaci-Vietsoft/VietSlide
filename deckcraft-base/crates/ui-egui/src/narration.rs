@@ -86,6 +86,11 @@ impl SlideApp {
                 Ok(json!({"recording": true}))
             }
             "app.narration.cancel" => {
+                // Discarding deletes the person's draft: like Stop, it is theirs to do, not a
+                // confined agent's (BUG-1203).
+                if self.agent_request() {
+                    return Err(tl!("A confined agent cannot discard microphone audio").into());
+                }
                 if let Some(recorder) = &mut self.narration.recorder {
                     recorder.cancel();
                 }
@@ -98,10 +103,17 @@ impl SlideApp {
                 }
                 let target = self.narration.target.take().ok_or(tl!("No microphone recording is active"))?;
                 if place(self) != Some(target) {
-                    if let Some(recorder) = &mut self.narration.recorder {
-                        recorder.cancel();
+                    // Across slides, the segment belongs to the slide it was recorded on: a slide
+                    // change the poll has not handled yet must not lose it (BUG-1204).
+                    if self.narration.multi {
+                        return self.commit_segment(target);
                     }
-                    return Err(tl!("The target slide changed; recording was discarded").into());
+                    // One slide: nothing is inserted on another slide, and the audio stays a
+                    // draft the person can recover.
+                    if let Some(recorder) = &mut self.narration.recorder {
+                        recorder.preserve();
+                    }
+                    return Err(tl!("The target slide changed; the recording was kept as a draft and not inserted").into());
                 }
                 let bytes = self.narration.recorder.as_mut().ok_or(tl!("Recorder unavailable"))?.finish()?;
                 let result = self.session
@@ -164,6 +176,37 @@ impl SlideApp {
                 json!({"recording":self.narration.target.is_some(),"available":self.narration.recorder.is_some(),"info":self.narration.recorder.as_ref().map(|r|r.info())}),
             ),
             _ => Err(tl!("Unknown narration command").into()),
+        }
+    }
+
+    /// Whether the running request is an agent's: the agents link is on, or a request's folders
+    /// are in force.
+    fn agent_request(&self) -> bool {
+        self.control_roots.is_some() || deckcraft_engine::file_access::current().is_some()
+    }
+
+    /// Stop across slides: the open segment goes to the slide it was recorded on, as one Undo
+    /// step, wherever the selection is now. On failure the audio stays a draft.
+    fn commit_segment(&mut self, target: (u64, deckcraft_engine::model::SlideId)) -> Result<Value, String> {
+        let result = self.narration.recorder.as_mut().ok_or_else(|| tl!("Recorder unavailable").to_string()).and_then(|r| r.finish()).and_then(|bytes| {
+            let place = crate::FileTarget::Document { doc: target.0, place: crate::state::FilePlace::Slide(target.1) };
+            self.execute_on_target(
+                &place,
+                "Narration",
+                "insert.audio",
+                &json!({"name":"narration.wav","data":deckcraft_engine::cmd::base64_encode(&bytes),"autoplay":true,"hide":true,"narration":true,"timing":true}),
+            )
+        });
+        let Some(recorder) = &mut self.narration.recorder else { return Err(tl!("Recorder unavailable").into()) };
+        match result {
+            Ok(()) => {
+                recorder.committed();
+                Ok(json!({"recording": false, "inserted": true}))
+            }
+            Err(error) => {
+                recorder.preserve();
+                Err(error)
+            }
         }
     }
 
@@ -277,10 +320,20 @@ mod tests {
     #![allow(clippy::unwrap_used)]
     use super::*;
     use egui_kittest::kittest::Queryable;
+    #[derive(Default)]
     struct Fake {
         failed: bool,
         paused: bool,
         elapsed: f64,
+        /// The lifecycle calls the app made, for the tests to read after the recorder is boxed.
+        log: std::sync::Arc<std::sync::Mutex<Vec<&'static str>>>,
+    }
+    impl Fake {
+        fn logged() -> (Self, std::sync::Arc<std::sync::Mutex<Vec<&'static str>>>) {
+            let fake = Fake { elapsed: 0.1, ..Default::default() };
+            let log = fake.log.clone();
+            (fake, log)
+        }
     }
     impl Recorder for Fake {
         fn start(&mut self) -> Result<(), String> {
@@ -294,7 +347,15 @@ mod tests {
         fn info(&self) -> Value {
             json!({"paused":self.paused,"seconds":self.elapsed,"level":0.0})
         }
-        fn cancel(&mut self) {}
+        fn cancel(&mut self) {
+            self.log.lock().unwrap().push("cancel");
+        }
+        fn preserve(&mut self) {
+            self.log.lock().unwrap().push("preserve");
+        }
+        fn committed(&mut self) {
+            self.log.lock().unwrap().push("committed");
+        }
         fn failed(&self) -> bool {
             self.failed
         }
@@ -320,7 +381,7 @@ mod tests {
     #[test]
     fn narration_record_button_and_stop_insert_audio() {
         let mut h = crate::test_harness::harness(crate::Session::with_new(), crate::Services::default());
-        h.state_mut().set_narration_recorder(Box::new(Fake { failed: false, paused: false, elapsed: 0.1 }));
+        h.state_mut().set_narration_recorder(Box::new(Fake { elapsed: 0.1, ..Default::default() }));
         h.state_mut().run("view.tab", json!({"tab":"Record"})).unwrap();
         h.run_steps(3);
         h.get_by_role_and_label(egui::accesskit::Role::Button, "Record microphone").click();
@@ -346,7 +407,7 @@ mod tests {
     fn narration_consent_cancel_undo_and_pptx_roundtrip() {
         let mut h = crate::test_harness::harness(crate::Session::with_new(), crate::Services::default());
         let app = h.state_mut();
-        app.set_narration_recorder(Box::new(Fake { failed: false, paused: false, elapsed: 0.1 }));
+        app.set_narration_recorder(Box::new(Fake { elapsed: 0.1, ..Default::default() }));
         let before = app.session.active().unwrap().doc.clone();
         assert!(app.run("app.narration.start", json!({})).is_err());
         app.run("app.narration.start", json!({"consent":true})).unwrap();
@@ -375,13 +436,13 @@ mod tests {
         let mut h = crate::test_harness::harness(crate::Session::with_new(), crate::Services::default());
         let ctx = egui::Context::default();
         let app = h.state_mut();
-        app.set_narration_recorder(Box::new(Fake { failed: false, paused: false, elapsed: 0.1 }));
+        app.set_narration_recorder(Box::new(Fake { elapsed: 0.1, ..Default::default() }));
         app.run("app.narration.start", json!({"consent":true})).unwrap();
         app.run("slide.new", json!({})).unwrap();
         let changed = app.session.active().unwrap().doc.clone();
         assert!(app.run("app.narration.stop", json!({})).is_err());
         assert_eq!(app.session.active().unwrap().doc, changed);
-        app.set_narration_recorder(Box::new(Fake { failed: true, paused: false, elapsed: 0.1 }));
+        app.set_narration_recorder(Box::new(Fake { failed: true, elapsed: 0.1, ..Default::default() }));
         app.run("app.narration.start", json!({"consent":true})).unwrap();
         app.poll_narration(&ctx);
         assert_eq!(app.run("app.narration.status", json!({})).unwrap()["recording"], false);
@@ -391,7 +452,7 @@ mod tests {
     fn multi_slide_recording_keeps_segments_timings_and_one_undo_per_segment() {
         let mut h = crate::test_harness::harness(crate::Session::with_new(), crate::Services::default());
         let app = h.state_mut();
-        app.set_narration_recorder(Box::new(Fake { failed: false, paused: false, elapsed: 0.1 }));
+        app.set_narration_recorder(Box::new(Fake { elapsed: 0.1, ..Default::default() }));
         app.run("app.narration.start", json!({"consent":true,"multiSlide":true})).unwrap();
         app.run("app.narration.pause", json!({"paused":true})).unwrap();
         app.run("slide.new", json!({})).unwrap();
@@ -408,7 +469,7 @@ mod tests {
         app.run("edit.undo", json!({})).unwrap();
         app.run("edit.undo", json!({})).unwrap();
         assert_eq!(app.session.active().unwrap().doc, before);
-        app.set_narration_recorder(Box::new(Fake { failed: false, paused: false, elapsed: 0.0 }));
+        app.set_narration_recorder(Box::new(Fake::default()));
         app.run("app.narration.start", json!({"consent":true,"multiSlide":true})).unwrap();
         app.run("app.narration.pause", json!({"paused":true})).unwrap();
         app.run("slide.new", json!({})).unwrap();
@@ -418,5 +479,60 @@ mod tests {
         assert!(app.narration_active());
         assert_eq!(app.run("app.narration.status", json!({})).unwrap()["info"]["paused"], true);
         app.run("app.narration.cancel", json!({})).unwrap();
+    }
+
+    /// BUG-1203: a confined agent's Discard must leave the person's capture and draft alone;
+    /// the person's own Discard still releases it.
+    #[test]
+    fn a_confined_agent_cannot_discard_the_persons_recording() {
+        let mut h = crate::test_harness::harness(crate::Session::with_new(), crate::Services::default());
+        let app = h.state_mut();
+        let (fake, log) = Fake::logged();
+        app.set_narration_recorder(Box::new(fake));
+        app.run("app.narration.start", json!({"consent":true})).unwrap();
+        app.control_roots = Some(deckcraft_engine::file_access::AutomationRoots::none());
+        assert!(app.run("app.narration.cancel", json!({})).is_err());
+        app.control_roots = None;
+        let roots = deckcraft_engine::file_access::AutomationRoots::none();
+        assert!(deckcraft_engine::file_access::confine(Some(&roots), || app.run("app.narration.cancel", json!({}))).is_err());
+        assert!(app.narration_active(), "the capture keeps running");
+        assert!(log.lock().unwrap().is_empty(), "nothing was sealed or deleted: {:?}", log.lock().unwrap());
+        app.run("app.narration.cancel", json!({})).unwrap();
+        assert!(!app.narration_active());
+        assert_eq!(*log.lock().unwrap(), ["cancel"]);
+    }
+
+    /// BUG-1204: Stop straight after a slide change, before any frame polls, keeps the segment
+    /// on the slide it was recorded on, as one Undo step; one-slide recording still refuses
+    /// another slide but keeps the audio as a draft.
+    #[test]
+    fn stop_right_after_a_slide_change_keeps_the_segment() {
+        let mut h = crate::test_harness::harness(crate::Session::with_new(), crate::Services::default());
+        let app = h.state_mut();
+        let (fake, log) = Fake::logged();
+        app.set_narration_recorder(Box::new(fake));
+        let recorded_on = app.session.active().unwrap().current_slide().unwrap().id;
+        app.run("app.narration.start", json!({"consent":true,"multiSlide":true})).unwrap();
+        app.run("slide.new", json!({})).unwrap();
+        let before_stop = app.session.active().unwrap().doc.clone();
+        app.run("app.narration.stop", json!({})).unwrap();
+        let doc = app.session.active().unwrap();
+        let slide = doc.doc.slides.iter().find(|s| s.id == recorded_on).unwrap();
+        assert!(slide.shapes.iter().any(|s| matches!(&s.kind, deckcraft_engine::model::ShapeKind::Media(m) if m.narration)));
+        assert!(slide.transition.as_ref().and_then(|t| t.advance_after_ms).is_some(), "the segment sets its slide's timing");
+        assert_eq!(doc.selection.slide, 1, "the selection stays where the person moved it");
+        assert!(!app.narration_active());
+        assert_eq!(*log.lock().unwrap(), ["committed"]);
+        app.run("edit.undo", json!({})).unwrap();
+        assert_eq!(app.session.active().unwrap().doc, before_stop, "one Undo removes the segment");
+
+        let (fake, log) = Fake::logged();
+        app.set_narration_recorder(Box::new(fake));
+        app.run("app.narration.start", json!({"consent":true})).unwrap();
+        app.run("slide.new", json!({})).unwrap();
+        let changed = app.session.active().unwrap().doc.clone();
+        assert!(app.run("app.narration.stop", json!({})).is_err());
+        assert_eq!(app.session.active().unwrap().doc, changed, "nothing goes on another slide");
+        assert_eq!(*log.lock().unwrap(), ["preserve"], "the audio is kept as a draft, not deleted");
     }
 }

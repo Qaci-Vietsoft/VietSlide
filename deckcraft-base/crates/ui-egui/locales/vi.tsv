@@ -999,7 +999,7 @@
 	Select a slide before recording	Chọn một slide trước khi thu âm
 	Microphone recording is unavailable on this platform	Nền tảng này chưa hỗ trợ thu âm mic
 	No microphone recording is active	Chưa có bản thu đang chạy
-	The target slide changed; recording was discarded	Trang đích đã đổi; bản thu không được chèn
+	The target slide changed; the recording was kept as a draft and not inserted	Trang đích đã đổi; bản thu được giữ làm bản nháp và không được chèn
 	Recorder unavailable	Không có bộ thu âm
 	Microphone requires local control	Điều khiển mic cần thao tác trên máy
 	A confined agent cannot commit microphone audio	Agent bị giới hạn không thể chèn âm thanh mic
@@ -1361,3 +1361,4 @@ compact	Outline	Viền
 	Click icon to add SmartArt graphic	Nhấn biểu tượng để thêm sơ đồ
 	Click icon to add media	Nhấn biểu tượng để thêm phương tiện
 	Click icon to add picture	Nhấn biểu tượng để thêm ảnh
+	A confined agent cannot discard microphone audio	Agent bị giới hạn không được hủy bản thu micro
