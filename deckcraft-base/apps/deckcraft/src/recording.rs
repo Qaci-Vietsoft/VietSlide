@@ -394,9 +394,10 @@ mod tests {
     /// unrelated drafts, stay listed for recovery.
     #[test]
     fn a_committed_draft_is_removed_and_the_others_stay() {
-        let dir = std::env::temp_dir().join(format!("vietslide-drafts-{}", std::process::id()));
-        let _ = std::fs::remove_dir_all(&dir);
-        std::fs::create_dir_all(&dir).unwrap();
+        // A folder of its own: create_dir fails rather than share one with another test run.
+        let stamp = chrono::Utc::now().format("%Y%m%dT%H%M%S%.9f");
+        let dir = std::env::temp_dir().join(format!("vietslide-drafts-{}-{stamp}", std::process::id()));
+        std::fs::create_dir(&dir).unwrap();
         let (a, b) = ("recording-20261220T000001.000000000-1.wav", "recording-20261220T000002.000000000-1.wav");
         for name in [a, b] {
             std::fs::write(dir.join(name), wav(&[0, 100, -100, 200], 16000, 1).unwrap()).unwrap();

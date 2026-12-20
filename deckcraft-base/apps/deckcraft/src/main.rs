@@ -25,7 +25,8 @@ mod build_channel;
 mod build_flavor;
 #[cfg(all(unix, not(target_os = "macos")))]
 mod display;
-#[cfg(windows)]
+// The MP4 export's mix; plain Rust, so its tests run on every platform.
+#[cfg(any(windows, test))]
 mod export_audio;
 mod launch_profile;
 mod nightly_session;
@@ -33,6 +34,7 @@ mod platform_dir;
 mod process_identity;
 mod profile_root;
 mod recording;
+#[cfg(windows)]
 mod video_native;
 
 use std::sync::{Arc, OnceLock};
