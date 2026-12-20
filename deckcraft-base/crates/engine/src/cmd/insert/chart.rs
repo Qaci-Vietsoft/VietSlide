@@ -3,8 +3,21 @@ use super::{
     rect_param, str_param,
 };
 
+/// A chart type by name; an unknown name is a column chart.
 pub fn chart_type(name: &str) -> ChartType {
-    match name.to_ascii_lowercase().replace(['-', '_', ' '], "").as_str() {
+    known_chart_type(name).unwrap_or(ChartType::Column)
+}
+
+/// The chart type `type` names, refusing a name that is none (a typo would otherwise silently
+/// give a column chart).
+fn type_param(p: &Value, cmd: &str) -> Result<ChartType> {
+    let name = str_param(p, "type").unwrap_or("column");
+    known_chart_type(name).ok_or_else(|| bad(cmd, format!("unknown chart type `{name}`")))
+}
+
+fn known_chart_type(name: &str) -> Option<ChartType> {
+    Some(match name.to_ascii_lowercase().replace(['-', '_', ' '], "").as_str() {
+        "column" | "clusteredcolumn" => ChartType::Column,
         "bar" | "clusteredbar" => ChartType::Bar,
         "stackedbar" => ChartType::StackedBar,
         "percentbar" => ChartType::PercentBar,
@@ -31,12 +44,13 @@ pub fn chart_type(name: &str) -> ChartType {
         "stock" => ChartType::Stock,
         "surface" => ChartType::Surface,
         "combo" => ChartType::Combo,
-        _ => ChartType::Column,
-    }
+        "regionmap" | "map" => ChartType::RegionMap,
+        _ => return None,
+    })
 }
 
 pub(super) fn chart(s: &mut Session, p: &Value) -> Result<Value> {
-    let kind = chart_type(str_param(p, "type").unwrap_or("column"));
+    let kind = type_param(p, "insert.chart")?;
     let mut c = Chart::sample(kind);
     if let Some(cats) = p.get("categories").and_then(Value::as_array) {
         c.categories = cats.iter().map(|v| v.as_str().map(String::from).unwrap_or_else(|| v.to_string())).collect();
@@ -53,6 +67,9 @@ pub(super) fn chart(s: &mut Session, p: &Value) -> Result<Value> {
     }
     if let Some(t) = p.get("title") {
         c.title = t.as_str().map(String::from);
+    }
+    if c.categories.is_empty() && c.series.iter().all(|se| se.values.is_empty()) {
+        return Err(bad("insert.chart", "a chart needs at least one category or value; leave out `categories` and `series` for sample data"));
     }
     let size = s.doc()?.doc.slide_size;
     let rect = rect_param(p, "rect").unwrap_or(Xfrm::new(size.width * 0.15, size.height * 0.15, size.width * 0.7, size.height * 0.7));
@@ -73,7 +90,7 @@ fn with_chart(s: &mut Session, p: &Value, cmd: &str, f: impl Fn(&mut Chart) -> R
 }
 
 pub(super) fn chart_type_cmd(s: &mut Session, p: &Value) -> Result<Value> {
-    let k = chart_type(str_param(p, "type").unwrap_or("column"));
+    let k = type_param(p, "chart.type")?;
     with_chart(s, p, "chart.type", |c| {
         c.kind = k;
         c.vary_colors =

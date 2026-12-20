@@ -118,7 +118,10 @@ fn new(s: &mut Session, p: &Value) -> Result<Value> {
         let chosen = crate::templates::find(name).map(|t| t.name);
         (doc, chosen)
     } else {
-        let theme = theme_name.and_then(theme_named).unwrap_or_default();
+        let theme = match theme_name {
+            Some(name) => theme_named(name).ok_or_else(|| bad("file.new", format!("unknown theme `{name}`")))?,
+            None => Default::default(),
+        };
         (defaults::blank_presentation(size, theme, !bool_or(p, "blank", false)), None)
     };
     let slides = doc.slides.len();
@@ -900,6 +903,9 @@ fn recovery_discard(s: &mut Session, p: &Value) -> Result<Value> {
 #[cfg(test)]
 #[path = "color_at_tests.rs"]
 mod color_at_tests;
+#[cfg(test)]
+#[path = "validation_tests.rs"]
+mod validation_tests;
 
 #[cfg(all(test, not(target_arch = "wasm32")))]
 mod tests {
@@ -988,9 +994,8 @@ pub fn mark_saved_snapshot(s: &mut Session, uid: u64, snapshot: std::sync::Arc<d
     if s.recovery_dir.is_some()
         && let Err(e) = crate::versions::save_snapshot(s, saved_path.as_deref(), &saved_snapshot)
     {
-        s.ui_requests.push(crate::UiRequest::Message {
-            text: format!("Đã lưu tài liệu, nhưng chưa lưu được lịch sử phiên bản cục bộ: {e}")
-        });
+        s.ui_requests
+            .push(crate::UiRequest::Message { text: format!("The presentation was saved, but its local version history could not be saved: {e}") });
     }
     Ok(())
 }

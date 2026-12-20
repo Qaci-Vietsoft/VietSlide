@@ -362,9 +362,13 @@ pub(crate) fn ids_param(p: &Value, key: &str) -> Option<Vec<ShapeId>> {
     p.get(key).and_then(Value::as_array).map(|a| a.iter().filter_map(Value::as_u64).filter_map(|v| u32::try_from(v).ok()).map(ShapeId).collect())
 }
 /// `[x, y, w, h]` in points.
+/// The largest position or size, in points, a saved presentation can hold: PPTX stores them as
+/// 32-bit EMU counts (12,700 per point), so anything further would not survive a save.
+pub(crate) const MAX_COORD: f64 = i32::MAX as f64 / 12_700.0;
+
 pub(crate) fn rect_param(p: &Value, key: &str) -> Option<Xfrm> {
     let a = p.get(key)?.as_array()?;
-    let f = |i: usize| a.get(i).and_then(Value::as_f64).filter(|v| v.is_finite());
+    let f = |i: usize| a.get(i).and_then(Value::as_f64).filter(|v| v.is_finite()).map(|v| v.clamp(-MAX_COORD, MAX_COORD));
     Some(Xfrm::new(f(0)?, f(1)?, f(2)?.abs(), f(3)?.abs()))
 }
 pub(crate) fn with_param(p: &Value, key: &str, v: Value) -> Value {

@@ -3,11 +3,29 @@ use super::{
     str_param, usize_param,
 };
 
+/// A link address the person can store: not empty, and not a scheme that runs code when opened
+/// (`javascript:`, `vbscript:`, `data:`). Files, web pages and e-mail stay allowed; shows and PDF
+/// export still open only web and e-mail addresses.
+fn link_address(cmd: &str, url: &str) -> Result<String> {
+    let trimmed = url.trim();
+    if trimmed.is_empty() {
+        return Err(bad(cmd, "the link address is empty"));
+    }
+    // Browsers ignore tabs, newlines and other controls inside a scheme (`java\tscript:`).
+    let scheme: String = trimmed.split(':').next().unwrap_or("").chars().filter(|c| !c.is_control() && !c.is_whitespace()).collect();
+    if trimmed.contains(':') && matches!(scheme.to_ascii_lowercase().as_str(), "javascript" | "vbscript" | "livescript" | "data") {
+        return Err(bad(cmd, "links that run scripts or embed data are not allowed"));
+    }
+    Ok(trimmed.to_string())
+}
+
 pub(super) fn hyperlink(s: &mut Session, p: &Value) -> Result<Value> {
     use deckcraft_model::text::{Action, Hyperlink};
     // `display`: what a caret with nothing to link inserts, the address or the slide's title.
     let (action, display) = if let Some(u) = str_param(p, "url") {
-        (Action::Url { url: u.to_string() }, u.strip_prefix("mailto:").unwrap_or(u).to_string())
+        let u = link_address("insert.hyperlink", u)?;
+        let display = u.strip_prefix("mailto:").unwrap_or(&u).to_string();
+        (Action::Url { url: u }, display)
     } else if let Some(i) = usize_param(p, "slide") {
         let slide = s.doc()?.doc.slides.get(i).ok_or_else(|| bad("insert.hyperlink", "no such slide"))?;
         let title = slide.title();
@@ -53,7 +71,7 @@ pub(super) fn shape_action(s: &mut Session, p: &Value) -> Result<Value> {
         "lastViewed" => Some(Action::LastViewed),
         "endShow" => Some(Action::EndShow),
         "playMedia" => Some(Action::PlayMedia),
-        "url" => Some(Action::Url { url: need("url")? }),
+        "url" => Some(Action::Url { url: link_address(CMD, &need("url")?)? }),
         "customShow" => {
             let name = need("show")?;
             if !s.doc()?.doc.custom_shows.iter().any(|c| c.name == name) {

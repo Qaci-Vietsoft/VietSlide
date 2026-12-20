@@ -130,6 +130,9 @@ fn now() -> String {
 
 fn add(s: &mut Session, p: &Value) -> Result<Value> {
     let text = str_param(p, "text").ok_or_else(|| bad("comment.add", "missing `text`"))?.to_string();
+    if text.trim().is_empty() {
+        return Err(bad("comment.add", "a comment needs some text"));
+    }
     let author = s.prefs.author.clone();
     let shape = if p.get("id").is_some_and(Value::is_null) {
         None
@@ -764,10 +767,25 @@ fn setup(s: &mut Session, p: &Value) -> Result<Value> {
 }
 
 fn custom_show(s: &mut Session, p: &Value) -> Result<Value> {
-    let name = str_param(p, "name").ok_or_else(|| bad("show.customShow", "missing `name`"))?.to_string();
+    const CMD: &str = "show.customShow";
+    let name = str_param(p, "name").ok_or_else(|| bad(CMD, "missing `name`"))?.trim().to_string();
     let delete = bool_or(p, "delete", false);
-    let idx: Vec<usize> =
-        p.get("slides").and_then(Value::as_array).map(|a| a.iter().filter_map(Value::as_u64).map(|v| v as usize).collect()).unwrap_or_default();
+    if name.is_empty() {
+        return Err(bad(CMD, "a custom show needs a name"));
+    }
+    let mut idx = Vec::new();
+    if !delete {
+        let count = s.doc()?.doc.slides.len();
+        for v in p.get("slides").and_then(Value::as_array).into_iter().flatten() {
+            match v.as_u64().and_then(|i| usize::try_from(i).ok()).filter(|i| *i < count) {
+                Some(i) => idx.push(i),
+                None => return Err(bad(CMD, format!("`slides` has no slide {v}"))),
+            }
+        }
+        if idx.is_empty() {
+            return Err(bad(CMD, "a custom show needs at least one slide"));
+        }
+    }
     s.edit(|doc, _| {
         doc.custom_shows.retain(|c| c.name != name);
         if !delete {

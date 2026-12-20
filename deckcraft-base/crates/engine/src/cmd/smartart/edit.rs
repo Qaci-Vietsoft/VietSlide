@@ -77,7 +77,9 @@ fn index(p: &Value, cmd: &str) -> Result<usize> {
 
 /// Insert a new SmartArt graphic (`insert.smartArt`).
 pub fn insert(s: &mut Session, kind: &str, mut nodes: Vec<DiagramNode>) -> Result<Value> {
-    let kind = if is_kind(kind) { kind } else { "process" };
+    if !is_kind(kind) {
+        return Err(bad("insert.smartArt", format!("unknown diagram kind `{kind}`")));
+    }
     if nodes.is_empty() {
         nodes = (0..3).map(|_| DiagramNode { text: "Text".into(), level: 0, picture: None, assistant: false, title: String::new() }).collect();
     }

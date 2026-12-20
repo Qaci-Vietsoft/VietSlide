@@ -653,7 +653,8 @@ fn rename(s: &mut Session, p: &Value) -> Result<Value> {
 
 fn section_add(s: &mut Session, p: &Value) -> Result<Value> {
     let at = opt_usize_param(p, "at", "section.add")?.unwrap_or(s.doc()?.selection.slide);
-    let name = str_param(p, "name").unwrap_or("Untitled Section").to_string();
+    // A blank name is the default one, as when a section is added without a name.
+    let name = str_param(p, "name").map(str::trim).filter(|n| !n.is_empty()).unwrap_or("Untitled Section").to_string();
     s.edit(|doc, _| {
         let at = at.min(doc.slides.len().saturating_sub(1));
         let ids: Vec<SlideId> = doc.slides.iter().map(|x| x.id).collect();
