@@ -546,7 +546,7 @@ impl SlideApp {
                 UiRequest::Dialog { id, params } => self.open_dialog(&id, params),
                 UiRequest::Pane { id } => self.ui.pane = Some(id),
                 UiRequest::StartShow { from } => self.start_show(from, false),
-                UiRequest::Message { text } => self.set_status(text),
+                UiRequest::Message { text } => self.set_status(crate::i18n::t_message(&text)),
                 UiRequest::PickFile { purpose } => {
                     if purpose == "saveAs" {
                         self.save_as_dialog("deckcraft");

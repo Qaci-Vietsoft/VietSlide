@@ -29,6 +29,42 @@ struct Server {
 struct Snapshot {
     text: String,
     instance: Option<u64>,
+    /// The phone page's words in the interface language, set on the UI thread (the server
+    /// thread has no interface language of its own).
+    words: Words,
+}
+#[derive(Clone)]
+struct Words {
+    lang: String,
+    previous: String,
+    next: String,
+    black: String,
+    refresh: String,
+    not_started: String,
+}
+impl Default for Words {
+    fn default() -> Self {
+        Words {
+            lang: "en".into(),
+            previous: "Previous".into(),
+            next: "Next".into(),
+            black: "Black screen on/off".into(),
+            refresh: "Refresh notes".into(),
+            not_started: "The slide show has not started. Start it on the computer first.".into(),
+        }
+    }
+}
+impl Words {
+    fn current() -> Self {
+        Words {
+            lang: crate::i18n::current().code().to_owned(),
+            previous: tl!("Previous").into(),
+            next: tl!("Next").into(),
+            black: tl!("Black screen on/off").into(),
+            refresh: tl!("Refresh notes").into(),
+            not_started: tl!("The slide show has not started. Start it on the computer first.").into(),
+        }
+    }
 }
 impl Drop for Server {
     fn drop(&mut self) {
@@ -155,11 +191,11 @@ fn respond(mut stream: TcpStream, token: &str, notes: &Arc<Mutex<Snapshot>>, sen
     let base = format!("/{token}");
     let action = path.strip_prefix(&format!("{base}/")).filter(|path| matches!(*path, "next" | "previous" | "black"));
     let authorized = (method == "GET" && path == base) || (method == "POST" && action.is_some());
-    let instance = notes.lock().ok().and_then(|snapshot| snapshot.instance);
+    let (instance, words) = notes.lock().map(|snapshot| (snapshot.instance, snapshot.words.clone())).unwrap_or_default();
     let (status, body) = if !authorized {
         ("403 Forbidden", "Access denied".into())
     } else if method == "POST" && instance.is_none() {
-        ("409 Conflict", "Chưa bắt đầu trình chiếu. Hãy bắt đầu trình chiếu trên máy tính trước.".into())
+        ("409 Conflict", escape(&words.not_started))
     } else if method == "POST" {
         let cmd = match action {
             Some("next") => "show.next",
@@ -178,10 +214,11 @@ fn respond(mut stream: TcpStream, token: &str, notes: &Arc<Mutex<Snapshot>>, sen
         }
     } else {
         let text = notes.lock().map(|value| escape(&value.text)).unwrap_or_default();
+        let [lang, previous, next, black, refresh] = [&words.lang, &words.previous, &words.next, &words.black, &words.refresh].map(|w| escape(w));
         (
             "200 OK",
             format!(
-                "<!doctype html><html lang=vi><meta name=viewport content='width=device-width,initial-scale=1'><meta charset=utf-8><title>VietSlide</title><style>body{{font:20px system-ui;max-width:38em;margin:24px auto;padding:16px}}button{{font:inherit;padding:20px;margin:8px}}pre{{white-space:pre-wrap}}</style><h1>VietSlide</h1><form method=post action='{base}/previous'><button>Lùi</button></form><form method=post action='{base}/next'><button>Tiếp</button></form><form method=post action='{base}/black'><button>Bật/tắt màn hình đen</button></form><a href='{base}'>Cập nhật ghi chú</a><pre>{text}</pre></html>"
+                "<!doctype html><html lang={lang}><meta name=viewport content='width=device-width,initial-scale=1'><meta charset=utf-8><title>VietSlide</title><style>body{{font:20px system-ui;max-width:38em;margin:24px auto;padding:16px}}button{{font:inherit;padding:20px;margin:8px}}pre{{white-space:pre-wrap}}</style><h1>VietSlide</h1><form method=post action='{base}/previous'><button>{previous}</button></form><form method=post action='{base}/next'><button>{next}</button></form><form method=post action='{base}/black'><button>{black}</button></form><a href='{base}'>{refresh}</a><pre>{text}</pre></html>"
             ),
         )
     };
@@ -258,9 +295,13 @@ pub(crate) fn poll(app: &mut SlideApp, ctx: &egui::Context) {
                 .active()
                 .and_then(|st| {
                     let index = app.show.as_ref().map(|show| show.state.slide).unwrap_or(st.selection.slide);
-                    st.doc.slides.get(index).map(|slide| format!("Slide {}\n{}\n\n{}", index + 1, slide.title(), slide.notes_text()))
+                    st.doc.slides.get(index).map(|slide| {
+                        let heading = crate::i18n::fmt(tl!("Slide {n}"), &[("n", &(index + 1).to_string())]);
+                        format!("{heading}\n{}\n\n{}", slide.title(), slide.notes_text())
+                    })
                 })
-                .unwrap_or_else(|| "Không có bài trình chiếu".into());
+                .unwrap_or_else(|| tl!("No presentation is open.").into());
+            notes.words = Words::current();
         }
         let mut pending = Vec::new();
         for _ in 0..8 {
@@ -283,9 +324,13 @@ pub(crate) fn poll(app: &mut SlideApp, ctx: &egui::Context) {
             .active()
             .and_then(|st| {
                 let index = app.show.as_ref().map(|show| show.state.slide).unwrap_or(st.selection.slide);
-                st.doc.slides.get(index).map(|slide| format!("Slide {}\n{}\n\n{}", index + 1, slide.title(), slide.notes_text()))
+                st.doc.slides.get(index).map(|slide| {
+                    let heading = crate::i18n::fmt(tl!("Slide {n}"), &[("n", &(index + 1).to_string())]);
+                    format!("{heading}\n{}\n\n{}", slide.title(), slide.notes_text())
+                })
             })
-            .unwrap_or_else(|| "Không có bài trình chiếu".into());
+            .unwrap_or_else(|| tl!("No presentation is open.").into());
+        notes.words = Words::current();
     }
     ctx.request_repaint_after(Duration::from_millis(100));
     if !app.phone.panel {
@@ -343,7 +388,7 @@ mod tests {
                 }
             };
             ready.send(()).unwrap();
-            let notes = Arc::new(Mutex::new(Snapshot { text: "Delayed browser request".into(), instance: None }));
+            let notes = Arc::new(Mutex::new(Snapshot { text: "Delayed browser request".into(), instance: None, ..Default::default() }));
             respond(stream, "test-token", &notes, &sender);
         });
         let mut client = TcpStream::connect(address).unwrap();
@@ -365,7 +410,8 @@ mod tests {
         let (sender, receiver) = mpsc::sync_channel(8);
         let worker = std::thread::spawn(move || {
             let (stream, _) = listener.accept().unwrap();
-            let notes = Arc::new(Mutex::new(Snapshot { text: "Ghi chú tiếng Việt".into(), instance: active.then_some(1) }));
+            let notes =
+                Arc::new(Mutex::new(Snapshot { text: "Ghi chú tiếng Việt".into(), instance: active.then_some(1), ..Default::default() }));
             respond(stream, "test-token", &notes, &sender);
         });
         let mut client = TcpStream::connect(address).unwrap();

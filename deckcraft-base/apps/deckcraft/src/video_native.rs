@@ -8,7 +8,7 @@ pub fn encoder(path: &std::path::Path, width: u32, height: u32, fps: u32, audio:
         ContainerSettingsBuilder::new(),
         path,
     )
-    .map_err(|e| format!("Lỗi xử lý video: {e}"))
+    .map_err(|e| format!("Video processing error: {e}"))
 }
 
 use deckcraft_engine::model::{Presentation, Shape, ShapeKind};
@@ -38,7 +38,7 @@ impl Drop for NativeVideo {
 impl Backend for NativeVideo {
     fn start(&mut self, doc: Arc<Presentation>, p: &Value) -> Result<Value, String> {
         if self.job.as_ref().is_some_and(|j| !j.worker.is_finished()) {
-            return Err("Đang có tác vụ video".into());
+            return Err("A video job is already running".into());
         }
         if self.job.as_ref().is_some_and(|j| j.worker.is_finished())
             && let Some(j) = self.job.take()
@@ -46,43 +46,45 @@ impl Backend for NativeVideo {
             let _ = j.worker.join();
         }
         if p.get("audio").is_some() {
-            return Err("Chèn âm thanh vào slide trước khi xuất MP4; không nhận đường dẫn audio riêng".into());
+            return Err("Insert audio on the slides before exporting the MP4; a separate audio path is not accepted".into());
         }
         if p.get("width").is_some_and(|v| v.as_u64().is_none())
             || p.get("fps").is_some_and(|v| v.as_u64().is_none())
             || p.get("secondsPerSlide").is_some_and(|v| v.as_f64().is_none())
         {
-            return Err("Kích thước, fps và thời lượng phải là số hợp lệ".into());
+            return Err("Size, fps and duration must be valid numbers".into());
         }
         if p.get("path").is_some_and(|v| !v.is_string())
             || ["useTimings", "narration", "includeHidden"].iter().any(|k| p.get(*k).is_some_and(|v| !v.is_boolean()))
         {
-            return Err("Đường dẫn phải là chuỗi và các tùy chọn phải là true/false".into());
+            return Err("The path must be a string and the options must be true or false".into());
         }
         let path = match p["path"].as_str() {
             Some(path) => PathBuf::from(path),
-            None => rfd::FileDialog::new().add_filter("MP4", &["mp4"]).set_file_name("VietSlide.mp4").save_file().ok_or("Đã hủy chọn tệp")?,
+            None => {
+                rfd::FileDialog::new().add_filter("MP4", &["mp4"]).set_file_name("VietSlide.mp4").save_file().ok_or("File selection was cancelled")?
+            }
         };
         deckcraft_engine::file_access::check_write_path(&path)?;
         if path.extension().is_none_or(|e| !e.eq_ignore_ascii_case("mp4")) {
-            return Err("Chọn tệp .mp4".into());
+            return Err("Choose an .mp4 file".into());
         }
         if path.exists() {
-            return Err("Tệp đã tồn tại; chọn tên mới để bảo toàn bản cũ".into());
+            return Err("The file already exists; choose a new name to keep the old one".into());
         }
         let screen = p["screen"] == true;
         if screen && p["consent"] != true {
-            return Err("Cần đồng ý quay màn hình".into());
+            return Err("Screen capture needs your consent".into());
         }
         let width = p["width"].as_u64().unwrap_or(1280);
         let fps = p["fps"].as_u64().unwrap_or(10);
         let seconds = p["secondsPerSlide"].as_f64().unwrap_or(5.0);
         if !(320..=1920).contains(&width) || !width.is_multiple_of(2) || !(1..=30).contains(&fps) || !(0.1..=600.0).contains(&seconds) {
-            return Err("Video cần rộng 320–1920 px (số chẵn), 1–30 fps, 0.1–600 giây/trang".into());
+            return Err("Videos need a width of 320–1920 px (even), 1–30 fps and 0.1–600 seconds per slide".into());
         }
         let cancel = Arc::new(AtomicBool::new(false));
         let stop = Arc::new(AtomicBool::new(false));
-        let state = Arc::new(Mutex::new(json!({"available":true,"running":true,"screen":screen,"progress":0.0,"message":"Đang chuẩn bị video"})));
+        let state = Arc::new(Mutex::new(json!({"available":true,"running":true,"screen":screen,"progress":0.0,"message":"Preparing the video"})));
         let c = cancel.clone();
         let t = stop.clone();
         let progress = state.clone();
@@ -94,22 +96,22 @@ impl Backend for NativeVideo {
                 chrono::Utc::now().timestamp_nanos_opt().unwrap_or_default()
             ));
             let result = (|| -> Result<(), String> {
-                let _com = winsafe::CoInitializeEx(winsafe::co::COINIT::MULTITHREADED).map_err(|e| format!("Lỗi xử lý video: {e}"))?;
+                let _com = winsafe::CoInitializeEx(winsafe::co::COINIT::MULTITHREADED).map_err(|e| format!("Video processing error: {e}"))?;
                 if screen {
                     record_screen(&temp, c.clone(), t, progress.clone())?;
                 } else {
                     export_slides(&doc, &temp, VideoOptions { width: width as u32, fps: fps as u32, seconds }, &options, &c, &progress)?;
                 }
                 if c.load(Ordering::Relaxed) {
-                    return Err("Đã hủy; tệp đích không thay đổi".into());
+                    return Err("Cancelled; the target file was not changed".into());
                 }
                 // Hard link publishes without replacing a file another process created meanwhile.
-                std::fs::hard_link(&temp, &path).map_err(|e| format!("Không thể lưu MP4: {e}"))?;
+                std::fs::hard_link(&temp, &path).map_err(|e| format!("Could not save the MP4: {e}"))?;
                 Ok(())
             })();
             let _ = std::fs::remove_file(&temp);
             if let Ok(mut state) = progress.lock() {
-                *state = json!({"available":true,"running":false,"progress":if result.is_ok(){1.0}else{0.0},"path":path,"success":result.is_ok(),"message":result.err().unwrap_or_else(||"Đã lưu MP4".into())});
+                *state = json!({"available":true,"running":false,"progress":if result.is_ok(){1.0}else{0.0},"path":path,"success":result.is_ok(),"message":result.err().unwrap_or_else(||"The MP4 was saved".into())});
             }
         });
         self.job = Some(Job { cancel, stop, state, worker });
@@ -163,12 +165,12 @@ fn export_slides(
 ) -> Result<(), String> {
     let VideoOptions { width, fps, seconds } = options;
     if !doc.slide_size.width.is_finite() || !doc.slide_size.height.is_finite() || doc.slide_size.width <= 0.0 || doc.slide_size.height <= 0.0 {
-        return Err("Kích thước slide không hợp lệ".into());
+        return Err("The slide size is not valid".into());
     }
     let h = (width as f64 * doc.slide_size.height / doc.slide_size.width).round() as u32;
     let height = (h / 2 * 2).max(2);
     if height > 1920 || doc.slides.is_empty() {
-        return Err("Kích thước slide không hợp lệ".into());
+        return Err("The slide size is not valid".into());
     }
     let slides: Vec<_> = doc.slides.iter().enumerate().filter(|(_, s)| !s.hidden || p["includeHidden"] == true).collect();
     let durations: Vec<_> = slides
@@ -183,7 +185,7 @@ fn export_slides(
         .collect();
     let total: f64 = durations.iter().sum();
     if total <= 0.0 || total > 3600.0 {
-        return Err("Giới hạn video 1 giờ; không có slide để xuất".into());
+        return Err("Videos are limited to 1 hour, and there must be slides to export".into());
     }
     let mut encoder = encoder(path, width, height, fps, true)?;
     let started = Instant::now();
@@ -200,16 +202,16 @@ fn export_slides(
             let mut sounds = Vec::new();
             for clip in media {
                 if clip.video {
-                    return Err("Xuất video có clip video nhúng chưa được hỗ trợ; dùng slide ảnh và âm thanh".into());
+                    return Err("Exporting slides with embedded video clips is not supported yet; use pictures and audio".into());
                 }
                 if !clip.autoplay || (clip.narration && (doc.show.without_narration || p["narration"] == false)) {
                     continue;
                 }
                 if clip.play_across_slides {
-                    return Err("Âm thanh xuyên slide chưa hỗ trợ trong xuất MP4".into());
+                    return Err("Audio that plays across slides is not supported in MP4 export yet".into());
                 }
-                let item = doc.media.iter().find(|m| m.id == clip.media).ok_or("Thiếu tệp âm thanh")?;
-                let pcm = deckcraft_media::audio::decode(&item.data).map_err(|e| format!("Không đọc được âm thanh: {e}"))?;
+                let item = doc.media.iter().find(|m| m.id == clip.media).ok_or("An audio file is missing")?;
+                let pcm = deckcraft_media::audio::decode(&item.data).map_err(|e| format!("Could not read the audio: {e}"))?;
                 let params =
                     deckcraft_media::clip::ClipParams::from_ms(clip.trim_start_ms, clip.trim_end_ms, clip.fade_in_ms, clip.fade_out_ms, clip.volume);
                 sounds.push(crate::export_audio::Track::new(&pcm, params, clip.loop_play)?);
@@ -237,9 +239,9 @@ fn export_slides(
             let slide_start = crate::export_audio::frame_sample(first, fps);
             for frame_no in first..last {
                 if cancel.load(Ordering::Relaxed) {
-                    return Err("Đã hủy xuất video".into());
+                    return Err("The video export was cancelled".into());
                 }
-                encoder.send_frame_buffer(&bgra, (frame_no * 10_000_000 / fps as u64) as i64).map_err(|e| format!("Lỗi xử lý video: {e}"))?;
+                encoder.send_frame_buffer(&bgra, (frame_no * 10_000_000 / fps as u64) as i64).map_err(|e| format!("Video processing error: {e}"))?;
                 let (from, to) = (crate::export_audio::frame_sample(frame_no, fps), crate::export_audio::frame_sample(frame_no + 1, fps));
                 let mut audio = Vec::with_capacity((to - from) as usize * 4);
                 for sample in from..to {
@@ -253,16 +255,16 @@ fn export_slides(
                         audio.extend_from_slice(&((value.clamp(-1.0, 1.0) * 32767.0) as i16).to_le_bytes());
                     }
                 }
-                encoder.send_audio_buffer(&audio, (frame_no * 10_000_000 / fps as u64) as i64).map_err(|e| format!("Lỗi xử lý video: {e}"))?;
+                encoder.send_audio_buffer(&audio, (frame_no * 10_000_000 / fps as u64) as i64).map_err(|e| format!("Video processing error: {e}"))?;
                 if let Ok(mut p) = progress.lock() {
                     p["progress"] = json!(((frame_no + 1) as f64 / fps as f64 / total).min(0.99));
-                    p["message"] = json!("Đang xuất slide và âm thanh; hiệu ứng động chưa được dựng");
+                    p["message"] = json!("Exporting slides and audio; animations are not rendered yet");
                 }
                 // Pace the upstream encoder's unbounded queue; cancellation checked every 20 ms.
                 let due = Duration::from_secs_f64((frame_no + 1) as f64 / fps as f64);
                 while started.elapsed() < due {
                     if cancel.load(Ordering::Relaxed) {
-                        return Err("Đã hủy xuất video".into());
+                        return Err("The video export was cancelled".into());
                     }
                     std::thread::sleep(Duration::from_millis(20));
                 }
@@ -270,7 +272,7 @@ fn export_slides(
         }
         Ok(())
     })();
-    let finish = encoder.finish().map_err(|e| format!("Lỗi xử lý video: {e}"));
+    let finish = encoder.finish().map_err(|e| format!("Video processing error: {e}"));
     result.and(finish)
 }
 
@@ -317,9 +319,9 @@ impl GraphicsCaptureApiHandler for Screen {
         }
         self.last = Instant::now();
         if frame.width() != self.flags.source_width || frame.height() != self.flags.source_height {
-            return Err("Kích thước cửa sổ thay đổi; dừng quay".into());
+            return Err("The window size changed; recording stopped".into());
         }
-        let buffer = frame.buffer_crop(0, 0, self.flags.width, self.flags.height).map_err(|e| format!("Lỗi xử lý video: {e}"))?;
+        let buffer = frame.buffer_crop(0, 0, self.flags.width, self.flags.height).map_err(|e| format!("Video processing error: {e}"))?;
         let mut scratch = Vec::new();
         let raw = buffer.as_nopadding_buffer(&mut scratch);
         self.last_frame.clear();
@@ -327,7 +329,11 @@ impl GraphicsCaptureApiHandler for Screen {
             self.last_frame.extend_from_slice(row);
         }
         let timestamp = (self.started.elapsed().as_nanos() / 100).min(i64::MAX as u128) as i64;
-        self.encoder.as_mut().ok_or("Encoder closed")?.send_frame_buffer(&self.last_frame, timestamp).map_err(|e| format!("Lỗi xử lý video: {e}"))
+        self.encoder
+            .as_mut()
+            .ok_or("Encoder closed")?
+            .send_frame_buffer(&self.last_frame, timestamp)
+            .map_err(|e| format!("Video processing error: {e}"))
     }
     fn on_closed(&mut self) -> Result<(), String> {
         Ok(())
@@ -338,11 +344,11 @@ fn record_screen(path: &Path, cancel: Arc<AtomicBool>, stop: Arc<AtomicBool>, pr
         ColorFormat, CursorCaptureSettings, DirtyRegionSettings, DrawBorderSettings, MinimumUpdateIntervalSettings, SecondaryWindowSettings, Settings,
     };
     let item = windows_capture::graphics_capture_picker::GraphicsCapturePicker::pick_item()
-        .map_err(|e| format!("Lỗi xử lý video: {e}"))?
-        .ok_or("Đã hủy chọn màn hình")?;
-    let (w, h) = item.size().map_err(|e| format!("Lỗi xử lý video: {e}"))?;
+        .map_err(|e| format!("Video processing error: {e}"))?
+        .ok_or("Screen selection was cancelled")?;
+    let (w, h) = item.size().map_err(|e| format!("Video processing error: {e}"))?;
     if w < 2 || h < 2 || w > 3841 || h > 2161 {
-        return Err("Vùng quay cần từ 2×2 đến 3840×2160".into());
+        return Err("The capture area must be from 2×2 to 3840×2160".into());
     }
     let settings = Settings::new(
         item.retained_source(),
@@ -362,27 +368,27 @@ fn record_screen(path: &Path, cancel: Arc<AtomicBool>, stop: Arc<AtomicBool>, pr
             source_height: h as u32,
         },
     );
-    let capture = Screen::start_free_threaded(settings).map_err(|e| format!("Lỗi xử lý video: {e}"))?;
+    let capture = Screen::start_free_threaded(settings).map_err(|e| format!("Video processing error: {e}"))?;
     let callback = capture.callback();
     let began = Instant::now();
     while !capture.is_finished() && !cancel.load(Ordering::Relaxed) && !stop.load(Ordering::Relaxed) && began.elapsed() < Duration::from_secs(3600) {
         if let Ok(mut p) = progress.lock() {
-            p["message"] = json!(format!("Đang quay màn hình (không âm thanh): {} giây", began.elapsed().as_secs()));
+            p["message"] = json!(format!("Recording the screen (no audio): {} s", began.elapsed().as_secs()));
         }
         std::thread::sleep(Duration::from_millis(100));
     }
-    capture.stop().map_err(|e| format!("Lỗi xử lý video: {e}"))?;
+    capture.stop().map_err(|e| format!("Video processing error: {e}"))?;
     drop(item);
     let mut screen = callback.lock();
     let mut encoder = screen.encoder.take().ok_or("Encoder closed")?;
     if screen.last_frame.is_empty() {
         let _ = encoder.finish();
-        return Err("Chưa nhận được khung hình; không lưu video rỗng".into());
+        return Err("No frames were received; an empty video was not saved".into());
     }
     encoder
         .send_frame_buffer(&screen.last_frame, (screen.started.elapsed().as_nanos() / 100).min(i64::MAX as u128) as i64)
-        .map_err(|e| format!("Lỗi xử lý video: {e}"))?;
-    encoder.finish().map_err(|e| format!("Lỗi xử lý video: {e}"))?;
+        .map_err(|e| format!("Video processing error: {e}"))?;
+    encoder.finish().map_err(|e| format!("Video processing error: {e}"))?;
     Ok(())
 }
 

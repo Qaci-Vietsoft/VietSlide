@@ -18,6 +18,8 @@ use craft::ui::shell::{AppShell, PageKind, Slot, SlotSize, embed};
 
 mod clipboard;
 mod commands;
+#[cfg(test)]
+pub(crate) use commands::status_text as status_text_for_test;
 mod control;
 pub(crate) mod files;
 mod frame;

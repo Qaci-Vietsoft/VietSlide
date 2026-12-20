@@ -200,7 +200,7 @@ pub(super) fn show(app: &mut SlideApp, ctx: &Context) {
                 ui.label(tl!("Style"));
                 egui::ComboBox::from_id_salt("layout-gallery-theme").selected_text(THEMES[state.theme].name).show_ui(ui, |ui| {
                     for (i, theme) in THEMES.iter().enumerate() {
-                        ui.selectable_value(&mut state.theme, i, theme.name);
+                        ui.selectable_value(&mut state.theme, i, crate::i18n::t(theme.name));
                     }
                 });
                 ui.label(tl!("Offline"));
@@ -226,7 +226,7 @@ pub(super) fn show(app: &mut SlideApp, ctx: &Context) {
                                         ui.add_sized([card_w, card_h], egui::Button::new("").fill(t.card).selected(state.selected == i))
                                     })
                                     .inner;
-                                response.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, ui.is_enabled(), recipe.name));
+                                response.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, ui.is_enabled(), crate::i18n::t(recipe.name)));
                                 let rect = response.rect;
                                 let focus_this = state.first_focus && state.selected == i;
                                 if focus_this {
@@ -264,7 +264,7 @@ pub(super) fn show(app: &mut SlideApp, ctx: &Context) {
                                 studio::caption(
                                     ui,
                                     egui::Rect::from_min_size(egui::pos2(rect.left() + 8., rect.bottom() - 23.), egui::vec2(card_w - 16., 20.)),
-                                    recipe.name,
+                                    crate::i18n::t(recipe.name),
                                     11.,
                                     t.text,
                                 );

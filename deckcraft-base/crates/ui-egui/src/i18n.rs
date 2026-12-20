@@ -219,6 +219,20 @@ pub fn placeholder_prompt(english: &'static str) -> String {
     t(english).to_owned()
 }
 
+/// A message from a host, a worker thread or the engine, written in English, in the current
+/// language: the whole text when the catalog has it, else a translated lead before the first
+/// `": "` with the detail after it kept (`Could not save the MP4: access denied`), else as is.
+pub fn t_message(s: &str) -> String {
+    let lang = current();
+    if has(lang, s) {
+        return t(s).to_owned();
+    }
+    match s.split_once(": ") {
+        Some((lead, detail)) if has(lang, lead) => format!("{}: {detail}", t(lead)),
+        _ => s.to_owned(),
+    }
+}
+
 /// A comment author as the interface shows it: the default name in the current language.
 pub fn display_author(author: &str) -> &str {
     if author == "Presenter" { t("Presenter") } else { author }

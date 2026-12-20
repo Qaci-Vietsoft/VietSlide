@@ -22,13 +22,13 @@ fn gallery_keyboard_inserts_an_editable_slide_and_undo_preserves_existing_conten
     h.key_press(egui::Key::Enter);
     h.run_steps(3);
     assert!(h.state().assistant.chat.gallery.open);
-    h.get_by_role_and_label(Role::Button, "Tiêu đề và nội dung").focus();
+    h.get_by_role_and_label(Role::Button, "Title and content").focus();
     h.run_steps(2);
-    assert!(h.get_by_role_and_label(Role::Button, "Tiêu đề và nội dung").is_focused(), "card must retain keyboard focus before navigation");
+    assert!(h.get_by_role_and_label(Role::Button, "Title and content").is_focused(), "card must retain keyboard focus before navigation");
     h.key_press(egui::Key::ArrowRight);
     h.run_steps(3);
     assert!(
-        h.get_by_role_and_label(Role::Button, "Hai cột nội dung").is_focused(),
+        h.get_by_role_and_label(Role::Button, "Two content columns").is_focused(),
         "focused buttons: {:?}",
         h.query_all_by_role(Role::Button).filter(|n| n.is_focused()).filter_map(|n| n.accesskit_node().label()).collect::<Vec<_>>()
     );

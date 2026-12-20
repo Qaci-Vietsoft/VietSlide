@@ -500,7 +500,10 @@ fn main() -> eframe::Result {
                 if let Ok(v) = app.session.execute("file.recovery.open", &serde_json::json!({}))
                     && let Some(n) = v.get("opened").and_then(|o| o.as_array()).map(Vec::len).filter(|n| *n > 0)
                 {
-                    app.set_status(format!("Đã khôi phục {n} bài trình chiếu chưa lưu từ phiên trước"));
+                    app.set_status(deckcraft_ui_egui::i18n::fmt(
+                        deckcraft_ui_egui::tl!("Recovered {n} unsaved presentations from the last session"),
+                        &[("n", &n.to_string())],
+                    ));
                 }
             }
             if let Some(dictionary) = app_dirs::user_dictionary() {

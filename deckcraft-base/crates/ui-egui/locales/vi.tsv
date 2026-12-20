@@ -1362,3 +1362,527 @@ compact	Outline	Viền
 	Click icon to add media	Nhấn biểu tượng để thêm phương tiện
 	Click icon to add picture	Nhấn biểu tượng để thêm ảnh
 	A confined agent cannot discard microphone audio	Agent bị giới hạn không được hủy bản thu micro
+
+# 2026-12-20 audit: engine errors, command names, host messages
+	Title and content	Tiêu đề và nội dung
+	Two content columns	Hai cột nội dung
+	Three idea groups	Ba nhóm ý
+	Three-step process	Quy trình ba bước
+	Three key figures	Ba số liệu nổi bật
+	Cover page	Trang bìa
+	Compare two options	So sánh hai phương án
+	Text and picture	Chữ và ảnh
+	Section divider	Ngăn chương
+	Agenda	Mục lục
+	Quote	Trích dẫn
+	One big number	Một con số lớn
+	Timeline	Dòng thời gian
+	Four-idea grid	Lưới bốn ý
+	Closing page	Trang kết
+	Clean light	Sáng gọn
+	High-contrast dark	Tối tương phản
+	Formal report	Báo cáo trang trọng
+	Natural green	Xanh tự nhiên
+	Warm orange	Cam ấm áp
+	Tech purple	Tím công nghệ
+	Minimal white	Trắng tối giản
+	Elegant black	Đen sang trọng
+	Ocean blue	Xanh biển
+	The attachment is larger than 20 MB	Tệp đính kèm vượt quá 20 MB
+	TXT and MD files must use UTF-8 encoding	Tệp TXT/MD cần dùng bảng mã UTF-8
+	Only .DOCX, .TXT and .MD files are supported (old .DOC and .PDF are not supported yet)	Chỉ hỗ trợ tệp .DOCX, .TXT hoặc .MD (chưa hỗ trợ .DOC cũ và .PDF)
+	The extracted text is larger than 100 KB; choose a shorter document	Nội dung trích xuất vượt quá 100 KB; hãy chọn tài liệu ngắn hơn
+	No readable text was found in the attachment	Không tìm thấy văn bản đọc được trong tệp đính kèm
+	This slide has no automatic layout ideas yet (try a slide with a title and text, or one picture)	Slide hiện tại chưa có gợi ý bố cục tự động (thử trên slide có tiêu đề + chữ hoặc 1 ảnh)
+	The presentation was saved, but its local version history could not be saved	Đã lưu tài liệu, nhưng chưa lưu được lịch sử phiên bản cục bộ
+	AI connection guide	Hướng dẫn kết nối AI
+	Pictures ▾	Ảnh ▾
+	Create presentation slides from this attached document:	Hãy tạo slide trình bày từ tài liệu đính kèm sau:
+	Attached document	Tài liệu đính kèm
+	Recording the screen (no audio)	Đang quay màn hình (không âm thanh)
+	Recovered {n} unsaved presentations from the last session	Đã khôi phục {n} bài trình chiếu chưa lưu từ phiên trước
+	Black screen on/off	Bật/tắt màn hình đen
+	Refresh notes	Cập nhật ghi chú
+	The slide show has not started. Start it on the computer first.	Chưa bắt đầu trình chiếu. Hãy bắt đầu trình chiếu trên máy tính trước.
+	The recording has no audio yet	Bản thu chưa có âm thanh
+	The recording is not valid	Bản thu không hợp lệ
+	The recording is too large	Bản thu quá lớn
+	The recording is empty or over the 128 MB limit	Bản thu rỗng hoặc vượt giới hạn 128 MB
+	The recording reached the 128 MB limit; the partial recording was kept	Bản thu đạt giới hạn 128 MB; bản dở đã giữ lại
+	Insert audio on the slides before exporting the MP4; a separate audio path is not accepted	Chèn âm thanh vào slide trước khi xuất MP4; không nhận đường dẫn audio riêng
+	Recording has not started	Chưa bắt đầu ghi âm
+	No frames were received; an empty video was not saved	Chưa nhận được khung hình; không lưu video rỗng
+	Choose an .mp4 file	Chọn tệp .mp4
+	Screen capture needs your consent	Cần đồng ý quay màn hình
+	The microphone list changed; choose the microphone again	Danh sách mic đã thay đổi; vui lòng chọn lại mic
+	Stop the recording before changing the microphone	Dừng bản thu trước khi đổi mic
+	Videos are limited to 1 hour, and there must be slides to export	Giới hạn video 1 giờ; không có slide để xuất
+	Could not finish the recording	Không thể hoàn tất bản thu
+	Could not recover this recording	Không thể khôi phục bản thu này
+	Could not save the MP4	Không thể lưu MP4
+	The user profile was not found	Không tìm thấy hồ sơ người dùng
+	The selected microphone was not found	Không tìm thấy mic đã chọn
+	Could not read the audio	Không đọc được âm thanh
+	The audio channels are not valid	Kênh âm thanh không hợp lệ
+	The window size changed; recording stopped	Kích thước cửa sổ thay đổi; dừng quay
+	The slide size is not valid	Kích thước slide không hợp lệ
+	Size, fps and duration must be valid numbers	Kích thước, fps và thời lượng phải là số hợp lệ
+	Recording error	Lỗi ghi âm
+	Video processing error	Lỗi xử lý video
+	The microphone must support PCM F32/I16/U16	Mic cần hỗ trợ PCM F32/I16/U16
+	The microphone disconnected or dropped samples; the partial recording was kept for recovery	Mic mất kết nối hoặc mất mẫu; bản dở đã giữ để khôi phục
+	The recording id is not valid	Mã bản thu không hợp lệ
+	An audio file is missing	Thiếu tệp âm thanh
+	The file already exists; choose a new name to keep the old one	Tệp đã tồn tại; chọn tên mới để bảo toàn bản cũ
+	Videos need a width of 320–1920 px (even), 1–30 fps and 0.1–600 seconds per slide	Video cần rộng 320–1920 px (số chẵn), 1–30 fps, 0.1–600 giây/trang
+	The capture area must be from 2×2 to 3840×2160	Vùng quay cần từ 2×2 đến 3840×2160
+	Exporting slides with embedded video clips is not supported yet; use pictures and audio	Xuất video có clip video nhúng chưa được hỗ trợ; dùng slide ảnh và âm thanh
+	Audio that plays across slides is not supported in MP4 export yet	Âm thanh xuyên slide chưa hỗ trợ trong xuất MP4
+	Preparing the video	Đang chuẩn bị video
+	A video job is already running	Đang có tác vụ video
+	Recording is in progress	Đang ghi âm
+	Exporting slides and audio; animations are not rendered yet	Đang xuất slide và âm thanh; hiệu ứng động chưa được dựng
+	Screen selection was cancelled	Đã hủy chọn màn hình
+	File selection was cancelled	Đã hủy chọn tệp
+	The video export was cancelled	Đã hủy xuất video
+	Cancelled; the target file was not changed	Đã hủy; tệp đích không thay đổi
+	The MP4 was saved	Đã lưu MP4
+	The path must be a string and the options must be true or false	Đường dẫn phải là chuỗi và các tùy chọn phải là true/false
+	The microphone format is not supported	Định dạng mic không hỗ trợ
+	Unsupported sample rate	Tần số mẫu không được hỗ trợ
+	Finish editing and select a slide first	Hoàn tất chỉnh sửa và chọn một trang chiếu trước
+	Select at least one object	Chọn ít nhất một đối tượng
+	Selected objects are unavailable	Các đối tượng đã chọn không khả dụng
+	No slides in this scope	Không có trang chiếu nào trong phạm vi này
+	Could not read context	Không đọc được ngữ cảnh
+	Context exceeds 100 KB; choose a smaller scope	Ngữ cảnh vượt quá 100 KB; hãy chọn phạm vi nhỏ hơn
+	Oversized plan	Kế hoạch quá lớn
+	Invalid snapshot	Ảnh chụp không hợp lệ
+	Invalid plan schema	Lược đồ kế hoạch không hợp lệ
+	Plan must have version 1 and 1–50 operations	Kế hoạch phải có phiên bản 1 và 1–50 thao tác
+	The document changed. Generate a fresh proposal	Tài liệu đã thay đổi. Hãy tạo đề xuất mới
+	Slide creation is outside object scope	Không thể tạo trang chiếu ngoài phạm vi đối tượng
+	Unknown layout	Bố cục không xác định
+	Slide outside approved scope	Trang chiếu nằm ngoài phạm vi đã duyệt
+	Slide is gone	Trang chiếu không còn tồn tại
+	Object outside approved scope	Đối tượng nằm ngoài phạm vi đã duyệt
+	Object is gone	Đối tượng không còn tồn tại
+	Text changed, unavailable or locked	Văn bản đã thay đổi, không khả dụng hoặc bị khóa
+	Include notes in approved scope before editing them	Hãy đưa ghi chú vào phạm vi đã duyệt trước khi chỉnh sửa
+	Notes changed	Ghi chú đã thay đổi
+	Layout outside approved scope	Bố cục nằm ngoài phạm vi đã duyệt
+	Invalid scope	Phạm vi không hợp lệ
+	Stopped	Đã dừng
+	Agent reached its 6-tool limit	Trợ lý đã đạt giới hạn 6 công cụ
+	Invalid proposal	Đề xuất không hợp lệ
+	Invalid read request	Yêu cầu đọc không hợp lệ
+	Agent context limit reached	Trợ lý đã đạt giới hạn ngữ cảnh
+	Agent stopped at its step limit	Trợ lý đã dừng do đạt giới hạn số bước
+	Invalid conversation role	Vai trò hội thoại không hợp lệ
+	Message exceeds available context; shorten it	Tin nhắn vượt quá ngữ cảnh khả dụng; hãy rút gọn
+	AI response exceeds 100 KB	Phản hồi AI vượt quá 100 KB
+	AI returned an empty answer	AI trả về câu trả lời trống
+	AI returned an empty design answer	AI trả về câu trả lời thiết kế trống
+	Stopped; no design was applied	Đã dừng; chưa áp dụng thiết kế nào
+	Design Agent connections are not supported in the browser yet	Trình duyệt chưa hỗ trợ kết nối Trợ lý thiết kế
+	path	đường dẫn
+	no slide	không có trang chiếu
+	no such animation	không có hoạt ảnh như vậy
+	no such slide	không có trang chiếu như vậy
+	select an animated shape first	hãy chọn một hình có hoạt ảnh trước
+	pick animations with the Animation Painter first	hãy chọn hoạt ảnh bằng Animation Painter trước
+	no target shapes selected	chưa chọn hình đích
+	no such shape	không có hình như vậy
+	select two or more objects on the slide	hãy chọn từ hai đối tượng trở lên trên trang chiếu
+	nothing to group	không có gì để nhóm
+	nothing to regroup	không có gì để nhóm lại
+	edge	cạnh
+	dir	hướng
+	too many guides	quá nhiều đường căn
+	guides	đường căn
+	pos	vị trí
+	this picture's format can't be processed	không thể xử lý định dạng của hình ảnh này
+	unknown effect	hiệu ứng không xác định
+	the processed picture couldn't be stored	không lưu được hình ảnh đã xử lý
+	effect	hiệu ứng
+	select a picture	hãy chọn một hình ảnh
+	the picture's data is missing	thiếu dữ liệu của hình ảnh
+	Select an object containing text	Chọn một đối tượng có chứa văn bản
+	AI input exceeds 100 KB; use a shorter report or outline	Dữ liệu AI vượt quá 100 KB; hãy dùng báo cáo hoặc dàn ý ngắn hơn
+	Choose a task and explicitly confirm this provider request	Chọn một tác vụ và xác nhận rõ ràng yêu cầu gửi tới nhà cung cấp này
+	Invalid provider configuration	Cấu hình nhà cung cấp không hợp lệ
+	Unknown AI task	Tác vụ AI không xác định
+	AI providers are currently available in the desktop application	Nhà cung cấp AI hiện chỉ có trên ứng dụng máy tính
+	Empty or oversized draft	Bản nháp trống hoặc quá lớn
+	Select a text object	Chọn một đối tượng văn bản
+	Missing report path	Thiếu đường dẫn báo cáo
+	The JSON deck draft must contain 1–20 slides	Bản nháp JSON của bài trình chiếu phải có 1–20 trang chiếu
+	Use a diagram or cards on a slide, not both	Hãy dùng sơ đồ hoặc thẻ trên một trang chiếu, không dùng cả hai
+	Use at most 4 cards or 6 diagram items per slide	Mỗi trang chiếu tối đa 4 thẻ hoặc 6 mục sơ đồ
+	A diagram needs at least two nonempty items	Sơ đồ cần ít nhất hai mục không trống
+	Diagram creation returned no id	Tạo sơ đồ không trả về id
+	Missing spreadsheet text	Thiếu văn bản bảng tính
+	Spreadsheet exceeds 1 MB	Bảng tính vượt quá 1 MB
+	Copy a table as tab-separated text (TSV); CSV is not supported	Hãy sao chép bảng dưới dạng văn bản phân tách bằng tab (TSV); không hỗ trợ CSV
+	Use a header and 1–10000 data rows, with 1–64 series	Hãy dùng một dòng tiêu đề và 1–10000 dòng dữ liệu, với 1–64 chuỗi dữ liệu
+	Invalid template	Mẫu không hợp lệ
+	DOCX package has too many entries	Gói DOCX có quá nhiều mục
+	DOCX document XML exceeds 2 MB	XML tài liệu DOCX vượt quá 2 MB
+	DOCX text exceeds decompression limit	Văn bản DOCX vượt quá giới hạn giải nén
+	Report text exceeds 100 KB	Văn bản báo cáo vượt quá 100 KB
+	Choose Ollama, Gemini or an OpenAI-compatible API	Chọn Ollama, Gemini hoặc API tương thích OpenAI
+	External AI requires HTTPS and explicit permission to send this text	AI bên ngoài yêu cầu HTTPS và quyền gửi văn bản này một cách rõ ràng
+	Enter an installed/provider model name	Nhập tên mô hình đã cài đặt/của nhà cung cấp
+	Use a provider base URL without credentials or query parameters	Hãy dùng URL gốc của nhà cung cấp, không kèm thông tin xác thực hoặc tham số truy vấn
+	Invalid API credential	Thông tin xác thực API không hợp lệ
+	Slide images are only sent for object descriptions	Hình ảnh trang chiếu chỉ được gửi để mô tả đối tượng
+	Slide image is too large	Hình ảnh trang chiếu quá lớn
+	No current slide	Không có trang chiếu hiện tại
+	Select an object first	Hãy chọn một đối tượng trước
+	no background found: select a picture whose edges show its background	không tìm thấy nền: hãy chọn hình ảnh có viền hiển thị nền
+	select a picture, or pass all: true	hãy chọn một hình ảnh, hoặc truyền all: true
+	no master	không có trang chiếu cái
+	not a theme or PowerPoint file	không phải tệp chủ đề hoặc PowerPoint
+	name is empty	tên trống
+	name	tên
+	colors	màu
+	no handout master	không có bản phân phát cái
+	open View ▸ Notes Master first	hãy mở Xem ▸ Trang ghi chú cái trước
+	no notes master	không có trang ghi chú cái
+	no such layout	không có bố cục như vậy
+	slides use this layout	các trang chiếu đang dùng bố cục này
+	a master needs at least one layout	trang chiếu cái cần ít nhất một bố cục
+	select a layout in Slide Master view	hãy chọn một bố cục trong chế độ xem Trang chiếu cái
+	open View ▸ Handout Master first	hãy mở Xem ▸ Bản phân phát cái trước
+	no such master	không có trang chiếu cái như vậy
+	open Slide Master view	hãy mở chế độ xem Trang chiếu cái
+	give title or footers	hãy cung cấp tiêu đề hoặc chân trang
+	copy applies to slides	bản sao chỉ áp dụng cho trang chiếu
+	picture options need a picture background	tùy chọn hình ảnh cần nền là hình ảnh
+	transparency needs a solid or picture background	độ trong suốt cần nền màu đặc hoặc hình ảnh
+	dateFormat: one of datetime1…datetime13	dateFormat: một trong datetime1…datetime13
+	no text box	không có hộp văn bản
+	copy shapes first to paste them as a picture	hãy sao chép các hình trước để dán dưới dạng hình ảnh
+	nothing to draw	không có gì để vẽ
+	the shapes could not be drawn	không vẽ được các hình
+	scope must be "slides"	phạm vi phải là "slides"
+	the slide list is not shown while editing a master	danh sách trang chiếu không hiển thị khi đang chỉnh sửa trang chiếu cái
+	a template is not a blank presentation	mẫu không phải bài trình chiếu trống
+	the point is outside the slide	điểm nằm ngoài trang chiếu
+	give a version id	hãy nhập mã phiên bản
+	no matches	không có kết quả
+	path is required	cần có đường dẫn
+	No media id available	Không có mã phương tiện
+	value	giá trị
+	color	màu
+	family	họ phông
+	size	cỡ
+	underline	gạch chân
+	strike	gạch ngang
+	baseline	đường cơ sở
+	caps	chữ hoa
+	font file larger than 64 MB	tệp phông lớn hơn 64 MB
+	not a font VietSlide can read (or already added)	VietSlide không đọc được phông này (hoặc đã được thêm)
+	pick formatting with the Format Painter first	hãy chọn định dạng bằng Sao chép định dạng trước
+	not editing text	chưa chỉnh sửa văn bản
+	at most 8 adjust values	tối đa 8 giá trị điều chỉnh
+	adjust values must be finite numbers	giá trị điều chỉnh phải là số hữu hạn
+	adj	điều chỉnh
+	rect needs a positive width and height	hình chữ nhật cần chiều rộng và chiều cao dương
+	that photo album is no longer in this presentation	album ảnh đó không còn trong bài trình chiếu này
+	layout	bố cục
+	frame	khung
+	captions	chú thích
+	theme	chủ đề
+	A text box needs some text	Hộp văn bản cần có văn bản
+	pictures	hình ảnh
+	add at least one picture or text box	hãy thêm ít nhất một hình ảnh hoặc hộp văn bản
+	each album item must be a picture or a text box	mỗi mục trong album phải là hình ảnh hoặc hộp văn bản
+	That file is empty	Tệp đó trống
+	The album is larger than 64 MB	Album lớn hơn 64 MB
+	no slide to mark	không có trang chiếu để đánh dấu
+	this slide is not part of a photo album	trang chiếu này không thuộc album ảnh
+	the picture was not inserted	hình ảnh chưa được chèn
+	binSize must be a positive number	binSize phải là số dương
+	language	ngôn ngữ
+	this format isn't available in that language	định dạng này không có trong ngôn ngữ đó
+	choose a symbol	hãy chọn một ký hiệu
+	format	định dạng
+	update	cập nhật
+	only videos have poster frames	chỉ video mới có khung hình bìa
+	select two or more shapes (not lines, groups, tables or charts)	chọn từ hai hình khối trở lên (không gồm đường thẳng, nhóm, bảng hoặc biểu đồ)
+	select a shape	hãy chọn một hình khối
+	no such point	không có điểm đó
+	no such segment	không có đoạn đó
+	the first point ends no segment	điểm đầu không kết thúc đoạn nào
+	no segment ends at that point	không có đoạn nào kết thúc tại điểm đó
+	an outline keeps at least two points	đường viền phải giữ ít nhất hai điểm
+	type	loại
+	side	phía
+	that side of the point has no handle	phía đó của điểm không có tay nắm
+	the first point of an open outline ends no segment	điểm đầu của đường viền hở không kết thúc đoạn nào
+	the outline is open already	đường viền đã hở
+	the outline is closed already	đường viền đã khép kín
+	only a segment of a closed outline can be deleted	chỉ xóa được đoạn của đường viền khép kín
+	the object is not on this slide	đối tượng không nằm trên trang chiếu này
+	no such comment	không có bình luận đó
+	the word isn't there	không có từ đó
+	no shape	không có hình khối
+	too long	quá dài
+	not comparing	không đang so sánh
+	no such revision	không có bản chỉnh sửa đó
+	slide background fill applies to shapes and text boxes	nền trang chiếu chỉ áp dụng cho hình khối và hộp văn bản
+	no shadow preset	không có kiểu đổ bóng đặt sẵn
+	need at least two points	cần ít nhất hai điểm
+	insert failed	chèn không thành công
+	ink gone	nét vẽ đã mất
+	not ink	không phải nét vẽ
+	both shapes need connection sites (lines and groups have none)	cả hai hình khối đều cần điểm nối (đường thẳng và nhóm không có)
+	id	mã
+	no such line	không có đường thẳng đó
+	no section	không có phần
+	no such section	không có phần đó
+	Recipe input exceeds 100 KB	Dữ liệu công thức vượt quá 100 KB
+	Finish editing first	Hãy hoàn tất chỉnh sửa trước
+	can't merge those cells	không thể gộp các ô đó
+	that cell isn't merged	ô đó chưa được gộp
+	select a table	hãy chọn một bảng
+	no table there	không có bảng ở đó
+	the line doesn't divide any cell	đường kẻ không chia ô nào
+	no border to erase there	không có viền để xóa ở đó
+	the text being edited is unavailable or locked	văn bản đang chỉnh sửa không khả dụng hoặc bị khóa
+	the text being edited is gone	văn bản đang chỉnh sửa đã mất
+	the range is not in the text	phạm vi không nằm trong văn bản
+	the edit command is not registered	lệnh chỉnh sửa chưa được đăng ký
+	the composition was refused	bản soạn thảo bị từ chối
+	add	thêm
+	from	từ
+	the list is full	danh sách đã đầy
+	the selection is not in the text	vùng chọn không nằm trong văn bản
+	select a shape with text	hãy chọn một hình khối có văn bản
+	no such cell	không có ô đó
+	this object doesn't hold text	đối tượng này không chứa văn bản
+	to	đến
+	the range does not match the composition	phạm vi không khớp với bản soạn thảo
+	not composing	không đang soạn thảo
+	the composition is not in the text	bản soạn thảo không nằm trong văn bản
+	the deletion must be beside the composition	phần xóa phải nằm cạnh bản soạn thảo
+	built-in sound failed	âm thanh tích hợp bị lỗi
+	choose the slides (or sections) to zoom to	hãy chọn các trang chiếu (hoặc phần) để thu phóng tới
+	automation path rejected: path is empty	đường dẫn tự động hóa bị từ chối: đường dẫn trống
+	Application font library exceeds 128 files	Thư viện phông ứng dụng vượt quá 128 tệp
+	Font storage name collision	Trùng tên lưu trữ phông
+	Application font library is full (128 files / 128 MB)	Thư viện phông ứng dụng đã đầy (128 tệp / 128 MB)
+	Adding application fonts requires the desktop app	Thêm phông ứng dụng cần ứng dụng máy tính
+	Choose a report file no larger than 20 MB	Hãy chọn tệp báo cáo không quá 20 MB
+	Report exceeds 20 MB	Báo cáo vượt quá 20 MB
+	Report files are currently imported through the desktop application	Hiện tại tệp báo cáo được nhập qua ứng dụng máy tính
+	AI tool files stay in their working folder	Tệp công cụ AI nằm trong thư mục làm việc của chúng
+	Choose a regular font file	Hãy chọn một tệp phông thông thường
+	Choose a font no larger than 20 MB	Hãy chọn phông không quá 20 MB
+	Choose standalone TTF/OTF files; font collections are not supported	Hãy chọn tệp TTF/OTF riêng lẻ; không hỗ trợ bộ sưu tập phông
+	The font contains no glyphs	Phông không chứa glyph nào
+	Extract ZIP downloads first, then select TTF or OTF files	Hãy giải nén tệp ZIP đã tải trước, rồi chọn tệp TTF hoặc OTF
+	Application fonts exceed the 128 MB loading limit	Phông ứng dụng vượt quá giới hạn tải 128 MB
+	Apply AI Draft	Áp dụng bản nháp AI
+	Apply AI Chat Plan	Áp dụng kế hoạch trò chuyện AI
+	Read AI Chat Context	Đọc ngữ cảnh trò chuyện AI
+	Preview AI Chat Plan	Xem trước kế hoạch trò chuyện AI
+	AI Context	Ngữ cảnh AI
+	Apply AI Design	Áp dụng thiết kế AI
+	Discard AI Design	Hủy thiết kế AI
+	AI Design Capabilities	Khả năng thiết kế AI
+	Check AI Design Draft	Kiểm tra bản nháp thiết kế AI
+	AI Design Context	Ngữ cảnh thiết kế AI
+	Preview AI Design	Xem trước thiết kế AI
+	Render AI Design Draft	Kết xuất bản nháp thiết kế AI
+	Generate AI Draft	Tạo bản nháp AI
+	Read Report Text	Đọc văn bản báo cáo
+	Remove All Animations	Xóa tất cả hoạt ảnh
+	Animations on Slide	Hoạt ảnh trên trang chiếu
+	Animation Gallery	Thư viện hoạt ảnh
+	Reorder Animation	Sắp xếp lại hoạt ảnh
+	Animation Painter	Sao chép hoạt ảnh
+	Apply Animation	Áp dụng hoạt ảnh
+	Remove Animation	Xóa hoạt ảnh
+	Animation Styles	Kiểu hoạt ảnh
+	Distribute	Phân bố đều
+	Flip Horizontal	Lật ngang
+	Flip Vertical	Lật dọc
+	Nudge	Nhích đối tượng
+	Regroup	Nhóm lại
+	Reorder Objects	Sắp xếp lại đối tượng
+	Rotate Left 90°	Xoay trái 90°
+	Rotate Right 90°	Xoay phải 90°
+	Chart Elements	Thành phần biểu đồ
+	Paste Spreadsheet Data as Chart	Dán dữ liệu bảng tính thành biểu đồ
+	List Commands	Liệt kê lệnh
+	Next Comment	Nhận xét tiếp theo
+	Previous Comment	Nhận xét trước
+	Resolve Thread	Giải quyết chuỗi nhận xét
+	Apply Design Idea	Áp dụng gợi ý thiết kế
+	Apply Slide Recipe	Áp dụng công thức trang chiếu
+	Slide Design Catalog	Danh mục thiết kế trang chiếu
+	Hide Background Graphics	Ẩn đồ họa nền
+	Preview Slide Recipe	Xem trước công thức trang chiếu
+	Theme Gallery	Thư viện chủ đề
+	Variant Gallery	Thư viện biến thể
+	Deselect	Bỏ chọn
+	Duplicate	Nhân đôi
+	Paste and Match Formatting	Dán và khớp định dạng
+	Select Objects	Chọn đối tượng
+	Export Video (MP4)	Xuất video (MP4)
+	FPT Presentation Template	Mẫu bài trình chiếu FPT
+	New Presentation	Bài trình chiếu mới
+	Open Data	Mở dữ liệu
+	Discard Recovered Presentations	Hủy bài trình chiếu đã khôi phục
+	Recovered Presentations	Bài trình chiếu đã khôi phục
+	Open Recovered Presentations	Mở bài trình chiếu đã khôi phục
+	Save AutoRecover Information	Lưu thông tin tự khôi phục
+	Render Slide	Kết xuất trang chiếu
+	Save to Data	Lưu vào dữ liệu
+	Save as Template…	Lưu thành mẫu…
+	Starter Templates	Mẫu khởi đầu
+	Add Font	Thêm phông chữ
+	Add Fonts	Thêm các phông chữ
+	Replace Fonts	Thay thế phông chữ
+	Fonts in Presentation	Phông chữ trong bài trình chiếu
+	Autofit	Tự vừa khít
+	Caps	Chữ hoa
+	Language for All Text	Ngôn ngữ cho mọi văn bản
+	Text Box Margins	Lề hộp văn bản
+	Paste Formatting	Dán định dạng
+	Right-to-Left Text Direction	Hướng văn bản phải sang trái
+	Formatting State	Trạng thái định dạng
+	Text Shadow	Bóng đổ chữ
+	Text Transparency	Độ trong suốt chữ
+	Text Transform	Biến đổi chữ
+	Wrap Text in Shape	Ngắt dòng trong hình
+	Add Guide	Thêm đường dóng
+	Delete Guide	Xóa đường dóng
+	Move Guide	Di chuyển đường dóng
+	Set Guides	Đặt đường dóng
+	Handout Placeholders	Vùng giữ chỗ tài liệu phát tay
+	Action Buttons	Nút hành động
+	Audio from File…	Âm thanh từ tệp…
+	Icon Gallery	Thư viện biểu tượng
+	Picture from File…	Hình ảnh từ tệp…
+	Video from File…	Video từ tệp…
+	Delete Layout	Xóa bố cục
+	Layout Placeholders	Vùng giữ chỗ bố cục
+	Rename Layout	Đổi tên bố cục
+	Play/Pause GIF	Phát/Tạm dừng GIF
+	Media Info	Thông tin phương tiện
+	Poster Frame	Khung ảnh bìa
+	Seek	Tua
+	Play/Pause	Phát/Tạm dừng
+	Notes Placeholders	Vùng giữ chỗ ghi chú
+	Recolor Gallery	Thư viện đổi màu
+	Picture Style Gallery	Thư viện kiểu hình ảnh
+	Accept Revision	Chấp nhận thay đổi
+	Spelling Dictionary	Từ điển chính tả
+	Reject Revision	Từ chối thay đổi
+	Insert Synonym	Chèn từ đồng nghĩa
+	Revisions	Các thay đổi
+	Change Spelling	Sửa chính tả
+	Move Section	Di chuyển phần
+	Adjust Shape	Điều chỉnh hình
+	Close Path	Đóng đường dẫn
+	Connect Shapes	Nối các hình
+	Freeform	Vẽ tự do
+	Inspect Shape	Kiểm tra hình
+	Lock	Khóa
+	Move	Di chuyển
+	Move Handle	Di chuyển tay nắm
+	Move Point	Di chuyển điểm
+	Open Path	Mở đường dẫn
+	Point Type	Loại điểm
+	Points	Các điểm
+	Shape Gallery	Thư viện hình khối
+	Rotation	Xoay
+	Segment Type	Loại đoạn
+	Position and Size	Vị trí và kích thước
+	Set as Default Shape	Đặt làm hình mặc định
+	Connection Sites	Điểm nối
+	Show/Hide	Hiện/Ẩn
+	Inspect Slide Actions	Kiểm tra hành động trang chiếu
+	Color At	Lấy màu tại điểm
+	Delete Slide	Xóa trang chiếu
+	Duplicate Slide	Nhân đôi trang chiếu
+	First Slide	Trang chiếu đầu
+	Go to Slide	Đi tới trang chiếu
+	Inspect Slide	Kiểm tra trang chiếu
+	Last Slide	Trang chiếu cuối
+	Move Slide	Di chuyển trang chiếu
+	Next Slide	Trang chiếu tiếp theo
+	Previous Slide	Trang chiếu trước
+	Rename Slide	Đổi tên trang chiếu
+	List Slides to Reuse	Liệt kê trang chiếu để dùng lại
+	Select Slide Range	Chọn dải trang chiếu
+	Select Slides	Chọn trang chiếu
+	Demote	Hạ cấp
+	Change Layout	Đổi bố cục
+	Insert Picture in Diagram	Chèn hình ảnh vào sơ đồ
+	Promote	Nâng cấp
+	Remove Shape	Xóa hình
+	Edit Diagram Text	Sửa văn bản sơ đồ
+	Convert to Shapes	Chuyển thành hình
+	Convert to Text	Chuyển thành văn bản
+	Align Cell Text	Căn chỉnh chữ trong ô
+	Cell Margins	Lề ô
+	Table Eraser	Tẩy bảng
+	Insert Left	Chèn bên trái
+	Insert Right	Chèn bên phải
+	Insert Above	Chèn phía trên
+	Insert Below	Chèn phía dưới
+	Merge Cells	Gộp ô
+	Select Cells	Chọn ô
+	Split Cells	Tách ô
+	AutoCorrect Options	Tùy chọn tự sửa
+	Commit Composition	Xác nhận chuỗi gõ
+	Compose Text	Soạn văn bản
+	Delete Text	Xóa văn bản
+	Delete Surrounding Text	Xóa văn bản xung quanh
+	Stop Editing Text	Dừng sửa văn bản
+	Get Text	Lấy văn bản
+	Type Text	Nhập văn bản
+	Move Insertion Point	Di chuyển điểm chèn
+	Select Text	Chọn văn bản
+	Select All Text	Chọn toàn bộ văn bản
+	Select Paragraph	Chọn đoạn văn
+	Select Word	Chọn từ
+	Set Text	Đặt văn bản
+	Transition Gallery	Thư viện chuyển trang
+	Transition	Chuyển trang
+	Next Window	Cửa sổ tiếp theo
+	Slides from Outline	Trang chiếu từ dàn ý
+	Horizontal	Ngang
+	Scale Height	Tỉ lệ chiều cao
+	Scale Width	Tỉ lệ chiều rộng
+	Vertical	Dọc
+	Change All	Đổi tất cả
+	Done	Xong
+	Date	Ngày
+	Page Number	Số trang
+	Slide Image	Hình trang chiếu
+	Section Header	Tiêu đề phần
+	The audience window has closed.	Cửa sổ khán giả đã đóng.
+	The audience window is not responding.	Cửa sổ khán giả không phản hồi.
+	Return to the audience window to resume the connection.	Quay lại cửa sổ khán giả để tiếp tục kết nối.
+	Waiting for the audience window…	Đang chờ cửa sổ khán giả…
+	OpenAI-compatible API	API tương thích OpenAI
+	MIT OR Apache-2.0 · © 2026 ArtCraft Team and the DeckCraft contributors	MIT OR Apache-2.0 · © 2026 ArtCraft Team và những người đóng góp DeckCraft
+	Another VietSlide Nightly window owns this profile: its session health is unavailable here.	Một cửa sổ VietSlide Nightly khác đang dùng hồ sơ này: không có thông tin tình trạng phiên ở đây.
+	VietSlide Nightly closed unexpectedly last time.	VietSlide Nightly đã đóng đột ngột lần trước.
+	The file path is not valid Unicode; rename the file and open it again.	Đường dẫn tệp không phải Unicode hợp lệ; hãy đổi tên tệp rồi mở lại.
+	Browse for Themes needs the desktop app for now	Chọn tệp chủ đề hiện cần ứng dụng máy tính
+	Compare needs the desktop app for now	So sánh hiện cần ứng dụng máy tính
+	Opened the presentation as a PDF to print	Đã mở bài trình chiếu dưới dạng PDF để in
+	The file picker did not return an open file	Bộ chọn tệp không trả về tệp nào để mở
+	This slide has no animations	Trang chiếu này không có hoạt ảnh
+	Previewing animations	Đang xem trước hoạt ảnh
+	The picture list is invalid	Danh sách hình ảnh không hợp lệ
+	Document navigation	Điều hướng tài liệu
+	The Eyedropper takes colours from a slide	Ống nhỏ giọt lấy màu từ trang chiếu
+	Icon sheet	Bảng biểu tượng
+	Selection actions	Hành động trên vùng chọn

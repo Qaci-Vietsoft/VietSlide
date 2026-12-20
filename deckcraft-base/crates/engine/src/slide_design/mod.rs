@@ -131,21 +131,21 @@ const GRID: &[Slot] = &[
 ];
 const CLOSING: &[Slot] = &[text("title", true), text("subtitle", false), text("contact", false), text("footer", false)];
 pub const RECIPES: &[Recipe] = &[
-    Recipe { id: "vs.title-body", version: 1, name: "Tiêu đề và nội dung", aspect: "16:9", slots: BODY },
-    Recipe { id: "vs.two-column", version: 1, name: "Hai cột nội dung", aspect: "16:9", slots: COMPARE },
-    Recipe { id: "vs.cards", version: 1, name: "Ba nhóm ý", aspect: "16:9", slots: CARDS },
-    Recipe { id: "vs.flow", version: 1, name: "Quy trình ba bước", aspect: "16:9", slots: FLOW },
-    Recipe { id: "vs.stats", version: 1, name: "Ba số liệu nổi bật", aspect: "16:9", slots: STATS },
-    Recipe { id: "vs.cover", version: 1, name: "Trang bìa", aspect: "16:9", slots: COVER },
-    Recipe { id: "vs.compare", version: 1, name: "So sánh hai phương án", aspect: "16:9", slots: COMPARE },
-    Recipe { id: "vs.image-text", version: 1, name: "Chữ và ảnh", aspect: "16:9", slots: IMAGE },
-    Recipe { id: "vs.section", version: 1, name: "Ngăn chương", aspect: "16:9", slots: SECTION },
-    Recipe { id: "vs.agenda", version: 1, name: "Mục lục", aspect: "16:9", slots: AGENDA },
-    Recipe { id: "vs.quote", version: 1, name: "Trích dẫn", aspect: "16:9", slots: QUOTE },
-    Recipe { id: "vs.big-number", version: 1, name: "Một con số lớn", aspect: "16:9", slots: BIG_NUMBER },
-    Recipe { id: "vs.timeline", version: 1, name: "Dòng thời gian", aspect: "16:9", slots: TIMELINE },
-    Recipe { id: "vs.grid", version: 1, name: "Lưới bốn ý", aspect: "16:9", slots: GRID },
-    Recipe { id: "vs.closing", version: 1, name: "Trang kết", aspect: "16:9", slots: CLOSING },
+    Recipe { id: "vs.title-body", version: 1, name: "Title and content", aspect: "16:9", slots: BODY },
+    Recipe { id: "vs.two-column", version: 1, name: "Two content columns", aspect: "16:9", slots: COMPARE },
+    Recipe { id: "vs.cards", version: 1, name: "Three idea groups", aspect: "16:9", slots: CARDS },
+    Recipe { id: "vs.flow", version: 1, name: "Three-step process", aspect: "16:9", slots: FLOW },
+    Recipe { id: "vs.stats", version: 1, name: "Three key figures", aspect: "16:9", slots: STATS },
+    Recipe { id: "vs.cover", version: 1, name: "Cover page", aspect: "16:9", slots: COVER },
+    Recipe { id: "vs.compare", version: 1, name: "Compare two options", aspect: "16:9", slots: COMPARE },
+    Recipe { id: "vs.image-text", version: 1, name: "Text and picture", aspect: "16:9", slots: IMAGE },
+    Recipe { id: "vs.section", version: 1, name: "Section divider", aspect: "16:9", slots: SECTION },
+    Recipe { id: "vs.agenda", version: 1, name: "Agenda", aspect: "16:9", slots: AGENDA },
+    Recipe { id: "vs.quote", version: 1, name: "Quote", aspect: "16:9", slots: QUOTE },
+    Recipe { id: "vs.big-number", version: 1, name: "One big number", aspect: "16:9", slots: BIG_NUMBER },
+    Recipe { id: "vs.timeline", version: 1, name: "Timeline", aspect: "16:9", slots: TIMELINE },
+    Recipe { id: "vs.grid", version: 1, name: "Four-idea grid", aspect: "16:9", slots: GRID },
+    Recipe { id: "vs.closing", version: 1, name: "Closing page", aspect: "16:9", slots: CLOSING },
 ];
 
 #[derive(Clone, Copy, Debug, Serialize)]
@@ -169,7 +169,7 @@ pub struct Theme {
 pub const THEMES: &[Theme] = &[
     Theme {
         id: "vs.clean",
-        name: "Sáng gọn",
+        name: "Clean light",
         font: "Inter",
         heading_font: "Inter ExtraBold",
         background: 0xFAFBFE,
@@ -182,7 +182,7 @@ pub const THEMES: &[Theme] = &[
     },
     Theme {
         id: "vs.night",
-        name: "Tối tương phản",
+        name: "High-contrast dark",
         font: "Inter",
         heading_font: "Inter ExtraBold",
         background: 0x111827,
@@ -195,7 +195,7 @@ pub const THEMES: &[Theme] = &[
     },
     Theme {
         id: "vs.editorial",
-        name: "Báo cáo trang trọng",
+        name: "Formal report",
         font: "Inter",
         heading_font: "Inter SemiBold",
         background: 0xFFFDF7,
@@ -208,7 +208,7 @@ pub const THEMES: &[Theme] = &[
     },
     Theme {
         id: "vs.forest",
-        name: "Xanh tự nhiên",
+        name: "Natural green",
         font: "Inter",
         heading_font: "Inter",
         background: 0xF5FAF6,
@@ -221,7 +221,7 @@ pub const THEMES: &[Theme] = &[
     },
     Theme {
         id: "vs.sunset",
-        name: "Cam ấm áp",
+        name: "Warm orange",
         font: "Inter",
         heading_font: "Inter Black",
         background: 0xFFF8F1,
@@ -234,7 +234,7 @@ pub const THEMES: &[Theme] = &[
     },
     Theme {
         id: "vs.violet",
-        name: "Tím công nghệ",
+        name: "Tech purple",
         font: "Inter",
         heading_font: "Inter ExtraBold",
         background: 0x1A1033,
@@ -247,7 +247,7 @@ pub const THEMES: &[Theme] = &[
     },
     Theme {
         id: "vs.mono",
-        name: "Trắng tối giản",
+        name: "Minimal white",
         font: "Inter",
         heading_font: "Inter Black",
         background: 0xFFFFFF,
@@ -260,7 +260,7 @@ pub const THEMES: &[Theme] = &[
     },
     Theme {
         id: "vs.luxe",
-        name: "Đen sang trọng",
+        name: "Elegant black",
         font: "Inter",
         heading_font: "Inter Light",
         background: 0x0D0C0B,
@@ -273,7 +273,7 @@ pub const THEMES: &[Theme] = &[
     },
     Theme {
         id: "vs.ocean",
-        name: "Xanh biển",
+        name: "Ocean blue",
         font: "Inter",
         heading_font: "Inter",
         background: 0xF0F8FF,

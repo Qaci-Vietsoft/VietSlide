@@ -47,7 +47,7 @@ impl Track {
         let planar: Vec<Vec<f32>> = (0..channels).map(|c| (0..frames).map(|f| pcm.at(f, c)).collect()).collect();
         let inputs: Vec<&[f32]> = planar.iter().map(Vec::as_slice).collect();
         let mut out =
-            craft_audio_dsp::offline::resample(&inputs, pcm.rate, RATE).ok_or_else(|| format!("Không hỗ trợ tần số mẫu {} Hz", pcm.rate))?;
+            craft_audio_dsp::offline::resample(&inputs, pcm.rate, RATE).ok_or_else(|| format!("Unsupported sample rate: {} Hz", pcm.rate))?;
         let left = if out.is_empty() { Vec::new() } else { out.remove(0) };
         let right = if out.is_empty() { left.clone() } else { out.remove(0) };
         Ok(Track { left, right, params, duration: pcm.duration(), looped })

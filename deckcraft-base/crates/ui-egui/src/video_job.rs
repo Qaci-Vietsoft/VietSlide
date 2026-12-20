@@ -62,7 +62,8 @@ impl SlideApp {
             && self.video_job.last_message.as_deref() != Some(message)
         {
             self.video_job.last_message = Some(message.to_owned());
-            self.set_status(message);
+            // The host writes English on its worker thread; translate here, on the UI thread.
+            self.set_status(crate::i18n::t_message(message));
         }
     }
 }
@@ -76,9 +77,12 @@ pub(crate) fn controls(app: &mut SlideApp, ui: &mut egui::Ui, t: &crate::theme::
         if screen {
             ui.add(
                 egui::Label::new(
-                    egui::RichText::new(format!("● {}", status["message"].as_str().unwrap_or(tl!("Screen recording"))))
-                        .color(egui::Color32::from_rgb(220, 38, 38))
-                        .strong(),
+                    egui::RichText::new(format!(
+                        "● {}",
+                        status["message"].as_str().map_or_else(|| tl!("Screen recording").to_owned(), crate::i18n::t_message)
+                    ))
+                    .color(egui::Color32::from_rgb(220, 38, 38))
+                    .strong(),
                 )
                 .truncate(),
             );
@@ -107,7 +111,8 @@ pub(crate) fn controls(app: &mut SlideApp, ui: &mut egui::Ui, t: &crate::theme::
             }
         });
         if let Some(message) = status["message"].as_str() {
-            ui.add(egui::Label::new(egui::RichText::new(message).color(t.text_dim)).truncate()).on_hover_text(message);
+            let message = crate::i18n::t_message(message);
+            ui.add(egui::Label::new(egui::RichText::new(message.as_str()).color(t.text_dim)).truncate()).on_hover_text(message);
         }
     }
 }

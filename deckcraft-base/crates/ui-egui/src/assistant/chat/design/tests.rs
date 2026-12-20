@@ -86,7 +86,7 @@ fn gallery_choice_configures_design_without_editing_or_starting_a_provider() -> 
     h.run_steps(2);
     h.key_press(egui::Key::Enter);
     h.run_steps(3);
-    h.get_by_role_and_label(Role::Button, "Hai cột nội dung").focus();
+    h.get_by_role_and_label(Role::Button, "Two content columns").focus();
     h.run_steps(2);
     h.get_by_role_and_label(Role::Button, "Use layout for AI").focus();
     h.run_steps(2);

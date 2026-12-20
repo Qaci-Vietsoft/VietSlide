@@ -183,9 +183,9 @@ fn send(app: &mut SlideApp, ctx: &egui::Context, probe: bool, override_key: Opti
         let trimmed = if text.len() > 28_000 { &text[..text.floor_char_boundary(28_000)] } else { text.as_str() };
         app.assistant.chat.input = if user_text.is_empty() {
             // Worded so the request goes to the designer, which lays the pages out instead of plain bullets.
-            format!("Hãy tạo slide trình bày từ tài liệu đính kèm sau:\n\n[Tệp: {name}]\n{trimmed}")
+            format!("{}\n\n[{}: {name}]\n{trimmed}", tl!("Create presentation slides from this attached document:"), tl!("File"))
         } else {
-            format!("{user_text}\n\n[Tài liệu đính kèm: {name}]\n{trimmed}")
+            format!("{user_text}\n\n[{}: {name}]\n{trimmed}", tl!("Attached document"))
         };
     }
     // Speaker notes join the scope when the request asks for them.
@@ -1113,7 +1113,7 @@ fn connection_guide(app: &mut SlideApp, ctx: &egui::Context) {
     let mut open_settings = false;
     let mut fill_prompt: Option<&'static str> = None;
     let t = chat_tokens(app.ui.brightness);
-    egui::Window::new("Hướng dẫn kết nối AI")
+    egui::Window::new(tl!("AI connection guide"))
         .id(egui::Id::unique("ai-chat-connection-guide"))
         .title_bar(false)
         .collapsible(false)

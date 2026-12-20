@@ -197,12 +197,12 @@ pub(super) fn insert(app: &mut SlideApp, ui: &mut Ui, t: Tokens) {
         }
         item(app, ui, tl!("Insert Table…"), "app.dialog", json!({"id":"table"}));
     });
-    menu(ui, Icon::Picture, "Ảnh ▾", &t, |ui| {
+    menu(ui, Icon::Picture, tl!("Pictures ▾"), &t, |ui| {
         item(app, ui, tl!("Pictures from This Device…"), "app.insertPictureDialog", json!({}));
         item(app, ui, tl!("Photo Album…"), "app.dialog", json!({"id":"photoAlbum"}));
     });
-    action(ui, Icon::Video, "Video", "app.insertVideoDialog", json!({}), &t);
-    action(ui, Icon::Audio, "Âm thanh", "app.insertAudioDialog", json!({}), &t);
+    action(ui, Icon::Video, tl!("Video"), "app.insertVideoDialog", json!({}), &t);
+    action(ui, Icon::Audio, tl!("Audio"), "app.insertAudioDialog", json!({}), &t);
     bar_sep(ui, &t);
     menu(ui, Icon::Shapes, tl!("Shapes ▾"), &t, |ui| {
         for (name, preset) in [
@@ -225,7 +225,7 @@ pub(super) fn insert(app: &mut SlideApp, ui: &mut Ui, t: Tokens) {
     });
     action(ui, Icon::SmartArt, tl!("Diagram"), "app.dialog", json!({"id":"smartart"}), &t);
     menu(ui, Icon::Chart, tl!("Chart ▾"), &t, |ui| {
-        for (label, kind) in [(tl!("Column"), "column"), (crate::i18n::tc("compact", "Line"), "line"), (tl!("Pie"), "pie"), ("Thanh ngang", "bar")] {
+        for (label, kind) in [(tl!("Column"), "column"), (crate::i18n::tc("compact", "Line"), "line"), (tl!("Pie"), "pie"), (tl!("Bar"), "bar")] {
             item(app, ui, label, "insert.chart", json!({"type":kind}));
         }
     });
@@ -543,7 +543,7 @@ pub(super) fn contextual(app: &mut SlideApp, ui: &mut Ui, t: Tokens, tab: &str) 
             action(ui, Icon::EditData, tl!("Edit Data…"), "app.dialog", json!({"id":"chartData"}), &t);
             menu(ui, Icon::ChangeChartType, tl!("Chart Type ▾"), &t, |ui| {
                 for (name, kind) in
-                    [(tl!("Column"), "column"), (crate::i18n::tc("compact", "Line"), "line"), (tl!("Pie"), "pie"), ("Thanh ngang", "bar")]
+                    [(tl!("Column"), "column"), (crate::i18n::tc("compact", "Line"), "line"), (tl!("Pie"), "pie"), (tl!("Bar"), "bar")]
                 {
                     item(app, ui, name, "chart.type", json!({"type":kind}));
                 }

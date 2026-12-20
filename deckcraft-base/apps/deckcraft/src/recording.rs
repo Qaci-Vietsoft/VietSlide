@@ -50,39 +50,39 @@ fn append<T: Copy>(input: &[T], tx: &SyncSender<Vec<i16>>, m: &Meter, convert: i
 fn drafts_dir(custom: Option<&Path>) -> Result<PathBuf, String> {
     let dir = match custom {
         Some(dir) => dir.to_path_buf(),
-        None => crate::app_dirs::config_dir().ok_or("Không tìm thấy hồ sơ người dùng")?.join("RecordingDrafts"),
+        None => crate::app_dirs::config_dir().ok_or("The user profile was not found")?.join("RecordingDrafts"),
     };
-    std::fs::create_dir_all(&dir).map_err(|e| format!("Lỗi ghi âm: {e}"))?;
+    std::fs::create_dir_all(&dir).map_err(|e| format!("Recording error: {e}"))?;
     Ok(dir)
 }
 fn repair(path: &Path) -> Result<Vec<u8>, String> {
-    let mut file = std::fs::OpenOptions::new().read(true).write(true).open(path).map_err(|e| format!("Lỗi ghi âm: {e}"))?;
-    let len = file.metadata().map_err(|e| format!("Lỗi ghi âm: {e}"))?.len();
+    let mut file = std::fs::OpenOptions::new().read(true).write(true).open(path).map_err(|e| format!("Recording error: {e}"))?;
+    let len = file.metadata().map_err(|e| format!("Recording error: {e}"))?.len();
     if !(46..=(MAX_SAMPLES as u64 * 2 + 44)).contains(&len) {
-        return Err("Bản thu rỗng hoặc vượt giới hạn 128 MB".into());
+        return Err("The recording is empty or over the 128 MB limit".into());
     }
     let mut header = [0; 44];
-    file.read_exact(&mut header).map_err(|e| format!("Lỗi ghi âm: {e}"))?;
+    file.read_exact(&mut header).map_err(|e| format!("Recording error: {e}"))?;
     if &header[..4] != b"RIFF" || &header[8..16] != b"WAVEfmt " || &header[36..40] != b"data" {
-        return Err("Bản thu không hợp lệ".into());
+        return Err("The recording is not valid".into());
     }
     let block = u16::from_le_bytes([header[32], header[33]]) as u64;
     if block == 0 || block > 64 {
-        return Err("Kênh âm thanh không hợp lệ".into());
+        return Err("The audio channels are not valid".into());
     }
     let size = (len - 44) / block * block;
     if size == 0 {
-        return Err("Bản thu chưa có âm thanh".into());
+        return Err("The recording has no audio yet".into());
     }
-    file.set_len(size + 44).map_err(|e| format!("Lỗi ghi âm: {e}"))?;
-    file.seek(SeekFrom::Start(4)).map_err(|e| format!("Lỗi ghi âm: {e}"))?;
-    file.write_all(&((size + 36) as u32).to_le_bytes()).map_err(|e| format!("Lỗi ghi âm: {e}"))?;
-    file.seek(SeekFrom::Start(40)).map_err(|e| format!("Lỗi ghi âm: {e}"))?;
-    file.write_all(&(size as u32).to_le_bytes()).map_err(|e| format!("Lỗi ghi âm: {e}"))?;
-    file.sync_all().map_err(|e| format!("Lỗi ghi âm: {e}"))?;
-    file.seek(SeekFrom::Start(0)).map_err(|e| format!("Lỗi ghi âm: {e}"))?;
+    file.set_len(size + 44).map_err(|e| format!("Recording error: {e}"))?;
+    file.seek(SeekFrom::Start(4)).map_err(|e| format!("Recording error: {e}"))?;
+    file.write_all(&((size + 36) as u32).to_le_bytes()).map_err(|e| format!("Recording error: {e}"))?;
+    file.seek(SeekFrom::Start(40)).map_err(|e| format!("Recording error: {e}"))?;
+    file.write_all(&(size as u32).to_le_bytes()).map_err(|e| format!("Recording error: {e}"))?;
+    file.sync_all().map_err(|e| format!("Recording error: {e}"))?;
+    file.seek(SeekFrom::Start(0)).map_err(|e| format!("Recording error: {e}"))?;
     let mut bytes = Vec::new();
-    file.read_to_end(&mut bytes).map_err(|e| format!("Lỗi ghi âm: {e}"))?;
+    file.read_to_end(&mut bytes).map_err(|e| format!("Recording error: {e}"))?;
     Ok(bytes)
 }
 pub(crate) fn wav(samples: &[i16], rate: u32, channels: u16) -> Result<Vec<u8>, String> {
@@ -122,10 +122,10 @@ fn write_stream(
     let mut count = 0usize;
     let mut synced = 0usize;
     for chunk in rx {
-        count = count.checked_add(chunk.len()).ok_or("Bản thu quá lớn")?;
+        count = count.checked_add(chunk.len()).ok_or("The recording is too large")?;
         if count > limit {
             write_meter.failed.store(true, Ordering::Relaxed);
-            return Err("Bản thu đạt giới hạn 128 MB; bản dở đã giữ lại".into());
+            return Err("The recording reached the 128 MB limit; the partial recording was kept".into());
         }
         let bytes: Vec<u8> = chunk.iter().flat_map(|s| s.to_le_bytes()).collect();
         if let Err(e) = file.write_all(&bytes) {
@@ -140,13 +140,13 @@ fn write_stream(
             synced = count;
         }
     }
-    file.sync_all().map_err(|e| format!("Lỗi ghi âm: {e}"))
+    file.sync_all().map_err(|e| format!("Recording error: {e}"))
 }
 impl Microphone {
     fn seal(&mut self) -> Result<PathBuf, String> {
-        let c = self.capture.take().ok_or("Chưa bắt đầu ghi âm")?;
+        let c = self.capture.take().ok_or("Recording has not started")?;
         drop(c.stream);
-        c.writer.join().map_err(|_| "Không thể hoàn tất bản thu")??;
+        c.writer.join().map_err(|_| "Could not finish the recording")??;
         Ok(c.path)
     }
 }
@@ -171,7 +171,7 @@ impl Recorder for Microphone {
     }
     fn configure(&mut self, device: Option<usize>) -> Result<(), String> {
         if self.capture.is_some() {
-            return Err("Dừng bản thu trước khi đổi mic".into());
+            return Err("Stop the recording before changing the microphone".into());
         }
         self.device = device;
         Ok(())
@@ -184,33 +184,33 @@ impl Recorder for Microphone {
     }
     fn start(&mut self) -> Result<(), String> {
         if self.capture.is_some() {
-            return Err("Đang ghi âm".into());
+            return Err("Recording is in progress".into());
         }
         let host = cpal::default_host();
         let device = match self.device {
-            Some(i) => host.input_devices().map_err(|e| format!("Lỗi ghi âm: {e}"))?.nth(i),
+            Some(i) => host.input_devices().map_err(|e| format!("Recording error: {e}"))?.nth(i),
             None => host.default_input_device(),
         }
-        .ok_or("Không tìm thấy mic đã chọn")?;
+        .ok_or("The selected microphone was not found")?;
         if let Some(index) = self.device
             && self.devices().get(index).is_none_or(|name| device.name().ok().as_ref() != Some(name))
         {
             self.refresh_devices();
-            return Err("Danh sách mic đã thay đổi; vui lòng chọn lại mic".into());
+            return Err("The microphone list changed; choose the microphone again".into());
         }
-        let supported = device.default_input_config().map_err(|e| format!("Lỗi ghi âm: {e}"))?;
+        let supported = device.default_input_config().map_err(|e| format!("Recording error: {e}"))?;
         let config: cpal::StreamConfig = supported.clone().into();
         let rate = config.sample_rate.0;
         let channels = config.channels;
         if !matches!(supported.sample_format(), cpal::SampleFormat::F32 | cpal::SampleFormat::I16 | cpal::SampleFormat::U16) {
-            return Err("Mic cần hỗ trợ PCM F32/I16/U16".into());
+            return Err("The microphone must support PCM F32/I16/U16".into());
         }
         let path =
             drafts_dir(self.dir.as_deref())?.join(format!("recording-{}-{}.wav", chrono::Utc::now().format("%Y%m%dT%H%M%S%.9f"), std::process::id()));
-        let mut file = std::fs::OpenOptions::new().create_new(true).write(true).open(&path).map_err(|e| format!("Lỗi ghi âm: {e}"))?;
+        let mut file = std::fs::OpenOptions::new().create_new(true).write(true).open(&path).map_err(|e| format!("Recording error: {e}"))?;
         let mut header = wav(&vec![0; channels as usize], rate, channels)?;
         header.truncate(44);
-        file.write_all(&header).map_err(|e| format!("Lỗi ghi âm: {e}"))?;
+        file.write_all(&header).map_err(|e| format!("Recording error: {e}"))?;
         let meter = Arc::new(Meter::default());
         meter.paused.store(self.initial_paused, Ordering::Relaxed);
         let status = meter.clone();
@@ -220,7 +220,7 @@ impl Recorder for Microphone {
         let writer = std::thread::Builder::new()
             .name("vietslide-pcm-writer".into())
             .spawn(move || write_stream(file, rx, write_meter, rate, channels, MAX_SAMPLES))
-            .map_err(|e| format!("Lỗi ghi âm: {e}"))?;
+            .map_err(|e| format!("Recording error: {e}"))?;
         let error = move |_: cpal::StreamError| {
             error_status.failed.store(true, Ordering::Relaxed);
         };
@@ -238,10 +238,10 @@ impl Recorder for Microphone {
                 error,
                 None,
             ),
-            _ => return Err("Định dạng mic không hỗ trợ".into()),
+            _ => return Err("The microphone format is not supported".into()),
         }
-        .map_err(|e| format!("Lỗi ghi âm: {e}"))?;
-        stream.play().map_err(|e| format!("Lỗi ghi âm: {e}"))?;
+        .map_err(|e| format!("Recording error: {e}"))?;
+        stream.play().map_err(|e| format!("Recording error: {e}"))?;
         self.capture = Some(Capture { stream, meter, writer, path, rate, channels });
         Ok(())
     }
@@ -250,7 +250,7 @@ impl Recorder for Microphone {
         let path = self.seal()?;
         self.finished = Some(path.clone());
         if failed {
-            return Err("Mic mất kết nối hoặc mất mẫu; bản dở đã giữ để khôi phục".into());
+            return Err("The microphone disconnected or dropped samples; the partial recording was kept for recovery".into());
         }
         repair(&path)
     }
@@ -275,7 +275,7 @@ impl Recorder for Microphone {
         self.capture.as_ref().is_some_and(|c| c.meter.failed.load(Ordering::Relaxed))
     }
     fn pause(&mut self, paused: bool) -> Result<(), String> {
-        let c = self.capture.as_ref().ok_or("Chưa bắt đầu ghi âm")?;
+        let c = self.capture.as_ref().ok_or("Recording has not started")?;
         c.meter.paused.store(paused, Ordering::Relaxed);
         c.meter.peak.store(0, Ordering::Relaxed);
         Ok(())
@@ -302,13 +302,13 @@ impl Recorder for Microphone {
     }
     fn recover(&mut self, id: &str) -> Result<Vec<u8>, String> {
         if !id.starts_with("recording-") || !id.ends_with(".wav") || id.contains(['/', '\\', ':']) || id.contains("..") {
-            return Err("Mã bản thu không hợp lệ".into());
+            return Err("The recording id is not valid".into());
         }
         let path = drafts_dir(self.dir.as_deref())?.join(id);
         if self.capture.as_ref().is_some_and(|c| c.path == path)
-            || std::fs::symlink_metadata(&path).map_err(|e| format!("Lỗi ghi âm: {e}"))?.file_type().is_symlink()
+            || std::fs::symlink_metadata(&path).map_err(|e| format!("Recording error: {e}"))?.file_type().is_symlink()
         {
-            return Err("Không thể khôi phục bản thu này".into());
+            return Err("Could not recover this recording".into());
         }
         let bytes = repair(&path)?;
         self.finished = Some(path);

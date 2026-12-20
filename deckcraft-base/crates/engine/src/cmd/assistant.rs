@@ -71,7 +71,7 @@ fn context(s: &mut Session, p: &Value) -> Result<Value> {
         let res = s.execute("design.ideas", &json!({}))?;
         let count = res.as_array().map(Vec::len).or_else(|| res.get("ideas").and_then(Value::as_array).map(Vec::len)).unwrap_or(0);
         if count == 0 {
-            return Err(bad("ai.context", "Slide hiện tại chưa có gợi ý bố cục tự động (thử trên slide có tiêu đề + chữ hoặc 1 ảnh)"));
+            return Err(bad("ai.context", "This slide has no automatic layout ideas yet (try a slide with a title and text, or one picture)"));
         }
         res
     } else {
@@ -215,19 +215,19 @@ fn apply(s: &mut Session, p: &Value) -> Result<Value> {
 /// Extract readable plain text from uploaded DOCX, UTF-8 TXT, or Markdown bytes.
 pub fn extract_report_bytes(name: &str, bytes: &[u8]) -> std::result::Result<String, String> {
     if bytes.len() > 20_000_000 {
-        return Err("Tệp đính kèm vượt quá 20 MB".into());
+        return Err("The attachment is larger than 20 MB".into());
     }
     let extension = std::path::Path::new(name).extension().and_then(|ext| ext.to_str()).unwrap_or("").to_ascii_lowercase();
     let text = match extension.as_str() {
-        "txt" | "md" => String::from_utf8(bytes.to_vec()).map_err(|_| "Tệp TXT/MD cần dùng bảng mã UTF-8".to_string())?,
+        "txt" | "md" => String::from_utf8(bytes.to_vec()).map_err(|_| "TXT and MD files must use UTF-8 encoding".to_string())?,
         "docx" => docx_text(bytes)?,
-        _ => return Err("Chỉ hỗ trợ tệp .DOCX, .TXT hoặc .MD (chưa hỗ trợ .DOC cũ và .PDF)".into()),
+        _ => return Err("Only .DOCX, .TXT and .MD files are supported (old .DOC and .PDF are not supported yet)".into()),
     };
     if text.len() > 100_000 {
-        return Err("Nội dung trích xuất vượt quá 100 KB; hãy chọn tài liệu ngắn hơn".into());
+        return Err("The extracted text is larger than 100 KB; choose a shorter document".into());
     }
     if text.trim().is_empty() {
-        return Err("Không tìm thấy văn bản đọc được trong tệp đính kèm".into());
+        return Err("No readable text was found in the attachment".into());
     }
     Ok(text)
 }

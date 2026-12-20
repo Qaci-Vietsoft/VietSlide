@@ -212,3 +212,27 @@ fn embedded_catalogs_parse_cleanly() {
         }
     }
 }
+
+/// Messages written in English away from the UI thread (engine errors, the video host, the
+/// recorder) show translated: whole when the catalog has them, else the translated lead before
+/// `": "` with the detail kept; unknown text stays as it is.
+#[test]
+fn host_and_engine_messages_are_translated_when_shown() {
+    let de =
+        fixture_lang("de", "@id\tlanguage.name\tDeutsch\n\tThe MP4 was saved\tMP4 gespeichert\n\tCould not save the MP4\tMP4 nicht gespeichert\n");
+    set_current(de);
+    let shown = [
+        t_message("The MP4 was saved"),
+        t_message("Could not save the MP4: access denied"),
+        t_message("Something new: detail"),
+        crate::app::status_text_for_test(&deckcraft_engine::EngineError::BadParams {
+            cmd: "file.exportVideo".into(),
+            msg: "The MP4 was saved".into(),
+        }),
+    ];
+    set_current(Lang::EN);
+    assert_eq!(shown[0], "MP4 gespeichert");
+    assert_eq!(shown[1], "MP4 nicht gespeichert: access denied");
+    assert_eq!(shown[2], "Something new: detail");
+    assert!(shown[3].contains("MP4 gespeichert") && !shown[3].contains("file.exportVideo"), "{}", shown[3]);
+}

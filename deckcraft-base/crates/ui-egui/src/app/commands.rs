@@ -67,7 +67,7 @@ impl SlideApp {
                 }
             }
             Ok(_) => {}
-            Err(e) => self.set_status(shown.unwrap_or_else(|| format!("⚠ {e}"))),
+            Err(e) => self.set_status(shown.unwrap_or_else(|| format!("⚠ {}", crate::i18n::t_message(e)))),
         }
         if r.is_ok() {
             match id {
@@ -468,13 +468,21 @@ impl SlideApp {
 
 /// A command failure as the status bar shows it: marked with a warning sign (not by colour alone)
 /// and, for a command that can't run now, its reason in the current language without the id.
-fn status_text(error: &deckcraft_engine::EngineError) -> String {
+pub(crate) fn status_text(error: &deckcraft_engine::EngineError) -> String {
     match error {
         deckcraft_engine::EngineError::Disabled(_, reason) => {
             format!("⚠ {}", crate::i18n::fmt(tl!("Not available right now: {reason}"), &[("reason", crate::i18n::t(reason))]))
         }
         deckcraft_engine::EngineError::NoDocument => format!("⚠ {}", tl!("No presentation is open.")),
-        other => format!("⚠ {other}"),
+        // The engine's English reason, translated when the catalog has it; the command id stays
+        // out of the status bar (automation still gets it in the full text).
+        deckcraft_engine::EngineError::BadParams { msg, .. } | deckcraft_engine::EngineError::Other(msg) => {
+            format!("⚠ {}", crate::i18n::t_message(msg))
+        }
+        deckcraft_engine::EngineError::UnknownCommand(id) => format!("⚠ {}", crate::i18n::fmt(tl!("Unknown command `{id}`"), &[("id", id)])),
+        deckcraft_engine::EngineError::Internal(_, reason) => {
+            format!("⚠ {}", crate::i18n::fmt(tl!("Something went wrong; the presentation was kept as it was: {reason}"), &[("reason", reason)]))
+        }
     }
 }
 
