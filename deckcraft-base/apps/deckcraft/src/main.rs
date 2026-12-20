@@ -20,19 +20,20 @@
 mod agent_settings;
 mod app_dirs;
 mod audio;
-mod recording;
-#[cfg(windows)]
-mod video_native;
 #[cfg(test)]
 mod build_channel;
 mod build_flavor;
 #[cfg(all(unix, not(target_os = "macos")))]
 mod display;
+#[cfg(windows)]
+mod export_audio;
 mod launch_profile;
 mod nightly_session;
 mod platform_dir;
 mod process_identity;
 mod profile_root;
+mod recording;
+mod video_native;
 
 use std::sync::{Arc, OnceLock};
 

@@ -76,6 +76,8 @@ craft-deckcraft-format = { git = "https://github.com/storytold/craft-libs", rev 
 craft-rtf = { git = "https://github.com/storytold/craft-libs", rev = "82ae5969349f2f70175011e01983eea32e4ae905", version = "=0.1.0" }
 craft-media = { git = "https://github.com/storytold/craft-libs", rev = "82ae5969349f2f70175011e01983eea32e4ae905", version = "=0.1.0", default-features = false }
 craft-audio = { git = "https://github.com/storytold/craft-libs", rev = "82ae5969349f2f70175011e01983eea32e4ae905", version = "=0.1.0", default-features = false, features = ["opus-decode"] }
+# Band-limited (Kaiser-windowed sinc) sample-rate conversion for the MP4 export's 48 kHz audio.
+craft-audio-dsp = { git = "https://github.com/storytold/craft-libs", rev = "82ae5969349f2f70175011e01983eea32e4ae905", version = "=0.1.0" }
 # H.264, HEVC, VP9 and AV1 decoders.
 craft-video = { git = "https://github.com/storytold/craft-libs", rev = "82ae5969349f2f70175011e01983eea32e4ae905", version = "=0.1.0", default-features = false, features = ["h264-decode", "hevc-decode", "vp9-decode", "av1-decode", "threads"] }
 # WMF, EMF and EMF+ reader.

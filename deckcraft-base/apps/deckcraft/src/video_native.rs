@@ -138,10 +138,6 @@ fn clips(shapes: &[Shape], out: &mut Vec<deckcraft_engine::model::MediaClip>) {
         }
     }
 }
-struct Sound {
-    pcm: deckcraft_media::audio::Pcm,
-    clip: deckcraft_engine::model::MediaClip,
-}
 #[derive(Clone, Copy)]
 struct VideoOptions {
     width: u32,
@@ -191,9 +187,14 @@ fn export_slides(
     }
     let mut encoder = encoder(path, width, height, fps, true)?;
     let started = Instant::now();
-    let mut frame_no = 0u64;
+    // Slides start on frames of one running clock, and audio counts samples on it too (BUG-1201).
+    let bounds = crate::export_audio::boundaries(&durations, fps);
     let result = (|| -> Result<(), String> {
-        for ((index, slide), duration) in slides.iter().zip(durations) {
+        for (k, (index, slide)) in slides.iter().enumerate() {
+            let (first, last) = (bounds[k], bounds[k + 1]);
+            if first == last {
+                continue;
+            }
             let mut media = Vec::new();
             clips(&slide.shapes, &mut media);
             let mut sounds = Vec::new();
@@ -209,7 +210,9 @@ fn export_slides(
                 }
                 let item = doc.media.iter().find(|m| m.id == clip.media).ok_or("Thiếu tệp âm thanh")?;
                 let pcm = deckcraft_media::audio::decode(&item.data).map_err(|e| format!("Không đọc được âm thanh: {e}"))?;
-                sounds.push(Sound { pcm, clip });
+                let params =
+                    deckcraft_media::clip::ClipParams::from_ms(clip.trim_start_ms, clip.trim_end_ms, clip.fade_in_ms, clip.fade_out_ms, clip.volume);
+                sounds.push(crate::export_audio::Track::new(&pcm, params, clip.loop_play)?);
             }
             let mut skip = Vec::new();
             hidden_speakers(&slide.shapes, &mut skip);
@@ -231,41 +234,32 @@ fn export_slides(
                     bgra.extend_from_slice(&[px[2].saturating_add(white), px[1].saturating_add(white), px[0].saturating_add(white), 255]);
                 }
             }
-            let frames = (duration * fps as f64).ceil() as u64;
-            for f in 0..frames {
+            let slide_start = crate::export_audio::frame_sample(first, fps);
+            for frame_no in first..last {
                 if cancel.load(Ordering::Relaxed) {
                     return Err("Đã hủy xuất video".into());
                 }
                 encoder.send_frame_buffer(&bgra, (frame_no * 10_000_000 / fps as u64) as i64).map_err(|e| format!("Lỗi xử lý video: {e}"))?;
-                let mut audio = Vec::with_capacity((48000 / fps * 4) as usize);
-                for sample in (f * 48000 / fps as u64)..((f + 1) * 48000 / fps as u64) {
-                    for ch in 0..2 {
-                        let mut sum = 0.0f32;
-                        for sound in &sounds {
-                            let time = sample as f64 / 48000.0;
-                            let start = sound.clip.trim_start_ms as f64 / 1000.0;
-                            let end = if sound.clip.trim_end_ms > 0 { sound.clip.trim_end_ms as f64 / 1000.0 } else { sound.pcm.duration() };
-                            let span = (end - start).max(0.0);
-                            let t = if sound.clip.loop_play && span > 0.0 { time % span } else { time };
-                            if t < span {
-                                let fadein = sound.clip.fade_in_ms as f64 / 1000.0;
-                                let fadeout = sound.clip.fade_out_ms as f64 / 1000.0;
-                                let gain = if fadein > 0.0 { (t / fadein).min(1.0) } else { 1.0 }
-                                    * if fadeout > 0.0 { ((span - t) / fadeout).min(1.0) } else { 1.0 };
-                                sum += sound.pcm.at(((start + t) * sound.pcm.rate as f64) as usize, ch) * sound.clip.volume as f32 * gain as f32;
-                            }
-                        }
-                        audio.extend_from_slice(&((sum.clamp(-1.0, 1.0) * 32767.0) as i16).to_le_bytes());
+                let (from, to) = (crate::export_audio::frame_sample(frame_no, fps), crate::export_audio::frame_sample(frame_no + 1, fps));
+                let mut audio = Vec::with_capacity((to - from) as usize * 4);
+                for sample in from..to {
+                    let mut mix = [0.0f32; 2];
+                    for sound in &sounds {
+                        let [l, r] = sound.sample(sample - slide_start);
+                        mix[0] += l;
+                        mix[1] += r;
+                    }
+                    for value in mix {
+                        audio.extend_from_slice(&((value.clamp(-1.0, 1.0) * 32767.0) as i16).to_le_bytes());
                     }
                 }
                 encoder.send_audio_buffer(&audio, (frame_no * 10_000_000 / fps as u64) as i64).map_err(|e| format!("Lỗi xử lý video: {e}"))?;
-                frame_no += 1;
                 if let Ok(mut p) = progress.lock() {
-                    p["progress"] = json!((frame_no as f64 / fps as f64 / total).min(0.99));
+                    p["progress"] = json!(((frame_no + 1) as f64 / fps as f64 / total).min(0.99));
                     p["message"] = json!("Đang xuất slide và âm thanh; hiệu ứng động chưa được dựng");
                 }
                 // Pace the upstream encoder's unbounded queue; cancellation checked every 20 ms.
-                let due = Duration::from_secs_f64(frame_no as f64 / fps as f64);
+                let due = Duration::from_secs_f64((frame_no + 1) as f64 / fps as f64);
                 while started.elapsed() < due {
                     if cancel.load(Ordering::Relaxed) {
                         return Err("Đã hủy xuất video".into());
