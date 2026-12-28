@@ -11,6 +11,9 @@ const MAX_PAGES: u32 = 300;
 /// Width or height in pixels of a drawn page, whichever is longer.
 #[cfg(windows)]
 const PAGE_PIXELS: f64 = 2000.0;
+/// Bytes of page pictures kept from one file, so a long scan can't use up the memory.
+#[cfg(windows)]
+const MAX_PICTURE_BYTES: usize = 256 << 20;
 
 pub fn sniff(bytes: &[u8]) -> bool {
     bytes.get(..1024.min(bytes.len())).is_some_and(|head| head.windows(5).any(|w| w == b"%PDF-"))
@@ -20,13 +23,14 @@ pub fn sniff(bytes: &[u8]) -> bool {
 #[cfg(windows)]
 pub fn import(name: &str, bytes: &[u8]) -> Result<(Presentation, Vec<String>)> {
     // WinRT waits for the document; a thread of its own can't stall the window's message loop state.
-    let pages = std::thread::scope(|scope| scope.spawn(|| draw_pages(bytes)).join())
+    let pages = std::thread::scope(|scope| scope.spawn(|| draw_pages(bytes, MAX_PICTURE_BYTES)).join())
         .map_err(|_| EngineError::Other(format!("{name}: the PDF couldn't be read")))?;
     let (pages, total) = pages.map_err(|e| EngineError::Other(format!("{name}: the PDF couldn't be read ({})", e.message())))?;
+    let opened = pages.len();
     let doc = to_slides(pages).ok_or_else(|| EngineError::Other(format!("{name}: the PDF has no pages")))?;
     let mut notes = vec!["Each PDF page was opened as a picture, so its text can't be edited".to_string()];
-    if total > MAX_PAGES {
-        notes.push(format!("Only the first {MAX_PAGES} of {total} pages were opened"));
+    if opened < total as usize {
+        notes.push(format!("The PDF is too large; only its first pages were opened: {opened}/{total}"));
     }
     Ok((doc, notes))
 }
@@ -40,8 +44,10 @@ pub fn import(name: &str, _bytes: &[u8]) -> Result<(Presentation, Vec<String>)> 
 #[cfg(windows)]
 type Page = (f64, f64, Vec<u8>);
 
+/// The first pages, up to `MAX_PAGES` and the one that takes the pictures past `max_bytes`, and how
+/// many the file has.
 #[cfg(windows)]
-fn draw_pages(bytes: &[u8]) -> windows::core::Result<(Vec<Page>, u32)> {
+fn draw_pages(bytes: &[u8], max_bytes: usize) -> windows::core::Result<(Vec<Page>, u32)> {
     use windows::Data::Pdf::{PdfDocument, PdfPageRenderOptions};
     use windows::Storage::Streams::{DataReader, DataWriter, InMemoryRandomAccessStream};
     let stream = InMemoryRandomAccessStream::new()?;
@@ -53,6 +59,7 @@ fn draw_pages(bytes: &[u8]) -> windows::core::Result<(Vec<Page>, u32)> {
     let pdf = PdfDocument::LoadFromStreamAsync(&stream)?.join()?;
     let total = pdf.PageCount()?;
     let mut pages = Vec::new();
+    let mut kept = 0;
     for index in 0..total.min(MAX_PAGES) {
         let page = pdf.GetPage(index)?;
         // The size is in 1/96 inch.
@@ -68,7 +75,11 @@ fn draw_pages(bytes: &[u8]) -> windows::core::Result<(Vec<Page>, u32)> {
         reader.LoadAsync(length)?.join()?;
         let mut png = vec![0; length as usize];
         reader.ReadBytes(&mut png)?;
+        kept += png.len();
         pages.push((w * 0.75, h * 0.75, png));
+        if kept > max_bytes {
+            break;
+        }
     }
     Ok((pages, total))
 }
@@ -124,6 +135,12 @@ mod tests {
         // The page's colours are there: Briefing opens on a dark slide.
         let image = deckcraft_render::render_slide(&loaded.doc, 0, &deckcraft_render::RenderOpts { scale: 0.1, ..Default::default() });
         assert!(image.pixel(3, 3)[..3].iter().all(|c| *c < 120), "{:?}", image.pixel(3, 3));
+        // Pictures past the byte limit stop the reading; the page count still tells what is missing.
+        let (all, total) = super::draw_pages(&pdf, usize::MAX).unwrap();
+        assert_eq!((all.len(), total as usize), (slides, slides));
+        assert!(slides > 1);
+        let (some, total) = super::draw_pages(&pdf, 1).unwrap();
+        assert_eq!((some.len(), total as usize), (1, slides));
         assert!(crate::cmd::file::loaded_file("broken.pdf", b"%PDF-1.7 broken").is_err());
     }
 }

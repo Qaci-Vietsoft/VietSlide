@@ -2025,6 +2025,7 @@ size	Scale Width	Tỉ lệ rộng
 	shadows and effects	bóng đổ và hiệu ứng
 	dashes and arrowheads	nét đứt và đầu mũi tên
 	Each PDF page was opened as a picture, so its text can't be edited.	Mỗi trang PDF được mở thành một ảnh nên không sửa được chữ.
+	The PDF is too large; only its first pages were opened	PDF quá lớn nên chỉ mở được các trang đầu
 	The original file is unchanged; Save asks for a new file.	Tệp gốc không bị thay đổi; khi lưu sẽ tạo tệp mới.
 	ODP basic import: animations, advanced drawing and some formatting may differ. Keep the original file.	Hoạt ảnh, hình vẽ nâng cao và một số định dạng của ODP có thể khác bản gốc.
 	Insert slides from {name} after the current slide:	Chèn slide từ {name} vào sau trang hiện tại:
