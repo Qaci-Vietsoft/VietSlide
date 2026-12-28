@@ -335,6 +335,9 @@ fn adopt_loaded(s: &mut Session, f: LoadedFile) -> Result<Value> {
     let LoadedFile { path, doc, native, damaged } = f;
     let keep_path = native && damaged.is_empty();
     let i = add_opened(s, &path, keep_path.then(|| path.clone()), doc);
+    if !keep_path {
+        s.doc_mut()?.source = Some(path);
+    }
     report_damage(s, &damaged)?;
     let st = s.doc()?;
     Ok(json!({
@@ -834,6 +837,7 @@ fn info(s: &mut Session, _p: &Value) -> Result<Value> {
     Ok(json!({
         "title": st.title(),
         "path": st.path,
+        "source": st.source,
         "format": st.path.as_deref().map(format_for_path),
         "dirty": st.is_dirty(),
         "slides": doc.slides.len(),

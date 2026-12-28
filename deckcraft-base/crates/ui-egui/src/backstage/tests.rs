@@ -774,3 +774,28 @@ fn the_print_page_speaks_the_interface_language() {
     assert!(english.is_empty(), "print page text left in English: {english:?}");
     assert!(h.query_by_label(crate::tl!("Print preview")).is_some(), "the preview is named in Vietnamese");
 }
+
+/// A tester opened an old .odp: it is an unsaved copy, and Info offered no version history for it.
+#[test]
+fn an_unsaved_copy_of_a_file_keeps_that_files_versions() {
+    let dir = temp_dir("source-versions");
+    let path = dir.join("old.pdf-or-odp");
+    std::fs::write(&path, "source").unwrap();
+    let mut session = Session::with_new();
+    session.recovery_dir = Some(dir.join("profile/Recovery"));
+    let path = path.to_string_lossy().into_owned();
+    let doc = (*session.active().unwrap().doc).clone();
+    let loaded = deckcraft_engine::cmd::file::LoadedFile { path: path.clone(), doc, native: false, damaged: Default::default() };
+    let token = session.stage_loaded(loaded);
+    session.execute("file.adopt", &json!({"path": path, "token": token})).unwrap();
+    let mut h = harness(session, Arc::new(ScriptedFiles::new()));
+    h.state_mut().run("app.backstage", json!({"page": Page::Info.id()})).unwrap();
+    h.run_steps(3);
+    assert!(h.query_by_label("Save the presentation to a file first.").is_none());
+    assert!(h.query_by_label_contains("Save creates a new file.").is_some());
+    h.get_by_label("Save Local Version").click();
+    h.run_steps(3);
+    assert!(h.query_by_label("Open Version as Copy").is_some());
+    assert!(h.state().session.active().unwrap().path.is_none());
+    std::fs::remove_dir_all(dir).unwrap();
+}

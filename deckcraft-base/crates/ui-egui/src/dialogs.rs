@@ -17,6 +17,7 @@ mod alt_text;
 mod bullets;
 mod chart_data;
 mod chart_options;
+mod chart_sheet;
 mod choice_forms;
 mod closing;
 mod columns;

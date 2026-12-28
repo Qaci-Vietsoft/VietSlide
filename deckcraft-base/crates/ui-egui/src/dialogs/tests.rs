@@ -284,3 +284,45 @@ fn chart_options_change_the_selected_chart() {
     assert_eq!((format!("{:?}", chart.kind).as_str(), chart.title.as_deref(), chart.legend.as_deref()), ("Doughnut", Some("Doanh thu"), Some("r")));
     assert!(chart.data_labels);
 }
+
+/// The sheet's buttons add named rows and series and take them away.
+#[test]
+fn chart_data_adds_and_deletes_rows_and_series() {
+    let mut session = deckcraft_engine::Session::with_new();
+    session.execute("insert.chart", &json!({"type": "column"})).unwrap();
+    let mut h = export_harness(session, Arc::new(ScriptedFiles::new()));
+    h.run_steps(2);
+    dialog_method(&mut h, "ui.dialog.open", json!({"id": "chartData"})).unwrap();
+    h.run_steps(3);
+    let size = |h: &Harness<'_, SlideApp>| {
+        let doc = h.state().session.active().unwrap();
+        doc.selected_shapes()
+            .into_iter()
+            .find_map(|s| match &s.kind {
+                deckcraft_model::ShapeKind::Chart(chart) => Some((chart.categories.len(), chart.series.len())),
+                _ => None,
+            })
+            .unwrap()
+    };
+    let (rows, series) = size(&h);
+    // A tester added a series and didn't see it: the sheet kept the width of its first columns.
+    let width = |h: &Harness<'_, SlideApp>| h.get_by_label("Chart data").rect().width();
+    let first = width(&h);
+    for n in 1..=12 {
+        h.get_by_label("+ Series").click();
+        h.run_steps(3);
+        assert!(width(&h) > first + 40.0 * n as f32, "{n}: {first} {}", width(&h));
+    }
+    for _ in 0..12 {
+        h.get_by_label("Delete Columns").click();
+        h.run_steps(3);
+    }
+    assert!((width(&h) - first).abs() < 1.0, "{first} {}", width(&h));
+    for button in ["+ Series", "+ Series", "Delete Columns", "+ Row", "+ Row", "+ Row", "Delete Rows"] {
+        h.get_by_label(button).click();
+        h.run_steps(3);
+    }
+    dialog_method(&mut h, "ui.dialog.confirm", json!({"dialog": "top"})).unwrap();
+    h.run_steps(4);
+    assert_eq!(size(&h), (rows + 2, series + 1));
+}

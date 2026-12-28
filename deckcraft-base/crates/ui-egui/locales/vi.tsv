@@ -196,6 +196,7 @@
 	9 slides per page	9 trang chiếu mỗi trang giấy
 	Save as type:	Loại tệp:
 	Not saved yet	Chưa lưu
+	Opened from {file}. Save creates a new file.	Mở từ {file}. Khi lưu sẽ tạo tệp mới.
 	Print Layout	Bố cục in
 	Full Page Slides	Trang chiếu toàn trang
 	Handouts	Bản phân phát
@@ -225,6 +226,10 @@
 	+ Add	+ Thêm
 	+ Row	+ Hàng
 	+ Series	+ Chuỗi
+	Category {n}	Danh mục {n}
+	Series {n}	Chuỗi {n}
+	“{value}” isn't a number.	“{value}” không phải là số.
+	Type in the empty row or column to add one. Drag a selection by its border to move it, or a column's edge to resize it.	Gõ vào hàng hoặc cột trống để thêm mới. Kéo viền vùng chọn để di chuyển ô, kéo mép cột để đổi độ rộng.
 	3-D	3D
 	3-D Format	Định dạng 3D
 	3-D Rotation	Xoay 3D

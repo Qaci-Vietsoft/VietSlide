@@ -78,12 +78,19 @@ pub(super) fn info(app: &mut SlideApp, ui: &mut Ui, _cx: &mut BodyCx<'_>, bs: &m
     let title = super::studio_home::clean_title(v.get("title").and_then(Value::as_str).unwrap_or(""));
     let dirty = v.get("dirty").and_then(Value::as_bool).unwrap_or(false);
     // List the saved versions when Info first shows this file: one engine call, not one per frame.
-    if bs.versions_for != path {
-        bs.versions_for.clone_from(&path);
-        bs.versions = if path.is_some() { app.session.execute("file.versions.list", &json!({})).ok() } else { None };
+    // An unsaved copy of a file (another program's ODP, a PDF) shows that file's history.
+    let source = v.get("source").and_then(Value::as_str).filter(|_| path.is_none()).map(str::to_string);
+    let history = path.clone().or_else(|| source.clone());
+    if bs.versions_for != history {
+        bs.versions_for.clone_from(&history);
+        bs.versions = if history.is_some() { app.session.execute("file.versions.list", &json!({})).ok() } else { None };
     }
     Text::new(title).role(TypeRole::Display).tone(Tone::Accent).show(ui);
     Text::new(path.as_deref().unwrap_or(tl!("Not saved yet")).to_string()).shade(Shade::Muted).show(ui);
+    if let Some(source) = &source {
+        let opened = crate::i18n::fmt(tl!("Opened from {file}. Save creates a new file."), &[("file", source)]);
+        Text::new(opened).shade(Shade::Muted).show(ui);
+    }
     if let Some(path) = &path {
         Row::new().wrap(true).show(ui, |ui, _| {
             // Plain egui buttons, as for the version history below: labels are never cut short.
@@ -128,7 +135,7 @@ pub(super) fn info(app: &mut SlideApp, ui: &mut Ui, _cx: &mut BodyCx<'_>, bs: &m
             // labels are never cut short with an ellipsis.
             ui.horizontal_wrapped(|ui| {
                 let save = ui
-                    .add_enabled(path.is_some(), egui::Button::new(tl!("Save Local Version")).wrap_mode(egui::TextWrapMode::Extend))
+                    .add_enabled(history.is_some(), egui::Button::new(tl!("Save Local Version")).wrap_mode(egui::TextWrapMode::Extend))
                     .on_disabled_hover_text(tl!("Save the presentation to a file first."));
                 if save.clicked() {
                     match app.session.execute("file.versions.snapshot", &json!({})) {
@@ -146,7 +153,7 @@ pub(super) fn info(app: &mut SlideApp, ui: &mut Ui, _cx: &mut BodyCx<'_>, bs: &m
                     }
                 }
             });
-            if path.is_none() {
+            if history.is_none() {
                 Text::new(tl!("Save the presentation to a file first.")).shade(Shade::Muted).show(ui);
             }
             let mut delete_id = None;

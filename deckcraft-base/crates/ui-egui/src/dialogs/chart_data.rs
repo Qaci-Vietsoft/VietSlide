@@ -1,16 +1,18 @@
+use std::collections::BTreeMap;
 use std::sync::{Arc, Mutex};
 
+use craft::behavior::EditEvent;
 use craft::i18n::Word;
-use craft::table::ui::grid::{CellAt, CellGrid, GridModel, GridState, LineIndex};
-use craft::ui::buttons::Button;
-use craft::ui::contract::{Bind, PaintUi, Show as _, ShowContainer as _, clicked};
+use craft::table::ui::grid::{CellAt, CellGrid, CellRange, CellSelection, ColumnEdges, GridEdit, GridModel, GridState, LineIndex};
+use craft::ui::contract::{Bind, PaintUi};
 use craft::ui::dialog::DialogHost;
-use craft::ui::layout_components::{Row, Stack};
 use craft::ui::patterns::form_dialogs::{DialogFields, FieldValue, HostedParamDialog, Param, ParamDialog, ParamKind, ParamLayout, ParamResult};
 use craft::ui::primitives::TextRun;
 use craft::ui::runtime::env::Env;
 use craft::ui::style::TypeRole;
 use serde_json::{Value, json};
+
+use super::chart_sheet::{Block, Sheet, number};
 
 fn grid_value(fields: &DialogFields) -> Result<Vec<Vec<String>>, String> {
     fields
@@ -20,23 +22,43 @@ fn grid_value(fields: &DialogFields) -> Result<Vec<Vec<String>>, String> {
         .ok_or_else(|| "Chart data must be rows of text cells".to_owned())
 }
 
+/// How wide the sheet shows, in points; the dialog is as wide as its rows.
+const SHEET_WIDTH: f32 = 680.0;
+
+/// What the sheet keeps while the dialog is open.
+#[derive(Default)]
+struct View {
+    grid: GridState,
+    /// Column widths the user dragged; the others fit their text.
+    widths: BTreeMap<u32, f32>,
+    /// Scroll to the last column on the next pass.
+    show_end: bool,
+}
+
 struct ChartGrid {
-    cells: Vec<Vec<String>>,
+    sheet: Sheet,
     rows: LineIndex,
     columns: LineIndex,
     pad: f32,
 }
 
 impl ChartGrid {
-    fn new(cells: Vec<Vec<String>>, env: &Env) -> Self {
-        let rows = cells.len() as u32;
-        let columns = cells.iter().map(Vec::len).max().unwrap_or_default() as u32;
-        Self {
-            cells,
-            rows: LineIndex::uniform(env.tokens.typography.body.line_height, rows),
-            columns: LineIndex::uniform(env.tokens.size.length.number.sm, columns),
-            pad: env.tokens.space.gap.inline,
+    /// One empty row and column follow the data, to type new ones in.
+    fn new(sheet: Sheet, widths: &BTreeMap<u32, f32>, ui: &egui::Ui) -> Self {
+        let env = Env::of(ui);
+        let pad = env.tokens.space.gap.inline;
+        let narrow = env.tokens.size.length.number.sm;
+        let font = egui::TextStyle::Body.resolve(ui.style());
+        let mut columns = LineIndex::uniform(narrow, sheet.columns() as u32 + 1);
+        for column in 0..sheet.columns() {
+            let text = |row: &Vec<String>| ui.painter().layout_no_wrap(row[column].clone(), font.clone(), egui::Color32::BLACK).size().x;
+            let fitted = sheet.0.iter().take(200).map(text).fold(0.0, f32::max) + 4.0 * pad;
+            columns.set(column as u32, fitted.clamp(narrow, 3.0 * narrow));
         }
+        for (column, width) in widths {
+            columns.set(*column, *width);
+        }
+        Self { rows: LineIndex::uniform(env.tokens.typography.body.line_height + pad, sheet.rows() as u32 + 1), columns, sheet, pad }
     }
 }
 
@@ -50,7 +72,7 @@ impl GridModel for ChartGrid {
     }
 
     fn last_used(&self) -> CellAt<u32> {
-        CellAt::new(self.rows.count().saturating_sub(1), self.columns.count().saturating_sub(1))
+        CellAt::new(self.sheet.rows().saturating_sub(1) as u32, self.sheet.columns().saturating_sub(1) as u32)
     }
 
     fn paint_cell(&self, ui: &mut PaintUi<'_>, rect: egui::Rect, cell: CellAt<u32>, zoom: f32) {
@@ -60,8 +82,48 @@ impl GridModel for ChartGrid {
     }
 
     fn cell_text(&self, cell: CellAt<u32>) -> String {
-        self.cells.get(cell.row as usize).and_then(|row| row.get(cell.column as usize)).cloned().unwrap_or_default()
+        self.sheet.text(cell.row as usize, cell.column as usize).to_owned()
     }
+}
+
+fn block(range: &CellRange<u32>) -> Block {
+    let rows = range.first.min(range.last) as usize..range.first.max(range.last) as usize + 1;
+    Block { rows, columns: range.columns.start as usize..range.columns.end as usize }
+}
+
+/// Carries out what the sheet asked for with `selected` selected; a dragged width goes to `widths`.
+fn apply(sheet: &mut Sheet, edits: &[GridEdit], selected: &Block, widths: &mut BTreeMap<u32, f32>, ctx: &egui::Context) {
+    for edit in edits {
+        match edit {
+            GridEdit::Clear => sheet.clear(selected),
+            GridEdit::Copy => ctx.copy_text(sheet.to_text(selected)),
+            GridEdit::Cut => {
+                ctx.copy_text(sheet.to_text(selected));
+                sheet.clear(selected);
+            }
+            GridEdit::Paste(text) => sheet.paste_text(selected.rows.start, selected.columns.start, text),
+            GridEdit::MoveCells { to: EditEvent::Commit { after: to, .. }, .. } => {
+                sheet.move_block(selected, to.row as usize, to.column as usize);
+            }
+            GridEdit::Fill { range: EditEvent::Commit { after: range, .. }, .. } => {
+                sheet.fill(selected, &block(range));
+            }
+            GridEdit::ResizeColumn { column, width, .. } => {
+                if let Some(width) = width.value() {
+                    widths.insert(*column, width.max(24.0));
+                }
+            }
+            GridEdit::AutoFitColumn { column, .. } => {
+                widths.remove(column);
+            }
+            _ => {}
+        }
+    }
+}
+
+/// A button as wide as its label, so Vietnamese is never cut short.
+fn tool(ui: &mut egui::Ui, label: &str, enabled: bool) -> bool {
+    ui.add_enabled(enabled, egui::Button::new(label).wrap_mode(egui::TextWrapMode::Extend)).clicked()
 }
 
 /// Opens the selected chart's categories and series as an editable sheet.
@@ -88,42 +150,70 @@ pub(crate) fn open(app: &crate::SlideApp, ctx: &egui::Context, _params: &Value) 
         cells.push(std::iter::once(category.clone()).chain(values).collect());
     }
     let fields = DialogFields::from_pairs([("id", FieldValue::Int(i64::from(id.0))), ("grid", FieldValue::Json(json!(cells)))]);
-    let state = Arc::new(Mutex::new(GridState::default()));
+    let state = Arc::new(Mutex::new(View::default()));
     let grid = Param::custom("grid", Word::plain("Chart data"), move |ui, fields, custom| {
-        Stack::new()
-            .show(ui, |ui, _| {
-                let Ok(cells) = grid_value(fields) else {
-                    custom.unparsed(true);
-                    return;
-                };
-                let mut model = ChartGrid::new(cells, &Env::of(ui));
-                let mut changed = false;
-                let mut state = state.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
-                // Every row shows, as the dialog's other rows do; the dialog's body scrolls a long sheet.
-                let out = CellGrid::new(Word::plain("Chart data"), &model, &mut state).headings(false).natural_height(true).show_sheet(ui);
-                if let Some(edit) = out.committed
-                    && let Some(cell) = model.cells.get_mut(edit.cell.row as usize).and_then(|row| row.get_mut(edit.cell.column as usize))
-                {
-                    changed |= *cell != edit.text;
-                    *cell = edit.text;
+        // Not a `Stack`: it keeps its first width until its height changes, and hid an added series.
+        ui.vertical(|ui| {
+            let Ok(cells) = grid_value(fields) else {
+                custom.unparsed(true);
+                return;
+            };
+            let mut view = state.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
+            let View { grid, widths, show_end } = &mut *view;
+            let mut sheet = Sheet::new(cells);
+            let before = sheet.clone();
+            let model = ChartGrid::new(sheet.clone(), widths, ui);
+            // A move or a fill starts from what was selected before the grid follows it.
+            let selected = grid.selection.current().map_or(Block { rows: 0..1, columns: 0..1 }, block);
+            // Every row shows, as the dialog's other rows do; the dialog's body scrolls a long sheet.
+            // More columns than fit scroll sideways, and an added one is brought into view.
+            let room = ui.available_width().min(SHEET_WIDTH);
+            let scroll = egui::ScrollArea::horizontal().id_salt("chart data").max_width(room).auto_shrink([false, true]).show(ui, |ui| {
+                ui.set_width(model.columns.total() as f32);
+                let out = CellGrid::new(Word::plain("Chart data"), &model, grid)
+                    .headings(false)
+                    .column_edges(ColumnEdges::Cells)
+                    .natural_height(true)
+                    .show_sheet(ui);
+                if std::mem::take(show_end) {
+                    let end = ui.min_rect().right_top();
+                    ui.scroll_to_rect(egui::Rect::from_min_size(end, egui::Vec2::ZERO), None);
                 }
-                Row::new().show(ui, |ui, _| {
-                    if clicked(&Button::new(Word::plain(tl!("+ Row"))).show(ui)) {
-                        model.cells.push(vec![String::new(); model.columns.count() as usize]);
-                        changed = true;
-                    }
-                    if clicked(&Button::new(Word::plain(tl!("+ Series"))).show(ui)) {
-                        changed |= !model.cells.is_empty();
-                        for row in &mut model.cells {
-                            row.push(String::new());
-                        }
-                    }
-                });
-                if changed {
-                    fields.set("grid", FieldValue::Json(json!(model.cells)));
+                out
+            });
+            let out = scroll.inner;
+            if let Some(edit) = &out.committed {
+                sheet.set(edit.cell.row as usize, edit.cell.column as usize, edit.text.clone());
+            }
+            apply(&mut sheet, &out.edits, &selected, widths, ui.ctx());
+            let selected = grid.selection.current().map_or(selected, block);
+            ui.add_space(6.0);
+            ui.horizontal_wrapped(|ui| {
+                if tool(ui, tl!("+ Row"), true) {
+                    sheet.add_row();
+                    grid.selection = CellSelection::cell(CellAt::new(sheet.rows() as u32 - 1, 0));
                 }
-            })
-            .output
+                if tool(ui, tl!("+ Series"), true) {
+                    sheet.add_column();
+                    *show_end = true;
+                    grid.selection = CellSelection::cell(CellAt::new(0, sheet.columns() as u32 - 1));
+                }
+                if tool(ui, tl!("Delete Rows"), !sheet.removable_rows(&selected).is_empty()) {
+                    sheet.remove_rows(&selected);
+                    grid.selection = CellSelection::cell(CellAt::new(selected.rows.start.min(sheet.rows() - 1) as u32, 0));
+                }
+                if tool(ui, tl!("Delete Columns"), !sheet.removable_columns(&selected).is_empty()) {
+                    sheet.remove_columns(&selected);
+                    widths.clear();
+                    grid.selection = CellSelection::cell(CellAt::new(0, selected.columns.start.min(sheet.columns() - 1) as u32));
+                }
+            });
+            if sheet != before {
+                fields.set("grid", FieldValue::Json(json!(sheet.0)));
+                ui.ctx().request_repaint();
+            }
+        })
+        .response
     })
     .full_width();
     // The rows are built on each pass, so their translated labels follow a language switch.
@@ -132,18 +222,31 @@ pub(crate) fn open(app: &crate::SlideApp, ctx: &egui::Context, _params: &Value) 
             Param::new("id", "", ParamKind::int(None, None, i64::from(id.0))).shown(false),
             Param::read_only_text("hint", "", Word::plain(tl!("Edit the data: first row = series names, first column = categories."))).full_width(),
             grid.clone(),
+            Param::read_only_text(
+                "tips",
+                "",
+                Word::plain(tl!(
+                    "Type in the empty row or column to add one. Drag a selection by its border to move it, or a column's edge to resize it."
+                )),
+            )
+            .full_width(),
         ];
         ParamDialog::new("chartData", Word::plain(tl!("Chart Data")), rows)
             .values(Bind::bound(fields))
             .layout(ParamLayout::Document)
             .caption_column(true)
+            .shaped(|dialog| dialog.resizable(true))
     })
 }
 
 /// Applies the confirmed sheet to its chart, returning any command refusal to the held form.
 pub(crate) fn finish(app: &mut crate::SlideApp, result: &ParamResult, _host: &mut DialogHost) -> Result<(), String> {
     let Some(id) = result.fields.int("id") else { return Ok(()) };
-    let cells = grid_value(&result.fields)?;
+    let sheet = Sheet::new(grid_value(&result.fields)?);
+    if let Some(value) = sheet.bad_value() {
+        return Err(crate::i18n::fmt(tl!("“{value}” isn't a number."), &[("value", value)]));
+    }
+    let cells = sheet.0;
     let categories: Vec<_> = cells.iter().skip(1).map(|row| row.first().cloned().unwrap_or_default()).collect();
     let series: Vec<_> = cells
         .first()
@@ -152,7 +255,7 @@ pub(crate) fn finish(app: &mut crate::SlideApp, result: &ParamResult, _host: &mu
         .skip(1)
         .enumerate()
         .map(|(at, name)| {
-            let values: Vec<_> = cells.iter().skip(1).map(|row| row.get(at + 1).and_then(|cell| cell.trim().parse::<f64>().ok())).collect();
+            let values: Vec<_> = cells.iter().skip(1).map(|row| row.get(at + 1).and_then(|cell| number(cell))).collect();
             json!({"name": name, "values": values})
         })
         .collect();

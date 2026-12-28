@@ -224,6 +224,9 @@ pub struct DocState {
     pub selection: Selection,
     pub history: History,
     pub path: Option<String>,
+    /// The file an unsaved copy was opened from (another program's ODP, a PDF, a damaged file).
+    /// Save never writes to it; the local version history is kept under it until there is a `path`.
+    pub source: Option<String>,
     pub revision: u64,
     pub saved_doc: Arc<Presentation>,
     pub interaction: Option<Interaction>,
@@ -268,6 +271,7 @@ impl DocState {
             selection: Selection::default(),
             history: History { limit: 500, ..Default::default() },
             path,
+            source: None,
             revision: 1,
             interaction: None,
             uid: next_uid(),
@@ -281,6 +285,10 @@ impl DocState {
             notes_run: None,
             notes_before: None,
         }
+    }
+    /// The file the local version history belongs to.
+    pub fn history_path(&self) -> Option<&str> {
+        self.path.as_deref().or(self.source.as_deref())
     }
     pub fn is_dirty(&self) -> bool {
         !Arc::ptr_eq(&self.doc, &self.saved_doc)

@@ -20,7 +20,7 @@ fn hash(bytes: &[u8]) -> String {
 
 fn directory(s: &Session) -> Result<PathBuf> {
     let doc = s.active().ok_or(EngineError::NoDocument)?;
-    directory_for(s, doc.path.as_deref())
+    directory_for(s, doc.history_path())
 }
 
 fn directory_for(s: &Session, path: Option<&str>) -> Result<PathBuf> {
@@ -56,7 +56,7 @@ pub fn list(s: &Session) -> Result<Value> {
 
 pub fn snapshot(s: &Session) -> Result<Value> {
     let doc = s.active().ok_or(EngineError::NoDocument)?;
-    save_snapshot(s, doc.path.as_deref(), &doc.doc)
+    save_snapshot(s, doc.history_path(), &doc.doc)
 }
 
 /// Also used by the host's asynchronous save completion, with exactly the saved snapshot.
@@ -186,6 +186,36 @@ mod tests {
             reopened.execute("file.open", &json!({"path": path})).unwrap();
             assert_eq!(list(&reopened).unwrap()["versions"].as_array().unwrap().len(), 1, "{format}");
         }
+        std::fs::remove_dir_all(root).unwrap();
+    }
+
+    /// An older or another program's ODP opens as an unsaved copy, but its history is still there
+    /// the next time the same file is opened, and the file itself isn't touched.
+    #[test]
+    fn versions_belong_to_the_file_an_unsaved_copy_came_from() {
+        let root = std::env::temp_dir().join(format!("vietslide-version-source-{}-{}", std::process::id(), crate::recovery::instance_id()));
+        std::fs::create_dir_all(&root).unwrap();
+        let path = root.join("old.odp");
+        let mut s = Session { recovery_dir: Some(root.join("Recovery")), ..Session::default() };
+        s.execute("file.new", &json!({})).unwrap();
+        let (bytes, _) = crate::cmd::file::save_bytes_simplified(&s.active().unwrap().doc, "odp").unwrap();
+        let open = |s: &mut Session| {
+            let doc = crate::cmd::file::open_presentation("old.odp", &bytes).unwrap();
+            let damaged = crate::cmd::file::Damage { warnings: vec!["Other program".into()], converted: true, ..Default::default() };
+            let path = path.to_string_lossy().into_owned();
+            let token = s.stage_loaded(crate::cmd::file::LoadedFile { path: path.clone(), doc, native: false, damaged });
+            s.execute("file.adopt", &json!({"path": path, "token": token})).unwrap();
+        };
+        std::fs::write(&path, &bytes).unwrap();
+        open(&mut s);
+        assert!(s.active().unwrap().path.is_none(), "Save must ask for a new file");
+        assert_eq!(s.execute("file.versions.snapshot", &json!({})).unwrap()["created"], true);
+        let mut again = Session { recovery_dir: Some(root.join("Recovery")), ..Session::default() };
+        open(&mut again);
+        let rows = again.execute("file.versions.list", &json!({})).unwrap();
+        assert_eq!(rows["versions"].as_array().unwrap().len(), 1);
+        again.execute("file.versions.open", &json!({"id": rows["versions"][0]["id"]})).unwrap();
+        assert_eq!(std::fs::read(&path).unwrap(), bytes);
         std::fs::remove_dir_all(root).unwrap();
     }
 }
