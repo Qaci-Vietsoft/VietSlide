@@ -4,7 +4,7 @@ use std::rc::Rc;
 use std::sync::Arc;
 
 use craft::host::{PickId, PickRequest, Picked, WriteIntent};
-use deckcraft_engine::cmd::file::{WRITABLE_EXTENSIONS, format_for_path, mark_saved_snapshot, save_bytes, writable_format_for_path};
+use deckcraft_engine::cmd::file::{WRITABLE_EXTENSIONS, format_for_path, mark_saved_snapshot, save_bytes_simplified, writable_format_for_path};
 use deckcraft_model::Presentation;
 
 use super::{FilePlace, FilePurpose, FileTarget, LocatedPlace, RECENT_MAX, SlideApp, Target, UiRequest, Value, ViewMode, json, media};
@@ -43,6 +43,31 @@ pub(crate) struct SaveTransfer {
     write_on_answer: bool,
     save_as: bool,
     batch: Rc<RefCell<SaveBatch>>,
+    /// What the file type couldn't hold as it was; told to the user with "Saved".
+    changes: Rc<RefCell<String>>,
+}
+
+/// Files ready to write, and what their type couldn't hold as it was.
+struct Encoded {
+    files: Vec<(String, Vec<u8>)>,
+    changes: String,
+}
+
+/// The bytes of `doc` in `format`, and what an ODP file keeps only as pictures or not at all.
+fn file_bytes(doc: &Presentation, format: &str) -> Result<(Vec<u8>, String), String> {
+    let (bytes, changes) = save_bytes_simplified(doc, format).map_err(|e| e.to_string())?;
+    let list = |names: &std::collections::BTreeSet<&'static str>| names.iter().map(|n| crate::i18n::t(n)).collect::<Vec<_>>().join(", ");
+    let mut told = Vec::new();
+    if !changes.pictures.is_empty() {
+        told.push(crate::i18n::fmt(tl!("Kept as pictures in ODP: {items}."), &[("items", &list(&changes.pictures))]));
+    }
+    if !changes.dropped.is_empty() {
+        told.push(crate::i18n::fmt(tl!("Not kept in ODP: {items}."), &[("items", &list(&changes.dropped))]));
+    }
+    if !told.is_empty() {
+        told.push(tl!("Save as PPTX to keep everything.").to_owned());
+    }
+    Ok((bytes, told.join(" ")))
 }
 
 struct SaveBatch {
@@ -76,6 +101,13 @@ fn captures_shapes(command: &str) -> bool {
     matches!(command, "shape.fill" | "picture.change")
 }
 
+/// What File › Open lists together. Only Windows brings a PDF engine that can draw the pages.
+const OPENABLE: &[&str] = if cfg!(windows) {
+    &["deckcraft", "pptx", "potx", "ppsx", "ppt", "pot", "pps", "odp", "pdf"]
+} else {
+    &["deckcraft", "pptx", "potx", "ppsx", "ppt", "pot", "pps", "odp"]
+};
+
 fn open_request(purpose: &str) -> PickRequest {
     let request = PickRequest::open(purpose);
     match purpose {
@@ -86,8 +118,9 @@ fn open_request(purpose: &str) -> PickRequest {
         "theme" => request.filter("Themes and presentations", &["thmx", "pptx", "potx", "ppsx"]).filter("Office Theme", &["thmx"]),
         "report" => request.filter(tl!("Documents (.docx, .txt, .md)"), &["docx", "txt", "md"]),
         _ => request
-            .filter("Presentations", &["deckcraft", "pptx", "potx", "ppsx", "ppt", "pot", "pps", "odp"])
+            .filter("Presentations", OPENABLE)
             .filter("OpenDocument Presentation", &["odp"])
+            .filter("PDF", if cfg!(windows) { &["pdf"] } else { &[] })
             .filter("VietSlide", &["deckcraft"])
             .filter("PowerPoint", &["pptx", "potx", "ppsx"])
             .filter("PowerPoint 97-2003", &["ppt", "pot", "pps"])
@@ -113,6 +146,8 @@ fn is_presentation_name(lower: &str) -> bool {
         || lower.ends_with(".ppt")
         || lower.ends_with(".pot")
         || lower.ends_with(".pps")
+        || lower.ends_with(".odp")
+        || lower.ends_with(".pdf")
 }
 
 /// File → Open keeps the requested operation: a presentation opens, an outline becomes slides.
@@ -242,6 +277,7 @@ impl SlideApp {
             other => return self.file_failure(format!("VietSlide can't export “{other}”")),
         };
         let suggested = self.suggested_name(ext);
+        let mut changes = String::new();
         let files = match format {
             "png" | "jpeg" => {
                 let transparent = extra.get("transparentBackground").and_then(Value::as_bool).unwrap_or(false);
@@ -249,17 +285,20 @@ impl SlideApp {
             }
             _ => {
                 let bytes = match format {
-                    "pdf" => deckcraft_engine::cmd::file::pdf_bytes(&doc, &extra),
-                    "gif" => deckcraft_engine::cmd::file::gif_bytes(&doc, &extra),
-                    other => save_bytes(&doc, other),
+                    "pdf" => deckcraft_engine::cmd::file::pdf_bytes(&doc, &extra).map_err(|e| e.to_string()),
+                    "gif" => deckcraft_engine::cmd::file::gif_bytes(&doc, &extra).map_err(|e| e.to_string()),
+                    other => file_bytes(&doc, other).map(|(bytes, told)| {
+                        changes = told;
+                        bytes
+                    }),
                 };
                 match bytes {
                     Ok(bytes) => vec![(suggested.clone(), bytes)],
-                    Err(e) => return self.file_failure(e.to_string()),
+                    Err(e) => return self.file_failure(e),
                 }
             }
         };
-        self.submit_save(uid, None, files, &suggested, false, instance)
+        self.submit_save(uid, None, Encoded { files, changes }, &suggested, false, instance)
     }
 
     /// File › Print: VietSlide prints through a PDF. On the desktop the PDF (with the Print page's
@@ -412,7 +451,7 @@ impl SlideApp {
         match result {
             Ok(()) => {
                 self.reuse_target = None;
-                self.set_status(format!("Inserted {} slides", picked.len()));
+                self.set_status(crate::i18n::fmt(tl!("Inserted {n} slides"), &[("n", &picked.len().to_string())]));
                 Ok(())
             }
             Err(e) => {
@@ -465,11 +504,11 @@ impl SlideApp {
             _ => "deckcraft",
         };
         let name = self.suggested_name(ext);
-        let bytes = match save_bytes(&snapshot, ext) {
-            Ok(bytes) => bytes,
-            Err(e) => return self.file_failure(e.to_string()),
+        let (bytes, changes) = match file_bytes(&snapshot, ext) {
+            Ok(encoded) => encoded,
+            Err(e) => return self.file_failure(e),
         };
-        self.submit_save(uid, Some(snapshot), vec![(name.clone(), bytes)], &name, true, instance)
+        self.submit_save(uid, Some(snapshot), Encoded { files: vec![(name.clone(), bytes)], changes }, &name, true, instance)
     }
 
     /// Save every dirty document; outstanding tickets are retained without resubmission.
@@ -546,7 +585,7 @@ impl SlideApp {
                 UiRequest::Dialog { id, params } => self.open_dialog(&id, params),
                 UiRequest::Pane { id } => self.ui.pane = Some(id),
                 UiRequest::StartShow { from } => self.start_show(from, false),
-                UiRequest::Message { text } => self.set_status(crate::i18n::t_message(&text)),
+                UiRequest::Message { text } => self.set_status(text.lines().map(crate::i18n::t_message).collect::<Vec<_>>().join(" ")),
                 UiRequest::PickFile { purpose } => {
                     if purpose == "saveAs" {
                         self.save_as_dialog("deckcraft");
@@ -867,10 +906,10 @@ impl SlideApp {
             self.set_status(format!("VietSlide can't save {original} in its file type; choose a name to save a copy as .{ext}"));
             own = None;
         }
-        let bytes = match save_bytes(&snapshot, format) {
-            Ok(bytes) => bytes,
+        let (bytes, changes) = match file_bytes(&snapshot, format) {
+            Ok(encoded) => encoded,
             Err(e) => {
-                let outcome = self.file_failure(e.to_string());
+                let outcome = self.file_failure(e);
                 self.save_settled(uid, outcome.clone());
                 return outcome;
             }
@@ -879,12 +918,18 @@ impl SlideApp {
             && let Some(path) = own.as_ref()
         {
             let batch = Rc::new(RefCell::new(SaveBatch { uid, remaining: 1, outcome: SaveOutcome::Saved, instance: None, deferred: false }));
-            let transfer =
-                SaveTransfer { snapshot: Some(snapshot), files: vec![(name, bytes)], write_on_answer: true, save_as: false, batch: batch.clone() };
+            let transfer = SaveTransfer {
+                snapshot: Some(snapshot),
+                files: vec![(name, bytes)],
+                write_on_answer: true,
+                save_as: false,
+                batch: batch.clone(),
+                changes: Rc::new(RefCell::new(changes)),
+            };
             self.finish_save(transfer, Picked::Saved { path: PathBuf::from(path), file_type: None });
             return batch.borrow().outcome.clone();
         }
-        self.submit_save(uid, Some(snapshot), vec![(name.clone(), bytes)], &name, own.is_none(), None)
+        self.submit_save(uid, Some(snapshot), Encoded { files: vec![(name.clone(), bytes)], changes }, &name, own.is_none(), None)
     }
 
     /// Delivers terminal outcomes to the closing pump, which owns all guard transitions.
@@ -919,11 +964,12 @@ impl SlideApp {
         &mut self,
         uid: u64,
         snapshot: Option<Arc<Presentation>>,
-        files: Vec<(String, Vec<u8>)>,
+        Encoded { files, changes }: Encoded,
         suggested: &str,
         save_as: bool,
         instance: Option<Arc<()>>,
     ) -> SaveOutcome {
+        let changes = Rc::new(RefCell::new(changes));
         if files.is_empty() {
             return self.file_failure("There are no slides to export".into());
         }
@@ -953,6 +999,7 @@ impl SlideApp {
                         write_on_answer: false,
                         save_as,
                         batch: batch.clone(),
+                        changes: changes.clone(),
                     }),
                 });
                 tickets.push(ticket);
@@ -962,7 +1009,7 @@ impl SlideApp {
             self.pending_files.push(PendingFile {
                 ticket,
                 target,
-                operation: FileOperation::Save(SaveTransfer { snapshot, files, write_on_answer: true, save_as, batch: batch.clone() }),
+                operation: FileOperation::Save(SaveTransfer { snapshot, files, write_on_answer: true, save_as, batch: batch.clone(), changes }),
             });
             tickets.push(ticket);
         }
@@ -998,7 +1045,8 @@ impl SlideApp {
                 });
                 match result {
                     Ok(()) => {
-                        self.set_status(format!("Saved {}", path.display()));
+                        let changes = transfer.changes.borrow();
+                        self.set_status(format!("Saved {}{}{changes}", path.display(), if changes.is_empty() { "" } else { ". " }));
                         SaveOutcome::Saved
                     }
                     Err(e) => self.file_failure(format!("Couldn't save {name}: {e}")),
@@ -1059,7 +1107,9 @@ impl SlideApp {
                         bytes
                     } else {
                         // The picker may choose a different writable extension; the captured snapshot stays fixed.
-                        encoded = save_bytes(snapshot, format).map_err(|e| e.to_string())?;
+                        let (bytes, changes) = file_bytes(snapshot, format)?;
+                        *transfer.changes.borrow_mut() = changes;
+                        encoded = bytes;
                         &encoded
                     }
                 }

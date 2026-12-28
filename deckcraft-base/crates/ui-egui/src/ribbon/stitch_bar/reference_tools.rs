@@ -34,6 +34,39 @@ fn item(app: &mut SlideApp, ui: &mut Ui, label: &str, command: &str, params: Val
     }
 }
 
+/// Every chart type; runs `command` with the one picked and says whether it worked.
+fn chart_types(app: &mut SlideApp, ui: &mut Ui, command: &str) -> bool {
+    let enabled = commands::resolve(ui.ctx(), command).enabled;
+    let mut done = false;
+    egui::ScrollArea::vertical().max_height(420.0).show(ui, |ui| {
+        for kind in super::super::insert::chart_menu_types() {
+            let Some(kind) = kind else {
+                ui.separator();
+                continue;
+            };
+            if ui.add_enabled(enabled, egui::Button::new(crate::i18n::t(kind.label())).frame(false)).clicked() {
+                done = app.run(command, json!({"type": format!("{kind:?}")})).is_ok();
+                ui.close();
+            }
+        }
+    });
+    done
+}
+
+/// Insert slides of another presentation, in this one's design or keeping their own.
+fn reuse_slides(app: &mut SlideApp, ui: &mut Ui) {
+    let desktop = app.host.files().can_pick();
+    for (label, keep) in [(tl!("Reuse Slides…"), false), (tl!("Reuse Slides (Keep Source Formatting)…"), true)] {
+        let button = ui
+            .add_enabled(desktop, egui::Button::new(label).frame(false))
+            .on_disabled_hover_text(tl!("Choosing a presentation to reuse needs the desktop app"));
+        if button.clicked() {
+            let _ = app.run("app.reuseSlidesDialog", json!({"keepFormatting": keep}));
+            ui.close();
+        }
+    }
+}
+
 /// Use document layout IDs: imported decks can contain custom and identically named layouts.
 pub(super) fn layouts(app: &mut SlideApp, ui: &mut Ui) {
     let Some(document) = app.session.active() else { return };
@@ -199,6 +232,7 @@ pub(super) fn slide_show(app: &mut SlideApp, ui: &mut Ui, t: Tokens) {
 
 pub(super) fn insert(app: &mut SlideApp, ui: &mut Ui, t: Tokens) {
     action(ui, Icon::NewSlide, crate::i18n::tc("compact", "New Slide"), "slide.new", json!({}), &t);
+    menu(ui, Icon::File, tl!("Slides from a File ▾"), &t, |ui| reuse_slides(app, ui));
     bar_sep(ui, &t);
     action(ui, Icon::TextBox, tl!("Text Box"), "insert.textBox", json!({}), &t);
     menu(ui, Icon::Table, tl!("Table ▾"), &t, |ui| {
@@ -235,8 +269,9 @@ pub(super) fn insert(app: &mut SlideApp, ui: &mut Ui, t: Tokens) {
     });
     action(ui, Icon::SmartArt, tl!("Diagram"), "app.dialog", json!({"id":"smartart"}), &t);
     menu(ui, Icon::Chart, tl!("Chart ▾"), &t, |ui| {
-        for (label, kind) in [(tl!("Column"), "column"), (crate::i18n::tc("compact", "Line"), "line"), (tl!("Pie"), "pie"), (tl!("Bar"), "bar")] {
-            item(app, ui, label, "insert.chart", json!({"type":kind}));
+        if chart_types(app, ui, "insert.chart") {
+            // A new chart holds sample numbers: go straight to the sheet that replaces them.
+            app.open_dialog("chartData", json!({}));
         }
     });
     bar_sep(ui, &t);
@@ -552,13 +587,10 @@ pub(super) fn contextual(app: &mut SlideApp, ui: &mut Ui, t: Tokens, tab: &str) 
         "Chart Design" => {
             action(ui, Icon::EditData, tl!("Edit Data…"), "app.dialog", json!({"id":"chartData"}), &t);
             menu(ui, Icon::ChangeChartType, tl!("Chart Type ▾"), &t, |ui| {
-                for (name, kind) in
-                    [(tl!("Column"), "column"), (crate::i18n::tc("compact", "Line"), "line"), (tl!("Pie"), "pie"), (tl!("Bar"), "bar")]
-                {
-                    item(app, ui, name, "chart.type", json!({"type":kind}));
-                }
+                chart_types(app, ui, "chart.type");
             });
-            action(ui, Icon::ChartStyles, tl!("Format…"), "view.pane", json!({"pane":"format","toggle":true}), &t);
+            action(ui, Icon::ChartStyles, tl!("Chart Options…"), "app.dialog", json!({"id":"chartOptions"}), &t);
+            action(ui, Icon::ShapeFill, tl!("Format…"), "view.pane", json!({"pane":"format","toggle":true}), &t);
         }
         "SmartArt Design" => {
             action(ui, Icon::SmartArt, tl!("Add Item"), "smartArt.addNode", json!({"text":tl!("New item")}), &t);

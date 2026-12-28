@@ -170,4 +170,22 @@ mod tests {
         assert_eq!(std::fs::read(&path).unwrap(), source);
         std::fs::remove_dir_all(root).unwrap();
     }
+
+    /// Every type Save writes keeps its history after the file is closed and opened again.
+    #[test]
+    fn versions_are_kept_for_every_saved_file_type() {
+        let root = std::env::temp_dir().join(format!("vietslide-version-types-{}-{}", std::process::id(), crate::recovery::instance_id()));
+        std::fs::create_dir_all(&root).unwrap();
+        for format in ["deckcraft", "pptx", "odp"] {
+            let path = root.join(format!("source.{format}"));
+            let mut s = Session { recovery_dir: Some(root.join("Recovery")), ..Session::default() };
+            s.execute("file.new", &json!({})).unwrap();
+            s.execute("insert.chart", &json!({"type": "column"})).unwrap();
+            s.execute("file.save", &json!({"path": path, "simplify": true})).unwrap();
+            let mut reopened = Session { recovery_dir: Some(root.join("Recovery")), ..Session::default() };
+            reopened.execute("file.open", &json!({"path": path})).unwrap();
+            assert_eq!(list(&reopened).unwrap()["versions"].as_array().unwrap().len(), 1, "{format}");
+        }
+        std::fs::remove_dir_all(root).unwrap();
+    }
 }

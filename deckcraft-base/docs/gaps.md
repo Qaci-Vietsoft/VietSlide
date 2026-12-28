@@ -129,10 +129,15 @@ Detail in [file-format-parity.md](file-format-parity.md).
   such. PICT pictures are missing, and embossed text comes in plain.
 - **Estimate:** 10–18 h (transitions and build effects, interactive info, tables, a corpus).
 
-### No OpenDocument `.odp`
-- **Evidence:** PowerPoint opens and saves `.odp`.
+### OpenDocument `.odp` keeps charts and tables only as pictures
+- **Evidence:** `crates/odp` reads and writes text, shapes and pictures. Saving turns charts, tables,
+  diagrams and groups into pictures and leaves out animations, transitions and comments; the app says so.
 - **Impact:** LibreOffice users and public-sector exchange.
-- **Estimate:** 12–20 h (read and write the common subset).
+- **Estimate:** 10–16 h (native tables and charts, transitions, a corpus).
+
+### PDF pages open as pictures, on Windows only
+- **Evidence:** `crates/engine/src/pdf_import.rs` draws pages with the Windows PDF engine.
+- **Impact:** text in an opened PDF can't be edited; other systems can't open one.
 
 ### PDF export rasterizes slide artwork
 - **Evidence:** `crates/pdf` places each slide as an image under a selectable text layer, links and

@@ -4,11 +4,9 @@ use std::path::Path;
 
 use craft::behavior::{ColumnKey, DisplayOrder, ItemSource};
 use craft::i18n::Word;
-use craft::theme::ControlSize;
-use craft::ui::buttons::Button;
 use craft::ui::contract::{
-    Bind, CollectionEvent, ColumnSpec, Props as _, Remember as _, Show as _, ShowCollection as _, ShowContainer as _, Sizing, SweepApply, SweepStep,
-    ToggleColumn, clicked,
+    Bind, CollectionEvent, ColumnSpec, Props as _, Remember as _, ShowCollection as _, ShowContainer as _, Sizing, SweepApply, SweepStep,
+    ToggleColumn,
 };
 use craft::ui::dialog::DialogHost;
 use craft::ui::layout_components::{Row, Stack};
@@ -46,6 +44,11 @@ impl ItemSource<usize> for SlideRows<'_> {
     fn toggled(&self, at: usize, column: &ColumnKey) -> bool {
         *column == CHECK && self.rows.get(at).is_some_and(|(index, _)| self.ticked.contains(index))
     }
+}
+
+/// A button as wide as its label, which a longer translation would otherwise have cut short.
+fn whole(label: &str) -> egui::Button<'_> {
+    egui::Button::new(label).wrap_mode(egui::TextWrapMode::Extend)
 }
 
 fn ticked(fields: &DialogFields) -> BTreeSet<usize> {
@@ -99,12 +102,12 @@ pub(crate) fn open(_app: &crate::SlideApp, ctx: &egui::Context, params: &Value) 
                 let mut picked = ticked(fields);
                 let mut changed = false;
                 Row::new().show(ui, |ui, _| {
-                    if clicked(&Button::new(Word::plain(tl!("Select All"))).size(ControlSize::Sm).show(ui)) {
+                    if ui.add(whole(tl!("Select All"))).clicked() {
                         let all = slides.iter().map(|(index, _)| *index).collect();
                         changed |= picked != all;
                         picked = all;
                     }
-                    if clicked(&Button::new(Word::plain(tl!("Select None"))).size(ControlSize::Sm).show(ui)) {
+                    if ui.add(whole(tl!("Select None"))).clicked() {
                         changed |= !picked.is_empty();
                         picked.clear();
                     }

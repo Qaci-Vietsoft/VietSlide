@@ -382,6 +382,80 @@ pub fn materialize(doc: &mut Presentation, current: usize, input: &Composition) 
     }
     Ok(index)
 }
+/// The designed slides on master `mi`, each with the design theme its fixed colours came from.
+fn designed(doc: &mut Presentation, mi: usize) -> impl Iterator<Item = (&'static Theme, &mut deckcraft_model::Slide)> {
+    let layouts: Vec<_> = doc.masters.get(mi).into_iter().flat_map(|m| m.layouts.iter().map(|l| l.id)).collect();
+    doc.slides.iter_mut().filter(move |s| layouts.contains(&s.layout)).filter_map(|slide| {
+        let id = slide.tags.iter().find(|(key, _)| key == "vietslide.theme")?.1.clone();
+        Some((THEMES.iter().find(|t| t.id == id)?, std::sync::Arc::make_mut(slide)))
+    })
+}
+
+/// Colours and faces of designed slides on master `mi` after its theme changed.
+pub fn follow_theme(doc: &mut Presentation, mi: usize) {
+    follow_colors(doc, mi);
+    follow_fonts(doc, mi);
+}
+
+/// Hands the colours of designed slides to the presentation's theme. A recipe paints its own
+/// palette; once the user picks a theme or a colour scheme, that choice has to show on these
+/// slides too, now and at every later change. Colours the user set on them are left alone.
+pub(crate) fn follow_colors(doc: &mut Presentation, mi: usize) {
+    use deckcraft_color::SchemeSlot::{Accent1, Accent2, Bg1, Bg2, Tx1, Tx2};
+    for (theme, slide) in designed(doc, mi) {
+        let follow = |c: &mut ColorRef| {
+            let tokens = [
+                (theme.background, Bg1),
+                (theme.ink, Tx1),
+                (theme.accent, Accent1),
+                (theme.accent2, Accent2),
+                (theme.muted, Tx2),
+                (theme.background2, Bg2),
+                (theme.panel, Bg2),
+            ];
+            if let Some((_, slot)) = tokens.iter().find(|(n, _)| *c == color(*n)) {
+                *c = ColorRef::scheme(*slot);
+            }
+        };
+        let follow_fill = |fill: &mut Fill| match fill {
+            Fill::Solid { color } => follow(color),
+            Fill::Gradient(g) => g.stops.iter_mut().for_each(|stop| follow(&mut stop.color)),
+            _ => {}
+        };
+        if let Some(Background::Fill { fill }) = &mut slide.background {
+            follow_fill(fill);
+        }
+        for shape in slide.shapes.iter_mut().filter(|s| owned(s)) {
+            if let Some(fill) = &mut shape.fill {
+                follow_fill(fill);
+            }
+            for run in shape.text.iter_mut().flat_map(|t| &mut t.paragraphs).flat_map(|p| &mut p.runs) {
+                if let Some(fill) = &mut run.props.fill {
+                    follow_fill(fill);
+                }
+            }
+        }
+    }
+}
+
+/// Hands the faces of designed slides to the presentation's theme fonts, as [`follow_colors`] does colours.
+pub(crate) fn follow_fonts(doc: &mut Presentation, mi: usize) {
+    for (theme, slide) in designed(doc, mi) {
+        for shape in slide.shapes.iter_mut().filter(|s| owned(s)) {
+            for run in shape.text.iter_mut().flat_map(|t| &mut t.paragraphs).flat_map(|p| &mut p.runs) {
+                match run.props.font.as_deref() {
+                    Some(font) if font == theme.font => run.props.font = Some("+mn-lt".into()),
+                    Some(font) if font == theme.heading_font => {
+                        run.props.font = Some("+mj-lt".into());
+                        // The heading face carried its weight in its name.
+                        run.props.bold = Some(!theme.heading_font.ends_with("Light"));
+                    }
+                    _ => {}
+                }
+            }
+        }
+    }
+}
 fn target(doc: &mut Presentation, current: usize, input: &Composition) -> Result<usize> {
     if input.append {
         if input.slide_id.is_some() {

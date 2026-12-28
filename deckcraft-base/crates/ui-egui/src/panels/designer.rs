@@ -45,6 +45,7 @@ impl ThumbSource<String> for IdeaThumbs {
                 if let Some(master) = doc.masters.first_mut() {
                     Arc::make_mut(master).theme = theme;
                 }
+                deckcraft_engine::slide_design::follow_theme(&mut doc, 0);
             } else {
                 return Ok(LoadedPicture::Blank);
             }

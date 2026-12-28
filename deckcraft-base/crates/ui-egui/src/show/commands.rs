@@ -60,6 +60,9 @@ pub(crate) enum ShowCommands {
     /// Erase this slide's ink.
     #[command(label = "Erase ink", default = "E")]
     EraseInk,
+    /// Take back the last pen stroke, or the last "Erase ink".
+    #[command(label = "Undo ink", default = "Cmd+Z")]
+    UndoInk,
     /// Open or close this window's slide grid.
     #[command(label = "All slides", default = "G")]
     Grid,
@@ -199,7 +202,11 @@ pub(crate) fn run_command(
             None
         }
         EraseInk => {
-            show.strokes.clear();
+            show.erase_ink();
+            None
+        }
+        UndoInk => {
+            show.undo_ink();
             None
         }
         Grid => {

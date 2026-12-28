@@ -1971,3 +1971,26 @@ fn finishing_a_transition_holds_an_elapsed_after_timing_for_that_pass() {
     assert!(show.queue_clock_actions(&doc, now + 0.25, &mut actions));
     assert!(!actions.is_empty(), "a later pass takes the elapsed After timing");
 }
+
+/// Pen strokes come back off one at a time, and an "Erase ink" can itself be undone.
+#[test]
+fn undo_ink_takes_back_the_last_stroke_or_the_erase() {
+    let doc = std::sync::Arc::new(deckcraft_engine::Session::with_new().active().unwrap().doc.as_ref().clone());
+    let mut show = Show::new(&doc, 0, false, false);
+    let line = |y: f64| vec![deckcraft_geom::Point::new(0.0, y), deckcraft_geom::Point::new(50.0, y)];
+    show.strokes = vec![line(1.0), line(2.0)];
+    let scheme = craft::behavior::ZoomScheme::PHOTOSHOP;
+    let zoom = ShowZoomInputs { size: Size::new(doc.slide_size.width, doc.slide_size.height), pixels_per_point: 1.0, scheme: &scheme };
+    let run = |show: &mut Show, command| {
+        assert!(run_command(show, &doc, 0.0, command, ShowWindow::Audience, &zoom));
+    };
+    run(&mut show, ShowCommands::UndoInk);
+    assert_eq!(show.strokes, vec![line(1.0)]);
+    run(&mut show, ShowCommands::EraseInk);
+    assert!(show.strokes.is_empty());
+    run(&mut show, ShowCommands::UndoInk);
+    assert_eq!(show.strokes, vec![line(1.0)], "the erase is undone");
+    run(&mut show, ShowCommands::UndoInk);
+    run(&mut show, ShowCommands::UndoInk);
+    assert!(show.strokes.is_empty(), "nothing left to undo");
+}

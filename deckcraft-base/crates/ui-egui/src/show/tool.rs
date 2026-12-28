@@ -153,6 +153,8 @@ impl CanvasTool for ShowTool<'_> {
             if !self.slide_point(at) {
                 return ToolAction::Ignored;
             }
+            // New ink makes an earlier erase final, so undo never mixes the two.
+            self.show.erased_strokes.clear();
             self.show.strokes.push(vec![at]);
             cx.request_repaint();
         }

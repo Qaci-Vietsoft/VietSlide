@@ -182,8 +182,24 @@ fn reuse_list(_s: &mut Session, p: &Value) -> Result<Value> {
     let (name, bytes) = super::insert::media_bytes(p, "slide.reuseList")?;
     let src = super::file::open_presentation(&name, &bytes)?;
     let slides: Vec<Value> =
-        src.slides.iter().enumerate().map(|(index, sl)| json!({"index": index, "title": sl.title(), "hidden": sl.hidden})).collect();
+        src.slides.iter().enumerate().map(|(index, sl)| json!({"index": index, "title": list_title(sl), "hidden": sl.hidden})).collect();
     Ok(json!({"name": name, "slides": slides}))
+}
+
+/// The slide's title, or its first text: files of other types (ODP) mark no title.
+fn list_title(slide: &deckcraft_model::Slide) -> String {
+    let title = slide.title();
+    if !title.trim().is_empty() {
+        return title;
+    }
+    let mut first = String::new();
+    deckcraft_model::walk(&slide.shapes, &mut |shape, _| {
+        if first.is_empty() {
+            let text = shape.text.as_ref().map(|t| t.text()).unwrap_or_default();
+            first = text.lines().map(str::trim).find(|line| !line.is_empty()).unwrap_or_default().chars().take(60).collect();
+        }
+    });
+    first
 }
 
 /// Point every media id under `x` at its copy in the destination (`map`: source → destination).

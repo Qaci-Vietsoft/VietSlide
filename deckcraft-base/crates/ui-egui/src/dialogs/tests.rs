@@ -236,3 +236,51 @@ fn the_open_dialog_reads_the_caret_word_and_the_shape_click() {
         assert!(super::open_keys(&h.ctx).is_empty());
     }
 }
+
+/// Exporting starts on PowerPoint, and ODP is offered: a deck with a chart is written with the
+/// chart as a picture, and the status line says so.
+#[test]
+fn export_dialog_starts_on_pptx_and_writes_an_odp_that_reports_its_pictures() {
+    let mut session = deckcraft_engine::Session::with_new();
+    session.execute("insert.chart", &json!({"type": "column"})).unwrap();
+    let files = Arc::new(ScriptedFiles::new().saving_suggested());
+    let mut h = export_harness(session, files.clone());
+    h.run_steps(2);
+    for format in ["pptx", "odp"] {
+        h.state_mut().run("app.exportDialog", json!({})).unwrap();
+        h.run_steps(2);
+        if format == "odp" {
+            dialog_method(&mut h, "ui.dialog.set", json!({"dialog": "top", "field": "fmt", "value": "odp"})).unwrap();
+        }
+        dialog_method(&mut h, "ui.dialog.confirm", json!({"dialog": "top"})).unwrap();
+        h.run_steps(6);
+        let written = files.written();
+        assert_eq!(written.last().unwrap().extension().unwrap(), format);
+    }
+    let status = h.state().status.as_ref().map(|(text, _)| text.clone()).unwrap_or_default();
+    assert!(status.contains("charts"), "{status}");
+}
+
+/// Every chart setting the engine has is reachable, and only what changed is applied.
+#[test]
+fn chart_options_change_the_selected_chart() {
+    let mut session = deckcraft_engine::Session::with_new();
+    session.execute("insert.chart", &json!({"type": "column"})).unwrap();
+    let mut h = export_harness(session, Arc::new(ScriptedFiles::new()));
+    h.run_steps(2);
+    dialog_method(&mut h, "ui.dialog.open", json!({"id": "chartOptions"})).unwrap();
+    h.run_steps(2);
+    for (field, value) in [("kind", json!("Doughnut")), ("title", json!("Doanh thu")), ("legend", json!("r")), ("labels", json!(true))] {
+        dialog_method(&mut h, "ui.dialog.set", json!({"dialog": "top", "field": field, "value": value})).unwrap();
+    }
+    dialog_method(&mut h, "ui.dialog.confirm", json!({"dialog": "top"})).unwrap();
+    h.run_steps(4);
+    let state = h.state().session.active().unwrap();
+    let chart = state.selected_shapes().into_iter().find_map(|s| match &s.kind {
+        deckcraft_model::ShapeKind::Chart(chart) => Some(chart.clone()),
+        _ => None,
+    });
+    let chart = chart.expect("the chart stays selected");
+    assert_eq!((format!("{:?}", chart.kind).as_str(), chart.title.as_deref(), chart.legend.as_deref()), ("Doughnut", Some("Doanh thu"), Some("r")));
+    assert!(chart.data_labels);
+}

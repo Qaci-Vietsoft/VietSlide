@@ -2594,6 +2594,7 @@ dependencies = [
  "thiserror 2.0.21",
  "ttf-parser",
  "ureq",
+ "windows 0.62.2",
  "zip 3.0.0",
 ]
 

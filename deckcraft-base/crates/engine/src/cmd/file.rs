@@ -33,11 +33,11 @@ pub fn specs() -> Vec<CommandSpec> {
             adopt
         ),
         cmd!(noundo "file.openBytes", "Open Data", [], None, "{name, data: base64}", always, open_bytes),
-        cmd!(noundo "file.save", "Save", ["File"], Some("Cmd+S"), "{path?, format?: deckcraft|pptx|odp (basic)}", has_doc, save),
+        cmd!(noundo "file.save", "Save", ["File"], Some("Cmd+S"), "{path?, format?: deckcraft|pptx|odp, simplify?: bool (odp: keep what it can't hold as pictures instead of refusing)} → {path, bytes, changes: {pictures, dropped}}", has_doc, save),
         cmd!(noundo "file.saveAs", "Save As…", ["File"], Some("Cmd+Shift+S"), "{path, format?}", has_doc, save_as),
         cmd!(noundo "file.saveTemplate", "Save as Template…", ["File"], None, "{path}", has_doc, save_as),
-        cmd!(query "file.saveBytes", "Save to Data", [], None, "{format?: deckcraft|pptx|odp (basic)} → {data: base64}", has_doc, save_bytes_cmd),
-        cmd!(noundo "file.export", "Export…", ["File"], None, "{path, format?: png|jpeg|pptx|deckcraft|outline|txt|rtf|pdf|gif (else by path), slide?: index, all?: bool, scale?: px per pt, layout?: slides|notes|handouts (pdf), perPage?: 1|2|3|4|6|9, paper?: letter|a4|legal|a3 (pdf), orientation?: portrait|landscape (pdf), dpi?, slides?: [index]|range (\"1-3,5\"), includeHidden?, textLayer?, frame?, transparentBackground?: bool (png: leave the slide background out), width?: px 16-3840|small|medium|large|extraLarge (gif), secondsPerSlide?: 0.1-600 (gif; 5), loop?: bool (gif; true: forever)} → {path, bytes} or {files} (png, jpeg); gif adds frames, width, height, secondsPerSlide", has_doc, export),
+        cmd!(query "file.saveBytes", "Save to Data", [], None, "{format?: deckcraft|pptx|odp, simplify?: bool (odp)} → {data: base64, changes}", has_doc, save_bytes_cmd),
+        cmd!(noundo "file.export", "Export…", ["File"], None, "{path, format?: png|jpeg|pptx|odp|deckcraft|outline|txt|rtf|pdf|gif (else by path), simplify?: bool (odp: keep what it can't hold as pictures instead of refusing), slide?: index, all?: bool, scale?: px per pt, layout?: slides|notes|handouts (pdf), perPage?: 1|2|3|4|6|9, paper?: letter|a4|legal|a3 (pdf), orientation?: portrait|landscape (pdf), dpi?, slides?: [index]|range (\"1-3,5\"), includeHidden?, textLayer?, frame?, transparentBackground?: bool (png: leave the slide background out), width?: px 16-3840|small|medium|large|extraLarge (gif), secondsPerSlide?: 0.1-600 (gif; 5), loop?: bool (gif; true: forever)} → {path, bytes} or {files} (png, jpeg); gif adds frames, width, height, secondsPerSlide", has_doc, export),
         cmd!(
             query "file.info",
             "Info",
@@ -148,6 +148,8 @@ pub struct Damage {
     pub slides: Vec<String>,
     /// Content a `.pptx` had that was cut to fit a limit; the file still opened.
     pub warnings: Vec<String>,
+    /// The file isn't damaged; it is of a type (ODP, PDF) VietSlide opens as a converted copy.
+    pub converted: bool,
 }
 
 impl Damage {
@@ -162,11 +164,19 @@ pub fn open_checked(name: &str, bytes: &[u8]) -> Result<(Presentation, Damage)> 
         let (p, media) = deckcraft_format::load_checked(bytes).map_err(|e| EngineError::Other(e.to_string()))?;
         return Ok((p, Damage { media, ..Default::default() }));
     }
-    open_other(name, bytes).map(|(p, slides, warnings)| (p, Damage { slides, warnings, ..Default::default() }))
+    let converted = is_odp(name, bytes) || crate::pdf_import::sniff(bytes);
+    open_other(name, bytes).map(|(p, slides, warnings)| (p, Damage { slides, warnings, converted, ..Default::default() }))
+}
+
+fn is_odp(name: &str, bytes: &[u8]) -> bool {
+    name.to_ascii_lowercase().ends_with(".odp") || deckcraft_odp::sniff(bytes)
 }
 
 fn open_other(name: &str, bytes: &[u8]) -> Result<(Presentation, Vec<String>, Vec<String>)> {
-    if name.to_ascii_lowercase().ends_with(".odp") || deckcraft_odp::sniff(bytes) {
+    if crate::pdf_import::sniff(bytes) {
+        return crate::pdf_import::import(name, bytes).map(|(p, notes)| (p, Vec::new(), notes));
+    }
+    if is_odp(name, bytes) {
         let (mut p, warnings) = deckcraft_odp::import_report(bytes).map_err(|e| EngineError::Other(e.to_string()))?;
         deckcraft_format::repair(&mut p);
         return Ok((p, Vec::new(), warnings));
@@ -295,7 +305,8 @@ pub fn add_opened(s: &mut Session, name: &str, path: Option<String>, p: Presenta
 pub struct LoadedFile {
     pub path: String,
     pub doc: Presentation,
-    /// A native or PPTX file (saving goes back to it); an outline import has no file to save to.
+    /// A native, PPTX or VietSlide's own ODP file (saving goes back to it); an outline, a PDF or
+    /// another program's ODP, which may hold more than VietSlide read, has no file to save to.
     pub native: bool,
     /// What the file had lost or damaged.
     pub damaged: Damage,
@@ -313,7 +324,7 @@ pub fn read_presentation_file(path: &str) -> Result<LoadedFile> {
 /// that name like a file opened on the desktop.
 pub fn loaded_file(path: &str, bytes: &[u8]) -> Result<LoadedFile> {
     let (doc, damaged) = open_checked(path, bytes)?;
-    let native = deckcraft_format::sniff(bytes) || deckcraft_pptx::sniff(bytes);
+    let native = deckcraft_format::sniff(bytes) || deckcraft_pptx::sniff(bytes) || deckcraft_odp::is_own(bytes);
     Ok(LoadedFile { path: path.to_string(), doc, native, damaged })
 }
 
@@ -373,6 +384,12 @@ fn report_damage(s: &mut Session, damaged: &Damage) -> Result<()> {
     if damaged.is_empty() {
         return Ok(());
     }
+    if damaged.converted {
+        let mut lines: Vec<String> = damaged.warnings.iter().map(|w| format!("{w}.")).collect();
+        lines.push("The original file is unchanged; Save asks for a new file.".into());
+        s.ui_requests.push(crate::UiRequest::Message { text: lines.join("\n") });
+        return Ok(());
+    }
     let st = s.doc_mut()?;
     st.title = format!("{} (Repaired)", st.title);
     let mut text = String::new();
@@ -400,6 +417,43 @@ fn report_damage(s: &mut Session, damaged: &Damage) -> Result<()> {
     text.push_str("It was opened as a repaired copy; save it under a new name to keep the original file.");
     s.ui_requests.push(crate::UiRequest::Message { text });
     Ok(())
+}
+
+/// [`save_bytes`], except that an ODP file is written even when it can't hold everything: charts,
+/// tables and the like become pictures. Says what changed, so the caller can tell the user.
+pub fn save_bytes_simplified(doc: &Presentation, format: &str) -> Result<(Vec<u8>, deckcraft_odp::Changes)> {
+    use deckcraft_odp::{Part, Picture};
+    if format != "odp" {
+        return save_bytes(doc, format).map(|bytes| (bytes, Default::default()));
+    }
+    let raster = |index: usize, part: Part<'_>| {
+        let slide = doc.slides.get(index)?;
+        let (image, frame) = match part {
+            Part::Backdrop => {
+                let (w, h) = (doc.slide_size.width, doc.slide_size.height);
+                let opts = deckcraft_render::RenderOpts { scale: 1920.0 / w.max(h).max(1.0), ..Default::default() };
+                let image = deckcraft_render::render_slide_part(doc, index, deckcraft_render::SlidePart::Backdrop, &opts);
+                (image, deckcraft_geom::Rect::new(0.0, 0.0, w, h))
+            }
+            Part::Shape(shape) => {
+                let ctx = deckcraft_model::resolve::Ctx::for_slide(doc, slide)?;
+                // `render_shapes` leaves this margin around the shape for its shadow.
+                let frame = deckcraft_model::resolve::xfrm(&ctx, shape).bounds().inflate(8.0, 8.0);
+                (deckcraft_render::render_shapes(doc, slide, &[shape.id], 2.0)?, frame)
+            }
+        };
+        Some(Picture { png: image.to_png(), x: frame.x0, y: frame.y0, w: frame.width(), h: frame.height() })
+    };
+    deckcraft_odp::export_simplified(doc, &raster).map_err(|e| EngineError::Other(e.to_string()))
+}
+
+/// The bytes for `file.save`, `file.saveBytes` and `file.export`, with what `simplify` changed.
+fn command_bytes(doc: &Presentation, format: &str, p: &Value) -> Result<(Vec<u8>, Value)> {
+    if !bool_or(p, "simplify", false) {
+        return Ok((save_bytes(doc, format)?, json!({})));
+    }
+    let (bytes, changes) = save_bytes_simplified(doc, format)?;
+    Ok((bytes, json!({"pictures": changes.pictures, "dropped": changes.dropped})))
 }
 
 /// Encode the presentation in `format` (`deckcraft`, `pptx`, `potx`, `ppsx`, `outline`, `txt`, `pdf`, `gif`).
@@ -606,10 +660,10 @@ fn save(s: &mut Session, p: &Value) -> Result<Value> {
         )));
     }
     let format = outline_format(&path, format);
-    let bytes = save_bytes(&s.doc()?.doc, format)?;
+    let (bytes, changes) = command_bytes(&s.doc()?.doc, format, p)?;
     write_file(&path, &bytes)?;
     mark_saved(s, Some(path.clone()))?;
-    Ok(json!({"path": path, "bytes": bytes.len()}))
+    Ok(json!({"path": path, "bytes": bytes.len(), "changes": changes}))
 }
 
 fn save_as(s: &mut Session, p: &Value) -> Result<Value> {
@@ -622,8 +676,8 @@ fn save_as(s: &mut Session, p: &Value) -> Result<Value> {
 
 fn save_bytes_cmd(s: &mut Session, p: &Value) -> Result<Value> {
     let format = str_param(p, "format").unwrap_or("deckcraft");
-    let bytes = save_bytes(&s.doc()?.doc, format)?;
-    Ok(json!({"data": base64_encode(&bytes), "bytes": bytes.len()}))
+    let (bytes, changes) = command_bytes(&s.doc()?.doc, format, p)?;
+    Ok(json!({"data": base64_encode(&bytes), "bytes": bytes.len(), "changes": changes}))
 }
 
 /// `scale` for rendering `doc`'s slides to an image: within 0.01–16, and small enough that the
@@ -761,9 +815,9 @@ fn export(s: &mut Session, p: &Value) -> Result<Value> {
             }))
         }
         "pptx" | "potx" | "ppsx" | "odp" | "deckcraft" | "outline" | "txt" | "rtf" => {
-            let bytes = save_bytes(&st.doc, &format)?;
+            let (bytes, changes) = command_bytes(&st.doc, &format, p)?;
             write_file(&path, &bytes)?;
-            Ok(json!({"path": path, "bytes": bytes.len()}))
+            Ok(json!({"path": path, "bytes": bytes.len(), "changes": changes}))
         }
         other => Err(bad("file.export", format!("unknown format `{other}`"))),
     }

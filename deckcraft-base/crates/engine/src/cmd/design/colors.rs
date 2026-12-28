@@ -31,6 +31,7 @@ pub(super) fn colors(s: &mut Session, p: &Value) -> Result<Value> {
         let mi = master_index(doc, sel);
         let m = Arc::make_mut(doc.masters.get_mut(mi).ok_or_else(|| bad("design.colors", "no master"))?);
         m.theme.colors = next;
+        crate::slide_design::follow_colors(doc, mi);
         Ok(())
     })?;
     ok()
@@ -44,6 +45,7 @@ pub(super) fn variant(s: &mut Session, p: &Value) -> Result<Value> {
         let v = deckcraft_model::theme::theme_variants(&m.theme);
         m.theme.colors =
             v.get(index).cloned().ok_or_else(|| bad("design.variant", format!("no variant {index}; 0..{}", v.len().saturating_sub(1))))?;
+        crate::slide_design::follow_colors(doc, mi);
         Ok(())
     })?;
     Ok(json!({"variant": index}))
@@ -159,6 +161,7 @@ pub(super) fn fonts(s: &mut Session, p: &Value) -> Result<Value> {
     s.edit(|doc, sel| {
         let mi = master_index(doc, sel);
         Arc::make_mut(doc.masters.get_mut(mi).ok_or_else(|| bad("design.fonts", "no master"))?).theme.fonts = next;
+        crate::slide_design::follow_fonts(doc, mi);
         Ok(())
     })?;
     ok()

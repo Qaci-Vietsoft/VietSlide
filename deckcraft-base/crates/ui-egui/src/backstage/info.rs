@@ -22,7 +22,7 @@ use craft::ui::text::TextField;
 /// Save As and Change File Type: (id for [`SlideApp::export_as`], label, detail).
 pub const SAVE_TYPES: [(&str, &str, &str); 10] = [
     ("pptx", "PowerPoint Presentation (*.pptx)", "Opens in PowerPoint and other presentation apps"),
-    ("odp", "OpenDocument Presentation (*.odp) — basic", "Editable basic text, shapes and pictures. Advanced content requires PPTX."),
+    ("odp", "OpenDocument Presentation (*.odp)", "Editable text, shapes and pictures; charts and tables are kept as pictures"),
     ("deckcraft", "VietSlide Presentation", "Native presentation: keeps all supported document data"),
     ("pdf", "PDF (*.pdf)", "A fixed copy that keeps its layout on any device"),
     ("outline", "Outline (*.txt)", "The slide titles and bullet text as plain text"),

@@ -279,3 +279,39 @@ fn two_stats_fill_the_width_without_an_empty_third_panel() -> Result<()> {
     assert!(right > s.doc()?.doc.slide_size.width * 0.85, "two panels still span the content width");
     Ok(())
 }
+
+/// A designed slide paints fixed colours; choosing a theme afterwards must show on it too.
+#[test]
+fn a_new_theme_recolours_designed_slides_and_keeps_colours_the_user_set() -> Result<()> {
+    use deckcraft_color::SchemeSlot::{Accent1, Accent2, Bg1, Bg2, Tx1, Tx2};
+    let mut s = Session::with_new();
+    s.execute("design.applyRecipe", &request("vs.cover"))?;
+    let mine = Rgba::rgb(1, 2, 3);
+    s.edit(|doc, _| {
+        let shape = Arc::make_mut(&mut doc.slides[0]).shapes.iter_mut().find(|x| x.name.ends_with("cover-dot")).ok_or_else(|| fail("no dot"))?;
+        shape.fill = Some(Fill::solid(ColorRef::rgb(mine)));
+        Ok(())
+    })?;
+    let used = |s: &Session| -> Vec<Rgba> {
+        let doc = &s.active().unwrap().doc;
+        let ctx = deckcraft_model::resolve::Ctx::for_slide(doc, &doc.slides[0]).unwrap();
+        doc.slides[0]
+            .shapes
+            .iter()
+            .flat_map(|x| {
+                let run = x.text.iter().flat_map(|t| &t.paragraphs).flat_map(|p| &p.runs).filter_map(|r| r.props.fill.as_ref());
+                x.fill.iter().chain(run).filter_map(|f| if let Fill::Solid { color } = f { Some(ctx.color(color, None)) } else { None })
+            })
+            .collect()
+    };
+    for theme in ["Ember", "Nocturne"] {
+        s.execute("design.theme", &json!({"name": theme}))?;
+        let scheme = s.doc()?.doc.masters[0].scheme();
+        let colors = used(&s);
+        assert!(colors.contains(&mine), "{theme}: a colour the user chose stays");
+        assert!(colors.contains(&scheme.get(Accent1)) && colors.contains(&scheme.get(Tx1)));
+        let ours = |c: &Rgba| *c == mine || [Bg1, Bg2, Tx1, Tx2, Accent1, Accent2].iter().any(|slot| scheme.get(*slot) == *c);
+        assert!(colors.iter().all(ours), "{theme}: {colors:?}");
+    }
+    Ok(())
+}

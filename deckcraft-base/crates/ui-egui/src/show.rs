@@ -74,6 +74,8 @@ pub struct Show {
     /// A dot that follows the pointer and leaves no ink (`Cmd/Ctrl+L`).
     laser: bool,
     strokes: Vec<Vec<Point>>,
+    /// The strokes the last "Erase ink" cleared on this slide, for its undo.
+    erased_strokes: Vec<Vec<Point>>,
     /// Digits typed for Go to Slide, shown until Enter, Esc, or a short pause.
     goto: String,
     goto_at: f64,
@@ -233,6 +235,7 @@ impl Show {
             pen: false,
             laser: false,
             strokes: vec![],
+            erased_strokes: vec![],
             goto: String::new(),
             goto_at: 0.0,
             started: false,
@@ -430,6 +433,20 @@ impl Show {
         }
     }
 
+    /// Clears this slide's ink, keeping it for one undo.
+    fn erase_ink(&mut self) {
+        if !self.strokes.is_empty() {
+            self.erased_strokes = std::mem::take(&mut self.strokes);
+        }
+    }
+
+    /// Takes back the last pen stroke; right after an erase, brings the erased ink back.
+    fn undo_ink(&mut self) {
+        if self.strokes.pop().is_none() {
+            self.strokes = std::mem::take(&mut self.erased_strokes);
+        }
+    }
+
     /// The arrow pointer: no ink and no laser dot.
     fn arrow(&mut self) {
         self.pen = false;
@@ -500,6 +517,7 @@ impl Show {
                 self.step_end = now;
                 self.media_clock = None;
                 self.strokes.clear();
+                self.erased_strokes.clear();
                 if self.preview_only {
                     return false;
                 }

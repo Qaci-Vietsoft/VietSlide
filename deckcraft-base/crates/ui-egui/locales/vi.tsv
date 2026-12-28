@@ -215,8 +215,8 @@
 	The comment target is no longer available	Đối tượng của bình luận không còn tồn tại
 	Return to the original slide before posting this comment	Hãy quay lại trang chiếu ban đầu trước khi đăng bình luận
 	Click a symbol to insert it at the insertion point.	Chọn ký hiệu để chèn tại con trỏ; nếu chưa chọn văn bản, ứng dụng sẽ tạo hộp chữ mới.
-	OpenDocument Presentation (*.odp) — basic	Bản trình chiếu OpenDocument (*.odp) — cơ bản
-	Editable basic text, shapes and pictures. Advanced content requires PPTX.	Trao đổi chữ, hình cơ bản và ảnh có thể chỉnh sửa; một số định dạng có thể thay đổi. Nội dung nâng cao nên lưu PPTX.
+	OpenDocument Presentation (*.odp)	Bản trình chiếu OpenDocument (*.odp)
+	Editable text, shapes and pictures; charts and tables are kept as pictures	Sửa được chữ, hình và ảnh; biểu đồ và bảng được giữ dưới dạng ảnh
 	  Fixed date (empty = update automatically):	  Ngày cố định (để trống = tự động cập nhật):
 	  Footer text:	  Nội dung chân trang:
 	  Present  	  Trình chiếu  
@@ -1958,3 +1958,75 @@ size	Scale Width	Tỉ lệ rộng
 	Select a picture to rotate it or change brightness and contrast	Chọn một hình ảnh để xoay hoặc đổi độ sáng và độ tương phản
 	Text boxes have no picture options	Hộp văn bản không có tùy chọn hình ảnh
 	Rotation {rot}°, brightness {brightness}, contrast {contrast}	Xoay {rot}°, độ sáng {brightness}, độ tương phản {contrast}
+	Clustered Column	Cột nhóm
+	Stacked Column	Cột chồng
+	100% Stacked Column	Cột chồng 100%
+	Clustered Bar	Thanh ngang nhóm
+	Stacked Bar	Thanh ngang chồng
+	100% Stacked Bar	Thanh ngang chồng 100%
+	Line with Markers	Đường có điểm đánh dấu
+	Stacked Line	Đường chồng
+	Area	Miền
+	Stacked Area	Miền chồng
+	Doughnut	Vành khuyên
+	Scatter	Phân tán
+	Bubble	Bong bóng
+	Radar	Radar
+	Filled Radar	Radar tô màu
+	Stock	Chứng khoán
+	Surface	Bề mặt
+	Histogram	Tần suất
+	Pareto	Pareto
+	Box and Whisker	Hộp và râu
+	Waterfall	Thác nước
+	Funnel	Phễu
+	Treemap	Bản đồ cây
+	Sunburst	Đa tầng tròn
+	Combo	Kết hợp
+	Chart Options	Tùy chọn biểu đồ
+	Chart Options…	Tùy chọn biểu đồ…
+	Chart type:	Loại biểu đồ:
+	Chart title:	Tiêu đề biểu đồ:
+	Legend:	Chú giải:
+	Colours:	Màu sắc:
+	Theme colours	Màu theo chủ đề
+	Shades of one colour	Các sắc độ của một màu
+	Show values on the chart	Hiện giá trị trên biểu đồ
+	Right	Phải
+	Left	Trái
+	Top	Trên
+	Bottom	Dưới
+	Slides from a File ▾	Slide từ tệp khác ▾
+	Undo ink	Hoàn tác nét bút
+	OpenDocument Presentation (.odp)	Bản trình chiếu OpenDocument (.odp)
+	Kept as pictures in ODP: {items}.	Chuyển thành ảnh trong ODP: {items}.
+	Not kept in ODP: {items}.	ODP không giữ được: {items}.
+	Save as PPTX to keep everything.	Lưu dạng PPTX để giữ đầy đủ.
+	charts	biểu đồ
+	tables	bảng
+	diagrams	sơ đồ
+	groups	nhóm đối tượng
+	ink	nét vẽ
+	3D models	mô hình 3D
+	embedded objects	đối tượng nhúng
+	audio and video	âm thanh và video
+	edited pictures	ảnh đã chỉnh sửa
+	very thin shapes	hình rất mảnh
+	gradient and picture fills	hình tô chuyển màu hoặc tô ảnh
+	WordArt, vertical and multi-column text	chữ nghệ thuật, chữ dọc và chữ nhiều cột
+	equations	công thức
+	slide backgrounds	nền trang chiếu
+	animations	hoạt ảnh
+	transitions	hiệu ứng chuyển trang
+	comments	nhận xét
+	hidden objects	đối tượng ẩn
+	actions on objects	thao tác trên đối tượng
+	actions on text	thao tác trên chữ
+	shadows and effects	bóng đổ và hiệu ứng
+	dashes and arrowheads	nét đứt và đầu mũi tên
+	Each PDF page was opened as a picture, so its text can't be edited.	Mỗi trang PDF được mở thành một ảnh nên không sửa được chữ.
+	The original file is unchanged; Save asks for a new file.	Tệp gốc không bị thay đổi; khi lưu sẽ tạo tệp mới.
+	ODP basic import: animations, advanced drawing and some formatting may differ. Keep the original file.	Hoạt ảnh, hình vẽ nâng cao và một số định dạng của ODP có thể khác bản gốc.
+	Insert slides from {name} after the current slide:	Chèn slide từ {name} vào sau trang hiện tại:
+	(no title)	(không có tiêu đề)
+	Inserted {n} slides	Đã chèn {n} trang chiếu

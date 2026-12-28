@@ -47,8 +47,9 @@ fn rows(n: i64) -> Vec<Param> {
             tl!("Export the presentation as:"),
             ParamKind::radio(
                 options([
-                    ("pdf", "PDF document (.pdf)"),
                     ("pptx", "PowerPoint Presentation (.pptx)"),
+                    ("pdf", "PDF document (.pdf)"),
+                    ("odp", "OpenDocument Presentation (.odp)"),
                     ("png", "PNG images (current slide)"),
                     ("pngAll", "PNG images (all slides)"),
                     ("jpeg", "JPEG image (current slide)"),
@@ -56,7 +57,7 @@ fn rows(n: i64) -> Vec<Param> {
                     ("outline", "Outline (.txt)"),
                     ("gif", "Animated GIF (.gif)"),
                 ]),
-                Some("pdf".into()),
+                Some("pptx".into()),
             ),
         ),
         Param::new(
@@ -102,7 +103,7 @@ fn rows(n: i64) -> Vec<Param> {
 /// Validates the slide range and exports with the accepted format's options.
 pub(crate) fn finish(app: &mut SlideApp, result: &ParamResult, _host: &mut DialogHost) -> Result<(), String> {
     let fields = &result.fields;
-    let fmt = fields.text("fmt").unwrap_or("pdf");
+    let fmt = fields.text("fmt").unwrap_or("pptx");
     let extra = match fmt {
         "pdf" => {
             let (layout, per_page) = match fields.text("layout").unwrap_or("slides") {

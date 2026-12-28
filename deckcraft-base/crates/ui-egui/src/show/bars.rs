@@ -54,6 +54,9 @@ pub(crate) fn show(ui: &mut Ui, show: &Show, doc: &Presentation, room: Rect, now
                 IconButton::command(IconId::new("chevron_left"), ShowCommands::Previous).show(ui);
                 IconButton::command(IconId::new("chevron_right"), ShowCommands::Next).show(ui);
                 ToggleButton::command(ShowCommands::Pen).icon(IconId::new("pencil")).icon_only().show(ui);
+                if !show.strokes.is_empty() || !show.erased_strokes.is_empty() {
+                    IconButton::command(IconId::new("undo"), ShowCommands::UndoInk).show(ui);
+                }
                 ToggleButton::command(ShowCommands::Laser).icon(IconId::new("target")).icon_only().show(ui);
                 ToggleButton::command(ShowCommands::Black).icon(IconId::new("moon")).icon_only().show(ui);
                 ToggleButton::command(ShowCommands::White).icon(IconId::new("sun")).icon_only().show(ui);

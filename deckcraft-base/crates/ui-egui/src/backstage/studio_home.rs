@@ -282,20 +282,17 @@ fn home_body(app: &mut SlideApp, ui: &mut Ui, out: &mut Outcome, t: &Tokens, wid
     let gap = 16.0;
     let card_w = ((width - gap * 3.0) / 4.0).max(120.0);
     let card_h = (card_w * 9.0 / 16.0).clamp(96.0, 150.0);
-    let themes = deckcraft_model::theme::builtin_themes();
-    let mut choices: Vec<(Option<(&'static str, &'static str)>, String)> = vec![(None, tl!("Blank Presentation").to_owned())];
-    choices
-        .extend(deckcraft_engine::templates::starters().iter().take(3).map(|starter| (Some((starter.name, starter.theme)), starter.name.to_owned())));
+    let mut choices: Vec<(Option<&'static str>, String)> = vec![(None, tl!("Blank Presentation").to_owned())];
+    choices.extend(deckcraft_engine::templates::starters().iter().take(3).map(|starter| (Some(starter.name), starter.name.to_owned())));
 
     let (row_rect, _) = ui.allocate_exact_size(vec2(width, card_h + 34.0), egui::Sense::hover());
-    for (index, (starter_info, label)) in choices.into_iter().enumerate() {
+    for (index, (starter, label)) in choices.into_iter().enumerate() {
         let x = row_rect.left() + index as f32 * (card_w + gap);
         let rect = Rect::from_min_size(pos2(x, row_rect.top()), vec2(card_w, card_h));
         let response = studio::card(ui, rect, ("starter", index), &label, t);
-        if let Some((name, theme_name)) = starter_info {
-            if let Some(theme) = themes.iter().find(|th| th.name == theme_name) {
-                let shapes = super::files::template_preview_shapes(rect.shrink(3.0), name, theme);
-                ui.painter().extend(shapes);
+        if let Some(name) = starter {
+            if let Some(picture) = super::files::template_picture(ui.ctx(), name) {
+                ui.painter().image(picture, rect.shrink(3.0), super::files::WHOLE_PICTURE, Color32::WHITE);
             }
         } else {
             ui.painter().circle_filled(rect.center(), 20.0, t.accent.gamma_multiply(0.12));
@@ -306,7 +303,7 @@ fn home_body(app: &mut SlideApp, ui: &mut Ui, out: &mut Outcome, t: &Tokens, wid
         }
         ui.painter().text(pos2(x + 2.0, rect.bottom() + 10.0), Align2::LEFT_TOP, &label, studio::bold(13.0), t.text);
         if response.clicked() {
-            let _ = app.run("file.new", starter_info.map_or_else(|| json!({}), |(name, _)| json!({"template": name})));
+            let _ = app.run("file.new", starter.map_or_else(|| json!({}), |name| json!({"template": name})));
         }
     }
 

@@ -12,6 +12,7 @@ use serde_json::Value;
 
 use crate::Result;
 use crate::cmd::{bad, slide::find_layout};
+use crate::template_looks::{self, Look};
 
 /// One slide of a starter: a layout, a title, text for each non-title placeholder in order, and
 /// optional speaker notes.
@@ -27,6 +28,7 @@ pub struct Starter {
     pub name: &'static str,
     pub summary: &'static str,
     pub theme: &'static str,
+    pub(crate) look: Look,
     pub slides: &'static [SlideSeed],
 }
 
@@ -39,6 +41,7 @@ const STARTERS: &[Starter] = &[
         name: "Bảo vệ đồ án",
         summary: "Mẫu VietSlide tự thiết kế cho sinh viên: vấn đề, giải pháp, demo và kết quả; không phải mẫu FPT chính thức",
         theme: "Ember",
+        look: Look::Edge,
         slides: &[
             seed(
                 "title",
@@ -77,6 +80,7 @@ const STARTERS: &[Starter] = &[
         name: "Thuyết trình môn học",
         summary: "Mẫu tiếng Việt cho bài thuyết trình môn học: khái niệm, ví dụ, thảo luận và tài liệu tham khảo",
         theme: "Meadow",
+        look: Look::Orbs,
         slides: &[
             seed("title", "CHỦ ĐỀ THUYẾT TRÌNH", &["Môn học • Lớp • Nhóm thực hiện"], "Giới thiệu chủ đề và các thành viên."),
             seed("titleAndContent", "Nội dung chính", &["Mục tiêu bài trình bày\nKhái niệm cốt lõi\nVí dụ minh họa\nKết luận"], ""),
@@ -98,6 +102,7 @@ const STARTERS: &[Starter] = &[
         name: "Báo cáo tuần",
         summary: "Mẫu cập nhật tiến độ ngắn: việc đã làm, trở ngại, kế hoạch và hỗ trợ cần thiết",
         theme: "Harbor",
+        look: Look::Band,
         slides: &[
             seed("title", "BÁO CÁO TUẦN", &["Dự án • Người báo cáo • Khoảng thời gian"], ""),
             seed(
@@ -118,6 +123,7 @@ const STARTERS: &[Starter] = &[
         name: "Briefing",
         summary: "A weekly check-in: what changed, what's stuck, and who does the next thing",
         theme: "Harbor",
+        look: Look::Edge,
         slides: &[
             seed("title", "Weekly briefing", &["What changed, what's stuck, and what we do next"], "Open with what changed since last week."),
             seed(
@@ -143,6 +149,7 @@ const STARTERS: &[Starter] = &[
         name: "Lesson",
         summary: "A short class that ends with the learner explaining the idea",
         theme: "Meadow",
+        look: Look::Band,
         slides: &[
             seed("title", "How a lock works", &["A short lesson for people new to the idea"], ""),
             seed(
@@ -165,6 +172,7 @@ const STARTERS: &[Starter] = &[
         name: "Pitch",
         summary: "A ten-minute conversation about one promise, not a tour of features",
         theme: "Ember",
+        look: Look::Orbs,
         slides: &[
             seed("title", "A quieter inbox", &["Ten minutes. One promise."], ""),
             seed(
@@ -194,6 +202,7 @@ const STARTERS: &[Starter] = &[
         name: "Field Notes",
         summary: "What an outing set out to see, and what it actually found",
         theme: "Coral Reef",
+        look: Look::Orbs,
         slides: &[
             seed("title", "Saturday on the ridge", &["What we went to see, and what we found"], ""),
             seed("titleAndContent", "Plan", &["Leave at dawn\n\tCold, clear, little wind\nWalk the west path\nBe back before dusk"], ""),
@@ -214,6 +223,7 @@ const STARTERS: &[Starter] = &[
         name: "Quarterly",
         summary: "A report meant to be read aloud in half an hour",
         theme: "Paper",
+        look: Look::Band,
         slides: &[
             seed("title", "Spring report", &["Read aloud in thirty minutes"], ""),
             seed(
@@ -231,6 +241,7 @@ const STARTERS: &[Starter] = &[
         name: "Evening Talk",
         summary: "A public talk the audience can check on the way home",
         theme: "Nocturne",
+        look: Look::Glow,
         slides: &[
             seed("title", "Lights out", &["A talk about how cities sleep"], ""),
             seed("titleAndContent", "Road map", &["Why the sky looks orange\nWhat a dark street is for\nOne change a block can make"], ""),
@@ -313,6 +324,7 @@ pub fn build(name: &str, size: Size) -> Result<Presentation> {
         .ok_or_else(|| bad("file.new", format!("template `{}` names a missing theme `{}`", starter.name, starter.theme)))?;
     installed_theme_fonts(&mut theme, |family| deckcraft_fonts::FontDb::global().has_family(family));
     let mut doc = defaults::blank_presentation(size, theme, false);
+    template_looks::dress(&mut doc, starter.look).ok_or_else(|| bad("file.new", crate::cmd::NO_ID_SPACE))?;
     for seed in starter.slides {
         let key = Value::String(seed.layout.to_string());
         let layout = find_layout(&doc, &key, 0)
@@ -392,6 +404,28 @@ mod tests {
         }
         let listed = s.execute("file.templates", &json!({})).unwrap();
         assert_eq!(listed["templates"].as_array().map(Vec::len), Some(starters().len()));
+    }
+
+    /// A starter is a design, not only text: every slide shows graphics in theme colours behind its
+    /// placeholders, and another theme recolours them.
+    #[test]
+    fn starters_paint_theme_graphics_on_every_slide_and_follow_a_new_theme() {
+        let accents = |doc: &Presentation, slide: usize| {
+            let accent = doc.masters[0].scheme().get(deckcraft_color::SchemeSlot::Accent1);
+            let image = deckcraft_render::render_slide(doc, slide, &deckcraft_render::RenderOpts { scale: 0.25, ..Default::default() });
+            image.pixels.as_chunks::<4>().0.iter().filter(|p| p[..3] == [accent.r, accent.g, accent.b]).count()
+        };
+        for starter in starters() {
+            let mut s = Session::new();
+            s.execute("file.new", &json!({"template": starter.name})).unwrap();
+            for slide in 0..starter.slides.len() {
+                let painted = accents(&s.active().unwrap().doc, slide);
+                assert!(painted > 5, "{} slide {}: {painted}", starter.name, slide + 1);
+            }
+            let other = if starter.theme == "Harbor" { "Ember" } else { "Harbor" };
+            s.execute("design.theme", &json!({"name": other})).unwrap();
+            assert!(accents(&s.active().unwrap().doc, 1) > 5, "{} after a theme change", starter.name);
+        }
     }
 
     #[test]

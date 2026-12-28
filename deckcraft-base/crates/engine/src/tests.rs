@@ -8161,7 +8161,7 @@ fn vietslide_odp_commands_round_trip_and_bad_import_keeps_the_current_document()
     session.execute("insert.textBox", &json!({"text": "Nội dung trao đổi ODP"})).unwrap();
     let data = session.execute("file.saveBytes", &json!({"format": "odp"})).unwrap()["data"].clone();
     let result = session.execute("file.openBytes", &json!({"name": "basic.odp", "data": data})).unwrap();
-    assert!(!result["importWarnings"].as_array().unwrap().is_empty());
+    assert_eq!(result["importWarnings"], json!([]), "VietSlide reads back all it writes");
     assert_eq!(session.active().unwrap().doc.slides[0].shapes[0].text.as_ref().unwrap().text(), "Nội dung trao đổi ODP");
     let before = session.active().unwrap().doc.clone();
     assert!(session.execute("file.openBytes", &json!({"name": "broken.odp", "data": "UEs="})).is_err());

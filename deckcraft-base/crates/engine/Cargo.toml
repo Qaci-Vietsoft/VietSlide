@@ -39,6 +39,10 @@ sha2 = "0.10"
 [target.'cfg(not(target_arch = "wasm32"))'.dependencies]
 ureq = "=3.5.0"
 
+# Draws the pages of an opened PDF with the PDF engine built into Windows.
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.62.2", features = ["Data_Pdf", "Storage_Streams"] }
+
 [dev-dependencies]
 deckcraft-anim = { workspace = true }
 memory-stats = "1.2.0"

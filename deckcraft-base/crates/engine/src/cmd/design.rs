@@ -160,6 +160,7 @@ fn theme(s: &mut Session, p: &Value) -> Result<Value> {
         m.theme = t.clone();
         m.name = t.name.clone();
         m.color_map = vec![];
+        crate::slide_design::follow_theme(doc, mi);
         Ok(())
     })?;
     Ok(json!({"theme": name}))
@@ -201,6 +202,7 @@ fn browse_theme(s: &mut Session, p: &Value) -> Result<Value> {
         let m = Arc::make_mut(doc.masters.get_mut(mi).ok_or_else(|| bad("design.browseTheme", "no master"))?);
         m.theme = theme;
         m.color_map = vec![];
+        crate::slide_design::follow_theme(doc, mi);
         Ok(())
     })?;
     Ok(json!({"theme": name}))
@@ -236,6 +238,7 @@ fn apply_master(s: &mut Session, src: &Presentation) -> Result<Value> {
         for (i, l) in &moves {
             super::slide::apply_layout(doc, *i, *l)?;
         }
+        crate::slide_design::follow_theme(doc, mi);
         if let Target::Layout { master, .. } = sel.target {
             sel.target = Target::Master { master };
         }

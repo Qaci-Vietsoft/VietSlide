@@ -16,6 +16,7 @@ mod action;
 mod alt_text;
 mod bullets;
 mod chart_data;
+mod chart_options;
 mod choice_forms;
 mod closing;
 mod columns;
@@ -177,6 +178,7 @@ pub(crate) const FORMS: &[(&str, FormSpec)] = &[
     ("themeFonts", FormSpec::new(theme_fonts::open, theme_fonts::finish, true)),
     ("photoAlbum", FormSpec { each_pass: Some(photo_album::each_pass), ..FormSpec::new(photo_album::open, photo_album::finish, true) }),
     ("chartData", FormSpec::new(chart_data::open, chart_data::finish, true)),
+    ("chartOptions", FormSpec::new(chart_options::open, chart_options::finish, true)),
     ("reuseSlides", FormSpec::new(reuse_slides::open, reuse_slides::finish, true)),
 ];
 
