@@ -53,11 +53,6 @@ pub fn status_bar(app: &mut SlideApp, ui: &mut Ui) {
             {
                 app.open_dialog("language", json!({}));
             }
-            if let Some(msg) = &message {
-                ui.label(RichText::new("•").size(11.0).color(t.text_faint));
-                ui.label(RichText::new(msg).size(11.5).strong().color(t.accent));
-                ui.ctx().request_repaint_after(std::time::Duration::from_millis(500));
-            }
 
             // Right: Notes, Comments, View Modes, Zoom
             ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
@@ -142,7 +137,52 @@ pub fn status_bar(app: &mut SlideApp, ui: &mut Ui) {
                 if view_btn(ui, crate::i18n::tc("compact", "Notes"), notes_open) {
                     let _ = app.run("view.notes", json!({}));
                 }
+
+                // The message gets the room the buttons leave; hovering a cut-off one shows all of it.
+                if let Some(msg) = &message {
+                    ui.with_layout(egui::Layout::left_to_right(egui::Align::Center), |ui| {
+                        ui.label(RichText::new("•").size(11.0).color(t.text_faint));
+                        ui.add(egui::Label::new(RichText::new(msg).size(11.5).strong().color(t.accent)).truncate());
+                    });
+                    ui.ctx().request_repaint_after(std::time::Duration::from_millis(500));
+                }
             });
         });
     });
+}
+
+#[cfg(test)]
+mod tests {
+    use deckcraft_engine::Session;
+    use egui_kittest::Harness;
+    use egui_kittest::kittest::Queryable;
+
+    /// A long message (what an ODP or PDF file loses) was drawn under the Notes and Comments buttons.
+    #[test]
+    fn a_long_message_stays_clear_of_the_buttons() {
+        for width in [1024.0, 1536.0] {
+            let mut h = crate::test_harness::harness_with(
+                Session::with_new(),
+                crate::Services::default(),
+                Harness::builder().with_size(egui::vec2(width, 800.0)).with_step_dt(1.0 / 60.0),
+                |_| {},
+            );
+            let long = "Each page was opened as a picture. ".repeat(12);
+            h.state_mut().set_status(long.trim());
+            h.run_steps(3);
+            let message = h.get_by_label(long.trim()).rect();
+            // The status bar's Notes button is the lowest one with that name.
+            let name = crate::i18n::tc("compact", "Notes");
+            let notes = h.get_all_by_label(name).map(|n| n.rect()).max_by(|a, b| a.top().total_cmp(&b.top())).unwrap();
+            assert!((message.center().y - notes.center().y).abs() < 12.0, "{message:?} {notes:?}");
+            assert!(message.width() > 20.0 && message.right() <= notes.left(), "{width}: {message:?} {notes:?}");
+        }
+    }
+
+    #[test]
+    fn a_long_message_can_be_read_before_it_goes() {
+        assert_eq!(crate::app::status_linger_ms("Saved"), 6000.0);
+        assert!(crate::app::status_linger_ms(&"x".repeat(200)) > 12_000.0);
+        assert!(crate::app::status_linger_ms(&"x".repeat(5000)) <= 15_000.0);
+    }
 }

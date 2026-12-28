@@ -36,8 +36,12 @@ pub(crate) use keys::QAT_CLAIMS;
 pub use keys::key_name;
 pub(crate) use playback::second_display;
 
-/// How long a transient status message stays visible.
-const STATUS_LINGER_MS: f64 = 6000.0;
+/// How long a transient status message stays visible: six seconds, longer for one that takes
+/// longer to read, up to fifteen.
+pub(crate) fn status_linger_ms(message: &str) -> f64 {
+    let extra = message.chars().count().saturating_sub(80) as f64;
+    (6000.0 + extra * 60.0).min(15_000.0)
+}
 
 /// A startup failure while installing the runtime or building the command catalogue.
 #[derive(Debug)]
@@ -307,10 +311,10 @@ impl SlideApp {
         self.notices.enqueue(craft::ui::notices::PostedNotice::new(msg));
     }
 
-    /// Returns a status message only while its six-second linger is active.
+    /// Returns a status message only while its linger is active.
     pub(crate) fn fresh_status(&self) -> Option<&str> {
         let (msg, at) = self.status.as_ref()?;
-        (self.clock.now() * 1000.0 - at < STATUS_LINGER_MS).then_some(msg.as_str())
+        (self.clock.now() * 1000.0 - at < status_linger_ms(msg)).then_some(msg.as_str())
     }
 
     /// The document count and active uid distinguish document replacement from index changes.

@@ -30,7 +30,7 @@ pub fn import(name: &str, bytes: &[u8]) -> Result<(Presentation, Vec<String>)> {
     let doc = to_slides(pages).ok_or_else(|| EngineError::Other(format!("{name}: the PDF has no pages")))?;
     let mut notes = vec!["Each PDF page was opened as a picture, so its text can't be edited".to_string()];
     if opened < total as usize {
-        notes.push(format!("The PDF is too large; only its first pages were opened: {opened}/{total}"));
+        notes.insert(0, format!("The PDF is too large; only its first pages were opened: {opened}/{total}"));
     }
     Ok((doc, notes))
 }
