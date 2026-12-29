@@ -59,7 +59,7 @@ fn draw_pages(bytes: &[u8], max_bytes: usize) -> windows::core::Result<(Vec<Page
     let pdf = PdfDocument::LoadFromStreamAsync(&stream)?.join()?;
     let total = pdf.PageCount()?;
     let mut pages = Vec::new();
-    let mut kept = 0;
+    let mut kept: usize = 0;
     for index in 0..total.min(MAX_PAGES) {
         let page = pdf.GetPage(index)?;
         // The size is in 1/96 inch.
@@ -71,15 +71,17 @@ fn draw_pages(bytes: &[u8], max_bytes: usize) -> windows::core::Result<(Vec<Page
         let out = InMemoryRandomAccessStream::new()?;
         page.RenderWithOptionsToStreamAsync(&out, &options)?.join()?;
         let length = u32::try_from(out.Size()?).unwrap_or(0);
+        // The first page always opens, for the slide size; after it, a page that would pass the limit is left out
+        // before its bytes are read into memory.
+        if !pages.is_empty() && kept.saturating_add(length as usize) > max_bytes {
+            break;
+        }
         let reader = DataReader::CreateDataReader(&out.GetInputStreamAt(0)?)?;
         reader.LoadAsync(length)?.join()?;
         let mut png = vec![0; length as usize];
         reader.ReadBytes(&mut png)?;
         kept += png.len();
         pages.push((w * 0.75, h * 0.75, png));
-        if kept > max_bytes {
-            break;
-        }
     }
     Ok((pages, total))
 }
@@ -141,6 +143,10 @@ mod tests {
         assert!(slides > 1);
         let (some, total) = super::draw_pages(&pdf, 1).unwrap();
         assert_eq!((some.len(), total as usize), (1, slides));
+        // A page that would take the total past the limit is left out, even when the total is exactly the limit.
+        let first = all[0].2.len();
+        let (exact, _) = super::draw_pages(&pdf, first).unwrap();
+        assert_eq!(exact.len(), 1, "a second page of {} bytes goes past {first}", all[1].2.len());
         assert!(crate::cmd::file::loaded_file("broken.pdf", b"%PDF-1.7 broken").is_err());
     }
 }

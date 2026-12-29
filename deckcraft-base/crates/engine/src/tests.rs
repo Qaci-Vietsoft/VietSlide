@@ -7332,6 +7332,27 @@ fn format_color_on_a_selected_chart_sets_its_text_color() {
 }
 
 #[test]
+fn deleting_a_scatter_row_keeps_each_point_with_its_x() {
+    // The sheet sends the row each category came from, so the X of a point moves with its row.
+    let mut s = session();
+    let id = s.execute("insert.chart", &json!({"type": "scatter"})).unwrap()["id"].as_u64().unwrap();
+    s.execute(
+        "chart.data",
+        &json!({
+            "id": id,
+            "categories": ["Q1", "Q3", "Q4"],
+            "series": [{"name": "Series 1", "values": [4.2, 3.6, 4.7]}],
+            "categories_from": [0, 2, 3],
+            "series_from": [0],
+        }),
+    )
+    .unwrap();
+    let series = &chart_of(&s, id).series[0];
+    assert_eq!(series.values, vec![Some(4.2), Some(3.6), Some(4.7)]);
+    assert_eq!(series.x_values, vec![Some(1.0), Some(3.0), Some(4.0)], "Q3's point keeps its X of 3");
+}
+
+#[test]
 fn slide_hide_and_layout_reject_invalid_index() {
     let mut s = session();
     s.execute("slide.new", &json!({})).unwrap();

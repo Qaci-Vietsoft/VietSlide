@@ -126,30 +126,68 @@ pub(super) fn chart_data(s: &mut Session, p: &Value) -> Result<Value> {
             })
             .collect()
     });
+    // Where each new category and series was before the sheet changed (`None` for a new one). Without them the
+    // formatting and points stay where they were by position.
+    let categories_from = origin_list(p, "categories_from");
+    let series_from = origin_list(p, "series_from");
     with_chart(s, p, "chart.data", |c| {
+        let old = c.series.clone();
+        let old_levels = c.category_levels.clone();
         if let Some(cs) = &cats {
             c.categories = cs.clone();
         }
         if let Some(l) = &levels {
             c.category_levels = l.clone();
         }
+        // The series each new one was, to take its formatting and its per-point values from.
+        let mut sources: Vec<Option<deckcraft_model::chart::Series>> = old.iter().cloned().map(Some).collect();
         if let Some(se) = &series {
-            // Keep series formatting by position.
-            let old = std::mem::take(&mut c.series);
-            c.series = se
-                .iter()
-                .enumerate()
-                .map(|(i, n)| {
-                    let mut x = old.get(i).cloned().unwrap_or_default();
-                    x.name = n.name.clone();
-                    x.values = n.values.clone();
-                    x
-                })
-                .collect();
+            sources.clear();
+            let mut new = Vec::with_capacity(se.len());
+            for (i, n) in se.iter().enumerate() {
+                let from = match &series_from {
+                    Some(from) => from.get(i).copied().flatten(),
+                    None => Some(i),
+                };
+                let source = from.and_then(|j| old.get(j)).cloned();
+                let mut x = source.clone().unwrap_or_default();
+                x.name = n.name.clone();
+                x.values = n.values.clone();
+                new.push(x);
+                sources.push(source);
+            }
+            c.series = new;
+        }
+        if let Some(from) = &categories_from {
+            for (s, source) in c.series.iter_mut().zip(&sources) {
+                if let Some(src) = source {
+                    s.x_values = remap_points(&src.x_values, from);
+                    s.sizes = remap_points(&src.sizes, from);
+                    s.point_fills =
+                        src.point_fills.iter().filter_map(|(j, fill)| from.iter().position(|f| *f == Some(*j)).map(|i| (i, fill.clone()))).collect();
+                }
+            }
+            if levels.is_none() {
+                c.category_levels = old_levels.iter().map(|level| remap_names(level, from)).collect();
+            }
         }
         c.raw = None;
         Ok(())
     })
+}
+
+/// The list of optional indices a parameter gives, or `None` when the parameter is absent.
+fn origin_list(p: &Value, key: &str) -> Option<Vec<Option<usize>>> {
+    p.get(key).and_then(Value::as_array).map(|a| a.iter().map(|v| v.as_u64().map(|n| n as usize)).collect())
+}
+
+/// `old` taken at each of `from`'s positions; a position with no origin has no value.
+fn remap_points(old: &[Option<f64>], from: &[Option<usize>]) -> Vec<Option<f64>> {
+    from.iter().map(|f| f.and_then(|j| old.get(j).copied().flatten())).collect()
+}
+
+fn remap_names(old: &[String], from: &[Option<usize>]) -> Vec<String> {
+    from.iter().map(|f| f.and_then(|j| old.get(j).cloned()).unwrap_or_default()).collect()
 }
 
 fn apply_bin_options(c: &mut deckcraft_model::chart::Chart, bin_count: Option<Option<u32>>, bin_size: Option<Option<f64>>) {

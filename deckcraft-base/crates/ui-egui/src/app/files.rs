@@ -1046,7 +1046,7 @@ impl SlideApp {
                 match result {
                     Ok(()) => {
                         let changes = transfer.changes.borrow();
-                        self.set_status(format!("Saved {}{}{changes}", path.display(), if changes.is_empty() { "" } else { ". " }));
+                        self.set_status(format!("{} {}{}{changes}", tl!("Saved"), path.display(), if changes.is_empty() { "" } else { ". " }));
                         SaveOutcome::Saved
                     }
                     Err(e) => self.file_failure(format!("Couldn't save {name}: {e}")),

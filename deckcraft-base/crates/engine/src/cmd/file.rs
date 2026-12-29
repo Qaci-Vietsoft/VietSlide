@@ -336,7 +336,11 @@ fn adopt_loaded(s: &mut Session, f: LoadedFile) -> Result<Value> {
     let keep_path = native && damaged.is_empty();
     let i = add_opened(s, &path, keep_path.then(|| path.clone()), doc);
     if !keep_path {
-        s.doc_mut()?.source = Some(path);
+        // Resolved now: the history of the file this copy came from must not follow a later change to the link.
+        let identity = crate::io::canonical_read_path(&path).ok();
+        let doc = s.doc_mut()?;
+        doc.source = Some(path);
+        doc.source_identity = identity;
     }
     report_damage(s, &damaged)?;
     let st = s.doc()?;
@@ -1039,7 +1043,10 @@ pub fn mark_saved_snapshot(s: &mut Session, uid: u64, snapshot: std::sync::Arc<d
     let st = s.docs.iter_mut().find(|d| d.uid == uid).ok_or_else(|| EngineError::Other("the presentation is closed".into()))?;
     st.saved_doc = snapshot;
     if path.is_some() {
+        // A file now has its own path: the file it was copied from is no longer its source.
         st.path = path;
+        st.source = None;
+        st.source_identity = None;
     }
     st.revision += 1;
     let saved_path = st.path.clone();

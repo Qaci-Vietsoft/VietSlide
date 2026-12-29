@@ -77,16 +77,23 @@ impl Sheet {
         self.0[row][column] = text;
     }
 
-    fn copy(&self, block: &Block) -> Vec<Vec<String>> {
+    /// The cells of `block`, in shape, empty ones included.
+    pub fn copy(&self, block: &Block) -> Vec<Vec<String>> {
         block.rows.clone().map(|row| block.columns.clone().map(|column| self.text(row, column).to_owned()).collect()).collect()
     }
 
-    fn paste(&mut self, row: usize, column: usize, cells: Vec<Vec<String>>) {
-        for (r, line) in cells.into_iter().enumerate() {
-            for (c, text) in line.into_iter().enumerate() {
-                self.set(row + r, column + c, text);
+    /// Writes `cells` from `row`, `column` on; false, and nothing written, when they don't fit the sheet's limits.
+    pub fn paste(&mut self, row: usize, column: usize, cells: &[Vec<String>]) -> bool {
+        let width = cells.iter().map(Vec::len).max().unwrap_or(0);
+        if !fits(row, cells.len(), column, width) {
+            return false;
+        }
+        for (r, line) in cells.iter().enumerate() {
+            for (c, text) in line.iter().enumerate() {
+                self.set(row + r, column + c, text.clone());
             }
         }
+        true
     }
 
     pub fn clear(&mut self, block: &Block) {
@@ -97,28 +104,33 @@ impl Sheet {
         }
     }
 
-    /// Moves cells, as dragging a selection by its border does.
-    pub fn move_block(&mut self, block: &Block, row: usize, column: usize) {
+    /// Moves cells, as dragging a selection by its border does. Nothing moves unless all of it fits.
+    pub fn move_block(&mut self, block: &Block, row: usize, column: usize) -> bool {
         let cells = self.copy(block);
+        if !fits(row, cells.len(), column, cells.first().map_or(0, Vec::len)) {
+            return false;
+        }
         self.clear(block);
-        self.paste(row, column, cells);
+        self.paste(row, column, &cells)
     }
 
-    /// Repeats `source` over `target`, as dragging the fill handle does.
-    pub fn fill(&mut self, source: &Block, target: &Block) {
+    /// Repeats `source` over `target`, as dragging the fill handle does. Nothing is filled unless `target` fits.
+    pub fn fill(&mut self, source: &Block, target: &Block) -> bool {
         let cells = self.copy(source);
         let (rows, columns) = (source.rows.len(), source.columns.len());
-        if rows == 0 || columns == 0 {
-            return;
+        if rows == 0 || columns == 0 || !fits(target.rows.start, target.rows.len(), target.columns.start, target.columns.len()) {
+            return false;
         }
         for row in target.rows.clone() {
             for column in target.columns.clone() {
-                // Counted from the source, so filling up or left keeps the pattern in step.
-                let r = (row + rows * MAX_ROWS - source.rows.start) % rows;
-                let c = (column + columns * MAX_COLUMNS - source.columns.start) % columns;
+                // Counted from the source, so filling up or left keeps the pattern in step. The source's start is
+                // reduced modulo the pattern first, so the subtraction never goes below zero.
+                let r = (row + rows - source.rows.start % rows) % rows;
+                let c = (column + columns - source.columns.start % columns) % columns;
                 self.set(row, column, cells[r][c].clone());
             }
         }
+        true
     }
 
     /// Tab-separated text, as spreadsheets exchange cells.
@@ -126,9 +138,10 @@ impl Sheet {
         self.copy(block).iter().map(|row| row.join("\t")).collect::<Vec<_>>().join("\n")
     }
 
-    pub fn paste_text(&mut self, row: usize, column: usize, text: &str) {
-        let lines = text.trim_end_matches(['\r', '\n']).lines().map(|line| line.split('\t').map(|cell| cell.trim().to_owned()).collect());
-        self.paste(row, column, lines.collect());
+    pub fn paste_text(&mut self, row: usize, column: usize, text: &str) -> bool {
+        let lines: Vec<Vec<String>> =
+            text.trim_end_matches(['\r', '\n']).lines().map(|line| line.split('\t').map(|cell| cell.trim().to_owned()).collect()).collect();
+        self.paste(row, column, &lines)
     }
 
     /// The categories of `block` that can go; the names' row and one category always stay.
@@ -156,6 +169,11 @@ impl Sheet {
     pub fn bad_value(&self) -> Option<&str> {
         self.0.iter().skip(1).flat_map(|row| row.iter().skip(1)).map(|cell| cell.trim()).find(|cell| !cell.is_empty() && number(cell).is_none())
     }
+}
+
+/// Whether `rows` by `columns` cells from `row`, `column` stay within the sheet's limits.
+fn fits(row: usize, rows: usize, column: usize, columns: usize) -> bool {
+    row.saturating_add(rows) <= MAX_ROWS && column.saturating_add(columns) <= MAX_COLUMNS
 }
 
 fn removable(selected: &Range<usize>, count: usize) -> Range<usize> {
@@ -236,5 +254,32 @@ mod tests {
         assert_eq!(s.to_text(&block(1..3, 1..3)), "7\t8\n9\t10");
         s.clear(&block(1..3, 1..3));
         assert_eq!(s.to_text(&block(1..3, 1..3)), "\t\n\t");
+    }
+
+    #[test]
+    fn nothing_moves_or_pastes_past_the_limits() {
+        // A cell at the last series and a sheet at the last series: moving or pasting past it does nothing,
+        // so the source is not cleared first.
+        let mut s = sheet();
+        let last = MAX_COLUMNS - 1;
+        s.set(1, last, "9".into());
+        let before = s.clone();
+        assert!(!s.move_block(&block(1..2, last..last + 1), 1, last + 1));
+        assert_eq!(s, before, "a refused move keeps its source");
+        assert!(!s.paste(1, last, &[vec!["1".into(), "2".into()]]));
+        assert_eq!(s, before, "a refused paste writes nothing");
+        assert!(!s.fill(&block(1..2, 0..1), &block(1..2, last..last + 2)));
+        assert_eq!(s, before);
+    }
+
+    #[test]
+    fn filling_left_from_a_later_column_does_not_underflow() {
+        // The sheet can be wider than the limit (a chart's own series), so a fill to the left starts past the
+        // source; the pattern must still be taken from the right cell.
+        let mut s = Sheet::new(vec![vec!["".into(); 70], vec!["q".into(); 70]]);
+        assert!(s.fill(&block(1..2, 67..68), &block(1..2, 1..64)));
+        assert_eq!(s.text(1, 1), "q");
+        // A target past the limits is refused, not wrapped around.
+        assert!(!s.fill(&block(1..2, 67..68), &block(1..2, 1..67)));
     }
 }

@@ -33,6 +33,17 @@ struct View {
     widths: BTreeMap<u32, f32>,
     /// Scroll to the last column on the next pass.
     show_end: bool,
+    /// The last copied cells, with the text put on the system clipboard, so a paste keeps their shape.
+    clip: Option<(String, Vec<Vec<String>>)>,
+    /// For each row and column, the row and column it was in when the dialog opened; `None` for a new one.
+    /// Deleting a row or series moves the rest, so the engine needs this to keep their formatting and points.
+    rows_from: Vec<Option<usize>>,
+    columns_from: Vec<Option<usize>>,
+}
+
+/// Keeps `origin` as long as `sheet` has rows or columns; new ones have no origin.
+fn reconcile(origin: &mut Vec<Option<usize>>, len: usize) {
+    origin.resize(len, None);
 }
 
 struct ChartGrid {
@@ -92,16 +103,33 @@ fn block(range: &CellRange<u32>) -> Block {
 }
 
 /// Carries out what the sheet asked for with `selected` selected; a dragged width goes to `widths`.
-fn apply(sheet: &mut Sheet, edits: &[GridEdit], selected: &Block, widths: &mut BTreeMap<u32, f32>, ctx: &egui::Context) {
+fn apply(
+    sheet: &mut Sheet,
+    edits: &[GridEdit],
+    selected: &Block,
+    widths: &mut BTreeMap<u32, f32>,
+    clip: &mut Option<(String, Vec<Vec<String>>)>,
+    ctx: &egui::Context,
+) {
     for edit in edits {
         match edit {
             GridEdit::Clear => sheet.clear(selected),
-            GridEdit::Copy => ctx.copy_text(sheet.to_text(selected)),
+            GridEdit::Copy => copy(sheet, selected, clip, ctx),
             GridEdit::Cut => {
-                ctx.copy_text(sheet.to_text(selected));
+                copy(sheet, selected, clip, ctx);
                 sheet.clear(selected);
             }
-            GridEdit::Paste(text) => sheet.paste_text(selected.rows.start, selected.columns.start, text),
+            GridEdit::Paste(text) => {
+                let (row, column) = (selected.rows.start, selected.columns.start);
+                match clip.as_ref().filter(|(copied, _)| copied == text) {
+                    Some((_, cells)) => {
+                        sheet.paste(row, column, cells);
+                    }
+                    None => {
+                        sheet.paste_text(row, column, text);
+                    }
+                }
+            }
             GridEdit::MoveCells { to: EditEvent::Commit { after: to, .. }, .. } => {
                 sheet.move_block(selected, to.row as usize, to.column as usize);
             }
@@ -119,6 +147,13 @@ fn apply(sheet: &mut Sheet, edits: &[GridEdit], selected: &Block, widths: &mut B
             _ => {}
         }
     }
+}
+
+/// Puts the selection's text on the system clipboard and keeps its cells for a paste of that same text.
+fn copy(sheet: &Sheet, selected: &Block, clip: &mut Option<(String, Vec<Vec<String>>)>, ctx: &egui::Context) {
+    let text = sheet.to_text(selected);
+    ctx.copy_text(text.clone());
+    *clip = Some((text, sheet.copy(selected)));
 }
 
 /// A button as wide as its label, so Vietnamese is never cut short.
@@ -145,12 +180,22 @@ pub(crate) fn open(app: &crate::SlideApp, ctx: &egui::Context, _params: &Value) 
         });
     };
     let mut cells: Vec<Vec<String>> = vec![std::iter::once(String::new()).chain(chart.series.iter().map(|series| series.name.clone())).collect()];
-    for (at, category) in chart.categories.iter().enumerate() {
+    // Some charts (histograms) keep their values without category names: every value gets a row.
+    let count = chart.series.iter().map(|series| series.values.len()).max().unwrap_or(0).max(chart.categories.len());
+    for at in 0..count {
+        let category = chart.categories.get(at).cloned().unwrap_or_default();
         let values = chart.series.iter().map(|series| series.values.get(at).copied().flatten().map(|value| value.to_string()).unwrap_or_default());
-        cells.push(std::iter::once(category.clone()).chain(values).collect());
+        cells.push(std::iter::once(category).chain(values).collect());
     }
-    let fields = DialogFields::from_pairs([("id", FieldValue::Int(i64::from(id.0))), ("grid", FieldValue::Json(json!(cells)))]);
-    let state = Arc::new(Mutex::new(View::default()));
+    let rows_from: Vec<Option<usize>> = (0..cells.len()).map(Some).collect();
+    let columns_from: Vec<Option<usize>> = (0..cells[0].len()).map(Some).collect();
+    let origin = json!([rows_from, columns_from]);
+    let fields = DialogFields::from_pairs([
+        ("id", FieldValue::Int(i64::from(id.0))),
+        ("grid", FieldValue::Json(json!(cells))),
+        ("origin", FieldValue::Json(origin)),
+    ]);
+    let state = Arc::new(Mutex::new(View { rows_from, columns_from, ..View::default() }));
     let grid = Param::custom("grid", Word::plain("Chart data"), move |ui, fields, custom| {
         // Not a `Stack`: it keeps its first width until its height changes, and hid an added series.
         ui.vertical(|ui| {
@@ -159,7 +204,7 @@ pub(crate) fn open(app: &crate::SlideApp, ctx: &egui::Context, _params: &Value) 
                 return;
             };
             let mut view = state.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
-            let View { grid, widths, show_end } = &mut *view;
+            let View { grid, widths, show_end, clip, rows_from, columns_from } = &mut *view;
             let mut sheet = Sheet::new(cells);
             let before = sheet.clone();
             let model = ChartGrid::new(sheet.clone(), widths, ui);
@@ -185,7 +230,10 @@ pub(crate) fn open(app: &crate::SlideApp, ctx: &egui::Context, _params: &Value) 
             if let Some(edit) = &out.committed {
                 sheet.set(edit.cell.row as usize, edit.cell.column as usize, edit.text.clone());
             }
-            apply(&mut sheet, &out.edits, &selected, widths, ui.ctx());
+            apply(&mut sheet, &out.edits, &selected, widths, clip, ui.ctx());
+            // A cell typed past the edge adds rows or series with no origin.
+            reconcile(rows_from, sheet.rows());
+            reconcile(columns_from, sheet.columns());
             let selected = grid.selection.current().map_or(selected, block);
             ui.add_space(6.0);
             ui.horizontal_wrapped(|ui| {
@@ -199,17 +247,24 @@ pub(crate) fn open(app: &crate::SlideApp, ctx: &egui::Context, _params: &Value) 
                     grid.selection = CellSelection::cell(CellAt::new(0, sheet.columns() as u32 - 1));
                 }
                 if tool(ui, tl!("Delete Rows"), !sheet.removable_rows(&selected).is_empty()) {
+                    let gone = sheet.removable_rows(&selected);
                     sheet.remove_rows(&selected);
+                    rows_from.drain(gone);
                     grid.selection = CellSelection::cell(CellAt::new(selected.rows.start.min(sheet.rows() - 1) as u32, 0));
                 }
                 if tool(ui, tl!("Delete Columns"), !sheet.removable_columns(&selected).is_empty()) {
+                    let gone = sheet.removable_columns(&selected);
                     sheet.remove_columns(&selected);
+                    columns_from.drain(gone);
                     widths.clear();
                     grid.selection = CellSelection::cell(CellAt::new(0, selected.columns.start.min(sheet.columns() - 1) as u32));
                 }
             });
+            reconcile(rows_from, sheet.rows());
+            reconcile(columns_from, sheet.columns());
             if sheet != before {
                 fields.set("grid", FieldValue::Json(json!(sheet.0)));
+                fields.set("origin", FieldValue::Json(json!([rows_from, columns_from])));
                 ui.ctx().request_repaint();
             }
         })
@@ -259,5 +314,23 @@ pub(crate) fn finish(app: &mut crate::SlideApp, result: &ParamResult, _host: &mu
             json!({"name": name, "values": values})
         })
         .collect();
-    app.run("chart.data", json!({"id": id, "categories": categories, "series": series})).map(|_| ())
+    // For each category and series now, the one it was when the dialog opened (its row less the names' row).
+    let origin = origin_of(&result.fields);
+    let categories_from: Option<Vec<Option<usize>>> =
+        origin.as_ref().map(|(rows, _)| rows.iter().skip(1).map(|r| r.and_then(|r| r.checked_sub(1))).collect());
+    let series_from: Option<Vec<Option<usize>>> =
+        origin.as_ref().map(|(_, columns)| columns.iter().skip(1).map(|c| c.and_then(|c| c.checked_sub(1))).collect());
+    app.run(
+        "chart.data",
+        json!({"id": id, "categories": categories, "series": series, "categories_from": categories_from, "series_from": series_from}),
+    )
+    .map(|_| ())
+}
+
+/// The origin of each row and column of the sheet, as the dialog kept them: `(rows, columns)`.
+fn origin_of(fields: &DialogFields) -> Option<(Vec<Option<usize>>, Vec<Option<usize>>)> {
+    let value: Vec<Vec<Option<usize>>> =
+        fields.get("origin").and_then(|value| serde_json::to_value(value).ok()).and_then(|value| serde_json::from_value(value).ok())?;
+    let mut lists = value.into_iter();
+    Some((lists.next()?, lists.next()?))
 }
