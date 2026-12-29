@@ -2,19 +2,19 @@
 
 Ứng dụng soạn thảo và trình chiếu slide **tiếng Việt** viết bằng **Rust** (`egui` + `wgpu` + `cosmic-text`), hỗ trợ mở/lưu **`.pptx` (OOXML)** & `.deckcraft`, mở **`.odp`** & **PDF**, xuất **PDF / ODP / PNG / JPEG**, tích hợp sẵn **từ điển chính tả tiếng Việt** và **Trợ lý AI / MCP** cho mọi AI Agent.
 
-> **Bản chạy thử hiện tại:** [**VietSlide v0.3-beta (Windows x64 Portable)**](https://github.com/Qaci-Vietsoft/VietSlide/releases/tag/v0.3-beta) — giải nén là chạy ngay, không cần cài đặt.
+> **Bản chạy thử hiện tại:** [**VietSlide v0.3.1-beta (Windows x64 Portable)**](https://github.com/Qaci-Vietsoft/VietSlide/releases/tag/v0.3.1-beta) — giải nén là chạy ngay, không cần cài đặt.
 
 ---
 
 ## Tải về & Chạy thử (Windows 64-bit)
 
-1. Mở trang [**Releases → VietSlide v0.3-beta**](https://github.com/Qaci-Vietsoft/VietSlide/releases/tag/v0.3-beta) và tải tệp **`VietSlide-v0.3-beta-win64.zip`**.
+1. Mở trang [**Releases → VietSlide v0.3.1-beta**](https://github.com/Qaci-Vietsoft/VietSlide/releases/tag/v0.3.1-beta) và tải tệp **`vietslide-0.3.1-beta-windows-x64.zip`**.
 2. Giải nén vào bất kỳ thư mục nào và nhấp đúp **`VietSlide.exe`**.
 3. **Lưu ý Windows SmartScreen:** Vì bản chạy thử chưa ký số (Code Signing), lần đầu mở Windows có thể hiện *"Windows protected your PC"* → bấm **More info (Thông tin thêm)** → **Run anyway (Vẫn chạy)**.
 
 ---
 
-## Mới trong v0.3-beta
+## Mới trong v0.3.1-beta
 
 - **Mở tệp:** mở được `.odp` và PDF có sẵn trên máy.
 - **Biểu đồ:** 15 kiểu; chỉnh loại, tiêu đề, chú giải, màu, giá trị; bảng dữ liệu thêm/xóa hàng cột và kéo thả được.
@@ -61,7 +61,7 @@ Không có công cụ nào ở trên? Vào **Cấu hình AI → Tùy chọn khá
 - **UI tests (`deckcraft-ui-egui`):** 449 PASS (1 bỏ qua có chủ đích)
 - **Kiểm tra mẫu thiết kế:** 135/135 tổ hợp bố cục × bộ màu không tràn chữ, không thiếu dấu tiếng Việt
 - **AI thử thật (ở v0.2-beta):** Codex, Claude Code và Gemini CLI đều kết nối, viết ghi chú và thiết kế slide được
-- Bản web (WASM) chưa được kiểm tra lại trong v0.3-beta.
+- Bản web (WASM) chưa được kiểm tra lại trong v0.3.1-beta.
 
 ### Giới hạn bản chạy thử (Beta)
 - Mở PDF: mỗi trang thành một ảnh, không sửa được chữ; chỉ có trên Windows; tối đa 300 trang hoặc 256 MB ảnh trang.
