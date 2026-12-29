@@ -1,6 +1,6 @@
 # Hướng dẫn & Prompt kết nối bất kỳ AI Agent nào với VietSlide
 
-## Cách nhanh nhất (v0.2-beta): Thiết lập tự động
+## Cách nhanh nhất: Thiết lập tự động
 
 Nếu máy bạn đã cài và đăng nhập **Codex**, **Claude Code** hoặc **Gemini CLI**:
 mở **Trợ lý AI** → bấm **Thiết lập tự động**. VietSlide tự tìm công cụ đã đăng nhập, kết nối và dùng luôn gói tài khoản của bạn, không cần API key.

@@ -1,20 +1,30 @@
 # VietSlide
 
-Ứng dụng soạn thảo và trình chiếu slide **tiếng Việt** viết bằng **Rust** (`egui` + `wgpu` + `cosmic-text`), hỗ trợ mở/lưu **`.pptx` (OOXML)** & `.deckcraft`, xuất **PDF / ODP / PNG / JPEG**, tích hợp sẵn **từ điển chính tả tiếng Việt** và **Trợ lý AI / MCP** cho mọi AI Agent.
+Ứng dụng soạn thảo và trình chiếu slide **tiếng Việt** viết bằng **Rust** (`egui` + `wgpu` + `cosmic-text`), hỗ trợ mở/lưu **`.pptx` (OOXML)** & `.deckcraft`, mở **`.odp`** & **PDF**, xuất **PDF / ODP / PNG / JPEG**, tích hợp sẵn **từ điển chính tả tiếng Việt** và **Trợ lý AI / MCP** cho mọi AI Agent.
 
-> **Bản chạy thử hiện tại:** [**VietSlide v0.2-beta (Windows x64 Portable)**](https://github.com/Qaci-Vietsoft/VietSlide/releases/tag/v0.2-beta) — giải nén là chạy ngay, không cần cài đặt.
+> **Bản chạy thử hiện tại:** [**VietSlide v0.3-beta (Windows x64 Portable)**](https://github.com/Qaci-Vietsoft/VietSlide/releases/tag/v0.3-beta) — giải nén là chạy ngay, không cần cài đặt.
 
 ---
 
 ## Tải về & Chạy thử (Windows 64-bit)
 
-1. Mở trang [**Releases → VietSlide v0.2-beta**](https://github.com/Qaci-Vietsoft/VietSlide/releases/tag/v0.2-beta) và tải tệp **`VietSlide-v0.2-beta-win64.zip`**.
+1. Mở trang [**Releases → VietSlide v0.3-beta**](https://github.com/Qaci-Vietsoft/VietSlide/releases/tag/v0.3-beta) và tải tệp **`VietSlide-v0.3-beta-win64.zip`**.
 2. Giải nén vào bất kỳ thư mục nào và nhấp đúp **`VietSlide.exe`**.
 3. **Lưu ý Windows SmartScreen:** Vì bản chạy thử chưa ký số (Code Signing), lần đầu mở Windows có thể hiện *"Windows protected your PC"* → bấm **More info (Thông tin thêm)** → **Run anyway (Vẫn chạy)**.
 
 ---
 
-## Dùng AI thiết kế slide (mới trong v0.2-beta)
+## Mới trong v0.3-beta
+
+- **Mở tệp:** mở được `.odp` và PDF có sẵn trên máy.
+- **Biểu đồ:** 15 kiểu; chỉnh loại, tiêu đề, chú giải, màu, giá trị; bảng dữ liệu thêm/xóa hàng cột và kéo thả được.
+- **Mẫu:** cả 9 mẫu có màu và bố cục; ảnh xem trước là slide thật.
+- **Lịch sử phiên bản:** có cho `.deckcraft`, `.pptx` và `.odp`.
+- **Chèn slide từ tệp khác**, hoàn tác nét bút khi trình chiếu, đổi theme thì màu nội dung đổi theo.
+
+---
+
+## Dùng AI thiết kế slide
 
 1. Cài và đăng nhập **một** trong ba công cụ AI dưới đây trên máy (dùng tài khoản/gói bạn đang có, không cần API key):
 
@@ -36,7 +46,7 @@ Không có công cụ nào ở trên? Vào **Cấu hình AI → Tùy chọn khá
 
 | Nhóm | Tính năng |
 |---|---|
-| **Soạn thảo & Định dạng** | Tạo/mở/lưu `.pptx` (OOXML) và `.deckcraft`; giữ trọn vẹn tiếng Việt (nhúng sẵn font `Be Vietnam Pro` & `Inter`), định dạng chữ, bảng, biểu đồ thật từ dữ liệu TSV, WordArt, ký hiệu (`₫`, toán học…), nhóm/bỏ nhóm, Undo/Redo, Section, Slide/Handout/Notes Master. |
+| **Soạn thảo & Định dạng** | Tạo/mở/lưu `.pptx` (OOXML) và `.deckcraft`; mở `.odp` và PDF; giữ trọn vẹn tiếng Việt (nhúng sẵn font `Be Vietnam Pro` & `Inter`), định dạng chữ, bảng, biểu đồ thật với bảng dữ liệu sửa được, WordArt, ký hiệu (`₫`, toán học…), nhóm/bỏ nhóm, Undo/Redo, Section, Slide/Handout/Notes Master. |
 | **Xuất & Trình chiếu** | Xuất **PDF, ODP, PNG/JPEG, GIF động** và **video MP4** (Windows; theo thời gian đã tập và lời thuyết minh, mỗi trang là ảnh tĩnh, chưa có hiệu ứng động); trình chiếu toàn màn hình; điều khiển từ xa qua điện thoại; chế độ Bình thường / Sắp xếp / Đọc / Ghi chú / Ghi hình (`Record`). |
 | **Tiếng Việt & Chính tả** | Giao diện 100% tiếng Việt; tích hợp sẵn từ điển kiểm tra chính tả tiếng Việt mã nguồn mở Hunspell (`dictionaries/vi_VN.*`). |
 | **Thiết kế slide bằng AI** | Kết nối một chạm với Codex / Claude Code / Gemini CLI đã đăng nhập; AI tự hiểu yêu cầu, chọn trong **15 bố cục** (bìa, mục lục, thẻ, dòng thời gian, số liệu, trích dẫn, lưới, trang kết…) và **9 bộ màu**; nút **Làm đẹp cả bài**; luôn giữ nguyên chữ gốc, không bịa số liệu; xem trước rồi mới áp dụng. |
@@ -47,13 +57,15 @@ Không có công cụ nào ở trên? Vào **Cấu hình AI → Tùy chọn khá
 
 ## Chất lượng & Kiểm thử
 
-- **Engine tests (`deckcraft-engine`):** 741 PASS (1 bỏ qua có chủ đích)
-- **UI tests (`deckcraft-ui-egui`):** 432 PASS (1 bỏ qua có chủ đích)
+- **Engine tests (`deckcraft-engine`):** 755 PASS (1 bỏ qua có chủ đích)
+- **UI tests (`deckcraft-ui-egui`):** 449 PASS (1 bỏ qua có chủ đích)
 - **Kiểm tra mẫu thiết kế:** 135/135 tổ hợp bố cục × bộ màu không tràn chữ, không thiếu dấu tiếng Việt
-- **AI thử thật:** Codex, Claude Code và Gemini CLI đều kết nối, viết ghi chú và thiết kế slide được
-- Bản web (WASM) chưa được kiểm tra lại trong v0.2-beta.
+- **AI thử thật (ở v0.2-beta):** Codex, Claude Code và Gemini CLI đều kết nối, viết ghi chú và thiết kế slide được
+- Bản web (WASM) chưa được kiểm tra lại trong v0.3-beta.
 
 ### Giới hạn bản chạy thử (Beta)
+- Mở PDF: mỗi trang thành một ảnh, không sửa được chữ; chỉ có trên Windows; tối đa 300 trang hoặc 256 MB ảnh trang.
+- Lưu `.odp`: biểu đồ, bảng và nhóm đối tượng thành ảnh; mất hoạt ảnh và chuyển trang. Muốn giữ đủ thì lưu `.pptx`.
 - GIF động và video MP4 hiện mỗi trang thành ảnh tĩnh: chưa có hiệu ứng chuyển trang và hoạt ảnh. Video MP4 chỉ có trên Windows.
 - Chưa hỗ trợ **SmartArt nâng cao**, **mô hình 3D**, **Equations**, chạy **macro VBA/COM Add-in**, định dạng `.ppt/.pot/.pps` cũ và cộng tác đám mây thời gian thực.
 - Khuyến nghị sao lưu bản gốc trước khi chỉnh sửa tệp `.pptx` quan trọng.
